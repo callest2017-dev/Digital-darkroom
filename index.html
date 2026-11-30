@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0b0c">
+
+<!-- 방문자 통계: Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1395YERLZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W1395YERLZ');
+</script>
+
 <title>디지털 암실 — 디지털 사진을 필름으로 현상하다</title>
 <meta name="description" content="사진 한 장을 올리면 클래식 필름 12종으로 현상합니다. 암실 11단계 애니메이션, 35mm 필름 프레임, 닮은 거장 작가 매칭까지 — 설치 없이 브라우저에서 무료로.">
 <link rel="canonical" href="https://callest2017-dev.github.io/Digital-darkroom/">
@@ -1899,6 +1909,11 @@ function downloadCanvas(canvas, name, type) {
   }, type === 'jpg' ? 'image/jpeg' : 'image/png', 0.95);
 }
 
+/* GA4: 이벤트 헬퍼 (스크립트가 막혀도 앱은 그대로 동작) */
+function track(name, params) {
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+
 async function ensureDeveloped() {
   if (state.developed) return true;
   await playDarkroom('필름 현상', `${S[state.stockId].label} · ${state.imgW}×${state.imgH}`);
@@ -1941,6 +1956,7 @@ async function exportSingle(type) {
     {steps: STEPS.slice(5), offset: 5, per: 340});
 
   downloadCanvas(out, `digital-darkroom-${S[state.stockId].id}-${Date.now().toString().slice(-6)}.${type}`, type);
+  track('download_photo', { film_stock: state.stockId, file_type: type, width: w, height: h });
   toast('현상 완료 · 파일을 저장했어요');
   render();
 }
@@ -1959,6 +1975,7 @@ async function exportSheet() {
   await playDarkroom('밀착 인화', '인화지 노광 · 현상 · 정착 · 수세 · 건조',
     {steps: STEPS.slice(5), offset: 5, per: 340});
   downloadCanvas(canvas, `digital-darkroom-contact-${Date.now().toString().slice(-6)}.png`, 'png');
+  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length });
   toast('밀착 인화지 1장을 저장했어요');
   buildSheetPreview();
 }
@@ -2271,7 +2288,10 @@ function buildUI() {
     if (f) loadFile(f);
     e.target.value = '';
   };
-  $('#develop').onclick = () => ensureDeveloped().then(() => toast('현상 완료 · 저장할 수 있어요'));
+  $('#develop').onclick = () => {
+    track('develop_start', { film_stock: state.stockId, mode: state.mode });
+    return ensureDeveloped().then(() => toast('현상 완료 · 저장할 수 있어요'));
+  };
   $('#png').onclick = () => exportSingle('png');
   $('#jpg').onclick = () => exportSingle('jpg');
 
