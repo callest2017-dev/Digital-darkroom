@@ -12,3 +12,4 @@
   · `.github/workflows/*.yml` 파일은 푸시가 거부된다(workflow 파일 쓰기 권한 없음).
   · 저장소를 지우면 Pages도 내려가고, 다시 살리려면 gh-pages 브랜치를 다시 푸시하면 된다.
 - 공유 카드: og:image / twitter:image 는 절대 URL `https://callest2017-dev.github.io/Digital-darkroom/og-cover.png`.
+- 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config, 이벤트 `develop_start`·`download_photo`·`contact_sheet_download`). 원본은 `work/film-lab-prototype/template.html` — 이 html을 재생성할 때 gtag 블록과 `track()` 헬퍼·이벤트 3줄을 빠뜨리지 말 것.
