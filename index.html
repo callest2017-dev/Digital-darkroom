@@ -1367,6 +1367,10 @@ function applyLang() {
   try { paintDetail(); } catch (e) {}
   try { renderSamples(); } catch (e) {}
   try { refreshRecommendation(); } catch (e) {}
+  try {
+    const dh = $('#devHint');
+    if (dh) dh.textContent = state.developed ? T('완료 · 다시 보기') : T('암실 11단계');
+  } catch (e) {}
   try { updatePassText(); } catch (e) {}
   try { if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); } } catch (e) {}
   try { if (state.developed) renderCurator(); } catch (e) {}
@@ -2986,7 +2990,7 @@ function whyFor(m, f, your) {
       else if (f.lmean < 0.28) b = `a low-light scene at ${f.lmean.toFixed(2)} mean brightness resembles <b>${mt.punch}</b>`;
       else b = `a scene at ${f.lmean.toFixed(2)} mean brightness and ${f.contrast.toFixed(2)} contrast overlaps <b>${mt.punch}</b>`;
     }
-    return a + '. ' + b + '.';
+    return LANG === 'ja' ? a + '。' + b + '。' : a + ' — ' + b + '.';
   }
   const a = `${st.short}의 ${gw} 그레인과 ${tw} 계조가 ${mt.name}의 프린트 톤과 맞물립니다`;
   let b;
