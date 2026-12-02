@@ -1370,6 +1370,8 @@ function applyLang() {
   try {
     const dh = $('#devHint');
     if (dh) dh.textContent = state.developed ? T('완료 · 다시 보기') : T('암실 11단계');
+    const tt = $('#toast');
+    if (tt) tt.textContent = '';
   } catch (e) {}
   try { updatePassText(); } catch (e) {}
   try { if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); } } catch (e) {}
