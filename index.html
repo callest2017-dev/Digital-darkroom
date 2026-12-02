@@ -969,7 +969,11 @@ const I18N = {
     "롤에 사진을 먼저 넣어 주세요": ["先にロールに写真を入れてください", "Add photos to the roll first"],
     "밀착 인화지 1장을 저장했어요": ["コンタクトプリント1枚を保存しました", "Saved one contact sheet"],
     "24컷까지만 담을 수 있어요": ["24カットまでしか入りません", "Only 24 shots fit in a roll"],
-    "필름을 현상탱크에 장전하는 중": ["フィルムを現像タンクに装填中", "Loading film into the developing tank"]
+    "필름을 현상탱크에 장전하는 중": ["フィルムを現像タンクに装填中", "Loading film into the developing tank"],
+    "3장": ["3枚", "3"],
+    "이 완료되었습니다!": ["が終了しました！", "are used up."],
+    "24컷 롤 패스로 계속 이용해 보세요.": ["24カットロールパスで続けてお使いください。", "Keep going with a 24-shot roll pass."],
+    "🎟️ 크몽에서 24컷 롤 패스 구매 (2,900원)": ["🎟️ Kmongで24カット・ロールパスを購入（2,900ウォン）", "🎟️ Buy the 24-shot roll pass on Kmong (₩2,900)"]
   },
   "html": {
     "heroTitle": [
@@ -1354,6 +1358,7 @@ function applyLang() {
     if (md) md.setAttribute('content', meta.desc);
   }
   document.querySelectorAll('#langSel button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  document.querySelectorAll('.slider label .en').forEach(e => { e.style.display = LANG === 'en' ? 'none' : ''; });
   updateNavLabels();
   applyHtmlBlocks();
   translateTree();
@@ -1361,6 +1366,7 @@ function applyLang() {
   try { renderStocks(); } catch (e) {}
   try { paintDetail(); } catch (e) {}
   try { renderSamples(); } catch (e) {}
+  try { refreshRecommendation(); } catch (e) {}
   try { updatePassText(); } catch (e) {}
   try { if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); } } catch (e) {}
   try { if (state.developed) renderCurator(); } catch (e) {}
