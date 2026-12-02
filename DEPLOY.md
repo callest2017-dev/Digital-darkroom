@@ -3,13 +3,57 @@
 - 라이브: https://callest2017-dev.github.io/Digital-darkroom/  (대문자 Digital-darkroom — 소문자는 404)
 - 저장소: https://github.com/callest2017-dev/Digital-darkroom (public)
 - Pages 소스: `gh-pages` 브랜치 `/` (legacy 빌드). GitHub이 이 브랜치 첫 푸시 때 자동 활성화했다.
-- 고칠 때: 이 폴더의 `index.html` / `og-cover.png` 수정 → 커밋 → **main과 gh-pages 두 브랜치 모두 푸시**
-  (Pages는 gh-pages에서 서빙, main은 원본 보관).
-      git add -A && git commit -m "..." && git push origin main
-      git branch -f gh-pages main && git push origin gh-pages
-- 주의: Pickle GitHub 앱에는 administration/pages/workflows 권한이 없다.
+
+## 고치는 방법 (2026-12-02부터 스크립트로 통일)
+
+`index.html`은 손으로 고치지 않는다. 원본은 `work/film-lab-prototype/` 이다.
+
+```
+cd work/film-lab-prototype
+python3 build.py          # data.js + i18n.json + 인증코드 해시 → film-lab.html / dist/index.html
+python3 deploy_pages.py   # dist/index.html → ../digital-darkroom-pages/index.html (canonical·og:url·절대 og:image 재적용)
+cd ../digital-darkroom-pages
+git add -A && git commit -m "..."
+git push origin main
+git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 원본 보관
+```
+
+- 푸시 후 GitHub Pages 빌드에 40~60초 걸린다. 브라우저에서 확인할 때는 `?v=아무거나` 를 붙여 캐시를 피한다.
+- GitHub 앱 권한 주의: Pickle GitHub 앱에는 administration/pages/workflows 권한이 없다.
   · 저장소 생성·이름 변경·Pages 설정 변경은 API로 403 → 사용자가 github.com에서 해야 한다.
   · `.github/workflows/*.yml` 파일은 푸시가 거부된다(workflow 파일 쓰기 권한 없음).
   · 저장소를 지우면 Pages도 내려가고, 다시 살리려면 gh-pages 브랜치를 다시 푸시하면 된다.
+
+## 무엇이 어디에 있나
+
+| 파일 | 내용 |
+|---|---|
+| `work/film-lab-prototype/template.html` | 앱 원본 (CSS·마크업·JS 전부) |
+| `work/film-lab-prototype/data.js` | 필름 12종 데이터(LUT·태그·스펙)·샘플 이미지 |
+| `work/film-lab-prototype/i18n.json` | **KO/JA/EN 사전** — UI 문구, 필름 12종 태그·설명, 거장 12명, 암실 11단계, 샘플·그룹 이름 |
+| `work/digital-darkroom-kmong/codes-hashes.json` | 24컷 롤 패스 인증코드 SHA-256 앞 16자리 (사이트에 인라인되는 것) |
+| `work/digital-darkroom-kmong/codes.txt` | 평문 인증코드 50개 — **외부 공개 금지** |
+| `work/digital-darkroom-kmong/gen_codes.py` | 코드 추가 발급기 |
+| `work/digital-darkroom-kmong/kmong-gig-guide.md` | 크몽 등록 문구·구매자 안내·운영 절차 |
+
+## 롤 패스 / 무료 체험 (2026-12-02 추가)
+
+- 무료 체험 3장 → 소진 시 모달 → 24컷 롤 패스(2,900원) 구매 또는 인증코드 입력 → 24컷 충전.
+- 저장은 `localStorage` 키 `dd-rollpass-v1` (`freeUsed`, `cuts`, `used` 해시 배열).
+- 인증코드는 사이트에 **해시만** 들어간다. 코드를 추가·교체하면 `build.py`가 읽는 `codes-hashes.json`을 갱신하고 재배포할 것. 이미 판매한 코드는 목록에서 지우지 말 것.
+- 구매 버튼 주소: `template.html`의 `PASS.kmongUrl` (현재 `https://kmong.com/` — 크몽 상품 등록 후 실제 상품 URL로 교체).
+- 언어가 ja/en이면 크몽 대신 "코드 입력"을 주 동선으로 보여 주고 PayPal 준비 중 안내를 띄운다.
+
+## 다국어 (2026-12-02 추가)
+
+- 헤더 오른쪽 `한국어 / 日本語 / English`. 선택값은 `localStorage` 키 `dd-lang`, 없으면 `navigator.language`로 감지(ko/ja 아니면 en).
+- 정적 마크업은 `I18N.ui` 사전(한국어 원문을 키로 사용)을 DOM 워커가 치환하고, 문장이 섞인 블록은 `data-i18n-html` 속성으로 통째로 바꾼다.
+- 동적 부분(필름 카드·큐레이터 노트·패스바·모달)은 `T()` / `L3()` / `stockText()` / `masterText()` 로 렌더 시점에 언어를 고른다.
+- 새 문구를 추가하면 `i18n.json` 에 `"한국어 원문": ["日本語", "English"]` 를 넣거나 코드에서 `T('...')`/`L3(ko, ja, en)`을 쓴다.
+- 페이지 제목·meta description은 `I18N.meta` 에서 언어별로 바뀐다(og:title/og:description은 정적).
+
+## 기타
+
 - 공유 카드: og:image / twitter:image 는 절대 URL `https://callest2017-dev.github.io/Digital-darkroom/og-cover.png`.
-- 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config, 이벤트 `develop_start`·`download_photo`·`contact_sheet_download`). 원본은 `work/film-lab-prototype/template.html` — 이 html을 재생성할 때 gtag 블록과 `track()` 헬퍼·이벤트 3줄을 빠뜨리지 말 것.
+- 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config). 이벤트: `develop_start`, `download_photo`, `contact_sheet_download`, `paywall_view`, `pass_buy_click`, `pass_code_open`, `pass_code_redeemed`, `pass_code_fail`, `pass_cut_used`, `free_trial_used`, `lang_change`. `template.html`을 재생성할 때 gtag 블록과 `track()` 헬퍼를 빠뜨리지 말 것.
+- 배포 전 확인: 사이트는 WebGL을 쓰므로 헤드리스 확인 시 실제 변환까지 보려면 브라우저에서 직접 클릭해야 한다(코드 NaN 오류는 콘솔에서 확인).
