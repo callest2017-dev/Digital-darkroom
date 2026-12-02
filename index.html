@@ -1275,6 +1275,7 @@ function T(ko) {
   return e ? (LANG === 'ja' ? e[0] : e[1]) : ko;
 }
 function pairText(map, id) {
+  if (LANG === 'ko') return null;
   const e = map && map[id];
   return e ? (LANG === 'ja' ? e[0] : e[1]) : null;
 }
