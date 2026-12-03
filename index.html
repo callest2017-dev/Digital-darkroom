@@ -710,7 +710,7 @@
       <div class="fine" data-i18n-html="fine">
         모든 처리는 <b>이 브라우저 안에서</b> 끝납니다 · 서버 전송 없음<br>
         저장한 이미지에는 <b class="mono">DIGITAL DARKROOM · 디지털 암실</b> 서명이 작게 함께 인화됩니다<br>
-        원본 화질 그대로 · 무료 체험 3장 · 24컷 롤 패스 ₩2,900
+        원본 화질 그대로 · 무료 체험 3장 · 24컷 롤 패스 ₩5,000
       </div>
     </aside>
   </main>
@@ -843,14 +843,14 @@
     <h2 id="payTitle">무료 체험 완료</h2>
     <div class="bigsub" id="paySub">무료 체험 <b>3장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
     <div class="passbox">
-      <div class="row"><b>🎟️ 24컷 롤 패스</b><span class="pp">₩2,900</span></div>
+      <div class="row"><b>🎟️ 24컷 롤 패스</b><span class="pp">₩5,000</span></div>
       <ul>
         <li>24장 고화질 현상 · 워터마크 없는 원본 저장</li>
         <li>밀착 인화지 1장 · 35mm 프레임 · 날짜 스탬프</li>
         <li>크몽 구매 후 인증코드를 받아 이 브라우저에 24컷 충전</li>
       </ul>
     </div>
-    <button class="btn primary" id="payBuy">🎟️ 크몽에서 24컷 롤 패스 구매 (2,900원)</button>
+    <button class="btn primary" id="payBuy">🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)</button>
     <button class="btn ghost2" id="payCode">🔑 인증코드 입력</button>
     <div class="note" id="payNote" data-i18n-html="payNote">이미 구매해 코드를 받으셨다면 <b>인증코드 입력</b>으로 바로 충전하세요.<br>결제·코드 발급은 크몽 메시지로 진행됩니다.</div>
   </div>
@@ -973,7 +973,7 @@ const I18N = {
     "3장": ["3枚", "3"],
     "이 완료되었습니다!": ["が終了しました！", "are used up."],
     "24컷 롤 패스로 계속 이용해 보세요.": ["24カットロールパスで続けてお使いください。", "Keep going with a 24-shot roll pass."],
-    "🎟️ 크몽에서 24컷 롤 패스 구매 (2,900원)": ["🎟️ Kmongで24カット・ロールパスを購入（2,900ウォン）", "🎟️ Buy the 24-shot roll pass on Kmong (₩2,900)"]
+    "🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)": ["🎟️ Kmongで24カット・ロールパスを購入（₩5,000）", "🎟️ Buy the 24-shot roll pass on Kmong (₩5,000)"]
   },
   "html": {
     "heroTitle": [
@@ -989,8 +989,8 @@ const I18N = {
       "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          The film and settings you have now apply to the whole roll."
     ],
     "fine": [
-      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験3枚・24カットロールパス ₩2,900",
-      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 3 free shots · 24-shot roll pass ₩2,900"
+      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験3枚・24カットロールパス ₩5,000",
+      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 3 free shots · 24-shot roll pass ₩5,000"
     ],
     "footer": [
       "デジタル暗室 · DIGITAL DARKROOM v0.3 — 12 stocks · チャンネルミックス · 35mmフレーム・コンタクトプリント",
@@ -2426,7 +2426,7 @@ function subtitle(title, sub) {
 }
 
 /* ------------------------------------------------------------------ roll pass */
-/* 무료 체험 3장 → 24컷 롤 패스(2,900원 · 크몽) → 인증코드로 24컷 충전.
+/* 무료 체험 3장 → 24컷 롤 패스(5,000원 · 크몽) → 인증코드로 24컷 충전.
    사이트에는 코드의 SHA-256 앞 16자리 해시만 들어가고, 평문은 codes.txt 에만 있다. */
 const PASS = {
   freeLimit: 3,
@@ -2472,8 +2472,8 @@ function updatePassText() {
       `ロールパス <b>残り${cuts}カット</b>・高画質保存OK`, `<b>${cuts}</b> shots left on your roll pass · full-quality save`);
     else if (freeLeft() > 0) el.innerHTML = L3(`무료 체험 <b>${freeLeft()}장</b> 남음`,
       `無料体験 <b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> free shots left`);
-    else el.innerHTML = L3(`무료 체험 <b>완료</b> · 24컷 롤 패스 ₩2,900`,
-      `無料体験 <b>終了</b>・24カットロールパス ₩2,900`, `Free trial <b>finished</b> · 24-shot roll pass ₩2,900`);
+    else el.innerHTML = L3(`무료 체험 <b>완료</b> · 24컷 롤 패스 ₩5,000`,
+      `無料体験 <b>終了</b>・24カットロールパス ₩5,000`, `Free trial <b>finished</b> · 24-shot roll pass ₩5,000`);
   }
   const rt = $('#rollPassText');
   if (rt) {
@@ -2643,7 +2643,7 @@ function openPaywall(ctx) {
 
     /* 한국어는 크몽 결제, 일본어·영어는 코드 입력을 주 동선으로 안내 */
     if (LANG === 'ko') {
-      buy.textContent = '🎟️ 크몽에서 24컷 롤 패스 구매 (2,900원)';
+      buy.textContent = '🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)';
       buy.classList.add('primary'); buy.classList.remove('ghost2');
       codeBtn.textContent = '🔑 인증코드 입력';
       codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
