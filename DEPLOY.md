@@ -29,8 +29,8 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 | 파일 | 내용 |
 |---|---|
 | `work/film-lab-prototype/template.html` | 앱 원본 (CSS·마크업·JS 전부) |
-| `work/film-lab-prototype/data.js` | 필름 12종 데이터(LUT·태그·스펙)·샘플 이미지 |
-| `work/film-lab-prototype/i18n.json` | **KO/JA/EN 사전** — UI 문구, 필름 12종 태그·설명, 거장 12명, 암실 11단계, 샘플·그룹 이름 |
+| `work/film-lab-prototype/data.js` | 필름 16종 데이터(LUT·태그·스펙)·샘플 이미지 |
+| `work/film-lab-prototype/i18n.json` | **KO/JA/EN 사전** — UI 문구, 필름 16종 태그·설명, 거장 16명, 암실 11단계, 샘플·그룹 이름 |
 | `work/digital-darkroom-kmong/codes-hashes.json` | 24컷 롤 패스 인증코드 SHA-256 앞 16자리 (사이트에 인라인되는 것) |
 | `work/digital-darkroom-kmong/codes.txt` | 평문 인증코드 50개 — **외부 공개 금지** |
 | `work/digital-darkroom-kmong/gen_codes.py` | 코드 추가 발급기 |
