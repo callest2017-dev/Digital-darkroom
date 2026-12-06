@@ -55,5 +55,5 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 ## 기타
 
 - 공유 카드: og:image / twitter:image 는 절대 URL `https://callest2017-dev.github.io/Digital-darkroom/og-cover.png`.
-- 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config). 이벤트: `develop_start`, `download_photo`, `contact_sheet_download`, `paywall_view`, `pass_buy_click`, `pass_code_open`, `pass_code_redeemed`, `pass_code_fail`, `pass_cut_used`, `free_trial_used`, `lang_change`. `template.html`을 재생성할 때 gtag 블록과 `track()` 헬퍼를 빠뜨리지 말 것.
+- 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config). 이벤트: `develop_start`, `download_photo`, `contact_sheet_download`, `paywall_view`, `pass_buy_click`, `pass_code_open`, `pass_code_redeemed`, `pass_code_fail`, `pass_cut_used`, `free_trial_used`, `lang_change`, `film_select`(`film_id`·`film_name`·`film_type`·`film_iso`·`source`), `contact_sheet_open`(`cut_count`·`film_stock`·`from`). `template.html`을 재생성할 때 gtag 블록과 `track()` 헬퍼를 빠뜨리지 말 것.
 - 배포 전 확인: 사이트는 WebGL을 쓰므로 헤드리스 확인 시 실제 변환까지 보려면 브라우저에서 직접 클릭해야 한다(코드 NaN 오류는 콘솔에서 확인).

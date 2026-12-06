@@ -2040,7 +2040,7 @@ function renderStocks() {
         `<span class="chip${i === 2 ? ' use' : ''}">${t}</span>`).join('')}</span>
     </button>`;
   }).join('');
-  document.querySelectorAll('[data-stock]').forEach(b => b.onclick = () => selectStock(b.dataset.stock));
+  document.querySelectorAll('[data-stock]').forEach(b => b.onclick = () => selectStock(b.dataset.stock, false, 'card'));
   updateFilmInfo();
 }
 
@@ -2085,7 +2085,7 @@ function applyDefaults(stockId) {
   paintDetail();
 }
 
-function selectStock(id, quiet) {
+function selectStock(id, quiet, source) {
   const groupChanged = S[id].group !== state.group;
   state.stockId = id;
   state.group = S[id].group;
@@ -2103,6 +2103,10 @@ function selectStock(id, quiet) {
     rb.textContent = (state.recId === id) ? T('적용됨') : T('적용');
     rb.disabled = (state.recId === id);
   }
+  track('film_select', {
+    film_id: S[id].id, film_name: S[id].label, film_type: S[id].group,
+    film_iso: S[id].iso, source: source || 'card'
+  });
   if (!quiet) toast(`${S[id].label} · ${L3('선택 · 권장값 적용', 'を選択・推奨値を適用', 'selected · defaults applied')}`);
 }
 
@@ -2836,7 +2840,7 @@ function addRollFiles(files) {
     const files = e.dataTransfer.files;
     if (!files || !files.length) return;
     if (state.mode === 'contact' || files.length > 1) {
-      setMode('contact');
+      setMode('contact', 'drop');
       addRollFiles(files);
     } else {
       loadFile(files[0]);
@@ -2845,7 +2849,8 @@ function addRollFiles(files) {
 })();
 
 /* ------------------------------------------------------------------ modes */
-function setMode(m) {
+function setMode(m, from) {
+  const prevMode = state.mode;
   state.mode = m;
   document.querySelectorAll('#modetabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   $('#stageSingle').classList.toggle('off', m !== 'single');
@@ -2855,6 +2860,9 @@ function setMode(m) {
   $('#secRoll').style.display = m === 'contact' ? '' : 'none';
   if (m === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
+  if (m === 'contact' && prevMode !== 'contact') {
+    track('contact_sheet_open', { cut_count: state.roll.length, film_stock: state.stockId, from: from || 'tab' });
+  }
 }
 
 /* ------------------------------------------------------------------ curator note */
@@ -3080,7 +3088,7 @@ function buildUI() {
   renderStocks();
   renderSamples();
   document.querySelectorAll('#seg button').forEach(b => b.onclick = () => setView(b.dataset.mode));
-  document.querySelectorAll('#modetabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  document.querySelectorAll('#modetabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode, 'tab'));
 
   DETAIL.forEach(([key]) => {
     const el = $('#' + key);
@@ -3111,7 +3119,7 @@ function buildUI() {
   $('#png').onclick = () => exportSingle('png');
   $('#jpg').onclick = () => exportSingle('jpg');
 
-  $('#recApply').onclick = () => { if (state.recId) selectStock(state.recId); };
+  $('#recApply').onclick = () => { if (state.recId) selectStock(state.recId, false, 'recommend'); };
   $('#heroShow').onclick = () => {
     $('#hero').classList.remove('gone');
     $('#heroMini').classList.remove('on');
