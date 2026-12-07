@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모바일 랜딩페이지 샘플 2종</title>
+<meta name="description" content="모바일에 맞춰 만든 한 장짜리 랜딩페이지 샘플 2종 — 예약형 뷰티샵, 1인 브랜드 소개.">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:image" content="assets/s1-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--paper:#f6f3ec;--ink:#211d18;--soft:#6d6459;--line:#e2dbcd;--accent:#b0522f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:520px;margin:0 auto;padding:0 22px}
+  header{padding:52px 0 26px}
+  .kicker{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1{font-family:'Noto Serif KR',serif;font-size:27px;line-height:1.4;letter-spacing:-.02em;margin:12px 0 10px}
+  header p{margin:0;color:var(--soft);font-size:14px}
+  .cards{display:grid;gap:16px;padding-bottom:40px}
+  .card{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(50,40,25,.09)}
+  .card .thumb{aspect-ratio:4/3;overflow:hidden;background:#eee}
+  .card .thumb img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:16px 18px 18px}
+  .card .no{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  .card h2{font-family:'Noto Serif KR',serif;font-size:19px;margin:6px 0 6px;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13px;color:var(--soft)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tags span{font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:11.5px;color:#8b8175;line-height:1.8}
+</style>
+</head>
+<body>
+  <header class="wrap">
+    <p class="kicker">Landing page samples</p>
+    <h1>모바일 한 장 랜딩페이지<br>샘플 2종</h1>
+    <p>휴대폰 화면에 맞춰 만든 실제 동작하는 샘플입니다. 아래 카드를 누르면 바로 열려요.</p>
+  </header>
+
+  <main class="wrap cards">
+    <a class="card" href="salon/">
+      <div class="thumb"><img src="assets/s1-hero.jpg" alt="살롱 하루 랜딩페이지 미리보기" width="1000" height="750"></div>
+      <div class="body">
+        <p class="no">SAMPLE 01</p>
+        <h2>살롱 하루 · 예약형 뷰티샵</h2>
+        <p>메뉴·가격·후기·오시는 길에 온라인 예약까지. 예약 시트에서 날짜·시간을 골라 요청하는 흐름이 실제로 동작합니다.</p>
+        <div class="tags"><span>온라인 예약</span><span>메뉴/가격표</span><span>지도·오시는 길</span><span>하단 고정 CTA</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="studio/">
+      <div class="thumb"><img src="assets/s2-hero.jpg" alt="스튜디오 한장 랜딩페이지 미리보기" width="1000" height="800"></div>
+      <div class="body">
+        <p class="no">SAMPLE 02</p>
+        <h2>스튜디오 한장 · 1인 브랜드</h2>
+        <p>사진가 한 명의 브랜드를 소개하는 페이지. 작업 갤러리, 진행 방식, 패키지 가격, 문의 폼까지 한 장에 담았습니다.</p>
+        <div class="tags"><span>브랜드 소개</span><span>갤러리</span><span>패키지 가격</span><span>문의 폼</span></div>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      두 페이지 모두 실제 매장·브랜드가 아닌 샘플이며, 상호·연락처·후기는 예시입니다.<br>
+      제작: 크몽 <a href="https://kmong.com/gig/896360" style="border-bottom:1px solid #c9bfae">모바일에 잘 보이는 한 장짜리 홈페이지 / 랜딩페이지 제작</a>
+    </div>
+  </footer>
+</body>
+</html>
