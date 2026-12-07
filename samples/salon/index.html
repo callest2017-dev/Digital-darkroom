@@ -63,11 +63,11 @@
   .hero{padding:0;border-top:0}
   .hero-media{position:relative;aspect-ratio:4/5;overflow:hidden}
   .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(36,30,26,.72) 0%,rgba(36,30,26,.18) 42%,rgba(36,30,26,0) 66%)}
+  .hero-media::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(26,20,16,.86) 0%,rgba(26,20,16,.62) 26%,rgba(26,20,16,.18) 55%,rgba(26,20,16,0) 76%)}
   .hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 22px 30px;color:#fff;max-width:var(--maxw);margin:0 auto}
   .hero-copy .eyebrow{color:#f3c9ad}
-  .hero-copy h1{font-size:30px;color:#fff;margin:10px 0 10px}
-  .hero-copy p{margin:0;font-size:14.5px;color:rgba(255,255,255,.86)}
+  .hero-copy h1{font-size:30px;color:#fff;margin:10px 0 10px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .hero-copy p{margin:0;font-size:14.5px;color:rgba(255,255,255,.9);text-shadow:0 1px 16px rgba(0,0,0,.4)}
   .hero-actions{display:flex;gap:10px;margin-top:20px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;text-decoration:none;border-radius:14px;padding:15px 18px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn.primary{background:var(--accent);color:var(--accent-ink)}
