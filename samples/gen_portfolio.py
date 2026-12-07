@@ -148,7 +148,7 @@ def detail(fname, label, title, sub, shots, bullets, tone):
 
 SALON_TOP = "cap-salon-top-2026-12-07-164349.png"
 STUDIO_TOP = "cap-studio-top-2026-12-07-164320.png"
-SALON_MENU = "cap-salon-menu-2026-12-07-164356.png"
+SALON_MENU = "cap-salon-menu4-2026-12-07-164638.png"
 STUDIO_PKG = "cap-studio-package-2026-12-07-164414.png"
 
 if __name__ == "__main__":
