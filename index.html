@@ -450,6 +450,32 @@
   .payopt li::before{content:"\2713"; position:absolute; left:0; top:0; color:var(--amber); font-size:9px}
   .payopt .btn{margin-top:auto; font-size:10.5px; padding:9px 6px; white-space:nowrap}
   @media (max-width:330px){ .payopt{grid-template-columns:1fr} }
+  /* ---------- 프리셋 16종 팩 · 본문 하단 상시 카드 (푸터 바로 위) ---------- */
+  .packsec{margin-top:26px}
+  .packin{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:22px; align-items:start;
+    border:1px solid rgba(216,185,138,.26); border-radius:14px; padding:20px 20px 18px;
+    background:linear-gradient(135deg,rgba(216,185,138,.075),rgba(216,185,138,.015) 55%,rgba(0,0,0,0))}
+  .packeyebrow{display:block; font-size:9.5px; letter-spacing:.18em; color:#8a7a63; margin-bottom:8px}
+  .packsec h2{font-size:17px; line-height:1.35; letter-spacing:-.01em; color:#f6efe3; margin:0 0 7px}
+  .packlead{margin:0; font-size:12px; line-height:1.7; color:#a49b8d; word-break:keep-all}
+  .packprice{display:flex; align-items:baseline; gap:8px; margin-top:14px; flex-wrap:wrap}
+  .packprice b{font-size:22px; color:#fff; letter-spacing:-.01em; font-weight:700}
+  .packprice span{font-size:13px; color:#b6ad9f}
+  .packprice .slash{color:#5f5c58; font-size:12px}
+  .packright{min-width:0}
+  .packright .payopt{margin-top:0}
+  .packsec .payopt .poc{padding:12px 12px 13px}
+  .packsec .payopt .pocn{font-size:12px; margin-bottom:7px}
+  .packsec .payopt li{font-size:11px; line-height:1.7}
+  .packsec .payopt .btn{font-size:11.5px; padding:11px 8px}
+  .packnote{margin-top:10px; font-size:10.5px; line-height:1.7; color:#8d8478; word-break:keep-all}
+  @media (max-width:760px){
+    .packin{grid-template-columns:1fr; gap:15px; padding:17px 15px 15px}
+    .packsec h2{font-size:15.5px}
+    .packlead{font-size:11.5px}
+    .packprice{margin-top:10px}
+    .packprice b{font-size:19px}
+  }
   .codein{width:100%; margin-top:16px; padding:14px 12px; border-radius:10px; text-align:center;
     background:#0d0d0f; border:1px solid #303038; color:var(--ink); font-size:14px; letter-spacing:.08em;
     outline:none; transition:.15s; text-transform:uppercase}
@@ -809,6 +835,33 @@
     </aside>
   </main>
 
+  <!-- 프리셋 16종 팩 — 무료 체험 중에도 누구나 보이는 상시 카드 (모달의 채널 카드와 같은 구조) -->
+  <section class="packsec" id="presetSection" aria-labelledby="presetSecTitle">
+    <div class="packin">
+      <div class="packleft">
+        <span class="packeyebrow mono">PRESET PACK · 16 FILMS</span>
+        <h2 id="presetSecTitle">🎞️ 라이트룸 필름 프리셋 16종 팩</h2>
+        <p class="packlead">지금 암실에서 고른 그 필름 감성 그대로, 라이트룸에서 한 번 더.</p>
+        <div class="packprice"><b>₩15,000</b><span class="slash">/</span><span>$19</span></div>
+      </div>
+      <div class="packright">
+        <div class="payopt one" id="presetPageRow">
+          <div class="poc" id="presetPageKmong" hidden>
+            <span class="pocn">크몽</span>
+            <ul id="presetPageKmongUl"></ul>
+            <button class="btn ghost2" id="presetPageBuyKmong" type="button"></button>
+          </div>
+          <div class="poc" id="presetPageGumroad">
+            <span class="pocn">검로드</span>
+            <ul id="presetPageGumroadUl"></ul>
+            <button class="btn ghost2" id="presetPageBuyGumroad" type="button"></button>
+          </div>
+        </div>
+        <div class="packnote" id="presetPageNote">구매 후 바로 다운로드 · 평생 사용 · 라이트룸 클래식·CC용 XMP 16종</div>
+      </div>
+    </div>
+  </section>
+
   <footer class="foot" data-i18n-html="footer"><span class="mono">디지털 암실 · DIGITAL DARKROOM v0.3</span> — 16 stocks · 채널 믹스 · 35mm 프레임 · 밀착 인화</footer>
 </div>
 
@@ -1004,6 +1057,8 @@ const I18N = {
     "크몽": ["Kmong", "Kmong"],
     "검로드": ["Gumroad", "Gumroad"],
     "🎞️ 라이트룸 필름 프리셋 16종 팩": ["🎞️ ライトルーム・フィルムプリセット16種", "🎞️ Lightroom film presets · 16 films"],
+    "지금 암실에서 고른 그 필름 감성 그대로, 라이트룸에서 한 번 더.": ["いま暗室で選んだフィルムの色を、Lightroomでもう一度。", "The film look you picked here, once more in Lightroom."],
+    "구매 후 바로 다운로드 · 평생 사용 · 라이트룸 클래식·CC용 XMP 16종": ["購入後すぐダウンロード・永続利用・Lightroom クラシック/CC 用 XMP 16種", "Instant download · lifetime use · 16 XMP presets for Lightroom Classic & CC"],
     "디지털 암실": ["デジタル暗室", "Digital Darkroom"],
     "DIGITAL DARKROOM · 온라인 현상소": ["DIGITAL DARKROOM · オンライン現像所", "DIGITAL DARKROOM · online film lab"],
     "🎟️ 24컷 롤 패스 구매": ["🎟️ 24カット・ロールパスを購入", "🎟️ Buy a 24-shot roll pass"],
@@ -2862,7 +2917,13 @@ function openPaywall(ctx) {
   return new Promise(resolve => {
     const modal = $('#payModal'), sub = $('#paySub');
     const buy = $('#payBuy'), codeBtn = $('#payCode');
-    if (ctx === 'roll' && freeLeft() > 0) {
+    if (ctx === 'header') {
+      /* 헤더의 ' 롤 패스 구매' — 무료 체험 중에도 누르면 결제·코드·프리셋 카드를 한 화면에 보여 준다. */
+      $('#payTitle').textContent = L3('24컷 롤 패스 · 프리셋 팩', '24カット・ロールパスとプリセット', 'Roll pass · preset pack');
+      sub.innerHTML = L3('24컷을 한 번에 현상하고 저장하세요.<br>라이트룸 프리셋 16종 팩도 같은 화면에서 바로 살 수 있어요.',
+        '24カットをまとめて現像・保存。<br>Lightroomプリセット16種パックもこの画面ですぐ購入できます。',
+        'Develop and save 24 shots at once.<br>The 16-preset Lightroom pack is right here too.');
+    } else if (ctx === 'roll' && freeLeft() > 0) {
       $('#payTitle').textContent = L3('밀착 인화지 · 롤 패스', 'コンタクトプリント・ロールパス', 'Contact sheet · roll pass');
       sub.innerHTML = L3('밀착 인화지와 24컷 묶음 현상은 <b>24컷 롤 패스</b>에 들어 있어요.',
         'コンタクトプリントと24カット一括現像は<b>24カットロールパス</b>に含まれています。',
@@ -2886,6 +2947,7 @@ function openPaywall(ctx) {
     codeBtn.textContent = L3('🔑 인증코드 입력', '🔑 コードを入力', '🔑 Enter your code');
     codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
     syncPassOptions();
+    syncPresetPack();
 
     const close = ok => {
       modal.classList.remove('on');
@@ -2965,10 +3027,10 @@ function fillChannelCard(ulId, channel) {
   ul.innerHTML = channelPoints(channel).map(t => '<li>' + t + '</li>').join('');
 }
 
-function openPresetChannel(channel) {
+function openPresetChannel(channel, from) {
   const url = channel === 'gumroad' ? GUMROAD_PRESET_URL : KMONG_PRESET_URL;
   if (!url) return;
-  trackBuyClick(channel, 'preset', 'preset');
+  trackBuyClick(channel, from || 'preset', 'preset');
   window.open(url, '_blank', 'noopener');
 }
 function syncPresetPack() {
@@ -2992,6 +3054,27 @@ function syncPresetPack() {
   }
   fillChannelCard('pocKmongPresetUl', 'kmong');
   fillChannelCard('pocGumroadPresetUl', 'gumroad');
+
+  /* 본문 하단 상시 카드 — 모달과 같은 채널 카드 구조를 그대로 쓴다.
+     크몽 주소가 채워지면 자동으로 나란히 서고, 지금은 검로드 하나만 선다. */
+  const sec = $('#presetSection');
+  const row = $('#presetPageRow');
+  const pageK = $('#presetPageKmong'), pageG = $('#presetPageGumroad');
+  const bk = $('#presetPageBuyKmong'), bg = $('#presetPageBuyGumroad');
+  if (sec) sec.hidden = !(hasK || hasG);
+  if (pageK) pageK.hidden = !hasK;
+  if (pageG) pageG.hidden = !hasG;
+  if (row) row.classList.toggle('one', !(hasK && hasG));
+  if (bk) {
+    bk.textContent = L3('크몽에서 구매 · 15,000원', 'Kmongで購入・15,000ウォン', 'Buy on Kmong · ₩15,000');
+    bk.onclick = () => openPresetChannel('kmong', 'page_section');
+  }
+  if (bg) {
+    bg.textContent = L3('검로드에서 구매 · $19', 'Gumroadで購入・$19', 'Buy on Gumroad · $19');
+    bg.onclick = () => openPresetChannel('gumroad', 'page_section');
+  }
+  fillChannelCard('presetPageKmongUl', 'kmong');
+  fillChannelCard('presetPageGumroadUl', 'gumroad');
 }
 
 /* 롤 패스 카드 — 지금은 크몽 판매만 있어 크몽 카드 하나만 선다(같은 모양). */
@@ -3507,13 +3590,8 @@ function buildUI() {
   $('#rollFile').onchange = e => { addRollFiles(e.target.files); e.target.value = ''; };
   $('#makeSheet').onclick = () => exportSheet();
 
-  $('#navBuy').onclick = () => {
-    trackBuyClick('kmong', 'header', 'pass');
-    window.open(PASS.kmongUrl, '_blank', 'noopener');
-    toast(L3('크몽에서 구매한 뒤 인증코드를 입력해 주세요',
-      'Kmongで購入後、コードを入力してください',
-      'After checkout on Kmong, enter the code you receive'));
-  };
+  /* 헤더 구매 버튼은 바로 결제창을 열지 않고 결제 모달을 연다(크몽·검로드·코드 입력을 한 화면에). */
+  $('#navBuy').onclick = () => openPaywall('header');
   syncPresetPack();
   syncPassOptions();
   $('#navCode').onclick = async () => {
