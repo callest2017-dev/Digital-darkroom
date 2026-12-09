@@ -687,7 +687,7 @@
         <input type="file" id="file" accept="image/*" hidden>
         <div class="samples" id="samples" style="margin-top:12px"></div>
         <div class="passbar" style="margin-top:12px">
-          <span class="pill">PASS</span><span id="passText">무료 체험 <b>1회</b> 남음</span>
+          <span class="pill">PASS</span><span id="passText">무료 체험 <b>5장</b> 남음</span>
         </div>
       </div>
 
@@ -710,7 +710,7 @@
       <div class="fine" data-i18n-html="fine">
         모든 처리는 <b>이 브라우저 안에서</b> 끝납니다 · 서버 전송 없음<br>
         저장한 이미지에는 <b class="mono">DIGITAL DARKROOM · 디지털 암실</b> 서명이 작게 함께 인화됩니다<br>
-        원본 화질 그대로 · 무료 체험 3장 · 24컷 롤 패스 ₩5,000
+        원본 화질 그대로 · 무료 체험 5장 · 24컷 롤 패스 ₩5,000
       </div>
     </aside>
   </main>
@@ -841,7 +841,7 @@
     <button class="closem" id="payClose">×</button>
     <div class="stamp">🎞️</div>
     <h2 id="payTitle">무료 체험 완료</h2>
-    <div class="bigsub" id="paySub">무료 체험 <b>3장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
+    <div class="bigsub" id="paySub">무료 체험 <b>5장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
     <div class="passbox">
       <div class="row"><b>🎟️ 24컷 롤 패스</b><span class="pp">₩5,000</span></div>
       <ul>
@@ -970,7 +970,7 @@ const I18N = {
     "밀착 인화지 1장을 저장했어요": ["コンタクトプリント1枚を保存しました", "Saved one contact sheet"],
     "24컷까지만 담을 수 있어요": ["24カットまでしか入りません", "Only 24 shots fit in a roll"],
     "필름을 현상탱크에 장전하는 중": ["フィルムを現像タンクに装填中", "Loading film into the developing tank"],
-    "3장": ["3枚", "3"],
+    "5장": ["5枚", "5"],
     "이 완료되었습니다!": ["が終了しました！", "are used up."],
     "24컷 롤 패스로 계속 이용해 보세요.": ["24カットロールパスで続けてお使いください。", "Keep going with a 24-shot roll pass."],
     "🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)": ["🎟️ Kmongで24カット・ロールパスを購入（₩5,000）", "🎟️ Buy the 24-shot roll pass on Kmong (₩5,000)"]
@@ -989,8 +989,8 @@ const I18N = {
       "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          The film and settings you have now apply to the whole roll."
     ],
     "fine": [
-      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験3枚・24カットロールパス ₩5,000",
-      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 3 free shots · 24-shot roll pass ₩5,000"
+      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験5枚・24カットロールパス ₩5,000",
+      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 5 free shots · 24-shot roll pass ₩5,000"
     ],
     "footer": [
       "デジタル暗室 · DIGITAL DARKROOM v0.3 — 16 stocks · チャンネルミックス · 35mmフレーム・コンタクトプリント",
@@ -1301,7 +1301,7 @@ const state = {
   developed: false,
   roll: [],
   recId: null,
-  passOwned: false, freeExports: 3
+  passOwned: false, freeExports: 5
 };
 const S = Object.fromEntries(FILM_DATA.stocks.map(s => [s.id, s]));
 const $ = s => document.querySelector(s);
@@ -2480,10 +2480,10 @@ function subtitle(title, sub) {
 }
 
 /* ------------------------------------------------------------------ roll pass */
-/* 무료 체험 3장 → 24컷 롤 패스(5,000원 · 크몽) → 인증코드로 24컷 충전.
+/* 무료 체험 5장 → 24컷 롤 패스(5,000원 · 크몽) → 인증코드로 24컷 충전.
    사이트에는 코드의 SHA-256 앞 16자리 해시만 들어가고, 평문은 codes.txt 에만 있다. */
 const PASS = {
-  freeLimit: 3,
+  freeLimit: 5,
   cutsPerPass: 24,
   kmongUrl: 'https://kmong.com/gig/901115',   /* 크몽 #901115 · 24컷 롤 패스 5,000원 (2026-12-09 승인) */
   codeHashes: PASS_CODE_HASHES
@@ -2540,7 +2540,7 @@ function updatePassText() {
   }
 }
 
-/* 내보내기 1회 = 1컷. 롤 패스가 있으면 컷에서, 없으면 무료 체험 3장에서 차감. */
+/* 내보내기 1회 = 1컷. 롤 패스가 있으면 컷에서, 없으면 무료 체험 5장에서 차감. */
 function chargeExport() {
   if (passActive()) {
     passStore.cuts -= 1;
@@ -2685,9 +2685,9 @@ function openPaywall(ctx) {
         'The contact sheet and 24-shot development are part of the <b>24-shot roll pass</b>.');
     } else if (!passActive() && freeLeft() <= 0) {
       $('#payTitle').textContent = L3('무료 체험 완료', '無料体験が終了', 'Free trial finished');
-      sub.innerHTML = L3('무료 체험(3장)이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.',
-        '無料体験（3枚）が終了しました！<br>24カットロールパスで続けてお使いください。',
-        'Your 3 free shots are used up.<br>Keep going with a 24-shot roll pass.');
+      sub.innerHTML = L3('무료 체험(5장)이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.',
+        '無料体験（5枚）が終了しました！<br>24カットロールパスで続けてお使いください。',
+        'Your 5 free shots are used up.<br>Keep going with a 24-shot roll pass.');
     } else {
       $('#payTitle').textContent = L3('24컷 소진', '24カット終了', 'All 24 shots used');
       sub.innerHTML = L3('이번 롤 패스 <b>24컷</b>을 모두 사용했어요!<br>새 24컷 롤 패스로 계속 이용해 보세요.',
