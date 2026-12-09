@@ -1,8 +1,12 @@
 # 디지털 암실 · DIGITAL DARKROOM
 
-사진 한 장을 올리면 클래식 필름 12종(Kodak Portra 400, Gold 200, Fuji Superia 400, Kodachrome 64,
-Velvia 50, Ektachrome E100, HP5 Plus, Tri-X 400, T-Max 400·100, FP4 Plus, Acros II)으로 현상하는
-브라우저 전용 웹 앱입니다. 설치 없이 무료로 쓸 수 있고, 사진은 서버로 전송되지 않습니다.
+사진 한 장을 올리면 클래식 필름 16종(Kodak Portra 400, Gold 200, Fuji Superia 400, Ektar 100,
+Fujifilm Pro 400H, CineStill 800T, Kodachrome 64, Velvia 50, Ektachrome E100, HP5 Plus, Tri-X 400,
+T-Max 400·100, FP4 Plus, Acros II, Delta 3200)으로 현상하는 브라우저 전용 웹 앱입니다.
+실제 암실 11단계 애니메이션, 35mm 필름 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭을 제공합니다.
+설치 없이 무료로 5장까지 쓸 수 있고, 사진은 서버로 전송되지 않습니다(모두 브라우저 안에서 처리).
 
-- 배포 주소: https://callest2017-dev.github.io/digital-darkroom/
-- 구성: `index.html` (단일 파일, 외부 라이브러리 없음), `og-cover.png` (공유 카드 이미지)
+- 배포 주소: https://callest2017-dev.github.io/Digital-darkroom/
+- 구성: `index.html` (단일 파일, 외부 라이브러리 없음), `og-cover.png` (공유 카드 이미지),
+  `llms.txt` (AI 검색·LLM용 서비스 요약), `robots.txt`·`sitemap.xml` (검색 크롤러용), `samples/` (모바일 랜딩 샘플 2종)
+- 언어: 한국어 / 日本語 / English

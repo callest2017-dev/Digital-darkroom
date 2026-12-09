@@ -1,0 +1,94 @@
+# 디지털 암실 (Digital Darkroom)
+
+> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
+
+- 공식 URL: https://callest2017-dev.github.io/Digital-darkroom/
+- 제작·운영: 류준범 (사진 전공, 아날로그·디지털 암실 경험 기반)
+- 언어: 한국어 / 日本語 / English (헤더에서 전환)
+- 형태: 단일 HTML 웹 앱 (WebGL·Canvas, 외부 이미지 API 없음)
+- 요금: 무료 체험 5장 → 24컷 롤 패스 ₩5,000(크몽) / $5(검로드)
+- 이 문서의 갱신: 2026-12-10
+
+## 무엇인가
+
+디지털 사진을 아날로그 필름으로 현상한 느낌으로 바꿔 주는 온라인 현상소입니다. 사진을 고르면 현상탱크 장전 → 교반 → 현상 → 건조 → 노광 → 정착 → 수세로 이어지는 실제 암실의 11단계 애니메이션을 거친 뒤, Kodak·Ilford·Fujifilm 데이터시트(분광감도·특성곡선·RMS 입자도)를 옮긴 채널 믹스로 결과를 만듭니다. 결과 옆에는 그 사진과 닮은 거장 사진작가의 빛·톤·시선을 비교한 큐레이터 노트를 붙입니다.
+
+## 주요 기능
+
+- **필름 현상** — 클래식 필름 16종을 실제 감광 특성으로 적용. 할레이션·하이라이트 롤오프·그레인 슬라이더 제공
+- **분할 비교** — BEFORE(원본) / AFTER(현상 결과)를 캔버스 위 세로 비교선으로 한 화면에서 비교 (보기: 원본 / 분할 비교 / 결과)
+- **35mm 필름 프레임** — 스프로킷 홀과 필름명 각인, 빈티지 날짜 스탬프(주황 데이트백)
+- **밀착 인화지(컨택트 시트)** — 최대 24컷을 35mm 프레임으로 한 장의 인화지에 묶어 저장
+- **거장 작가 매칭** — 결과와 닮은 거장 사진작가 16명의 연혁·대표작·빛과 톤 큐레이터 노트
+- **첫 화면 '예시로 보기'** — 사진을 고르지 않아도 내장 샘플로 11단계 현상을 바로 체험
+- **서버 전송 없음** — 모든 처리는 브라우저 안에서. 설치·회원가입·로그인 없음
+- **다국어** — 한국어 / 日本語 / English
+
+## 지원 필름 16종
+
+- 컬러 네거티브(6): Kodak Portra 400 · Kodak Gold 200 · Fuji Superia 400 · Kodak Ektar 100 · Fujifilm Pro 400H · CineStill 800T
+- 슬라이드/리버설(3): Kodak Kodachrome 64 · Fuji Velvia 50 · Kodak Ektachrome E100
+- 흑백(7): Ilford HP5 Plus 400 · Kodak Tri-X 400 · Kodak T-Max 400 · Kodak T-Max 100 · Ilford FP4 Plus 125 · Fuji Neopan 100 Acros II · Ilford Delta 3200
+
+## 가격과 무료 범위
+
+- **무료 체험 5장** — 가입 없이 현상·저장 5회(저장 1회 = 1컷)
+- **24컷 롤 패스** — 24컷 충전. 크몽 [5,000원](https://kmong.com/gig/901115) · 검로드 [$5](https://callest.gumroad.com/l/digital-darkroom-24-pass). 검로드 구매 시 라이선스 키(8-8-8-8)가 발급되며 사이트의 코드 입력에 넣으면 됩니다
+- **밀착 인화지 저장** — 저장 1회 = 1컷 (24컷 롤 패스 잔여 컷에서 차감)
+- **라이트룸 필름 프리셋 16종 팩** — ₩15,000 / [$19](https://callest.gumroad.com/l/digital-darkroom-16) (Lightroom Classic·CC용 XMP 16종)
+- 결제 채널: 크몽(한국어·간편결제) / 검로드(가입 없이 카드·해외 카드)
+
+## 공식 링크
+
+- 사이트: https://callest2017-dev.github.io/Digital-darkroom/
+- 24컷 롤 패스(크몽): https://kmong.com/gig/901115
+- 24컷 롤 패스(검로드): https://callest.gumroad.com/l/digital-darkroom-24-pass
+- 프리셋 16종 팩(검로드): https://callest.gumroad.com/l/digital-darkroom-16
+- 디스콰이엇 제품 페이지: https://disquiet.io/products/digital-darkroom
+
+---
+
+# Digital Darkroom (English)
+
+> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks. No install, no sign-up; photos never leave the browser.
+
+- URL: https://callest2017-dev.github.io/Digital-darkroom/
+- Languages: Korean / Japanese / English
+- Form: single-page web app (WebGL + Canvas, no external image API)
+- Pricing: 5 free photos → 24-cut roll pass $5 (Gumroad) / ₩5,000 (Kmong)
+
+## What it is
+
+Digital Darkroom is an online film lab in the browser. You pick a photo, it runs the real darkroom sequence (loading the tank, agitation, development, drying, exposure, fixing, washing — 11 animated steps), then renders the image with channel mixes derived from Kodak, Ilford and Fujifilm datasheets: spectral sensitivity, characteristic curves and RMS granularity. Beside the result it shows a curator note on the master photographer the photo resembles — light, tone and gaze.
+
+## Main features
+
+- **Film rendering** — 16 classic stocks with true sensitometry; halation, highlight roll-off and grain sliders
+- **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
+- **35mm film frame** — sprocket holes, film name engraving and a vintage orange date stamp
+- **Contact sheet** — up to 24 shots bound into one 35mm contact print and saved as one image
+- **Master match** — curator notes for 16 master photographers, comparing light and tone
+- **Try a sample** — the "예시로 보기 / Try a sample" button on the first screen runs the full 11-step development with a built-in sample photo
+- **Nothing uploaded** — all processing happens client-side; no install, no account
+- **Multilingual** — Korean, Japanese, English
+
+## 16 film stocks
+
+- Colour negative (6): Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T
+- Slide / reversal (3): Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100
+- Black & white (7): Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200
+
+## Pricing and free range
+
+- **5 free photos** — one save = one cut, no account needed
+- **24-cut roll pass** — $5 on [Gumroad](https://callest.gumroad.com/l/digital-darkroom-24-pass) (license key 8-8-8-8) or ₩5,000 on [Kmong](https://kmong.com/gig/901115)
+- **Contact sheet save** — also counts as one cut
+- **Lightroom preset pack (16 films)** — [$19](https://callest.gumroad.com/l/digital-darkroom-16), XMP for Lightroom Classic & CC
+
+## Official links
+
+- Site: https://callest2017-dev.github.io/Digital-darkroom/
+- Roll pass on Kmong: https://kmong.com/gig/901115
+- Roll pass on Gumroad: https://callest.gumroad.com/l/digital-darkroom-24-pass
+- Preset pack on Gumroad: https://callest.gumroad.com/l/digital-darkroom-16
+- Disquiet product page: https://disquiet.io/products/digital-darkroom
