@@ -498,7 +498,7 @@
   }
 
   /* ---------- mobile sticky action bar (B) ---------- */
-  .mbar{position:fixed; left:0; right:0; bottom:0; z-index:66; display:none; align-items:center; gap:10px;
+  .mbar{position:fixed; left:0; right:0; bottom:0; z-index:55; display:none; align-items:center; gap:10px;
     padding:9px 12px calc(9px + env(safe-area-inset-bottom));
     background:rgba(12,12,14,.95); border-top:1px solid #2c2c33;
     -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
@@ -515,7 +515,7 @@
   .mbar .go.save{border-color:#e6cda4; background:linear-gradient(180deg,#dcc099,#bda078); color:#1b1510}
   .mbar .go:disabled{opacity:.5; cursor:default}
   @media (max-width:760px){
-    body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+    .wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
     .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   }
 
