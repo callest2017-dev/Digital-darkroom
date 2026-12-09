@@ -59,9 +59,10 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 
 ## 기타
 
-- **비포/애프터 비교 슬라이더**(2026-12-09 추가): 스테이지 `#frame` 위 `.cmp` 오버레이(세로선 + 42px 원형 그립 `◀ ▶`)와 `BEFORE / AFTER · 필름명` 라벨. `state.developed`가 되면 `state.view='split'`, `state.split=0.5`로 자동 활성(`ensureDeveloped`). 좌우 드래그(pointer events)와 포커스 후 ←/→ 키로 조절.
-  - 모바일 스크롤: `#frame`에 `touch-action: pan-y`. 세로 제스처는 페이지 스크롤, 가로로 7px 이상 움직일 때만 슬라이더가 따라온다(세로 성분이 더 크면 무시). 힌트 칩(`#cmpHint`)은 첫 드래그 전까지만 표시.
-  - 비교선은 캔버스가 아니라 HTML 오버레이라 `composeInto({divider:false})`로 그린다(내보내기 이미지에는 선이 들어가지 않음).
+- **비포/애프터 분할 비교**(기존 방식 · 2026-12-09 HTML 오버레이 시도 후 원복): 비교선은 `paintView()`가 `composeInto({divider: state.view==='split'})`로 **캔버스에 직접** 그린다(세로선 + 작은 `◀▶` 원). 라벨은 `BEFORE` / 필름명(`#tagAfter`). 기본 `state.view='split'`, `split=0.5`.
+  - 조작: `#frame` 안을 좌우로 드래그(pointer events). `#frame`은 `touch-action:none`(사진 위 세로 스크롤은 페이지로 넘어가지 않는다 — 기존 동작).
+  - 보기 모드는 `원본 / 분할 비교 / 결과` 토글(`#seg`)로 전환. 내보내기 이미지에는 비교선이 들어가지 않는다(`exportSingle`의 `divider:false`).
+  - 2026-12-09 HTML 오버레이·자동 split·힌트 칩 버전은 사용자 요청으로 되돌렸다. 참고용 원본은 `work/darkroom-compare-20261209/template.slider-overlay-737dcdc.html`.
 - 공유 카드: og:image / twitter:image 는 절대 URL `https://callest2017-dev.github.io/Digital-darkroom/og-cover.png`.
 - 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config). 이벤트: `develop_start`, `download_photo`, `contact_sheet_download`, `paywall_view`, `pass_buy_click`, `pass_code_open`, `pass_code_redeemed`, `pass_code_fail`, `pass_cut_used`, `free_trial_used`, `lang_change`, `film_select`(`film_id`·`film_name`·`film_type`·`film_iso`·`source`), `contact_sheet_open`(`cut_count`·`film_stock`·`from`), `photo_pick_open`(`from: hero`). `template.html`을 재생성할 때 gtag 블록과 `track()` 헬퍼를 빠뜨리지 말 것.
 - 배포 전 확인: 사이트는 WebGL을 쓰므로 헤드리스 확인 시 실제 변환까지 보려면 브라우저에서 직접 클릭해야 한다(코드 NaN 오류는 콘솔에서 확인).
