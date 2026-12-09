@@ -38,10 +38,10 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 
 ## 롤 패스 / 무료 체험 (2026-12-02 추가)
 
-- 무료 체험 3장 → 소진 시 모달 → 24컷 롤 패스(2,900원) 구매 또는 인증코드 입력 → 24컷 충전.
+- 무료 체험 3장 → 소진 시 모달 → 24컷 롤 패스(5,000원 · 크몽 #901115) 구매 또는 인증코드 입력 → 24컷 충전.
 - 저장은 `localStorage` 키 `dd-rollpass-v1` (`freeUsed`, `cuts`, `used` 해시 배열).
 - 인증코드는 사이트에 **해시만** 들어간다. 코드를 추가·교체하면 `build.py`가 읽는 `codes-hashes.json`을 갱신하고 재배포할 것. 이미 판매한 코드는 목록에서 지우지 말 것.
-- 구매 버튼 주소: `template.html`의 `PASS.kmongUrl` (현재 `https://kmong.com/` — 크몽 상품 등록 후 실제 상품 URL로 교체).
+- 구매 버튼 주소: `template.html`의 `PASS.kmongUrl` (현재 `https://kmong.com/gig/901115` — 크몽 #901115, 2026-12-09 승인·판매중. 가격 5,000원·24컷).
 - 언어가 ja/en이면 크몽 대신 "코드 입력"을 주 동선으로 보여 주고 PayPal 준비 중 안내를 띄운다.
 
 ## 다국어 (2026-12-02 추가)
