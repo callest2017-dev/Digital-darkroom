@@ -24,6 +24,10 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
   · `.github/workflows/*.yml` 파일은 푸시가 거부된다(workflow 파일 쓰기 권한 없음).
   · 저장소를 지우면 Pages도 내려가고, 다시 살리려면 gh-pages 브랜치를 다시 푸시하면 된다.
 
+## 주의 (2026-12-09 밤)
+
+- 지금 라이브 `index.html`이 `work/film-lab-prototype/template.html`보다 앞서 있다(프리셋 16종 팩·결제 채널 카드·본문 하단 상시 카드가 템플릿에는 없다). 이 상태에서 `build.py` → `deploy_pages.py`를 그대로 돌리면 그 변경이 지워진다. 재빌드 전에 템플릿을 라이브와 맞출 것.
+
 ## 무엇이 어디에 있나
 
 | 파일 | 내용 |
