@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>프레임 확인 틀</title>
+<style>html,body{margin:0;background:#111;display:grid;place-items:center;height:100%}
+iframe{border:0;background:#0b0b0d;box-shadow:0 0 0 1px #333}</style></head><body>
+<iframe id="f" title="preview"></iframe>
+<script>
+const q=new URLSearchParams(location.search), w=+(q.get('w')||1440), h=+(q.get('h')||900);
+const f=document.getElementById('f'); f.style.width=w+'px'; f.style.height=h+'px'; f.src='index.html'+(q.get('v')?('?v='+q.get('v')):'');
+</script></body></html>
