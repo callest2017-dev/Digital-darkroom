@@ -470,6 +470,67 @@
     .modetabs{max-width:none}
     .devsvg{width:112px;height:112px}
   }
+
+  /* ---------- first screen: 사진 올리기 주 버튼 (A) ---------- */
+  .herocta{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:16px 0 4px;
+    position:relative; z-index:1}
+  .cta{appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:10px;
+    min-height:48px; padding:10px 18px 10px 14px; border-radius:12px;
+    border:1px solid #ea6c52; background:linear-gradient(180deg,#e2553c,#c33c26); color:#fff;
+    box-shadow:0 16px 34px -20px rgba(226,85,60,.95); transition:.16s}
+  .cta:hover{filter:brightness(1.06); transform:translateY(-1px)}
+  .cta .ic{width:24px; height:24px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+    background:rgba(255,255,255,.18); font-size:15px; line-height:1}
+  .cta .t{display:flex; flex-direction:column; gap:2px; text-align:left; line-height:1.22}
+  .cta .t b{font-size:14px; font-weight:600; letter-spacing:-.01em}
+  .cta .t small{font-size:10.5px; font-weight:400; opacity:.88; letter-spacing:.01em}
+  .herocta .hint{font-size:10.5px; color:#79736a; line-height:1.6; letter-spacing:.01em}
+  .stepsToggle{display:none; align-items:center; gap:6px; appearance:none; cursor:pointer;
+    margin-top:12px; padding:7px 12px; border-radius:999px; border:1px solid #2b2b28;
+    background:transparent; color:var(--muted); font-size:11px; position:relative; z-index:1}
+  .stepsToggle .ar{transition:transform .2s}
+  .stepsToggle[aria-expanded="true"] .ar{transform:rotate(180deg)}
+  @media (max-width:760px){
+    .hero .steps{display:none}
+    .hero .steps.open{display:grid}
+    .stepsToggle{display:inline-flex}
+    .hero .hfoot{margin-top:10px}
+  }
+
+  /* ---------- mobile sticky action bar (B) ---------- */
+  .mbar{position:fixed; left:0; right:0; bottom:0; z-index:66; display:none; align-items:center; gap:10px;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(12,12,14,.95); border-top:1px solid #2c2c33;
+    -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    box-shadow:0 -18px 44px -26px #000}
+  .mbar.on{display:flex}
+  .mbar .info{flex:1; min-width:0; font-size:11.5px; color:#a09a91; line-height:1.35; letter-spacing:.01em}
+  .mbar .info b{color:var(--amber); font-weight:600}
+  .mbar .info .sub{display:block; font-size:9.5px; color:#66625b; letter-spacing:.02em; margin-top:2px}
+  .mbar .go{appearance:none; cursor:pointer; flex:0 0 auto; display:inline-flex; align-items:center;
+    justify-content:center; gap:6px; min-height:44px; padding:0 18px; border-radius:11px;
+    font-size:13.5px; font-weight:600; border:1px solid #ea6c52;
+    background:linear-gradient(180deg,#e2553c,#c33c26); color:#fff;
+    box-shadow:0 10px 26px -16px rgba(226,85,60,.95)}
+  .mbar .go.save{border-color:#e6cda4; background:linear-gradient(180deg,#dcc099,#bda078); color:#1b1510}
+  .mbar .go:disabled{opacity:.5; cursor:default}
+  @media (max-width:760px){
+    body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  }
+
+  /* ---------- header: 제목 한 줄 유지 ---------- */
+  .brand{flex-wrap:nowrap}
+  .brand h1{white-space:nowrap}
+  @media (max-width:600px){
+    header.top{padding:2px 0 10px}
+    .brand .mark{width:22px; height:22px}
+    .brand h1{font-size:17px; letter-spacing:.05em}
+    .brand small{display:none}
+    .hero{padding:18px 16px 16px; border-radius:14px}
+    .hero h2{margin-top:7px}
+    .hero .lead{font-size:12px; line-height:1.68}
+  }
 </style>
 </head>
 <body>
@@ -505,7 +566,17 @@
       결과물은 클래식 필름 16종의 실제 감광 특성으로 현상되고,
       닮은 거장 사진작가의 빛·톤·시선과 나란히 놓아 드립니다.
     </p>
-    <div class="steps">
+    <div class="herocta" data-i18n-skip>
+      <button class="cta" id="heroCta">
+        <span class="ic" aria-hidden="true">＋</span>
+        <span class="t"><b id="heroCtaLabel">내 사진 올리기</b><small id="heroCtaSub">무료 5장 · 서버 전송 없음</small></span>
+      </button>
+      <span class="hint" id="heroCtaHint">고르면 바로 스테이지로 넘어가 11단계 현상이 시작됩니다</span>
+    </div>
+    <button class="stepsToggle" id="stepsToggle" aria-expanded="false" aria-controls="heroSteps" data-i18n-skip>
+      <span id="stepsToggleLabel">기능 4가지 보기</span> <span class="ar" aria-hidden="true">▾</span>
+    </button>
+    <div class="steps" id="heroSteps">
       <div class="stepcard">
         <div class="no">01 — PROCESS</div>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -549,8 +620,7 @@
     </div>
     <div class="hfoot">
       <span>원본 해상도 저장</span><span class="d"></span>
-      <span>서버 전송 없음 · 브라우저에서 전부 처리</span><span class="d"></span>
-      <span>무료로 체험</span>
+      <span>서버 전송 없음 · 브라우저에서 전부 처리</span>
     </div>
   </section>
 
@@ -866,6 +936,12 @@
     <button class="btn primary" id="codeApply">24컷 충전하기</button>
     <div class="note" id="codeNote">코드는 1회용입니다 · 충전한 컷은 이 브라우저에 저장됩니다</div>
   </div>
+</div>
+
+<!-- ============================ mobile sticky action bar ============================ -->
+<div class="mbar" id="mbar" data-i18n-skip>
+  <div class="info" id="mbarInfo">무료 5장 중 <b>5장</b> 남음<span class="sub" id="mbarSub">11단계 암실 현상</span></div>
+  <button class="go" id="mbarGo" type="button">현상하기</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1377,6 +1453,7 @@ function translateTree() {
       const tag = p.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
       if (p.closest('[data-i18n-html]')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('[data-i18n-skip]')) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -2538,6 +2615,46 @@ function updatePassText() {
     else rt.innerHTML = L3(`24컷 묶음 현상 · <b>롤 패스</b> 필요`,
       `24カット一括現像・<b>ロールパス</b>が必要`, `24-shot sheet · <b>roll pass</b> required`);
   }
+  updateHeroCta();
+  updateMobileBar();
+}
+
+/* 첫 화면 주 버튼(A) 문구 — 남은 컷과 언어에 맞춰 다시 씀 */
+function updateHeroCta() {
+  const l = $('#heroCtaLabel'), s = $('#heroCtaSub'), h = $('#heroCtaHint'), st = $('#stepsToggleLabel');
+  if (l) l.textContent = L3('내 사진 올리기', '写真を選ぶ', 'Upload a photo');
+  if (s) {
+    if (passActive()) s.textContent = L3(`롤 패스 ${passStore.cuts}컷 남음 · 고화질 저장`,
+      `ロールパス残り${passStore.cuts}カット・高画質保存`, `${passStore.cuts} shots left · full quality`);
+    else if (freeLeft() > 0) s.textContent = L3(`무료 ${freeLeft()}장 · 서버 전송 없음`,
+      `無料${freeLeft()}枚・サーバー送信なし`, `${freeLeft()} free shots · no upload`);
+    else s.textContent = L3('무료 체험 완료 · 24컷 패스 ₩5,000',
+      '無料体験終了・24カットパス ₩5,000', 'Free trial finished · 24-shot pass ₩5,000');
+  }
+  if (h) h.textContent = L3('고르면 바로 스테이지로 넘어가 11단계 현상이 시작됩니다',
+    '選ぶとすぐステージへ移動し、11工程の現像が始まります',
+    'Pick a photo — it jumps to the stage and starts developing');
+  if (st) st.textContent = L3('기능 4가지 보기', '機能4つを見る', 'What it does');
+}
+
+/* 모바일 하단 고정 버(B) — 어느 위치에서든 현상/저장과 남은 컷 */
+function updateMobileBar() {
+  const bar = $('#mbar'), info = $('#mbarInfo'), sub = $('#mbarSub'), go = $('#mbarGo');
+  if (!bar || !info || !go) return;
+  if (state.mode !== 'single') { bar.classList.remove('on'); return; }
+  bar.classList.add('on');
+  if (passActive()) info.innerHTML = L3(`롤 패스 <b>${passStore.cuts}컷</b> 남음`,
+    `ロールパス <b>残り${passStore.cuts}カット</b>`, `<b>${passStore.cuts}</b> shots left on your pass`);
+  else if (freeLeft() > 0) info.innerHTML = L3(`무료 5장 중 <b>${freeLeft()}장</b> 남음`,
+    `無料5枚のうち<b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> of 5 free shots left`);
+  else info.innerHTML = L3('무료 체험 <b>완료</b> · 24컷 패스 ₩5,000',
+    '無料体験<b>終了</b>・24カットパス ₩5,000', 'Free trial <b>finished</b> · 24-shot pass ₩5,000');
+  if (sub) sub.textContent = state.developed
+    ? L3('필름을 바꿔도 여기서 바로 저장', 'フィルムを変えてもここから保存', 'Save anytime, whatever film you pick')
+    : L3('11단계 암실 현상 · 약 5초', '11工程の暗室現像・約5秒', '11-step darkroom · about 5s');
+  if (state.developed) { go.textContent = L3('PNG 저장', 'PNG保存', 'Save PNG'); go.classList.add('save'); }
+  else { go.textContent = L3('현상하기', '現像する', 'Develop'); go.classList.remove('save'); }
+  go.disabled = !state.img;
 }
 
 /* 내보내기 1회 = 1컷. 롤 패스가 있으면 컷에서, 없으면 무료 체험 5장에서 차감. */
@@ -2766,6 +2883,7 @@ async function ensureDeveloped() {
   $('#hero').classList.add('gone');
   $('#heroMini').classList.add('on');
   renderCurator();
+  updateMobileBar();
   return true;
 }
 
@@ -2836,6 +2954,7 @@ function useImage(img, id) {
   $('#devHint').textContent = T('암실 11단계');
   refreshRecommendation();
   render();
+  updateMobileBar();
 }
 
 function loadSample(id) {
@@ -2845,13 +2964,41 @@ function loadSample(id) {
   img.src = s.src;
 }
 
-function loadFile(file) {
+function loadFile(file, auto) {
   if (!file.type.startsWith('image/')) return;
   const url = URL.createObjectURL(file);
   const img = new Image();
-  img.onload = () => { useImage(img, null); URL.revokeObjectURL(url); };
+  img.onload = () => {
+    useImage(img, null);
+    URL.revokeObjectURL(url);
+    requestAnimationFrame(() => {
+      scrollToStage();
+      if (auto) startAutoDevelop();
+    });
+  };
   img.onerror = () => URL.revokeObjectURL(url);
   img.src = url;
+}
+
+/* 올린 사진이 바로 보이도록 스테이지로 이동 (첫 화면 주 버튼·드롭 공통) */
+function scrollToStage() {
+  const el = state.mode === 'contact' ? $('#stageContact') : $('#frame');
+  if (!el) return;
+  const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 10);
+  let reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  window.scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'});
+}
+
+let autoDevTimer = null;
+function startAutoDevelop() {
+  clearTimeout(autoDevTimer);
+  autoDevTimer = setTimeout(() => {
+    autoDevTimer = null;
+    if (!state.img || state.developed) return;
+    track('develop_start', {film_stock: state.stockId, mode: state.mode, from: 'upload'});
+    ensureDeveloped().then(() => toast(T('현상 완료 · 저장할 수 있어요')));
+  }, 820);
 }
 
 function addRollFiles(files) {
@@ -2893,7 +3040,7 @@ function addRollFiles(files) {
       setMode('contact', 'drop');
       addRollFiles(files);
     } else {
-      loadFile(files[0]);
+      loadFile(files[0], true);
     }
   }));
 })();
@@ -2910,6 +3057,7 @@ function setMode(m, from) {
   $('#secRoll').style.display = m === 'contact' ? '' : 'none';
   if (m === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
+  updateMobileBar();
   if (m === 'contact' && prevMode !== 'contact') {
     track('contact_sheet_open', { cut_count: state.roll.length, film_stock: state.stockId, from: from || 'tab' });
   }
@@ -3180,11 +3328,25 @@ function buildUI() {
   bindSwitch('swStamp', 'stampOn');
   $('#stampText').oninput = e => { state.stamp = e.target.value; render(); };
 
-  $('#pick').onclick = () => $('#file').click();
+  let fileAuto = false;
+  $('#pick').onclick = () => { fileAuto = false; $('#file').click(); };
+  $('#heroCta').onclick = () => { fileAuto = true; track('photo_pick_open', {from: 'hero'}); $('#file').click(); };
   $('#file').onchange = e => {
+    const auto = fileAuto; fileAuto = false;
     const f = e.target.files && e.target.files[0];
-    if (f) loadFile(f);
+    if (f) loadFile(f, auto);
     e.target.value = '';
+  };
+  $('#stepsToggle').onclick = () => {
+    const steps = $('#heroSteps'), on = !steps.classList.contains('open');
+    steps.classList.toggle('open', on);
+    $('#stepsToggle').setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  $('#mbarGo').onclick = () => {
+    if (!state.img) return;
+    if (state.developed) return exportSingle('png');
+    track('develop_start', {film_stock: state.stockId, mode: state.mode, from: 'mbar'});
+    return ensureDeveloped().then(() => toast(T('현상 완료 · 저장할 수 있어요')));
   };
   $('#develop').onclick = () => {
     track('develop_start', { film_stock: state.stockId, mode: state.mode });
