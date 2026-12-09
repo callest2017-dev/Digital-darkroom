@@ -429,6 +429,26 @@
   .passbox li{font-size:10.5px; line-height:1.7; color:#a49b8d; padding-left:13px; position:relative}
   .passbox li::before{content:"·"; position:absolute; left:2px; color:var(--amber)}
   #payModal .btn, #codeModal .btn{margin-top:9px}
+  /* 프리셋 팩 구매 줄 — 링크가 없는 채널은 숨김 */
+  .presetpack{margin-top:18px; padding-top:14px; border-top:1px dashed rgba(216,185,138,.28); text-align:left}
+  .presetpack .pphead{display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    font-size:12px; color:#f6efe3; margin-bottom:8px}
+  .presetpack .pphead .ppp{font-size:12px; color:#fff; font-weight:700; white-space:nowrap}
+  .presetpack .pprow{display:flex; gap:8px; flex-wrap:wrap}
+  .presetpack .pprow .btn{flex:1 1 150px; margin-top:0; font-size:11.5px; padding:11px 8px}
+  .presetpack .ppnote{margin-top:9px; font-size:10px; line-height:1.7; color:#9c9385}
+  /* ---------- 결제 채널 카드 (크몽 · 검로드) — 장점만 나란히 ---------- */
+  .payopt{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; text-align:left}
+  .payopt.one{grid-template-columns:1fr}
+  .payopt .poc{border:1px solid rgba(216,185,138,.28); border-radius:11px; padding:10px 10px 11px;
+    background:linear-gradient(180deg,rgba(216,185,138,.09),rgba(216,185,138,.02));
+    display:flex; flex-direction:column; min-width:0}
+  .payopt .pocn{font-size:11px; font-weight:700; color:#fff; letter-spacing:.02em; margin-bottom:6px}
+  .payopt ul{list-style:none; margin:0 0 9px; padding:0; flex:1}
+  .payopt li{font-size:10px; line-height:1.55; color:#b6ad9f; padding-left:11px; position:relative; word-break:keep-all}
+  .payopt li::before{content:"\2713"; position:absolute; left:0; top:0; color:var(--amber); font-size:9px}
+  .payopt .btn{margin-top:auto; font-size:10.5px; padding:9px 6px; white-space:nowrap}
+  @media (max-width:330px){ .payopt{grid-template-columns:1fr} }
   .codein{width:100%; margin-top:16px; padding:14px 12px; border-radius:10px; text-align:center;
     background:#0d0d0f; border:1px solid #303038; color:var(--ink); font-size:14px; letter-spacing:.08em;
     outline:none; transition:.15s; text-transform:uppercase}
@@ -923,8 +943,31 @@
         <li>크몽 구매 후 인증코드를 받아 이 브라우저에 24컷 충전</li>
       </ul>
     </div>
-    <button class="btn primary" id="payBuy">🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)</button>
+    <!-- 결제 채널 카드: 크몽(한국어·간편결제·국내 문의) / 검로드(가입 없이 카드·이메일, 해외 카드) -->
+    <div class="payopt one" id="passPayOpt">
+      <div class="poc" id="pocKmongPass">
+        <span class="pocn">크몽</span>
+        <ul id="pocKmongPassUl"></ul>
+        <button class="btn primary" id="payBuy"></button>
+      </div>
+    </div>
     <button class="btn ghost2" id="payCode">🔑 인증코드 입력</button>
+    <!-- 프리셋 16종 팩 (별도 상품). 링크가 있는 채널 카드만 보인다. -->
+    <div class="presetpack" id="presetPack" hidden>
+      <div class="pphead"><span>🎞️ 라이트룸 필름 프리셋 16종 팩</span><span class="ppp">₩15,000 / $19</span></div>
+      <div class="payopt" id="presetOptRow">
+        <div class="poc" id="pocKmongPreset" hidden>
+          <span class="pocn">크몽</span>
+          <ul id="pocKmongPresetUl"></ul>
+          <button class="btn ghost2" id="presetBuyKmong"></button>
+        </div>
+        <div class="poc" id="pocGumroadPreset" hidden>
+          <span class="pocn">검로드</span>
+          <ul id="pocGumroadPresetUl"></ul>
+          <button class="btn ghost2" id="presetBuyGumroad"></button>
+        </div>
+      </div>
+    </div>
     <div class="note" id="payNote" data-i18n-html="payNote">이미 구매해 코드를 받으셨다면 <b>인증코드 입력</b>으로 바로 충전하세요.<br>결제·코드 발급은 크몽 메시지로 진행됩니다.</div>
   </div>
 </div>
@@ -1510,6 +1553,8 @@ function setLang(l) {
   LANG = l;
   try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
   applyLang();
+  syncPresetPack();
+  syncPassOptions();
   track('lang_change', {lang: l});
 }
 /* 동적으로 새로 그려지는 글자(토스트·단계 문구 등)도 같은 사전으로 바꾼다 */
@@ -2572,6 +2617,13 @@ const PASS = {
   kmongUrl: 'https://kmong.com/gig/901115',   /* 크몽 #901115 · 24컷 롤 패스 5,000원 (2026-12-09 승인) */
   codeHashes: PASS_CODE_HASHES
 };
+
+/* --- 채널별 판매 링크 (라이트룸 프리셋 16종 팩 · 롤 패스와 별도 상품) ---
+   값을 채우면 그 버튼이 나타나고, 비어 있으면 다른 채널 버튼만 남는다.
+   크몽 #904196 은 2026-12-09 심사 제출(승인 전)이라 주소를 비워 두었다.
+   검로드 상품도 아직 없으므로 비어 있다. 승인·등록 뒤 URL만 넣으면 바로 살아난다. */
+const KMONG_PRESET_URL = '';      /* 크몽 #904196 · 2026-12-09 심사 제출(승인 전) — 승인 뒤 'https://kmong.com/gig/904196' */
+const GUMROAD_PRESET_URL = 'https://callest.gumroad.com/l/digital-darkroom-16';   /* 검로드 공개 2026-12-09 · $19 */
 const PASS_KEY = 'dd-rollpass-v1';
 
 function loadPassStore() {
@@ -2820,17 +2872,12 @@ function openPaywall(ctx) {
     }
 
     /* 한국어는 크몽 결제, 일본어·영어는 코드 입력을 주 동선으로 안내 */
-    if (LANG === 'ko') {
-      buy.textContent = '🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)';
-      buy.classList.add('primary'); buy.classList.remove('ghost2');
-      codeBtn.textContent = '🔑 인증코드 입력';
-      codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
-    } else {
-      buy.textContent = L3('', '🎟️ 24カット・ロールパス（Kmong・韓国決済）', '🎟️ 24-shot roll pass (Kmong · Korean checkout)');
-      buy.classList.remove('primary'); buy.classList.add('ghost2');
-      codeBtn.textContent = L3('', '🔑 コードを入力（PayPal決済は準備中）', '🔑 Enter your code (PayPal coming soon)');
-      codeBtn.classList.add('primary'); codeBtn.classList.remove('ghost2');
-    }
+    /* 채널 카드 안의 버튼이라 짧게 적는다(카드 머리에 크몽·검로드가 이미 있다) */
+    buy.textContent = L3('5,000원 결제', '5,000ウォンで決済', 'Pay ₩5,000');
+    buy.classList.add('primary'); buy.classList.remove('ghost2');
+    codeBtn.textContent = L3('🔑 인증코드 입력', '🔑 コードを入力', '🔑 Enter your code');
+    codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
+    syncPassOptions();
 
     const close = ok => {
       modal.classList.remove('on');
@@ -2838,7 +2885,7 @@ function openPaywall(ctx) {
       resolve(ok);
     };
     $('#payBuy').onclick = () => {
-      track('pass_buy_click', {from: ctx || 'paywall'});
+      trackBuyClick('kmong', ctx || 'paywall', 'pass');
       window.open(PASS.kmongUrl, '_blank', 'noopener');
       toast(L3('크몽에서 구매한 뒤 인증코드를 입력해 주세요',
         'Kmongで購入後、コードを入力してください',
@@ -2878,6 +2925,75 @@ function downloadCanvas(canvas, name, type) {
 /* GA4: 이벤트 헬퍼 (스크립트가 막혀도 앱은 그대로 동작) */
 function track(name, params) {
   try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+
+/* 채널별 구매 클릭 — 기존 pass_buy_click 은 그대로 두어 이전 데이터와 이어지고,
+   어느 채널인지 붙인 이벤트를 함께 보낸다 (product 로 롤 패스·프리셋 팩을 구분). */
+function trackBuyClick(channel, from, product) {
+  const p = {from: from || 'unknown', product: product || 'pass', channel: channel};
+  track('pass_buy_click', p);
+  track(channel === 'gumroad' ? 'pass_buy_click_gumroad' : 'pass_buy_click_kmong', p);
+}
+
+/* 프리셋 16종 팩 구매 줄: 주소가 있는 버튼만 보이고, 없으면 클릭 이벤트도 나가지 않는다. */
+/* 결제 채널 카드의 장점 목록·버튼 글자를 지금 언어로 채운다.
+   크몽 = 한국어·간편결제·국내 문의, 검로드 = 가입 없이 카드·이메일·해외 카드.
+   단점·경고 나열은 두지 않고 각 채널의 장점만 적는다. */
+function channelPoints(channel) {
+  if (channel === 'kmong') return [
+    L3('한국어 결제 화면', '韓国語の決済画面', 'Checkout in Korean'),
+    L3('카카오페이·네이버페이 등 간편결제', 'カカオペイ・ネイバーペイなど', 'KakaoPay, NaverPay and more'),
+    L3('국내 문의·빠른 답변', '国内サポート・迅速な返信', 'Korean support')
+  ];
+  return [
+    L3('회원가입 없이 이메일·카드로', '会員登録なしでメールとカードだけ', 'No sign-up — email and card'),
+    L3('해외 카드로 바로 결제', '海外カードでそのまま決済', 'International cards'),
+    L3('결제 후 바로 다운로드', '購入後すぐにダウンロード', 'Download right after payment')
+  ];
+}
+function fillChannelCard(ulId, channel) {
+  const ul = document.getElementById(ulId);
+  if (!ul) return;
+  ul.innerHTML = channelPoints(channel).map(t => '<li>' + t + '</li>').join('');
+}
+
+function openPresetChannel(channel) {
+  const url = channel === 'gumroad' ? GUMROAD_PRESET_URL : KMONG_PRESET_URL;
+  if (!url) return;
+  trackBuyClick(channel, 'preset', 'preset');
+  window.open(url, '_blank', 'noopener');
+}
+function syncPresetPack() {
+  const box = $('#presetPack');
+  if (!box) return;
+  const ck = $('#pocKmongPreset'), cg = $('#pocGumroadPreset');
+  const row = $('#presetOptRow');
+  const k = $('#presetBuyKmong'), g = $('#presetBuyGumroad');
+  const hasK = !!KMONG_PRESET_URL, hasG = !!GUMROAD_PRESET_URL;
+  box.hidden = !(hasK || hasG);
+  if (ck) ck.hidden = !hasK;
+  if (cg) cg.hidden = !hasG;
+  if (row) row.classList.toggle('one', !(hasK && hasG));
+  if (k) {
+    k.textContent = L3('크몽에서 구매 · 15,000원', 'Kmongで購入・15,000ウォン', 'Buy on Kmong · ₩15,000');
+    k.onclick = () => openPresetChannel('kmong');
+  }
+  if (g) {
+    g.textContent = L3('검로드에서 구매 · $19', 'Gumroadで購入・$19', 'Buy on Gumroad · $19');
+    g.onclick = () => openPresetChannel('gumroad');
+  }
+  fillChannelCard('pocKmongPresetUl', 'kmong');
+  fillChannelCard('pocGumroadPresetUl', 'gumroad');
+}
+
+/* 롤 패스 카드 — 지금은 크몽 판매만 있어 크몽 카드 하나만 선다(같은 모양). */
+function syncPassOptions() {
+  const ck = $('#pocKmongPass');
+  if (ck) ck.hidden = !PASS.kmongUrl;
+  fillChannelCard('pocKmongPassUl', 'kmong');
+  /* 버튼 글자는 openPaywall()이 언어에 맞춰 채운다(카드 머리에 채널 이름이 이미 있다) */
+  const opt = $('#passPayOpt');
+  if (opt) opt.classList.add('one');
 }
 
 async function ensureDeveloped() {
@@ -3382,12 +3498,14 @@ function buildUI() {
   $('#makeSheet').onclick = () => exportSheet();
 
   $('#navBuy').onclick = () => {
-    track('pass_buy_click', {from: 'header'});
+    trackBuyClick('kmong', 'header', 'pass');
     window.open(PASS.kmongUrl, '_blank', 'noopener');
     toast(L3('크몽에서 구매한 뒤 인증코드를 입력해 주세요',
       'Kmongで購入後、コードを入力してください',
       'After checkout on Kmong, enter the code you receive'));
   };
+  syncPresetPack();
+  syncPassOptions();
   $('#navCode').onclick = async () => {
     track('pass_code_open', {from: 'header'});
     const ok = await openCodeEntry();
