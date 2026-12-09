@@ -70,3 +70,11 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 - 공유 카드: og:image / twitter:image 는 절대 URL `https://callest2017-dev.github.io/Digital-darkroom/og-cover.png`.
 - 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config). 이벤트: `develop_start`, `download_photo`, `contact_sheet_download`, `paywall_view`, `pass_buy_click`, `pass_code_open`, `pass_code_redeemed`, `pass_code_fail`, `pass_cut_used`, `free_trial_used`, `lang_change`, `film_select`(`film_id`·`film_name`·`film_type`·`film_iso`·`source`), `contact_sheet_open`(`cut_count`·`film_stock`·`from`), `photo_pick_open`(`from: hero`). `template.html`을 재생성할 때 gtag 블록과 `track()` 헬퍼를 빠뜨리지 말 것.
 - 배포 전 확인: 사이트는 WebGL을 쓰므로 헤드리스 확인 시 실제 변환까지 보려면 브라우저에서 직접 클릭해야 한다(코드 NaN 오류는 콘솔에서 확인).
+
+## 2026-12-09 밤 — 롤 패스 검로드($5) · PC 2열 균형
+
+- 검로드 상품 `Digital Darkroom — 24-Cut Film Roll Pass (High-Res & Contact Sheet)` 공개: `https://callest.gumroad.com/l/digital-darkroom-24-pass` ($5, 라이선스 키 자동 발급, PDF 가이드 1개, 환불 없음 + 미사용 키 7일 메일 환불).
+- `PASS.gumroadUrl` 을 채우면 결제 모달에 검로드 카드가 크몽과 나란히 선다(주소를 비우면 크몽만).
+- 인증코드: 크몽 코드는 `PASS_CODE_HASHES`(SHA-256 앞 16자리)로, 검로드 라이선스 키는 `^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$` 형식으로 인정한다. 둘 다 `passStore.used` 해시로 재사용을 막는다.
+  - 형식만 보는 검증이라 키를 찍어 맞히면 통과할 수 있다. 실제 검증이 필요해지면 Gumroad `v2/licenses/verify`(product_id `WPJ_tJnmUogTWK4g7Hj2NA==`)를 프록시로 붙일 것.
+- PC 2열: `main > .stagecol`(예시사진·아날로그 디테일·프리셋 팩) + `aside.panel`(필름 스톡·프레임·저장). 940px 이하에서는 `.stagecol{display:contents}` + `order` 로 사진 → 패널 → 디테일 → 프리셋 순서를 유지한다.

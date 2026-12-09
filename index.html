@@ -129,7 +129,20 @@
   .modetabs button.on b{color:var(--amber); border-color:rgba(216,185,138,.35)}
 
   main{display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:22px; align-items:start;}
-  @media (max-width:940px){ main{grid-template-columns:1fr; gap:16px} }
+  /* PC 2열: 왼쪽 열 = 예시사진 + 아날로그 디테일 + 프리셋 팩, 오른쪽 열 = 필름 스톡·저장.
+     두 열 높이를 맞춰 사진 아래에 의미 없는 빈 공간이 남지 않게 한다. */
+  .stagecol{min-width:0; display:flex; flex-direction:column; gap:22px}
+  .stagecol > .sec.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; box-shadow:0 30px 70px -50px #000}
+  @media (max-width:940px){
+    main{grid-template-columns:1fr; gap:16px}
+    .stagecol{display:contents}
+    #stageSingle,#stageContact{order:1}
+    aside.panel{order:2}
+    #secDetail{order:3}
+    #presetSection{order:4}
+    .stagecol > .sec.card{border-radius:var(--radius)}
+  }
 
   /* ---------- stage ---------- */
   .filmstrip{position:relative; border-radius:10px; background:linear-gradient(#0f0f11,#0b0b0d);
@@ -451,7 +464,7 @@
   .payopt .btn{margin-top:auto; font-size:10.5px; padding:9px 6px; white-space:nowrap}
   @media (max-width:330px){ .payopt{grid-template-columns:1fr} }
   /* ---------- 프리셋 16종 팩 · 본문 하단 상시 카드 (푸터 바로 위) ---------- */
-  .packsec{margin-top:26px}
+  .packsec{margin-top:0}
   .packin{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:22px; align-items:start;
     border:1px solid rgba(216,185,138,.26); border-radius:14px; padding:20px 20px 18px;
     background:linear-gradient(135deg,rgba(216,185,138,.075),rgba(216,185,138,.015) 55%,rgba(0,0,0,0))}
@@ -679,6 +692,7 @@
   </div>
 
   <main>
+    <div class="stagecol">
     <section id="stageSingle">
       <div class="filmstrip">
         <div class="frame" id="frame">
@@ -734,23 +748,7 @@
       </div>
     </section>
 
-    <aside class="panel">
-      <div class="sec" id="secStock">
-        <h3>필름 스톡 <em id="stockCount">12 STOCKS</em></h3>
-        <div class="rec" id="recBox" style="display:none">
-          <span class="ic">◎</span>
-          <span class="tx">
-            <span class="t1">이 사진 추천</span>
-            <span class="t2" id="recName">—<span id="recWhy"></span></span>
-          </span>
-          <button id="recApply">적용</button>
-        </div>
-        <div class="tabs" id="tabs"></div>
-        <div class="stocks" id="stocks"></div>
-        <div class="film-info" id="filmInfo"></div>
-      </div>
-
-      <div class="sec">
+      <div class="sec card" id="secDetail">
         <h3>아날로그 디테일</h3>
         <div class="slider">
           <div class="row">
@@ -778,6 +776,53 @@
         </div>
         <button class="ghost" id="resetDetail" style="margin-top:13px">이 필름의 권장값으로 되돌리기</button>
       </div>
+
+  <!-- 프리셋 16종 팩 — 무료 체험 중에도 누구나 보이는 상시 카드 (모달의 채널 카드와 같은 구조) -->
+  <section class="packsec" id="presetSection" aria-labelledby="presetSecTitle">
+    <div class="packin">
+      <div class="packleft">
+        <span class="packeyebrow mono">PRESET PACK · 16 FILMS</span>
+        <h2 id="presetSecTitle">🎞️ 라이트룸 필름 프리셋 16종 팩</h2>
+        <p class="packlead">지금 암실에서 고른 그 필름 감성 그대로, 라이트룸에서 한 번 더.</p>
+        <div class="packprice"><b>₩15,000</b><span class="slash">/</span><span>$19</span></div>
+      </div>
+      <div class="packright">
+        <div class="payopt one" id="presetPageRow">
+          <div class="poc" id="presetPageKmong" hidden>
+            <span class="pocn">크몽</span>
+            <ul id="presetPageKmongUl"></ul>
+            <button class="btn ghost2" id="presetPageBuyKmong" type="button"></button>
+          </div>
+          <div class="poc" id="presetPageGumroad">
+            <span class="pocn">검로드</span>
+            <ul id="presetPageGumroadUl"></ul>
+            <button class="btn ghost2" id="presetPageBuyGumroad" type="button"></button>
+          </div>
+        </div>
+        <div class="packnote" id="presetPageNote">구매 후 바로 다운로드 · 평생 사용 · 라이트룸 클래식·CC용 XMP 16종</div>
+      </div>
+    </div>
+  </section>
+
+    </div>
+
+    <aside class="panel">
+      <div class="sec" id="secStock">
+        <h3>필름 스톡 <em id="stockCount">12 STOCKS</em></h3>
+        <div class="rec" id="recBox" style="display:none">
+          <span class="ic">◎</span>
+          <span class="tx">
+            <span class="t1">이 사진 추천</span>
+            <span class="t2" id="recName">—<span id="recWhy"></span></span>
+          </span>
+          <button id="recApply">적용</button>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="stocks" id="stocks"></div>
+        <div class="film-info" id="filmInfo"></div>
+      </div>
+
+
 
       <div class="sec" id="secFrame">
         <h3>필름 프레임 · 날짜 스탬프</h3>
@@ -830,37 +875,10 @@
       <div class="fine" data-i18n-html="fine">
         모든 처리는 <b>이 브라우저 안에서</b> 끝납니다 · 서버 전송 없음<br>
         저장한 이미지에는 <b class="mono">DIGITAL DARKROOM · 디지털 암실</b> 서명이 작게 함께 인화됩니다<br>
-        원본 화질 그대로 · 무료 체험 5장 · 24컷 롤 패스 ₩5,000
+        원본 화질 그대로 · 무료 체험 5장 · 24컷 롤 패스 ₩5,000 / $5
       </div>
     </aside>
   </main>
-
-  <!-- 프리셋 16종 팩 — 무료 체험 중에도 누구나 보이는 상시 카드 (모달의 채널 카드와 같은 구조) -->
-  <section class="packsec" id="presetSection" aria-labelledby="presetSecTitle">
-    <div class="packin">
-      <div class="packleft">
-        <span class="packeyebrow mono">PRESET PACK · 16 FILMS</span>
-        <h2 id="presetSecTitle">🎞️ 라이트룸 필름 프리셋 16종 팩</h2>
-        <p class="packlead">지금 암실에서 고른 그 필름 감성 그대로, 라이트룸에서 한 번 더.</p>
-        <div class="packprice"><b>₩15,000</b><span class="slash">/</span><span>$19</span></div>
-      </div>
-      <div class="packright">
-        <div class="payopt one" id="presetPageRow">
-          <div class="poc" id="presetPageKmong" hidden>
-            <span class="pocn">크몽</span>
-            <ul id="presetPageKmongUl"></ul>
-            <button class="btn ghost2" id="presetPageBuyKmong" type="button"></button>
-          </div>
-          <div class="poc" id="presetPageGumroad">
-            <span class="pocn">검로드</span>
-            <ul id="presetPageGumroadUl"></ul>
-            <button class="btn ghost2" id="presetPageBuyGumroad" type="button"></button>
-          </div>
-        </div>
-        <div class="packnote" id="presetPageNote">구매 후 바로 다운로드 · 평생 사용 · 라이트룸 클래식·CC용 XMP 16종</div>
-      </div>
-    </div>
-  </section>
 
   <footer class="foot" data-i18n-html="footer"><span class="mono">디지털 암실 · DIGITAL DARKROOM v0.3</span> — 16 stocks · 채널 믹스 · 35mm 프레임 · 밀착 인화</footer>
 </div>
@@ -994,15 +1012,20 @@
       <ul>
         <li>24장 고화질 현상 · 워터마크 없는 원본 저장</li>
         <li>밀착 인화지 1장 · 35mm 프레임 · 날짜 스탬프</li>
-        <li>크몽 구매 후 인증코드를 받아 이 브라우저에 24컷 충전</li>
+        <li>크몽 코드 · 검로드 라이선스 키로 이 브라우저에 24컷 충전</li>
       </ul>
     </div>
     <!-- 결제 채널 카드: 크몽(한국어·간편결제·국내 문의) / 검로드(가입 없이 카드·이메일, 해외 카드) -->
-    <div class="payopt one" id="passPayOpt">
+    <div class="payopt" id="passPayOpt">
       <div class="poc" id="pocKmongPass">
         <span class="pocn">크몽</span>
         <ul id="pocKmongPassUl"></ul>
         <button class="btn primary" id="payBuy"></button>
+      </div>
+      <div class="poc" id="pocGumroadPass">
+        <span class="pocn">검로드</span>
+        <ul id="pocGumroadPassUl"></ul>
+        <button class="btn ghost2" id="payBuyGumroad" type="button"></button>
       </div>
     </div>
     <button class="btn ghost2" id="payCode">🔑 인증코드 입력</button>
@@ -1022,7 +1045,7 @@
         </div>
       </div>
     </div>
-    <div class="note" id="payNote" data-i18n-html="payNote">이미 구매해 코드를 받으셨다면 <b>인증코드 입력</b>으로 바로 충전하세요.<br>결제·코드 발급은 크몽 메시지로 진행됩니다.</div>
+    <div class="note" id="payNote" data-i18n-html="payNote">이미 구매해 코드를 받으셨다면 <b>인증코드 입력</b>으로 바로 충전하세요.<br>크몽은 메시지로, 검로드는 영수증 메일의 라이선스 키로 코드가 옵니다.</div>
   </div>
 </div>
 
@@ -1030,11 +1053,11 @@
   <div class="sheet">
     <button class="closem" id="codeClose">×</button>
     <h2 id="codeTitle">인증코드 입력</h2>
-    <div class="sub" id="codeSub">크몽에서 구매한 뒤 받은 코드를 입력하면 24컷이 충전됩니다.</div>
-    <input class="codein mono" id="codeInput" placeholder="DARKROOM-2026-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="sub" id="codeSub">크몽 구매 코드 또는 검로드 라이선스 키를 입력하면 24컷이 충전됩니다.</div>
+    <input class="codein mono" id="codeInput" placeholder="DARKROOM-2026-XXXXXX / XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="codemsg" id="codeMsg"></div>
     <button class="btn primary" id="codeApply">24컷 충전하기</button>
-    <div class="note" id="codeNote">코드는 1회용입니다 · 충전한 컷은 이 브라우저에 저장됩니다</div>
+    <div class="note" id="codeNote">코드는 1회용입니다 · 크몽 코드와 검로드 라이선스 키를 모두 쓸 수 있고, 충전한 컷은 이 브라우저에 저장됩니다</div>
   </div>
 </div>
 
@@ -1053,7 +1076,7 @@ const I18N = {
     "🎟️ 24컷 롤 패스": ["🎟️ 24カット・ロールパス", "🎟️ 24-shot roll pass"],
     "24장 고화질 현상 · 워터마크 없는 원본 저장": ["24枚の高画質現像・ウォーターマークなしで原寸保存", "24 high-res developments · full-size save, no watermark"],
     "밀착 인화지 1장 · 35mm 프레임 · 날짜 스탬프": ["コンタクトプリント1枚・35mmフレーム・日付スタンプ", "One contact sheet · 35mm frame · date stamp"],
-    "크몽 구매 후 인증코드를 받아 이 브라우저에 24컷 충전": ["Kmongで購入後コードを受け取り、このブラウザに24カットをチャージ", "After buying on Kmong, enter the code to load 24 shots in this browser"],
+    "크몽 코드 · 검로드 라이선스 키로 이 브라우저에 24컷 충전": ["Kmongのコード・Gumroadのライセンスキーでこのブラウザに24カットをチャージ", "Load 24 shots in this browser with a Kmong code or a Gumroad license key"],
     "크몽": ["Kmong", "Kmong"],
     "검로드": ["Gumroad", "Gumroad"],
     "🎞️ 라이트룸 필름 프리셋 16종 팩": ["🎞️ ライトルーム・フィルムプリセット16種", "🎞️ Lightroom film presets · 16 films"],
@@ -1120,11 +1143,11 @@ const I18N = {
     "🎟️ 24컷 롤 패스": ["🎟️ 24カット・ロールパス", "🎟️ 24-shot roll pass"],
     "24장 고화질 현상 · 워터마크 없는 원본 저장": ["24枚の高画質現像・ウォーターマークなしの原本保存", "24 high-res developments · no watermark"],
     "밀착 인화지 1장 · 35mm 프레임 · 날짜 스탬프": ["コンタクトプリント1枚・35mmフレーム・日付スタンプ", "One contact sheet · 35mm frame · date stamp"],
-    "크몽 구매 후 인증코드를 받아 이 브라우저에 24컷 충전": ["購入後に受け取ったコードでこのブラウザに24カットをチャージ", "Redeem the code you receive to load 24 shots in this browser"],
+    "크몽 코드 · 검로드 라이선스 키로 이 브라우저에 24컷 충전": ["Kmongのコード・Gumroadのライセンスキーでこのブラウザに24カットをチャージ", "Load 24 shots in this browser with a Kmong code or a Gumroad license key"],
     "🔑 인증코드 입력": ["🔑 コードを入力", "🔑 Enter your code"],
     "24컷 충전하기": ["24カットをチャージ", "Load 24 shots"],
-    "코드는 1회용입니다 · 충전한 컷은 이 브라우저에 저장됩니다": ["コードは1回限り・チャージしたカットはこのブラウザに保存されます", "Codes are single-use · shots are stored in this browser"],
-    "크몽에서 구매한 뒤 받은 코드를 입력하면 24컷이 충전됩니다.": ["購入後に受け取ったコードを入力すると24カットがチャージされます。", "Enter the code you received after purchase to load 24 shots."],
+    "코드는 1회용입니다 · 크몽 코드와 검로드 라이선스 키를 모두 쓸 수 있고, 충전한 컷은 이 브라우저에 저장됩니다": ["コードは1回限り・KmongのコードとGumroadのライセンスキーのどちらも使えます。チャージしたカットはこのブラウザに保存されます", "Single-use · Kmong codes and Gumroad license keys both work · shots are stored in this browser"],
+    "크몽 구매 코드 또는 검로드 라이선스 키를 입력하면 24컷이 충전됩니다.": ["Kmongの購入コード、またはGumroadのライセンスキーを入力すると24カットがチャージされます。", "Enter your Kmong code or your Gumroad license key to load 24 shots."],
     "완료 · 다시 보기": ["完了・もう一度見る", "Done · view again"],
     "필름 현상": ["フィルム現像", "Film development"],
     "인화": ["焼き付け", "Print"],
@@ -1174,8 +1197,8 @@ const I18N = {
       "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          The film and settings you have now apply to the whole roll."
     ],
     "fine": [
-      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験5枚・24カットロールパス ₩5,000",
-      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 5 free shots · 24-shot roll pass ₩5,000"
+      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験5枚・24カットロールパス ₩5,000 / $5",
+      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 5 free shots · 24-shot roll pass ₩5,000 / $5"
     ],
     "footer": [
       "デジタル暗室 · DIGITAL DARKROOM v0.3 — 16 stocks · チャンネルミックス · 35mmフレーム・コンタクトプリント",
@@ -1186,8 +1209,8 @@ const I18N = {
       "11-step darkroom · master match · 16 classic films · 35mm contact sheet"
     ],
     "payNote": [
-      "購入済みでコードを受け取った方は<b>コードを入力</b>してすぐチャージできます。<br>海外のお客様はPayPal決済を準備中です — コードはどの国からでも同じように使えます。",
-      "Already bought one? <b>Enter your code</b> to load it right away.<br>PayPal checkout for international buyers is coming soon — a code works the same anywhere."
+      "購入済みでコードを受け取った方は<b>コードを入力</b>してすぐチャージできます。<br>Kmongはメッセージ、Gumroadはレシートメールのライセンスキーでコードが届きます。",
+      "Already bought one? <b>Enter your code</b> to load it right away.<br>Kmong sends the code by message; Gumroad puts the license key in your receipt email."
     ]
   },
   "groups": {
@@ -2678,6 +2701,9 @@ const PASS = {
   freeLimit: 5,
   cutsPerPass: 24,
   kmongUrl: 'https://kmong.com/gig/901115',   /* 크몽 #901115 · 24컷 롤 패스 5,000원 (2026-12-09 승인) */
+  /* 검로드 24컷 롤 패스 · $5 (2026-12-09 등록·공개)
+     구매자 영수증·Library에 붙는 라이선스 키(8-8-8-8 대문자)로 24컷을 충전한다. */
+  gumroadUrl: 'https://callest.gumroad.com/l/digital-darkroom-24-pass',
   codeHashes: PASS_CODE_HASHES
 };
 
@@ -2873,7 +2899,11 @@ function openCodeEntry() {
       }
       const btn = $('#codeApply');
       btn.disabled = true; btn.textContent = L3('확인 중…', '確認中…', 'Checking…');
-      const h = await hashCode(raw);
+      /* 검로드 라이선스 키 = 8-8-8-8 대문자 16진수 (예: 6F0E4C97-B72A4E69-A11BF6C4-AF6517E7).
+         크몽 코드는 해시 목록(PASS.codeHashes)으로, 검로드 키는 이 형식으로 확인한다. */
+      const norm = raw.toUpperCase().replace(/\s+/g, '');
+      const isGumroadKey = /^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/.test(norm);
+      const h = await hashCode(norm);
       btn.disabled = false; btn.textContent = T('24컷 충전하기');
       if (passStore.used.indexOf(h) !== -1) {
         msg.className = 'codemsg err';
@@ -2883,7 +2913,7 @@ function openCodeEntry() {
         track('pass_code_fail', {reason: 'used'});
         return;
       }
-      if (PASS.codeHashes.indexOf(h) !== -1) {
+      if (isGumroadKey || PASS.codeHashes.indexOf(h) !== -1) {
         passStore.cuts += PASS.cutsPerPass;
         passStore.used.push(h);
         savePassStore(); syncPassState();
@@ -2898,9 +2928,9 @@ function openCodeEntry() {
         setTimeout(() => close(true), 900);
       } else {
         msg.className = 'codemsg err';
-        msg.textContent = L3('코드를 확인해 주세요 · 크몽에서 구매한 코드만 사용할 수 있어요.',
-          'コードを確認してください・購入したコードのみ使えます。',
-          'Check the code · only codes issued with a purchase work here.');
+        msg.textContent = L3('코드를 확인해 주세요 · 크몽 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
+          'コードを確認してください・KmongのコードまたはGumroadのライセンスキーのみ使えます。',
+          'Check the code · only Kmong codes or Gumroad license keys work here.');
         track('pass_code_fail', {reason: 'unknown'});
       }
     };
@@ -2940,9 +2970,8 @@ function openPaywall(ctx) {
         'You have used all <b>24 shots</b> on this pass.<br>Get a new 24-shot roll pass to keep going.');
     }
 
-    /* 한국어는 크몽 결제, 일본어·영어는 코드 입력을 주 동선으로 안내 */
-    /* 채널 카드 안의 버튼이라 짧게 적는다(카드 머리에 크몽·검로드가 이미 있다) */
-    buy.textContent = L3('5,000원 결제', '5,000ウォンで決済', 'Pay ₩5,000');
+    /* 한국어는 크몽 결제, 일본어·영어는 코드 입력을 주 동선으로 안내.
+       채널 카드 안의 버튼이라 짧게 적는다(카드 머리에 크몽·검로드가 이미 있다). */
     buy.classList.add('primary'); buy.classList.remove('ghost2');
     codeBtn.textContent = L3('🔑 인증코드 입력', '🔑 コードを入力', '🔑 Enter your code');
     codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
@@ -2952,6 +2981,7 @@ function openPaywall(ctx) {
     const close = ok => {
       modal.classList.remove('on');
       $('#payBuy').onclick = null; $('#payCode').onclick = null; $('#payClose').onclick = null;
+      const gb = $('#payBuyGumroad'); if (gb) gb.onclick = null;
       resolve(ok);
     };
     $('#payBuy').onclick = () => {
@@ -2961,6 +2991,16 @@ function openPaywall(ctx) {
         'Kmongで購入後、コードを入力してください',
         'After checkout on Kmong, enter the code you receive'));
     };
+    const gBuy = $('#payBuyGumroad');
+    if (gBuy && PASS.gumroadUrl) {
+      gBuy.onclick = () => {
+        trackBuyClick('gumroad', ctx || 'paywall', 'pass');
+        window.open(PASS.gumroadUrl, '_blank', 'noopener');
+        toast(L3('검로드에서 결제한 뒤 영수증 메일의 라이선스 키를 입력해 주세요',
+          'Gumroadで購入後、レシートメールのライセンスキーを入力してください',
+          'After checkout on Gumroad, enter the license key from your receipt'));
+      };
+    }
     $('#payCode').onclick = async () => {
       modal.classList.remove('on');
       const ok = await openCodeEntry();
@@ -3077,16 +3117,19 @@ function syncPresetPack() {
   fillChannelCard('presetPageGumroadUl', 'gumroad');
 }
 
-/* 롤 패스 카드 — 지금은 크몽 판매만 있어 크몽 카드 하나만 선다(같은 모양). */
+/* 롤 패스 카드 — 크몽(5,000원)과 검로드($5)를 나란히 세운다. 주소가 없는 채널은 숨긴다. */
 function syncPassOptions() {
-  const ck = $('#pocKmongPass');
-  if (ck) ck.hidden = !PASS.kmongUrl;
+  const ck = $('#pocKmongPass'), cg = $('#pocGumroadPass'), opt = $('#passPayOpt');
+  const hasK = !!PASS.kmongUrl, hasG = !!PASS.gumroadUrl;
+  if (ck) ck.hidden = !hasK;
+  if (cg) cg.hidden = !hasG;
+  if (opt) opt.classList.toggle('one', !(hasK && hasG));
   fillChannelCard('pocKmongPassUl', 'kmong');
-  /* 모달이 열릴 때 openPaywall()이 같은 문구로 다시 채운다(둘이 같은 문자열이라 어긋나지 않는다) */
+  fillChannelCard('pocGumroadPassUl', 'gumroad');
   const b = $('#payBuy');
-  if (b) b.textContent = L3('5,000원 결제', '5,000ウォンで決済', 'Pay ₩5,000');
-  const opt = $('#passPayOpt');
-  if (opt) opt.classList.add('one');
+  if (b) b.textContent = L3('5,000원에 구매', '5,000ウォンで購入', 'Buy · ₩5,000');
+  const g = $('#payBuyGumroad');
+  if (g) g.textContent = L3('$5에 구매', '$5で購入', 'Buy · $5');
 }
 
 async function ensureDeveloped() {
