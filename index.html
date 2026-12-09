@@ -503,7 +503,6 @@
     background:rgba(12,12,14,.95); border-top:1px solid #2c2c33;
     -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
     box-shadow:0 -18px 44px -26px #000}
-  .mbar.on{display:flex}
   .mbar .info{flex:1; min-width:0; font-size:11.5px; color:#a09a91; line-height:1.35; letter-spacing:.01em}
   .mbar .info b{color:var(--amber); font-weight:600}
   .mbar .info .sub{display:block; font-size:9.5px; color:#66625b; letter-spacing:.02em; margin-top:2px}
@@ -515,6 +514,7 @@
   .mbar .go.save{border-color:#e6cda4; background:linear-gradient(180deg,#dcc099,#bda078); color:#1b1510}
   .mbar .go:disabled{opacity:.5; cursor:default}
   @media (max-width:760px){
+    .mbar.on{display:flex}
     .wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
     .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   }
