@@ -134,9 +134,31 @@
   /* ---------- stage ---------- */
   .filmstrip{position:relative; border-radius:10px; background:linear-gradient(#0f0f11,#0b0b0d);
     padding:10px; box-shadow:0 30px 70px -50px #000, 0 0 0 1px rgba(255,255,255,.04)}
+  /* touch-action: pan-y — 사진 위에서 세로로 밀면 페이지가 스크롤되고, 가로로 밀 때만 슬라이더가 움직인다 */
   .frame{position:relative; border-radius:4px; overflow:hidden; background:#000;
-    touch-action:none; cursor:col-resize; aspect-ratio:3/2; display:block}
+    touch-action:pan-y; cursor:ew-resize; aspect-ratio:3/2; display:block;
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  .frame:focus-visible{outline:2px solid rgba(216,185,138,.7); outline-offset:2px}
   .frame canvas{display:block; width:100%; height:100%}
+  /* ---------- before / after 비교 슬라이더 (현상 완료 후 활성) ---------- */
+  .cmp{position:absolute; left:0; right:0; z-index:2; pointer-events:none; opacity:0;
+    transition:opacity .25s ease}
+  .cmp.on{opacity:1}
+  .cmp .line{position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px;
+    background:rgba(255,255,255,.92); box-shadow:0 0 10px rgba(0,0,0,.6)}
+  .cmp .grip{position:absolute; top:50%; left:50%; width:42px; height:42px; margin:-21px 0 0 -21px;
+    border-radius:50%; display:grid; place-items:center; color:#fff; font-size:9.5px; line-height:1;
+    letter-spacing:1px; background:rgba(12,12,14,.68); border:1px solid rgba(255,255,255,.82);
+    backdrop-filter:blur(4px); box-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .cmp .grip::before{content:""; position:absolute; inset:-6px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.2)}
+  .cmp-hint{position:absolute; left:50%; bottom:12px; z-index:3; transform:translateX(-50%);
+    font-size:10.5px; letter-spacing:.03em; color:#f4ece0; background:rgba(10,10,12,.68);
+    border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:6px 12px;
+    backdrop-filter:blur(4px); pointer-events:none; white-space:nowrap;
+    opacity:0; transition:opacity .3s ease}
+  .cmp-hint.on{opacity:1}
+  @media (max-width:420px){ .cmp .grip{width:38px; height:38px; margin:-19px 0 0 -19px; font-size:9px} }
   .tag{
     position:absolute; top:12px; z-index:3; font-size:10px; letter-spacing:.16em;
     padding:5px 9px; border-radius:4px; background:rgba(10,10,12,.62);
@@ -352,6 +374,8 @@
   .rollcell i:hover{background:var(--accent); color:#fff}
   .rollhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px}
   .rollhead span{font-size:10.5px; color:var(--dim); letter-spacing:.08em}
+  .cutnote{margin-top:9px; font-size:10.5px; line-height:1.6; color:var(--dim); display:flex; align-items:center; gap:5px}
+  .cutnote::before{content:'◷'; color:var(--amber); opacity:.75; font-size:10px}
 
   /* ---------- modals ---------- */
   .modal{position:fixed; inset:0; z-index:60; display:none; place-items:center; padding:18px;
@@ -632,10 +656,15 @@
   <main>
     <section id="stageSingle">
       <div class="filmstrip">
-        <div class="frame" id="frame">
+        <div class="frame" id="frame" tabindex="0" role="slider" aria-label="Before / After 비교" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
           <canvas id="view"></canvas>
+          <div class="cmp" id="cmp" aria-hidden="true">
+            <span class="line" id="cmpLine"></span>
+            <span class="grip" id="cmpGrip">◀ ▶</span>
+          </div>
+          <div class="cmp-hint" id="cmpHint"></div>
           <div class="tag before" id="tagBefore">BEFORE</div>
-          <div class="tag after" id="tagAfter">PORTRA 400</div>
+          <div class="tag after" id="tagAfter">AFTER · PORTRA 400</div>
         </div>
       </div>
 
@@ -767,6 +796,7 @@
           <button class="btn primary" id="addRoll">롤 사진 추가 <small>최대 24컷</small></button>
           <button class="btn ghost2" id="makeSheet">밀착 인화지 만들기</button>
         </div>
+        <div class="cutnote" id="sheetCutNote">밀착 인화지 저장 시 1컷이 차감됩니다</div>
         <input type="file" id="rollFile" accept="image/*" multiple hidden>
         <div class="rollhead" style="margin-top:12px">
           <span>이번 롤</span><span id="rollFilm">—</span>
@@ -1370,7 +1400,7 @@ const state = {
   stockId: 'portra',
   group: 'negative',
   hal: 0.65, rollOff: 0.58, grain: 0.40,
-  mode: 'single', view: 'split', split: 0.5,
+  mode: 'single', view: 'before', split: 0.5, cmpTouched: false,
   img: null, imgW: 0, imgH: 0,
   sampleId: 'portrait',
   frameOn: true, stampOn: true, stamp: '98 11 30',
@@ -1499,6 +1529,7 @@ function applyLang() {
     if (tt) tt.textContent = '';
   } catch (e) {}
   try { updatePassText(); } catch (e) {}
+  try { updateCompareUI(); } catch (e) {}
   try { if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); } } catch (e) {}
   try { if (state.developed) renderCurator(); } catch (e) {}
 }
@@ -2080,14 +2111,22 @@ function paintView() {
   bx.drawImage(state.img, 0, 0, w, h);
 
   const st = S[state.stockId];
+  /* 비교선은 캔버스 대신 HTML 오버레이(.cmp)로 그린다 — 손가락으로 잡기 쉽고 확대해도 선명하다 */
   const out = composeInto(viewCtx, w, h, beforeCanvas, glCanvas, {
-    divider: state.view === 'split', frameNo: 12, stockId: st.id
+    divider: false, frameNo: 12, stockId: st.id
   });
   $('#frame').style.aspectRatio = `${out.W} / ${out.H}`;
   $('#tagBefore').style.top = (out.band + 12) + 'px';
   $('#tagAfter').style.top = (out.band + 12) + 'px';
+  const cmpEl = $('#cmp');
+  if (cmpEl) {
+    const bf = out.band / out.H * 100;
+    cmpEl.style.top = bf + '%';
+    cmpEl.style.height = (100 - bf * 2) + '%';
+  }
   viewCanvas.style.width = '100%';
   viewCanvas.style.height = 'auto';
+  updateCompareUI();
   updateMeta();
 }
 
@@ -2099,38 +2138,82 @@ function render() {
   requestAnimationFrame(() => { rafPending = false; paintView(); });
 }
 
-function setSplit(x) {
+/* ---------------- before / after 비교 슬라이더 --------------
+   현상이 끝나면 자동으로 split(0.5)로 켜지고, 사진 위를 좌우로 밀어 비교한다.
+   세로 제스처는 건드리지 않아(touch-action: pan-y + 7px 임계값) 모바일 스크롤이 막히지 않는다. */
+function afterLabel() { return 'AFTER · ' + S[state.stockId].short; }
+function compareActive() {
+  return state.developed && state.view === 'split' && state.mode === 'single';
+}
+function updateCompareUI() {
+  const on = compareActive();
+  const cmp = $('#cmp'), hint = $('#cmpHint');
+  if (cmp) {
+    cmp.classList.toggle('on', on);
+    const p = (state.split * 100) + '%';
+    const line = $('#cmpLine'), grip = $('#cmpGrip');
+    if (line) line.style.left = p;
+    if (grip) grip.style.left = p;
+  }
+  const tb = $('#tagBefore'), ta = $('#tagAfter');
+  if (tb) tb.style.display = state.view === 'after' ? 'none' : '';
+  if (ta) { ta.textContent = afterLabel(); ta.style.display = state.view === 'before' ? 'none' : ''; }
+  if (hint) {
+    hint.textContent = L3('← 손가락으로 밀어 원본과 비교 →', '← 指でスライドして比較 →', '← drag to compare →');
+    hint.classList.toggle('on', on && !state.cmpTouched);
+  }
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === state.view));
+  const fr = $('#frame');
+  if (fr) fr.setAttribute('aria-valuenow', String(Math.round(state.split * 100)));
+}
+function setSplit(x, touched) {
+  if (touched) state.cmpTouched = true;
   state.split = Math.min(1, Math.max(0, x));
-  if (state.view !== 'split') setView('split');
+  if (state.view !== 'split') state.view = 'split';
+  updateCompareUI();
   render();
 }
 function setView(v) {
   state.view = v;
-  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === v));
+  updateCompareUI();
   render();
 }
 
 (function drag() {
   const frame = $('#frame');
-  let active = false;
+  let active = false, moved = false, startX = 0, startY = 0;
+  const px = e => (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX);
+  const py = e => (e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY);
   const move = e => {
-    if (!active || state.mode !== 'single') return;
+    if (!active || !compareActive()) return;
+    const dx = px(e) - startX, dy = py(e) - startY;
+    if (!moved) {
+      if (Math.abs(dx) < 7) return;            /* 탭은 무시 */
+      if (Math.abs(dx) <= Math.abs(dy)) return; /* 세로 제스처는 페이지 스크롤에 맡긴다 */
+      moved = true;
+    }
     const r = frame.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX);
-    setSplit((x - r.left) / r.width);
+    setSplit((px(e) - r.left) / r.width, true);
   };
   const down = e => {
-    if (state.mode !== 'single') return;
-    active = true;
-    frame.setPointerCapture && e.pointerId !== undefined && frame.setPointerCapture(e.pointerId);
-    move(e);
-    e.preventDefault();
+    if (!compareActive()) return;
+    if (e.target && e.target.closest && e.target.closest('a,button')) return;
+    active = true; moved = false; startX = px(e); startY = py(e);
+    try { if (frame.setPointerCapture && e.pointerId !== undefined) frame.setPointerCapture(e.pointerId); } catch (err) {}
   };
-  const up = () => { active = false; };
+  const up = () => { active = false; moved = false; };
   frame.addEventListener('pointerdown', down);
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
+  /* 키보드: 포커스 후 좌우 화살표로 2%씩 */
+  frame.addEventListener('keydown', e => {
+    if (!compareActive()) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      setSplit(state.split + (e.key === 'ArrowRight' ? 0.02 : -0.02), true);
+    }
+  });
 })();
 
 /* ------------------------------------------------------------------ film list */
@@ -2218,7 +2301,7 @@ function selectStock(id, quiet, source) {
   state.group = S[id].group;
   if (groupChanged) { renderTabs(); renderStocks(); }
   else document.querySelectorAll('.stock').forEach(x => x.classList.toggle('on', x.dataset.stock === id));
-  $('#tagAfter').textContent = S[id].short;
+  $('#tagAfter').textContent = afterLabel();
   applyDefaults(id);
   updateFilmInfo();
   $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + S[id].short;
@@ -2387,6 +2470,10 @@ function updateRollMeta() {
   $('#rollCount').textContent = `${n} / 24`;
   $('#sheetMeta').textContent = `${n} / 24 CUT`;
   $('#rollFilm').textContent = S[state.stockId].short + ' · ' + S[state.stockId].iso;
+  const note = $('#sheetCutNote');
+  if (note) note.textContent = L3('밀착 인화지 저장 시 1컷이 차감됩니다',
+    'コンタクトプリント保存で1カット消費されます',
+    'Saving the contact sheet uses 1 shot');
   updatePassText();
 }
 
@@ -2882,6 +2969,12 @@ async function ensureDeveloped() {
   $('#devHint').textContent = T('완료 · 다시 보기');
   $('#hero').classList.add('gone');
   $('#heroMini').classList.add('on');
+  /* 현상 완료 → 비포/애프터 비교 슬라이더 자동 활성 (가운데에서 시작) */
+  state.view = 'split';
+  state.split = 0.5;
+  state.cmpTouched = false;
+  render();
+  updateCompareUI();
   renderCurator();
   updateMobileBar();
   return true;
@@ -2919,13 +3012,19 @@ async function exportSingle(type) {
   render();
 }
 
+/* 밀착 인화지도 저장 1회 = 1컷. 무료 체험 컷까지 열어 줄지는 이 스위치 하나로 결정한다.
+   (기본 false — 무료 1장으로 24컷 인화지를 받는 셈이 되어 유료 상품 가치가 무너지기 때문) */
+const SHEET_WITH_FREE_TRIAL = false;
+const canExportSheet = () => (SHEET_WITH_FREE_TRIAL ? canExport() : passActive());
+
 async function exportSheet() {
   if (!state.roll.length) { toast(T('롤에 사진을 먼저 넣어 주세요')); return; }
 
-  if (!passActive()) {
+  if (!canExportSheet()) {
     const ok = await openPaywall('roll');
-    if (!ok || !passActive()) return;
+    if (!ok || !canExportSheet()) return;
   }
+  if (!chargeExport()) return;   /* 인화지 저장 1회 = 1컷 (롤 패스 잔여 컷에서) */
   await playDarkroom(T('롤 현상'), `${state.roll.length}${L3('컷', 'カット', ' shots')} · ${S[state.stockId].label}`, {per: 380});
 
   const canvas = document.createElement('canvas');
@@ -2933,8 +3032,11 @@ async function exportSheet() {
   await playDarkroom(T('밀착 인화'), T('인화지 노광 · 현상 · 정착 · 수세 · 건조'),
     {steps: stepsList().slice(5), offset: 5, per: 340});
   downloadCanvas(canvas, `digital-darkroom-contact-${Date.now().toString().slice(-6)}.png`, 'png');
-  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length });
-  toast(T('밀착 인화지 1장을 저장했어요'));
+  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length, cuts_left: passStore.cuts, free_left: freeLeft() });
+  toast(L3(`밀착 인화지 1장을 저장했어요 · 1컷 사용`,
+    'コンタクトプリントを1枚保存しました・1カット使用', 'Contact sheet saved · 1 shot used'));
+  updateRollMeta();
+  updateMobileBar();
   buildSheetPreview();
 }
 
@@ -2947,10 +3049,13 @@ function useImage(img, id) {
   state.developed = false;
   state.curatorPick = null;
   state.features = analyze(img);
+  /* 현상 전에는 원본만 보여 주고, 현상이 끝나면 비교 슬라이더가 켜진다 */
+  state.view = 'before';
+  state.cmpTouched = false;
   $('#curator').classList.remove('on');
   document.querySelectorAll('.thumb').forEach(x => x.classList.toggle('on', x.dataset.sample === id));
   $('#tagBefore').textContent = 'BEFORE';
-  $('#tagAfter').textContent = S[state.stockId].short;
+  $('#tagAfter').textContent = afterLabel();
   $('#devHint').textContent = T('암실 11단계');
   refreshRecommendation();
   render();
@@ -3057,6 +3162,7 @@ function setMode(m, from) {
   $('#secRoll').style.display = m === 'contact' ? '' : 'none';
   if (m === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
+  updateCompareUI();
   updateMobileBar();
   if (m === 'contact' && prevMode !== 'contact') {
     track('contact_sheet_open', { cut_count: state.roll.length, film_stock: state.stockId, from: from || 'tab' });

@@ -40,6 +40,11 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 
 - 무료 체험 5장(2026-12-09 3장에서 확대) → 소진 시 모달 → 24컷 롤 패스(5,000원 · 크몽 #901115) 구매 또는 인증코드 입력 → 24컷 충전.
 - 저장은 `localStorage` 키 `dd-rollpass-v1` (`freeUsed`, `cuts`, `used` 해시 배열).
+- **저장 1회 = 1컷**
+  - 한 장 현상 PNG/JPG 저장: 롤 패스 컷 → 없으면 무료 체험 5장 순서로 차감.
+  - **밀착 인화지 저장도 1회 = 1컷 차감**(2026-12-09 추가, `exportSheet`의 `chargeExport()`), 롤 패스 잔여 컷에서 빠진다. 잔여 0컷이면 크몽 #901115 페이월 모달.
+  - 무료 체험 컷으로 인화지를 저장할 수는 없다(`SHEET_WITH_FREE_TRIAL = false` — 무료 1장으로 24컷 인화지를 받는 셈이 되어 유료 가치가 무너지기 때문). 열어야 하면 `template.html`의 이 상수만 `true`로 바꾼다.
+  - 인화지 탭 `#sheetCutNote`에 `밀착 인화지 저장 시 1컷이 차감됩니다`(KO/EN/JA) 표기.
 - 인증코드는 사이트에 **해시만** 들어간다. 코드를 추가·교체하면 `build.py`가 읽는 `codes-hashes.json`을 갱신하고 재배포할 것. 이미 판매한 코드는 목록에서 지우지 말 것.
 - 구매 버튼 주소: `template.html`의 `PASS.kmongUrl` (현재 `https://kmong.com/gig/901115` — 크몽 #901115, 2026-12-09 승인·판매중. 가격 5,000원·24컷).
 - 언어가 ja/en이면 크몽 대신 "코드 입력"을 주 동선으로 보여 주고 PayPal 준비 중 안내를 띄운다.
@@ -54,6 +59,9 @@ git push origin main:gh-pages -f     # Pages는 gh-pages에서 서빙, main은 �
 
 ## 기타
 
+- **비포/애프터 비교 슬라이더**(2026-12-09 추가): 스테이지 `#frame` 위 `.cmp` 오버레이(세로선 + 42px 원형 그립 `◀ ▶`)와 `BEFORE / AFTER · 필름명` 라벨. `state.developed`가 되면 `state.view='split'`, `state.split=0.5`로 자동 활성(`ensureDeveloped`). 좌우 드래그(pointer events)와 포커스 후 ←/→ 키로 조절.
+  - 모바일 스크롤: `#frame`에 `touch-action: pan-y`. 세로 제스처는 페이지 스크롤, 가로로 7px 이상 움직일 때만 슬라이더가 따라온다(세로 성분이 더 크면 무시). 힌트 칩(`#cmpHint`)은 첫 드래그 전까지만 표시.
+  - 비교선은 캔버스가 아니라 HTML 오버레이라 `composeInto({divider:false})`로 그린다(내보내기 이미지에는 선이 들어가지 않음).
 - 공유 카드: og:image / twitter:image 는 절대 URL `https://callest2017-dev.github.io/Digital-darkroom/og-cover.png`.
 - 방문자 통계: GA4 측정 ID `G-W1395YERLZ` (`<head>`의 gtag.js + config). 이벤트: `develop_start`, `download_photo`, `contact_sheet_download`, `paywall_view`, `pass_buy_click`, `pass_code_open`, `pass_code_redeemed`, `pass_code_fail`, `pass_cut_used`, `free_trial_used`, `lang_change`, `film_select`(`film_id`·`film_name`·`film_type`·`film_iso`·`source`), `contact_sheet_open`(`cut_count`·`film_stock`·`from`), `photo_pick_open`(`from: hero`). `template.html`을 재생성할 때 gtag 블록과 `track()` 헬퍼를 빠뜨리지 말 것.
 - 배포 전 확인: 사이트는 WebGL을 쓰므로 헤드리스 확인 시 실제 변환까지 보려면 브라우저에서 직접 클릭해야 한다(코드 NaN 오류는 콘솔에서 확인).
