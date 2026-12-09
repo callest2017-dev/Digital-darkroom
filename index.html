@@ -3058,13 +3058,13 @@ function syncPresetPack() {
   /* 본문 하단 상시 카드 — 모달과 같은 채널 카드 구조를 그대로 쓴다.
      크몽 주소가 채워지면 자동으로 나란히 서고, 지금은 검로드 하나만 선다. */
   const sec = $('#presetSection');
-  const row = $('#presetPageRow');
+  const pageRow = $('#presetPageRow');
   const pageK = $('#presetPageKmong'), pageG = $('#presetPageGumroad');
   const bk = $('#presetPageBuyKmong'), bg = $('#presetPageBuyGumroad');
   if (sec) sec.hidden = !(hasK || hasG);
   if (pageK) pageK.hidden = !hasK;
   if (pageG) pageG.hidden = !hasG;
-  if (row) row.classList.toggle('one', !(hasK && hasG));
+  if (pageRow) pageRow.classList.toggle('one', !(hasK && hasG));
   if (bk) {
     bk.textContent = L3('크몽에서 구매 · 15,000원', 'Kmongで購入・15,000ウォン', 'Buy on Kmong · ₩15,000');
     bk.onclick = () => openPresetChannel('kmong', 'page_section');
