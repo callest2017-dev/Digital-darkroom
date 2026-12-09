@@ -443,6 +443,7 @@
   .payopt .poc{border:1px solid rgba(216,185,138,.28); border-radius:11px; padding:10px 10px 11px;
     background:linear-gradient(180deg,rgba(216,185,138,.09),rgba(216,185,138,.02));
     display:flex; flex-direction:column; min-width:0}
+  .payopt .poc[hidden]{display:none}
   .payopt .pocn{font-size:11px; font-weight:700; color:#fff; letter-spacing:.02em; margin-bottom:6px}
   .payopt ul{list-style:none; margin:0 0 9px; padding:0; flex:1}
   .payopt li{font-size:10px; line-height:1.55; color:#b6ad9f; padding-left:11px; position:relative; word-break:keep-all}
@@ -2998,7 +2999,9 @@ function syncPassOptions() {
   const ck = $('#pocKmongPass');
   if (ck) ck.hidden = !PASS.kmongUrl;
   fillChannelCard('pocKmongPassUl', 'kmong');
-  /* 버튼 글자는 openPaywall()이 언어에 맞춰 채운다(카드 머리에 채널 이름이 이미 있다) */
+  /* 모달이 열릴 때 openPaywall()이 같은 문구로 다시 채운다(둘이 같은 문자열이라 어긋나지 않는다) */
+  const b = $('#payBuy');
+  if (b) b.textContent = L3('5,000원 결제', '5,000ウォンで決済', 'Pay ₩5,000');
   const opt = $('#passPayOpt');
   if (opt) opt.classList.add('one');
 }
