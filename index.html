@@ -3247,7 +3247,7 @@ function syncPassOptions() {
   /* 크몽은 구매 수수료 4.5%(최소 900원)가 결제 시 붙는다 → 5,000원이 5,900원으로 보인다 */
   const kf = $('#payKmongFee');
   if (kf) kf.innerHTML = L3('크몽 수수료 900원 포함 <b>결제 5,900원</b>',
-    'Kmong手数料900ウォン込み <b>お支払い5,900ウォン</b>',
+    'Kmong手数料込み <b>5,900ウォン</b>',
     '<b>₩5,900</b> incl. ₩900 Kmong fee');
   const g = $('#payBuyGumroad');
   if (g) g.textContent = L3('$5에 구매', '$5で購入', 'Buy · $5');
