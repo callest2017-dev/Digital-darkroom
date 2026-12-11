@@ -514,6 +514,11 @@
   .payopt li{font-size:10px; line-height:1.55; color:#b6ad9f; padding-left:11px; position:relative; word-break:keep-all}
   .payopt li::before{content:"\2713"; position:absolute; left:0; top:0; color:var(--amber); font-size:9px}
   .payopt .btn{margin-top:auto; font-size:10.5px; padding:9px 6px; white-space:nowrap}
+  /* 결제 버튼 아래 최종 결제 금액 안내 — 수수료로 금액이 늘어나는 걸 미리 알린다 */
+  .payopt .payfee{font-size:9.5px; line-height:1.5; color:#b6ad9f; margin-top:6px;
+    text-align:center; word-break:keep-all}
+  .payopt .payfee b{color:var(--amber); font-weight:600; white-space:nowrap}
+  .payopt .payfee:empty{display:none}
   @media (max-width:330px){ .payopt{grid-template-columns:1fr} }
   /* ---------- 프리셋 16종 팩 · 본문 하단 상시 카드 (푸터 바로 위) ---------- */
   .packsec{margin-top:0}
@@ -1122,11 +1127,13 @@
         <span class="pocn">크몽</span>
         <ul id="pocKmongPassUl"></ul>
         <button class="btn primary" id="payBuy"></button>
+        <div class="payfee" id="payKmongFee"></div>
       </div>
       <div class="poc" id="pocGumroadPass">
         <span class="pocn">검로드</span>
         <ul id="pocGumroadPassUl"></ul>
         <button class="btn ghost2" id="payBuyGumroad" type="button"></button>
+        <div class="payfee" id="payGumroadFee"></div>
       </div>
     </div>
     <button class="btn ghost2" id="payCode">🔑 인증코드 입력</button>
@@ -3237,8 +3244,17 @@ function syncPassOptions() {
   fillChannelCard('pocGumroadPassUl', 'gumroad');
   const b = $('#payBuy');
   if (b) b.textContent = L3('5,000원에 구매', '5,000ウォンで購入', 'Buy · ₩5,000');
+  /* 크몽은 구매 수수료 4.5%(최소 900원)가 결제 시 붙는다 → 5,000원이 5,900원으로 보인다 */
+  const kf = $('#payKmongFee');
+  if (kf) kf.innerHTML = L3('크몽 수수료 포함 최종 <b>5,900원</b>',
+    'Kmong手数料込み お支払い<b>5,900ウォン</b>',
+    '<b>₩5,900</b> total incl. Kmong fee');
   const g = $('#payBuyGumroad');
   if (g) g.textContent = L3('$5에 구매', '$5で購入', 'Buy · $5');
+  const gf = $('#payGumroadFee');
+  if (gf) gf.innerHTML = L3('지역별 부가세(VAT)는 결제 시 추가',
+    '地域のVATは決済時に加算',
+    'local VAT added at checkout where it applies');
 }
 
 async function ensureDeveloped() {
