@@ -1939,13 +1939,12 @@ function program(fs) {
   return p;
 }
 
-let P_MAIN, P_MASK, P_BLUR;
-try {
-  P_MAIN = program(FS_MAIN);
-  P_MASK = program(FS_MASK);
-  P_BLUR = program(FS_BLUR);
-} catch (e) {
+let P_MAIN = null, P_MASK = null, P_BLUR = null;
+/* 컨텍스트가 사라진 동안에는 그리기를 멈춘다 (복구되면 다시 그린다) */
+let glLost = false;
+function showShaderFail() {
   const el = $('#noWebgl');
+  if (!el) return;
   el.textContent = '필름 엔진을 시작하지 못했어요. Chrome 최신 버전에서 다시 열어 주세요.';
   el.style.display = 'block';
 }
@@ -1969,20 +1968,70 @@ function makeTarget(w, h) {
 }
 
 const TEX_LUT = {};
-for (const [k, b64] of Object.entries(FILM_DATA.luts)) {
-  const bin = atob(b64);
-  const arr = new Uint8Array(256 * 4);
-  for (let i = 0; i < 256; i++) {
-    arr[i * 4] = bin.charCodeAt(i * 3);
-    arr[i * 4 + 1] = bin.charCodeAt(i * 3 + 1);
-    arr[i * 4 + 2] = bin.charCodeAt(i * 3 + 2);
-    arr[i * 4 + 3] = 255;
-  }
-  TEX_LUT[k] = makeTex(256, 1, arr);
-}
-
 let TEX_IMG = null;
 let targets = null;
+
+/* 필름 16종의 256×1 LUT 텍스처 */
+function buildLutTextures() {
+  for (const k of Object.keys(TEX_LUT)) delete TEX_LUT[k];
+  for (const [k, b64] of Object.entries(FILM_DATA.luts)) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(256 * 4);
+    for (let i = 0; i < 256; i++) {
+      arr[i * 4] = bin.charCodeAt(i * 3);
+      arr[i * 4 + 1] = bin.charCodeAt(i * 3 + 1);
+      arr[i * 4 + 2] = bin.charCodeAt(i * 3 + 2);
+      arr[i * 4 + 3] = 255;
+    }
+    TEX_LUT[k] = makeTex(256, 1, arr);
+  }
+}
+
+/* GPU 자원(셰이더 프로그램·정점 버퍼·LUT 텍스처)을 새로 만든다.
+   첫 부팅과 webglcontextrestored 가 같은 함수를 다시 부른다 — 컨텍스트가 사라지면
+   프로그램·버퍼·텍스처 핸들이 모두 무효가 되기 때문. */
+function initGL() {
+  if (!gl) return false;
+  try {
+    P_MAIN = program(FS_MAIN);
+    P_MASK = program(FS_MASK);
+    P_BLUR = program(FS_BLUR);
+    buildLutTextures();
+  } catch (e) {
+    P_MAIN = P_MASK = P_BLUR = null;
+    showShaderFail();
+    return false;
+  }
+  /* 이미지 텍스처·핼레이션 프레임버퍼도 새 컨텍스트의 것으로 다시 만든다 */
+  TEX_IMG = null;
+  targets = null;
+  glCanvas.width = 1; glCanvas.height = 1;
+  return true;
+}
+
+function glReady() { return !!gl && !glLost && !!P_MAIN; }
+
+initGL();
+
+/* 컨텍스트 로스트 → 복구. preventDefault() 를 불러야 브라우저가 restored 를 보낸다.
+   복구되면 셰이더·버퍼·LUT 를 다시 만들고, 업로드해 둔 사진(state.img)을 새 텍스처로
+   올린 뒤 미리보기를 다시 그린다. */
+glCanvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  glLost = true;
+  TEX_IMG = null;
+  targets = null;
+}, false);
+glCanvas.addEventListener('webglcontextrestored', () => {
+  if (!initGL()) return;
+  glLost = false;
+  try {
+    if (state.img) paintView();
+    if (state.mode === 'contact') buildSheetPreview();
+  } catch (err) {
+    console.error(err);
+  }
+}, false);
 
 /* scale any image element into a texture of exactly w x h */
 function uploadImage(imgEl, w, h) {
@@ -2304,15 +2353,28 @@ const viewCanvas = $('#view');
 const viewCtx = viewCanvas.getContext('2d');
 let beforeCanvas = document.createElement('canvas');
 
+/* 미리보기는 긴 변 1024px 로 줄여 계산한다 — 세로 사진도 1400×1867 처럼 커지지 않는다.
+   1단계: 긴 변(Math.max)을 1024 에 맞춘 배율을 구한다.
+   2단계: 그 배율로 두 변을 계산하고, 반올림으로 1024 를 넘지 않게 한 번 더 조인다.
+   원본 저장(exportSingle)과 24컷 밀착 인화지(drawSheet)는 각자 exportSize·셀 크기로
+   계산하므로 이 값과 무관하게 원본 해상도로 나간다. */
 function previewSize() {
-  const maxW = 1400;
-  let w = state.imgW, h = state.imgH;
-  if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+  const MAX_SIDE = 1024;
+  const ow = state.imgW || 1, oh = state.imgH || 1;
+  let w = ow, h = oh;
+  const longSide = Math.max(ow, oh);
+  if (longSide > MAX_SIDE) {
+    const k = MAX_SIDE / longSide;
+    w = Math.max(1, Math.round(ow * k));
+    h = Math.max(1, Math.round(oh * k));
+    if (w > MAX_SIDE) w = MAX_SIDE;
+    if (h > MAX_SIDE) h = MAX_SIDE;
+  }
   return [w, h];
 }
 
 function paintView() {
-  if (!state.img) return;
+  if (!state.img || !glReady()) return;
   const [w, h] = previewSize();
   const cell = Math.max(1.35, 1.7 * w / state.imgW);
   uploadImage(state.img, w, h);
@@ -2339,7 +2401,7 @@ function paintView() {
 
 let rafPending = false;
 function render() {
-  if (!state.img || !P_MAIN) return;
+  if (!state.img || !glReady()) return;
   if (rafPending) return;
   rafPending = true;
   requestAnimationFrame(() => { rafPending = false; paintView(); });
@@ -2647,6 +2709,7 @@ async function buildSheetPreview() {
     canvas.style.display = 'none';
     return;
   }
+  if (!glReady()) return;   /* 컨텍스트 복구 중에는 이전 인화지 미리보기를 그대로 둔다 */
   $('#sheetEmpty').style.display = 'none';
   canvas.style.display = 'block';
   await drawSheet(canvas, 300);
@@ -3275,6 +3338,10 @@ async function exportSingle(type) {
   if (!state.img) return;
   await ensureDeveloped();
 
+  if (!glReady()) { toast(L3('그래픽을 복구하는 중이에요 · 잠시 후 다시 시도해 주세요',
+    'グラフィックを復旧中です・少し後で再度お試しください',
+    'Recovering graphics — please try again in a moment')); return; }
+
   if (!canExport()) {
     const ok = await openPaywall('single');
     if (!ok) return;
@@ -3310,6 +3377,10 @@ const canExportSheet = () => (SHEET_WITH_FREE_TRIAL ? canExport() : passActive()
 
 async function exportSheet() {
   if (!state.roll.length) { toast(T('롤에 사진을 먼저 넣어 주세요')); return; }
+
+  if (!glReady()) { toast(L3('그래픽을 복구하는 중이에요 · 잠시 후 다시 시도해 주세요',
+    'グラフィックを復旧中です・少し後で再度お試しください',
+    'Recovering graphics — please try again in a moment')); return; }
 
   if (!canExportSheet()) {
     const ok = await openPaywall('roll');
