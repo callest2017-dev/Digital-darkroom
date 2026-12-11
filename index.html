@@ -511,12 +511,12 @@
   .payopt .poc[hidden]{display:none}
   .payopt .pocn{font-size:11px; font-weight:700; color:#fff; letter-spacing:.02em; margin-bottom:6px}
   .payopt ul{list-style:none; margin:0 0 9px; padding:0; flex:1}
-  .payopt li{font-size:10px; line-height:1.55; color:#b6ad9f; padding-left:11px; position:relative; word-break:keep-all}
+  .payopt li{font-size:10px; line-height:1.55; color:#b6ad9f; padding-left:11px; position:relative; word-break:keep-all; overflow-wrap:anywhere}
   .payopt li::before{content:"\2713"; position:absolute; left:0; top:0; color:var(--amber); font-size:9px}
   .payopt .btn{margin-top:auto; font-size:10.5px; padding:9px 6px; white-space:nowrap}
   /* 결제 버튼 아래 최종 결제 금액 안내 — 수수료로 금액이 늘어나는 걸 미리 알린다 */
   .payopt .payfee{font-size:9.5px; line-height:1.5; color:#b6ad9f; margin-top:6px;
-    text-align:center; word-break:keep-all; min-height:3em}
+    text-align:center; word-break:keep-all; overflow-wrap:anywhere; min-height:3em}
   .payopt .payfee b{color:var(--amber); font-weight:600}
   .payopt .payfee:empty{display:none}
   @media (max-width:330px){ .payopt{grid-template-columns:1fr} }
