@@ -592,6 +592,14 @@
   @media (max-width:760px){ .about{font-size:11px; line-height:1.8} }
   footer.foot{margin-top:22px; text-align:center; font-size:11px; color:var(--dim); letter-spacing:.06em}
   footer.foot .mono{color:#6c6862}
+  /* 페이지 공유 줄 — 카카오톡·쓰레드로 보낼 때 링크를 한 번에 복사한다 */
+  .shareRow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin-top:18px}
+  .shareRow .btn{font-size:12px; padding:9px 14px; min-height:38px}
+  .shareMsg{font-size:11px; color:var(--dim); line-height:1.5; flex-basis:100%; text-align:center}
+  @media (max-width:420px){
+    .shareRow{gap:6px}
+    .shareRow .btn{font-size:11.5px; padding:8px 11px}
+  }
 
   @media (max-width:420px){
     .wrap{padding:14px 12px 32px}
@@ -985,6 +993,11 @@
     <h3>English</h3>
     <p class="en">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,000 on Kmong or $5 on Gumroad; the Lightroom preset pack of 16 films is $19.</p>
   </section>
+
+  <div class="shareRow" data-i18n-skip>
+    <button class="btn ghost2" type="button" id="sharePage">이 페이지 공유</button>
+    <span class="shareMsg" id="shareMsg" aria-live="polite"></span>
+  </div>
 
   <footer class="foot" data-i18n-html="footer"><span class="mono">디지털 암실 · DIGITAL DARKROOM v0.3</span> — 16 stocks · 채널 믹스 · 35mm 프레임 · 밀착 인화</footer>
 </div>
@@ -1743,6 +1756,12 @@ function applyLang() {
     if (tt) tt.textContent = '';
   } catch (e) {}
   try { updatePassText(); } catch (e) {}
+  try {
+    const sb = $('#sharePage');
+    if (sb) sb.textContent = L3('이 페이지 공유', 'このページを共有', 'Share this page');
+    const sm = $('#shareMsg');
+    if (sm) sm.textContent = '';
+  } catch (e) {}
   try { if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); } } catch (e) {}
   try { if (state.developed) renderCurator(); } catch (e) {}
 }
@@ -3216,6 +3235,89 @@ function track(name, params) {
   try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
 }
 
+/* GA4 3칸 퍼널 — 방문 → 사진 선택 → 현상 시작.
+   같은 세션에서 같은 칸이 여러 번 찍히지 않도록 sessionStorage 로 한 번만 보낸다.
+   저장소가 막힌 브라우저(사생활 보호 모드 등)에서도 이벤트는 그대로 나가야 하므로
+   sessionStorage 접근은 try 안에서만 한다. */
+function funnel(step, name, params) {
+  const key = 'dd_funnel_' + step;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch (e) {}
+  track(name, params || {});
+}
+function funnelPhotoSelected(p) {
+  track('photo_selected', p);
+  funnel(2, 'darkroom_funnel_step2_photo_selected',
+    {source: (p && p.source) || 'unknown', mode: state.mode});
+}
+function funnelDevelopStart(p) {
+  track('develop_start', p);
+  funnel(3, 'darkroom_funnel_step3_develop_start',
+    {film_stock: state.stockId, mode: state.mode, from: (p && p.from) || 'upload'});
+}
+
+/* 페이지 공유 — 카카오톡·쓰레드로 보낼 링크.
+   navigator.share 가 막힌 안드로이드 인앱 브라우저에서도 링크가 복사되도록
+   공유 시트 → 클립보드 API → execCommand 순서로 내려간다. 카카오 SDK·도메인 등록은 쓰지 않는다. */
+const SHARE_URL = 'https://callest2017-dev.github.io/Digital-darkroom/';
+function shareTitle() { return L3('디지털 암실 — 폰 사진을 클래식 필름 16종으로',
+  'デジタル暗室 — スマホ写真をクラシックフィルム16種で',
+  'Digital Darkroom — develop a photo with 16 classic films'); }
+function shareText() { return L3('가입 없이 무료 5장, 브라우저에서 바로',
+  '登録なしで無料5枚、ブラウザですぐ',
+  '5 photos free, right in the browser'); }
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:0;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+function copyLink() {
+  const msg = $('#shareMsg');
+  const done = ok => {
+    if (msg) msg.textContent = ok
+      ? L3('링크를 복사했어요. 카카오톡·쓰레드에 붙여넣어 보세요.',
+           'リンクをコピーしました。カカオトークやスレッドに貼り付けてください。',
+           'Link copied — paste it into your chat or post.')
+      : L3('복사가 막혔어요. 주소창의 주소를 길게 눌러 복사해 주세요.',
+           'Copy is blocked here — long-press the address bar to copy the link.',
+           'Copy is blocked here — long-press the address bar to copy the link.');
+    track('share_done', {method: ok ? 'copy' : 'manual', from: 'footer'});
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(SHARE_URL).then(() => done(true), () => done(legacyCopy(SHARE_URL)));
+  } else {
+    done(legacyCopy(SHARE_URL));
+  }
+}
+function sharePage() {
+  const msg = $('#shareMsg');
+  if (msg) msg.textContent = '';
+  if (navigator.share) {
+    track('share_click', {method: 'native', from: 'footer'});
+    navigator.share({title: shareTitle(), text: shareText(), url: SHARE_URL}).then(
+      () => { track('share_done', {method: 'native', from: 'footer'}); },
+      err => {
+        if (err && err.name === 'AbortError') return;
+        copyLink();          /* 인앱 브라우저에서 공유 시트가 막히면 링크 복사로 */
+      });
+    return;
+  }
+  track('share_click', {method: 'copy', from: 'footer'});
+  copyLink();
+}
+
 /* 채널별 구매 클릭 — 기존 pass_buy_click 은 그대로 두어 이전 데이터와 이어지고,
    어느 채널인지 붙인 이벤트를 함께 보낸다 (product 로 롤 패스·프리셋 팩을 구분). */
 function trackBuyClick(channel, from, product) {
@@ -3441,7 +3543,7 @@ function trySample(id, from) {
   img.onload = () => {
     demoBusy = false;
     useImage(img, s.id);
-    track('photo_selected', {source: 'sample', sample_id: s.id, from: from || 'hero', mode: state.mode});
+    funnelPhotoSelected({source: 'sample', sample_id: s.id, from: from || 'hero', mode: state.mode});
     requestAnimationFrame(() => { scrollToStage(); startAutoDevelop('sample'); });
   };
   img.onerror = () => { demoBusy = false; };
@@ -3455,7 +3557,7 @@ function loadFile(file, auto) {
   img.onload = () => {
     useImage(img, null);
     URL.revokeObjectURL(url);
-    track('photo_selected', {source: auto ? 'upload_hero' : 'upload_pick', mode: state.mode});
+    funnelPhotoSelected({source: auto ? 'upload_hero' : 'upload_pick', mode: state.mode});
     requestAnimationFrame(() => {
       scrollToStage();
       if (auto) startAutoDevelop();
@@ -3481,7 +3583,7 @@ function startAutoDevelop(from) {
   autoDevTimer = setTimeout(() => {
     autoDevTimer = null;
     if (!state.img || state.developed) return;
-    track('develop_start', {film_stock: state.stockId, mode: state.mode, from: from || 'upload'});
+    funnelDevelopStart({film_stock: state.stockId, mode: state.mode, from: from || 'upload'});
     ensureDeveloped().then(() => toast(T('현상 완료 · 저장할 수 있어요')));
   }, 820);
 }
@@ -3489,6 +3591,8 @@ function startAutoDevelop(from) {
 function addRollFiles(files) {
   const list = Array.from(files).filter(f => f.type.startsWith('image/'));
   const room = 24 - state.roll.length;
+  if (list.length) funnel(2, 'darkroom_funnel_step2_photo_selected',
+    {source: 'roll', mode: state.mode, count: Math.min(list.length, room)});
   list.slice(0, room).forEach(f => {
     const url = URL.createObjectURL(f);
     const img = new Image();
@@ -3785,7 +3889,7 @@ function renderSamples() {
     </button>`).join('');
   document.querySelectorAll('[data-sample]').forEach(b => b.onclick = () => {
     state.sampleId = b.dataset.sample;
-    track('photo_selected', {source: 'sample_thumb', sample_id: b.dataset.sample, mode: state.mode});
+    funnelPhotoSelected({source: 'sample_thumb', sample_id: b.dataset.sample, mode: state.mode});
     document.querySelectorAll('.thumb').forEach(x => x.classList.toggle('on', x === b));
     loadSample(b.dataset.sample);
   });
@@ -3833,11 +3937,11 @@ function buildUI() {
   $('#mbarGo').onclick = () => {
     if (!state.img) return;
     if (state.developed) return exportSingle('png');
-    track('develop_start', {film_stock: state.stockId, mode: state.mode, from: 'mbar'});
+    funnelDevelopStart({film_stock: state.stockId, mode: state.mode, from: 'mbar'});
     return ensureDeveloped().then(() => toast(T('현상 완료 · 저장할 수 있어요')));
   };
   $('#develop').onclick = () => {
-    track('develop_start', { film_stock: state.stockId, mode: state.mode });
+    funnelDevelopStart({ film_stock: state.stockId, mode: state.mode });
     return ensureDeveloped().then(() => toast(T('현상 완료 · 저장할 수 있어요')));
   };
   $('#png').onclick = () => exportSingle('png');
@@ -3880,6 +3984,18 @@ if (gl && P_MAIN) loadSample('portrait');
 applyLang();
 /* GA4 3단 퍼널 1단계 — 첫 화면 도달 (로드당 1회) */
 track('first_view', {page: 'home', lang: LANG, viewport: window.innerWidth < 900 ? 'mobile' : 'desktop'});
+/* 페이지 공유 버튼 — 글자는 현재 언어로 */
+(function bindShare() {
+  const b = $('#sharePage');
+  if (!b) return;
+  b.textContent = L3('이 페이지 공유', 'このページを共有', 'Share this page');
+  b.onclick = sharePage;
+})();
+/* 3칸 퍼널 칸 1 — 첫 방문 (한 세션 1회) */
+funnel(1, 'darkroom_funnel_step1_visit',
+  {page: 'home', lang: LANG, mode: state.mode,
+   viewport: window.innerWidth < 900 ? 'mobile' : 'desktop',
+   width: window.innerWidth, source: document.referrer ? 'referral' : 'direct'});
 i18nObserver.observe(document.body, {childList: true, characterData: true, subtree: true});
 window.addEventListener('resize', () => { if (state.img && state.mode === 'single') render(); });
 </script>
