@@ -315,6 +315,12 @@
     font-family:"SF Mono", ui-monospace, Menlo, monospace; font-size:12.5px; letter-spacing:.1em;
     padding:6px 8px; border-radius:7px; text-align:center}
   .datein:disabled{opacity:.4}
+  .sizeseg{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:0 0 6px}
+  .sizeseg button{appearance:none; border:1px solid var(--line); background:#111114; color:var(--muted);
+    border-radius:8px; padding:7px 0; font-size:12px; cursor:pointer; transition:.15s; letter-spacing:.01em}
+  .sizeseg button:hover{border-color:#3d3d45; color:var(--ink)}
+  .sizeseg button.on{background:rgba(226,85,60,.18); border-color:rgba(226,85,60,.55); color:#f4e7dc}
+  .sizeseg.off{opacity:.38; pointer-events:none}
 
   .ghost{appearance:none; color:var(--muted); background:transparent; border:1px solid var(--line);
     border-radius:8px; padding:8px 10px; cursor:pointer; width:100%; transition:.15s; font-size:11px}
@@ -927,6 +933,14 @@
           <span class="lb">날짜 문구<small>8자리 · 오늘 날짜</small></span>
           <input class="datein" id="stampText" maxlength="10" value="98 11 30">
         </div>
+        <div class="opt">
+          <span class="lb">날짜 스탬프 크기<small>세로 사진은 짧은 변 기준으로 자동 보정</small></span>
+        </div>
+        <div class="sizeseg" id="stampSize" role="group" aria-label="날짜 스탬프 크기">
+          <button type="button" data-size="s" aria-pressed="false">작게</button>
+          <button type="button" data-size="m" class="on" aria-pressed="true">보통</button>
+          <button type="button" data-size="l" aria-pressed="false">크게</button>
+        </div>
       </div>
 
       <div class="sec" id="secSingle">
@@ -1245,6 +1259,11 @@ const I18N = {
     "필름 카메라의 주황색 데이트백": ["フィルムカメラのオレンジのデートバック", "The orange date-back of a film camera"],
     "날짜 문구": ["日付の文字", "Date text"],
     "8자리 · 오늘 날짜": ["8文字・今日の日付", "8 characters · today"],
+    "날짜 스탬프 크기": ["日付スタンプの大きさ", "Date stamp size"],
+    "세로 사진은 짧은 변 기준으로 자동 보정": ["縦長の写真は短辺基準で自動補正", "Tall photos are auto-corrected by the short edge"],
+    "작게": ["小さめ", "Small"],
+    "보통": ["標準", "Medium"],
+    "크게": ["大きめ", "Large"],
     "사진 · 현상": ["写真・現像", "Photo · develop"],
     "현상하기": ["現像する", "Develop"],
     "암실 11단계": ["暗室11工程", "11-step darkroom"],
@@ -1630,7 +1649,7 @@ const state = {
   mode: 'single', view: 'split', split: 0.5,
   img: null, imgW: 0, imgH: 0,
   sampleId: 'portrait',
-  frameOn: true, stampOn: true, stamp: '98 11 30',
+  frameOn: true, stampOn: true, stamp: '98 11 30', stampScale: 'm',
   developed: false,
   roll: [],
   recId: null,
@@ -2277,9 +2296,18 @@ function drawWatermark(ctx, W, baseY, fs) {
   ctx.restore();
 }
 
+/* 날짜 스탬프 크기 — 높이만 기준으로 잡으면 세로로 긴 사진에서 하단을 크게 가려서
+   짧은 변(min(w, h)) 기준으로 바꾸고, 사용자가 고르는 배율을 곱한다. */
+const STAMP_SIZES = {s: 0.7, m: 1, l: 1.4};
+function stampFontSize(w, hTotal, scale) {
+  const key = scale || state.stampScale;
+  const k = STAMP_SIZES[key] !== undefined ? STAMP_SIZES[key] : 1;
+  return Math.max(9, Math.round(Math.min(w, hTotal) * 0.048 * k));
+}
+
 function drawStamp(ctx, w, h, text) {
   if (!text) return;
-  const fs = Math.max(11, Math.round(h * 0.048));
+  const fs = stampFontSize(w, h);
   ctx.save();
   ctx.font = `700 ${fs}px "SF Mono", ui-monospace, Menlo, Consolas, monospace`;
   ctx.textAlign = 'right';
@@ -2328,7 +2356,7 @@ function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   if (stamp) drawStamp(ctx, w, h + band, o.stampText !== undefined ? o.stampText : state.stamp);
   if (o.watermark !== false) {
     // 데이트백(주황 날짜)이 있으면 그 위로 비켜 앉는다
-    const stampFs = Math.max(11, Math.round((h + band) * 0.048));
+    const stampFs = stampFontSize(w, h + band);
     const wmFs = Math.max(9, Math.min(56, W * 0.0140, h * 0.045));
     const wmBase = stamp
       ? band + h - stampFs * 1.57 - wmFs
@@ -2683,6 +2711,18 @@ function refreshRecommendation() {
 }
 
 /* ------------------------------------------------------------------ frame / stamp opts */
+function syncStampSize() {
+  document.querySelectorAll('#stampSize button').forEach(b => {
+    const on = b.dataset.size === (state.stampScale || 'm');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const box = $('#stampSize');
+  if (box) box.classList.toggle('off', !state.stampOn);
+  const ti = $('#stampText');
+  if (ti) ti.disabled = !state.stampOn;
+}
+
 function bindSwitch(id, key, after) {
   const el = $('#' + id);
   el.onclick = () => {
@@ -3915,8 +3955,17 @@ function buildUI() {
   $('#resetDetail').onclick = () => { applyDefaults(); render(); toast(T('권장값으로 되돌렸어요')); };
 
   bindSwitch('swFrame', 'frameOn');
-  bindSwitch('swStamp', 'stampOn');
+  bindSwitch('swStamp', 'stampOn', syncStampSize);
   $('#stampText').oninput = e => { state.stamp = e.target.value; render(); };
+  $('#stampSize').onclick = e => {
+    const b = e.target.closest('button[data-size]');
+    if (!b) return;
+    state.stampScale = b.dataset.size;
+    syncStampSize();
+    render();
+    track('stamp_size', {size: state.stampScale});
+  };
+  syncStampSize();
 
   let fileAuto = false;
   $('#pick').onclick = () => { fileAuto = false; $('#file').click(); };
