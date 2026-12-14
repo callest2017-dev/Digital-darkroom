@@ -15,7 +15,7 @@
 
 ## 주요 기능
 
-- **필름 현상** — 클래식 필름 16종 + 스페셜 무드 1종을 실제 감광 특성으로 적용. 할레이션·하이라이트 롤오프·그레인 슬라이더 제공
+- **필름 현상** — 클래식 필름 16종 + 스페셜 무드 1종을 실제 감광 특성으로 적용. 스페셜 무드와 클래식 필름을 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
 - **분할 비교** — BEFORE(원본) / AFTER(현상 결과)를 캔버스 위 세로 비교선으로 한 화면에서 비교 (보기: 원본 / 분할 비교 / 결과)
 - **35mm 필름 프레임** — 시그니처 프레임은 상하 퍼포레이션 테두리와 하단 블랙 마진에 필름명·EXP 24, 15도 기운 필기체 날짜를 인화합니다. 사진 안에는 주황 날짜 스탬프도 워터마크도 넣지 않습니다
 - **저장 프레임 선택** — ① 기본(사진만 꽉 찬 원본, 원하면 빈티지 주황 데이트백) ② 시그니처(필름 테두리 + 필기체 날짜)
@@ -63,7 +63,7 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 
 ## Main features
 
-- **Film rendering** — 16 classic stocks + 1 special mood stock with true sensitometry; halation, highlight roll-off and grain sliders
+- **Film rendering** — 16 classic stocks + 1 special mood stock with true sensitometry; stack the special mood over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
 - **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
 - **35mm film frame** — the signature frame prints sprocket borders and a bottom black margin with the film name · EXP 24 and a 15° handwritten date. No orange date stamp or watermark inside the photo
 - **Save frame choice** — (1) Plain: photo edge to edge, with an optional vintage orange dateback; (2) Signature: film borders plus the handwritten date in the bottom margin
