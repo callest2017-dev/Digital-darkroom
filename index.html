@@ -323,9 +323,11 @@
   .sizeseg button:hover{border-color:#3d3d45; color:var(--ink)}
   .sizeseg button.on{background:rgba(226,85,60,.18); border-color:rgba(226,85,60,.55); color:#f4e7dc}
   .sizeseg.off{opacity:.38; pointer-events:none}
-  /* 시그니처 프레임일 때 날짜 스탬프 줄은 잠근다 (사진 안 주황 날짜 없음) */
+  /* 시그니처 프레임일 때 날짜 스탬프 스위치만 잠근다 (사진 안 주황 날짜 없음).
+     스탬프가 꺼져 있을 때(.off)는 글자·크기 줄만 흐리게 하고 스위치는 그대로 누를 수 있게 둔다. */
+  .opt.lock{opacity:.45}
+  .opt.lock .sw{pointer-events:none}
   .opt.off{opacity:.45}
-  .opt.off .sw{pointer-events:none}
   .sighint{margin:2px 0 8px; padding:8px 10px; border-radius:8px; font-size:10.5px; line-height:1.65;
     color:#d3c2a6; background:rgba(216,185,138,.09); border:1px solid rgba(216,185,138,.26);
     word-break:keep-all; overflow-wrap:anywhere}
@@ -2876,7 +2878,9 @@ function syncStampSize() {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  ['optStamp', 'optStampText', 'optStampSize'].forEach(id => {
+  const lockRow = document.getElementById('optStamp');
+  if (lockRow) lockRow.classList.toggle('lock', sig);      /* 시그니처: 스위치 잠금 */
+  ['optStampText', 'optStampSize'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.toggle('off', !active);
   });
