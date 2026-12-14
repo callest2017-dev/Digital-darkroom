@@ -2518,11 +2518,18 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo) {
   ctx.textAlign = 'left';
 
   /* 하단 블랙 마진 — 위쪽 왼쪽에 필름명·EXP 24, 아래쪽 오른쪽에 15도 기운 필기체 날짜 */
-  const mFs = Math.max(9, Math.round(margin * 0.24));
+  /* 필름명 각인 — 두 겹 조합(HONG KONG 2000 + PORTRA 400)이 길어지면 폭에 맞춰 글자를 줄인다 */
+  const stamp = `${String(st.label || st.short).toUpperCase()} · EXP 24`;
+  let mFs = Math.max(9, Math.round(margin * 0.24));
+  const nameW = W * 0.60;
+  ctx.font = `600 ${mFs}px "SF Mono", ui-monospace, Menlo, monospace`;
+  while (mFs > 8 && ctx.measureText(stamp).width > nameW) {
+    mFs -= 1;
+    ctx.font = `600 ${mFs}px "SF Mono", ui-monospace, Menlo, monospace`;
+  }
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(226,200,158,0.92)';
-  ctx.font = `600 ${mFs}px "SF Mono", ui-monospace, Menlo, monospace`;
-  ctx.fillText(`${String(st.label || st.short).toUpperCase()} · EXP 24`, W * 0.035, H - margin * 0.82);
+  ctx.fillText(stamp, W * 0.035, H - margin * 0.82);
 
   const dFs = Math.max(13, Math.round(margin * 0.40));
   ctx.save();
