@@ -1801,7 +1801,7 @@ function warmText() { const w = warmNum(); return w > 0 ? '+' + w : String(w); }
 /* 사진 테두리·밀착 인화지에 적는 조합 이름 — 예: HONG KONG 2000 + PORTRA 400 */
 function comboLabel() {
   const ms = moodStock();
-  const base = S[state.stockId].short;
+  const base = shortName(S[state.stockId]).toUpperCase();
   return ms ? ms.short + ' + ' + base : base;
 }
 
@@ -2931,7 +2931,7 @@ function recipeHead() {
 function updateRecipe() {
   const box = document.getElementById('recipeBox');
   if (!box) return;
-  box.innerHTML = `${L3('내 레시피', 'マイレシピ', 'My recipe')} <b>${recipeHead()}</b>` +
+  box.innerHTML = `${L3('내 레시피:', 'マイレシピ：', 'My recipe:')} <b>${recipeHead()}</b>` +
     `<span class="vals">${L3('그레인', '粒子', 'grain')} ${Math.round(state.grain * 100)} · ` +
     `${L3('빛번짐', '光のにじみ', 'glow')} ${Math.round(state.hal * 100)} · ` +
     `${L3('색온도', '色温度', 'warmth')} ${warmText()}</span>`;
