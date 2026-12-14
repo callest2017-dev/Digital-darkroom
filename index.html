@@ -707,9 +707,9 @@
     word-break:keep-all; overflow-wrap:anywhere}
   .restpts li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--amber); font-size:10px}
   .restfiles{margin:13px 0 0; border:1px solid #292930; border-radius:10px; background:#121215}
-  .restfiles .rf{display:grid; grid-template-columns:98px 1fr; gap:9px; padding:8px 11px; align-items:start}
+  .restfiles .rf{display:grid; grid-template-columns:minmax(96px,max-content) 1fr; gap:9px; padding:8px 11px; align-items:start}
   .restfiles .rf + .rf{border-top:1px solid #232329}
-  .restfiles .k{font-size:10.5px; color:var(--amber); letter-spacing:.01em; line-height:1.5}
+  .restfiles .k{font-size:10.5px; color:var(--amber); letter-spacing:.01em; line-height:1.5; white-space:nowrap}
   .restfiles .v{font-size:11px; line-height:1.55; color:#a89f92; word-break:keep-all; overflow-wrap:anywhere}
   .restdeal{margin:13px 0 0; border:1px solid rgba(226,85,60,.42); border-radius:10px; padding:10px 12px;
     font-size:12px; line-height:1.55; color:#f4e9dc; word-break:keep-all; overflow-wrap:anywhere;
