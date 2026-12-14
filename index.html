@@ -265,6 +265,9 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     padding:16px; display:flex; flex-direction:column; gap:18px;
     box-shadow:0 30px 70px -50px #000; position:sticky; top:16px}
   @media (max-width:940px){ .panel{position:static} }
+/* 패널이 화면보다 길면(2차 개편으로 스페셜 무드·응모 배너가 더해져 길어졌다) 붙박이를 풀어
+   아래 저장·응모 영역까지 스크롤로 닿게 한다. 화면에 다 들어가는 큰 모니터에서만 붙박이. */
+.panel.tall{position:static}
   .sec h3{margin:0 0 11px; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
     color:var(--muted); font-weight:600; display:flex; align-items:center; gap:8px}
   .sec h3::after{content:""; flex:1; height:1px; background:var(--line)}
@@ -1924,6 +1927,7 @@ function applyLang() {
   try { renderStocks(); } catch (e) {}
   try { renderMood(); } catch (e) {}
   try { renderContest(); } catch (e) {}
+  try { syncPanelSticky(); } catch (e) {}
   try { paintDetail(); } catch (e) {}
   try { renderSamples(); } catch (e) {}
   try { renderSaveFrameUI(); } catch (e) {}
@@ -4391,6 +4395,12 @@ function renderSamples() {
   });
 }
 
+/* 오른쪽 패널이 뷰포트보다 길면 붙박이(sticky)를 풀어 끝까지 스크롤되게 한다 */
+function syncPanelSticky() {
+  const p = document.querySelector('aside.panel');
+  if (!p) return;
+  p.classList.toggle('tall', p.scrollHeight + 48 > window.innerHeight);
+}
 function buildUI() {
   renderTabs();
   renderStocks();
@@ -4493,6 +4503,7 @@ function buildUI() {
 
   syncPassState();
   rollGrid();
+  syncPanelSticky();
 }
 
 /* ------------------------------------------------------------------ 연말 1+1 복원 이벤트 팝업 */
@@ -4649,7 +4660,10 @@ funnel(1, 'darkroom_funnel_step1_visit',
    viewport: window.innerWidth < 900 ? 'mobile' : 'desktop',
    width: window.innerWidth, source: document.referrer ? 'referral' : 'direct'});
 i18nObserver.observe(document.body, {childList: true, characterData: true, subtree: true});
-window.addEventListener('resize', () => { if (state.img && state.mode === 'single') render(); });
+window.addEventListener('resize', () => {
+  if (state.img && state.mode === 'single') render();
+  syncPanelSticky();
+});
 </script>
 </body>
 </html>
