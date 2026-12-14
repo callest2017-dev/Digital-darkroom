@@ -16,7 +16,7 @@
   gtag('config', 'G-W1395YERLZ');
 </script>
 
-<title>디지털 암실 — 사진 한 장을 클래식 필름 17종으로 현상하는 웹 암실</title>
+<title>디지털 암실 — 사진 한 장을 클래식 필름 16종과 스페셜 시네마 무드로 현상하는 웹 암실</title>
 <meta name="description" content="사진 한 장을 올리면 Kodak Portra 400·Tri-X 400 등 클래식 필름 17종으로 현상합니다. 실제 암실 11단계 애니메이션, 35mm 필름 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭까지 — 설치·회원가입 없이 브라우저에서 무료로. 사진은 서버로 전송되지 않습니다.">
 <meta name="keywords" content="필름 현상, 디지털 암실, 필름 시뮬레이션, 필름 감성, Kodak Portra 400, Kodak Tri-X 400, Fuji Velvia 50, Kodachrome 64, CineStill 800T, 35mm 필름 프레임, 밀착 인화지, 컨택트 시트, film simulation, digital darkroom, free online film lab">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -222,7 +222,45 @@
   .meta{font-size:11.5px; color:var(--dim); letter-spacing:.1em; text-align:right}
   .meta b{color:var(--muted); font-weight:500}
 
-  /* ---------- panel ---------- */
+  
+/* ---------- special mood / two-layer ---------- */
+.moodrow{display:flex; gap:7px; overflow-x:auto; padding:1px 1px 5px; scrollbar-width:thin}
+.mood{flex:0 0 auto; min-width:150px; text-align:left; padding:9px 10px; border-radius:10px;
+  border:1px solid var(--line); background:var(--panel-2); color:inherit; cursor:pointer; transition:.16s;
+  display:grid; grid-template-columns:22px 1fr; gap:8px; align-items:center}
+.mood:hover{border-color:#3a3a42}
+.mood.on{border-color:rgba(226,85,60,.75); background:linear-gradient(180deg,#1d1615,#171517);
+  box-shadow:0 0 0 1px rgba(226,85,60,.18), 0 10px 26px -22px var(--accent)}
+.mood .em{font-size:15px; text-align:center; line-height:1}
+.mood .nm{font-size:12px; line-height:1.2; letter-spacing:.01em}
+.mood .sub{display:block; font-size:9.5px; color:var(--muted); margin-top:3px; letter-spacing:.01em; white-space:nowrap}
+.moodnote{margin:7px 0 0; font-size:10.5px; line-height:1.55; color:var(--dim)}
+.moodnote b{color:var(--muted); font-weight:500}
+.combo{margin-top:8px; padding:7px 9px; border-radius:8px; border:1px dashed rgba(216,185,138,.3);
+  background:rgba(216,185,138,.055); font-size:11px; line-height:1.5; color:#cfc4b2; letter-spacing:.01em}
+.combo b{color:var(--amber); font-weight:600}
+/* 레시피 요약 */
+.recipe{margin:12px 0 0; padding:10px 11px; border-radius:9px; border:1px solid rgba(216,185,138,.26);
+  background:linear-gradient(180deg, rgba(216,185,138,.10), rgba(216,185,138,.025));
+  font-size:11.5px; line-height:1.55; color:#d8cfc0; word-break:keep-all; overflow-wrap:anywhere}
+.recipe b{color:var(--amber); font-weight:600}
+.recipe .vals{display:block; margin-top:4px; font-size:10.5px; color:var(--muted); letter-spacing:.01em}
+input[type=range]:disabled{opacity:.32; cursor:default}
+/* 응모 배너 */
+.contest{margin-top:12px; border-radius:11px; border:1px solid rgba(226,85,60,.45); padding:12px 13px;
+  background:radial-gradient(420px 160px at 12% -20%, rgba(226,85,60,.26), transparent 70%),
+             linear-gradient(180deg,#1b1413,#141113)}
+.contest .eyebrow{font-size:9px; letter-spacing:.2em; color:#ffb69f; text-transform:uppercase}
+.contest h4{margin:6px 0 5px; font-size:13px; line-height:1.42; color:#f9eee6; font-weight:600; word-break:keep-all}
+.contest p{margin:0; font-size:10.5px; line-height:1.62; color:#b8a89f; word-break:keep-all}
+.contest button{margin-top:10px; width:100%; appearance:none; border:1px solid #ff9a7d;
+  background:linear-gradient(180deg,#ff7a55,#e2553c); color:#fff; font:inherit; font-weight:700;
+  font-size:12.5px; padding:11px 10px; border-radius:9px; cursor:pointer;
+  box-shadow:0 14px 30px -18px rgba(255,122,85,.9)}
+.contest button:hover{filter:brightness(1.06)}
+.contest .rule{margin-top:7px; font-size:9.5px; color:#8d817a; text-align:center; line-height:1.5; letter-spacing:.01em}
+
+/* ---------- panel ---------- */
   .panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
     padding:16px; display:flex; flex-direction:column; gap:18px;
     box-shadow:0 30px 70px -50px #000; position:sticky; top:16px}
@@ -804,7 +842,7 @@
           <rect x="2.5" y="6" width="19" height="12" rx="1.6"/>
           <path d="M6 6v12M18 6v12"/><path d="M9 8.5h6v7H9z"/>
         </svg>
-        <h4>클래식 필름 17종</h4>
+        <h4>클래식 필름 16종 + 스페셜 무드</h4>
         <p>트라이액스 · 코닥크롬 · 벨비아 · 아크로스 — 데이터시트 기반 채널 믹스</p>
       </div>
       <div class="stepcard">
@@ -887,22 +925,14 @@
     </section>
 
       <div class="sec card" id="secDetail">
-        <h3>아날로그 디테일</h3>
+        <h3>🎛️ 세부 조절 · 나만의 필름 레시피</h3>
         <div class="slider">
           <div class="row">
-            <label for="hal">할레이션 <span class="en">Halation</span></label>
-            <span class="val"><output id="halOut">65</output><span class="rec2" id="halRec">권장 <b>65</b></span></span>
+            <label for="mood">무드 농도 <span class="en">Mood</span></label>
+            <span class="val"><output id="moodOut">80</output><span class="rec2" id="moodRec">권장 <b>80</b></span></span>
           </div>
-          <div class="track"><span class="tick" id="halTick"></span>
-            <input type="range" id="hal" min="0" max="100" value="65"></div>
-        </div>
-        <div class="slider">
-          <div class="row">
-            <label for="roll">하이라이트 롤오프 <span class="en">Highlight roll-off</span></label>
-            <span class="val"><output id="rollOut">58</output><span class="rec2" id="rollRec">권장 <b>58</b></span></span>
-          </div>
-          <div class="track"><span class="tick" id="rollTick"></span>
-            <input type="range" id="roll" min="0" max="100" value="58"></div>
+          <div class="track"><span class="tick" id="moodTick"></span>
+            <input type="range" id="mood" min="0" max="100" value="80"></div>
         </div>
         <div class="slider">
           <div class="row">
@@ -912,15 +942,39 @@
           <div class="track"><span class="tick" id="grainTick"></span>
             <input type="range" id="grain" min="0" max="100" value="40"></div>
         </div>
-        <button class="ghost" id="resetDetail" style="margin-top:13px">이 필름의 권장값으로 되돌리기</button>
+        <div class="slider">
+          <div class="row">
+            <label for="hal">할레이션 <span class="en">Glow / Halation</span></label>
+            <span class="val"><output id="halOut">65</output><span class="rec2" id="halRec">권장 <b>65</b></span></span>
+          </div>
+          <div class="track"><span class="tick" id="halTick"></span>
+            <input type="range" id="hal" min="0" max="100" value="65"></div>
+        </div>
+        <div class="slider">
+          <div class="row">
+            <label for="warm">색온도 <span class="en">Warmth</span></label>
+            <span class="val"><output id="warmOut">0</output><span class="rec2" id="warmRec">권장 <b>0</b></span></span>
+          </div>
+          <div class="track"><span class="tick" id="warmTick"></span>
+            <input type="range" id="warm" min="-50" max="50" value="0"></div>
+        </div>
+        <div class="recipe" id="recipeBox" data-i18n-skip></div>
+        <button class="ghost" id="resetDetail" style="margin-top:10px">초기화 (기본값)</button>
       </div>
 
 
     </div>
 
     <aside class="panel">
+      <div class="sec" id="secMood">
+        <h3>✨ 스페셜 시네마 무드 <em>MOOD</em></h3>
+        <div class="moodrow" id="moodRow" data-i18n-skip></div>
+        <div class="moodnote" id="moodNote" data-i18n-skip></div>
+        <div class="combo" id="comboBox" data-i18n-skip></div>
+      </div>
+
       <div class="sec" id="secStock">
-        <h3>필름 스톡 <em id="stockCount">12 STOCKS</em></h3>
+        <h3>🎞️ 클래식 필름 스톡 <em id="stockCount">16 STOCKS</em></h3>
         <div class="rec" id="recBox" style="display:none">
           <span class="ic">◎</span>
           <span class="tx">
@@ -973,6 +1027,13 @@
             <button type="button" data-frame="signature" class="on" aria-pressed="true"></button>
           </div>
         </div>
+        <div class="contest" id="contest" data-i18n-skip>
+          <div class="eyebrow">RECIPE CONTEST · ~2026.12.31</div>
+          <h4 id="contestTitle">🏆 1등 네이버페이 1만 원! 나만의 필름 레시피 응모하기</h4>
+          <p id="contestLead">지금 화면의 스페셜 무드·필름·슬라이더 값을 한 줄 레시피로 복사해 드려요. 열린 응모 창에 그대로 붙여넣기만 하면 끝!</p>
+          <button type="button" id="contestBtn">🏆 나만의 레시피 응모하기</button>
+          <div class="rule" id="contestRule">~12.31까지 응모 · 투표 1등 네이버페이 10,000원권 증정 · 수상 레시피는 디지털 암실 공식 스페셜 프리셋으로 영구 등록</div>
+        </div>
         <input type="file" id="file" accept="image/*" hidden>
         <div class="samples" id="samples" style="margin-top:12px"></div>
         <div class="passbar" style="margin-top:12px">
@@ -1015,7 +1076,7 @@
   <section class="about" data-i18n-html="about">
     <h2>디지털 암실 — 디지털 사진을 클래식 필름으로 현상하는 웹 암실</h2>
     <p class="tagline">사진 한 장을 올리면 실제 암실의 11단계(장전 · 교반 · 현상 · 건조 · 노광 · 정착 · 수세)를 거쳐 클래식 필름의 감광 특성으로 현상합니다. 설치도 회원가입도 없이 브라우저에서 바로 쓰고, 사진은 서버로 전송되지 않습니다.</p>
-    <h3>지원하는 클래식 필름 17종</h3>
+    <h3>지원하는 클래식 필름 16종 + 스페셜 시네마 무드</h3>
     <ul>
       <li>컬러 네거티브 6종 — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li>
       <li>슬라이드(리버설) 3종 — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li>
@@ -1362,7 +1423,13 @@ const I18N = {
     "5장": ["5枚", "5"],
     "이 완료되었습니다!": ["が終了しました！", "are used up."],
     "24컷 롤 패스로 계속 이용해 보세요.": ["24カットロールパスで続けてお使いください。", "Keep going with a 24-shot roll pass."],
-    "🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)": ["🎟️ Kmongで24カット・ロールパスを購入（₩5,000）", "🎟️ Buy the 24-shot roll pass on Kmong (₩5,000)"]
+    "🎟️ 크몽에서 24컷 롤 패스 구매 (5,000원)": ["🎟️ Kmongで24カット・ロールパスを購入（₩5,000）", "🎟️ Buy the 24-shot roll pass on Kmong (₩5,000)"],
+    "✨ 스페셜 시네마 무드": ["✨ スペシャル・シネマムード", "✨ Special cinema mood"],
+    "🎞️ 클래식 필름 스톡": ["🎞️ クラシックフィルムストック", "🎞️ Classic film stocks"],
+    "🎛️ 세부 조절 · 나만의 필름 레시피": ["🎛️ 詳細調整・自分だけのフィルムレシピ", "🎛️ Fine tuning · your own film recipe"],
+    "무드 농도": ["ムードの濃さ", "Mood strength"],
+    "색온도": ["色温度", "Warmth"],
+    "초기화 (기본값)": ["リセット（基本値）", "Reset to defaults"]
   },
   "html": {
     "about": [
@@ -1689,9 +1756,13 @@ const PASS_CODE_HASHES = [
 
 /* ------------------------------------------------------------------ state */
 const state = {
-  /* 첫 화면 기본 필름 — 어두운 실내 전구 빛(샘플 크리스마스 트리)에서 할레이션과 색이 가장 극적으로 사는 Hong Kong 2000 */
-  stockId: 'hk2000',
-  group: 'special',
+  /* 2단 레이어 — 위: 스페셜 시네마 무드(Hong Kong 2000), 아래: 클래식 베이스 필름(Portra 400).
+     첫 화면은 크리스마스 트리 전구 빛에서 가장 극적인 Hong Kong 2000 무드를 80%로 켜 둔다. */
+  stockId: 'portra',
+  moodId: 'hk2000',
+  mood: 0.80,
+  warm: 0,
+  group: 'negative',
   hal: 0.65, rollOff: 0.58, grain: 0.40,
   mode: 'single', view: 'split', split: 0.5,
   img: null, imgW: 0, imgH: 0,
@@ -1704,6 +1775,35 @@ const state = {
 };
 const S = Object.fromEntries(FILM_DATA.stocks.map(s => [s.id, s]));
 const $ = s => document.querySelector(s);
+
+/* ---------------------------------------------------- 2단 레이어 (스페셜 무드 + 클래식 필름)
+   위: 스페셜 시네마 무드(Hong Kong 2000) — 없음(null)도 고를 수 있다.
+   아래: 클래식 필름 16종 — 항상 하나가 베이스로 깔린다.
+   둘 다 고르면 셰이더가 두 겹을 uMood 농도로 블렌딩한다. */
+const MOODS = [
+  {id: null, emoji: '✦', label: '없음', sub: '클래식 단독'},
+  {id: 'hk2000', emoji: '🎬', label: 'HONG KONG 2000', sub: '화양연화 무드'}
+];
+function moodStock() {
+  const st = state.moodId ? S[state.moodId] : null;
+  return (st && st.group === 'special') ? st : null;
+}
+function moodName(st) {
+  if (!st) return '';
+  if (st.id === 'hk2000') return L3('화양연화', '花様年華', 'In the Mood for Love');
+  return st.label;
+}
+/* 마케팅 이름(Kodak Portra 400)에서 제조사만 떼어 레시피·각인에 쓰는 짧은 이름으로 */
+function shortName(st) { return String((st && (st.label || st.short)) || '').replace(/^(Kodak|Fuji|Fujifilm|Ilford)\s+/i, ''); }
+function moodPct() { return Math.round(state.mood * 100); }
+function warmNum() { return Math.round(state.warm * 50); }
+function warmText() { const w = warmNum(); return w > 0 ? '+' + w : String(w); }
+/* 사진 테두리·밀착 인화지에 적는 조합 이름 — 예: HONG KONG 2000 + PORTRA 400 */
+function comboLabel() {
+  const ms = moodStock();
+  const base = S[state.stockId].short;
+  return ms ? ms.short + ' + ' + base : base;
+}
 
 /* ------------------------------------------------------------------ i18n */
 const LANGS = ['ko', 'ja', 'en'];
@@ -1822,6 +1922,8 @@ function applyLang() {
   translateTree();
   try { renderTabs(); } catch (e) {}
   try { renderStocks(); } catch (e) {}
+  try { renderMood(); } catch (e) {}
+  try { renderContest(); } catch (e) {}
   try { paintDetail(); } catch (e) {}
   try { renderSamples(); } catch (e) {}
   try { renderSaveFrameUI(); } catch (e) {}
@@ -1868,13 +1970,22 @@ const COMMON = `
 precision highp float;
 varying vec2 vUv;
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
-uniform sampler2D uLut;
+uniform sampler2D uLut;      /* 아래 레이어 — 클래식 베이스 필름 */
+uniform sampler2D uLut2;     /* 위 레이어 — 스페셜 시네마 무드 */
 uniform vec3 uGains;
+uniform vec3 uGains2;
 uniform vec3 uMix;
+uniform vec3 uMix2;
 uniform float uSat;
+uniform float uSat2;
 uniform float uBW;
+uniform float uBW2;
 uniform float uRoll;
+uniform float uRoll2;
 uniform float uHDesat;
+uniform float uHDesat2;
+uniform float uMood;         /* 무드 레이어 블렌딩 0~1 */
+uniform float uWarm;         /* 색온도 -1 ~ +1 */
 
 float s2l1(float c){ return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
 vec3 s2l(vec3 c){ return vec3(s2l1(c.r), s2l1(c.g), s2l1(c.b)); }
@@ -1884,8 +1995,19 @@ float l2s_1(float c){
 }
 vec3 l2s(vec3 c){ return vec3(l2s_1(c.r), l2s_1(c.g), l2s_1(c.b)); }
 
-/* sRGB -> linear -> dye gains -> spectral mix -> roll-off -> LUT -> highlight desat */
-vec3 tone(vec3 src){
+/* 필름의 어깨(shoulder) — 하이라이트 롤오프 */
+vec3 shoulder(vec3 lin, float roll){
+  float knee = 0.92 - 0.50 * roll;
+  float m = 1.0 - knee;
+  float a = 0.20 + 0.80 * roll;
+  vec3 x = max(lin, 0.0);
+  vec3 u = max(x - knee, 0.0) / m;
+  vec3 y = knee + m * ((1.0 - a) * min(u, 1.0) + a * (1.0 - exp(-u)));
+  return clamp(mix(x, y, step(vec3(knee), x)), 0.0, 1.0);
+}
+
+/* 아래 레이어: 클래식 필름 한 겹 — 다이 게인 → 분광 믹스 → 롤오프 → LUT → 하이라이트 탈색 */
+vec3 toneBase(vec3 src){
   vec3 lin = s2l(clamp(src, 0.0, 1.0)) * uGains;
   float l = dot(lin, LUMA);
   lin = l + (lin - l) * uSat;
@@ -1893,25 +2015,39 @@ vec3 tone(vec3 src){
     float y = dot(lin, uMix);
     lin = vec3(y);
   }
-
-  float knee = 0.92 - 0.50 * uRoll;
-  float m = 1.0 - knee;
-  float a = 0.20 + 0.80 * uRoll;
-  vec3 x = max(lin, 0.0);
-  vec3 u = max(x - knee, 0.0) / m;
-  vec3 y2 = knee + m * ((1.0 - a) * min(u, 1.0) + a * (1.0 - exp(-u)));
-  lin = mix(x, y2, step(vec3(knee), x));
-  lin = clamp(lin, 0.0, 1.0);
-
+  lin = shoulder(lin, uRoll);
   vec3 disp = l2s(lin);
   vec3 c = vec3(texture2D(uLut, vec2(disp.r, 0.5)).r,
                 texture2D(uLut, vec2(disp.g, 0.5)).g,
                 texture2D(uLut, vec2(disp.b, 0.5)).b);
-
   float cl = dot(c, LUMA);
   float t = clamp((cl - 0.60) / 0.40, 0.0, 1.0);
-  c = mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat);
-  return c;
+  return mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat);
+}
+
+/* 위 레이어: 스페셜 시네마 무드 — 이미 현상된 결과의 색만 다시 앉힌다(현상 셰이더 위의 색 그레이딩) */
+vec3 toneMood(vec3 src){
+  vec3 lin = s2l(clamp(src, 0.0, 1.0)) * uGains2;
+  float l = dot(lin, LUMA);
+  lin = l + (lin - l) * uSat2;
+  if (uBW2 > 0.5) {
+    float y = dot(lin, uMix2);
+    lin = vec3(y);
+  }
+  vec3 disp = l2s(clamp(lin, 0.0, 1.0));
+  vec3 c = vec3(texture2D(uLut2, vec2(disp.r, 0.5)).r,
+                texture2D(uLut2, vec2(disp.g, 0.5)).g,
+                texture2D(uLut2, vec2(disp.b, 0.5)).b);
+  float cl = dot(c, LUMA);
+  float t = clamp((cl - 0.60) / 0.40, 0.0, 1.0);
+  return mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat2);
+}
+
+/* 두 겹을 무드 농도(uMood)로 블렌딩 */
+vec3 tone(vec3 src){
+  vec3 base = toneBase(src);
+  if (uMood < 0.001) return base;
+  return mix(base, toneMood(base), uMood);
 }
 `;
 
@@ -1947,7 +2083,8 @@ float vnoise(vec2 p){
 
 void main(){
   vec3 c = tone(texture2D(uImage, vUv).rgb);
-  vec3 lin = s2l(c);
+  /* 색온도 — 웜(+) / 쿨(−) 미세 보정 */
+  vec3 lin = s2l(c) * vec3(1.0 + 0.13 * uWarm, 1.0 + 0.015 * uWarm, 1.0 - 0.14 * uWarm);
 
   vec3 glow = (texture2D(uHaloA, vUv).rgb * 0.80 + texture2D(uHaloB, vUv).rgb * 0.52) * uHal * 1.65;
   float dens = 1.0 - clamp(dot(lin, LUMA), 0.0, 1.0);
@@ -2167,15 +2304,28 @@ function allocTargets(w, h) {
 }
 
 function bindStock(prog, st) {
-  gl.uniform3fv(gl.getUniformLocation(prog, 'uGains'), st.gains);
-  gl.uniform3fv(gl.getUniformLocation(prog, 'uMix'), st.mix || [0.2126, 0.7152, 0.0722]);
-  gl.uniform1f(gl.getUniformLocation(prog, 'uSat'), st.sat);
-  gl.uniform1f(gl.getUniformLocation(prog, 'uBW'), st.bw ? 1 : 0);
-  gl.uniform1f(gl.getUniformLocation(prog, 'uRoll'), state.rollOff);
-  gl.uniform1f(gl.getUniformLocation(prog, 'uHDesat'), st.hdesat);
-  gl.uniform1i(gl.getUniformLocation(prog, 'uLut'), 1);
+  const ms = moodStock() || st;                    /* 무드가 없으면 베이스로 채우고 uMood=0 */
+  const u = n => gl.getUniformLocation(prog, n);
+  gl.uniform3fv(u('uGains'), st.gains);
+  gl.uniform3fv(u('uMix'), st.mix || [0.2126, 0.7152, 0.0722]);
+  gl.uniform1f(u('uSat'), st.sat);
+  gl.uniform1f(u('uBW'), st.bw ? 1 : 0);
+  gl.uniform1f(u('uRoll'), state.rollOff);
+  gl.uniform1f(u('uHDesat'), st.hdesat);
+  gl.uniform3fv(u('uGains2'), ms.gains);
+  gl.uniform3fv(u('uMix2'), ms.mix || [0.2126, 0.7152, 0.0722]);
+  gl.uniform1f(u('uSat2'), ms.sat);
+  gl.uniform1f(u('uBW2'), ms.bw ? 1 : 0);
+  gl.uniform1f(u('uRoll2'), (ms.defaults && ms.defaults.roll !== undefined) ? ms.defaults.roll : 0.5);
+  gl.uniform1f(u('uHDesat2'), ms.hdesat);
+  gl.uniform1f(u('uMood'), moodStock() ? state.mood : 0.0);
+  gl.uniform1f(u('uWarm'), state.warm);
+  gl.uniform1i(u('uLut'), 1);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, TEX_LUT[st.id]);
+  gl.uniform1i(u('uLut2'), 4);
+  gl.activeTexture(gl.TEXTURE4);
+  gl.bindTexture(gl.TEXTURE_2D, TEX_LUT[ms.id] || TEX_LUT[st.id]);
 }
 
 /* runs the full chain into glCanvas (already uploaded texture at w x h) */
@@ -2227,7 +2377,10 @@ function drawChain(w, h, grainCell) {
   gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, targets.b2.tex);
   gl.uniform1i(gl.getUniformLocation(P_MAIN, 'uHaloB'), 3);
   gl.uniform1f(gl.getUniformLocation(P_MAIN, 'uHal'), state.hal);
-  gl.uniform1f(gl.getUniformLocation(P_MAIN, 'uGrain'), state.grain * st.grain);
+  /* 입자는 실제 필름(아래 레이어)의 RMS 입자도를 쓰고, 무드를 켜면 그 무드 필름 쪽으로 절반쯤 섞는다 */
+  const msG = moodStock();
+  const gAmt = msG ? (st.grain * (1 - state.mood * 0.5) + msG.grain * (state.mood * 0.5)) : st.grain;
+  gl.uniform1f(gl.getUniformLocation(P_MAIN, 'uGrain'), state.grain * gAmt);
   gl.uniform1f(gl.getUniformLocation(P_MAIN, 'uGrainSize'), st.grainSize);
   gl.uniform1f(gl.getUniformLocation(P_MAIN, 'uClump'), st.clump);
   gl.uniform1f(gl.getUniformLocation(P_MAIN, 'uChroma'), st.chroma);
@@ -2478,13 +2631,15 @@ function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   const stamp = sig ? false : (o.stamp !== undefined ? o.stamp : state.stampOn);
   const split = o.split !== undefined ? o.split : (state.view === 'split' ? state.split : (state.view === 'before' ? 1 : 0));
   const st = S[o.stockId || state.stockId];
+  /* 시그니처 마진 각인은 두 겹 조합을 그대로 적는다 — 예: HONG KONG 2000 + PORTRA 400 */
+  const sigSt = Object.assign({}, st, {label: comboLabel()});
   const band = frame ? Math.round(h * 0.085) : 0;
   const margin = sig ? Math.round(h * 0.15) : 0;
   const W = w, H = h + band * 2 + margin;
   ctx.canvas.width = W; ctx.canvas.height = H;
   ctx.clearRect(0, 0, W, H);
   if (frame) {
-    if (sig) drawSignatureBase(ctx, W, H, band, margin, st, o.frameNo || 12);
+    if (sig) drawSignatureBase(ctx, W, H, band, margin, sigSt, o.frameNo || 12);
     else drawFilmBase(ctx, W, H, band, st, o.frameNo || 12);
   } else {
     ctx.fillStyle = '#000';
@@ -2651,7 +2806,7 @@ function swatchStyle(st) {
 }
 
 function renderTabs() {
-  $('#tabs').innerHTML = FILM_DATA.groups.map(g => {
+  $('#tabs').innerHTML = FILM_DATA.groups.filter(g => g.id !== 'special').map(g => {
     const n = FILM_DATA.stocks.filter(s => s.group === g.id).length;
     const on = g.id === state.group ? ' on' : '';
     return `<button class="${on.trim()}" data-group="${g.id}">${groupName(g)}<b>${g.sub} · ${n}</b></button>`;
@@ -2693,25 +2848,180 @@ function renderFilmInfo() {
 }
 function updateFilmInfo() { if (S[state.stockId]) renderFilmInfo(); }
 
-/* ------------------------------------------------------------------ detail sliders */
-const DETAIL = [['hal', 'halOut', 'halRec', 'halTick'], ['roll', 'rollOut', 'rollRec', 'rollTick'],
-                ['grain', 'grainOut', 'grainRec', 'grainTick']];
-/* 슬라이더 DOM id → state 키. 'roll'은 밀착 인화 롤(state.roll 배열)과 이름이 겹치지 않게 rollOff를 쓴다. */
-const DETAIL_KEY = {hal: 'hal', roll: 'rollOff', grain: 'grain'};
-
-function paintDetail() {
-  const st = S[state.stockId];
-  DETAIL.forEach(([key, outId, recId, tickId]) => {
-    const v = Math.round(state[DETAIL_KEY[key]] * 100);
-    const el = $('#' + key);
-    el.value = v;
-    const out = $('#' + outId);
-    out.textContent = v;
-    const rec = st.defaults[key] * 100;
-    $('#' + recId).innerHTML = `${T('권장')} <b>${Math.round(rec)}</b>`;
-    out.classList.toggle('diff', Math.abs(v - rec) >= 1);
-    $('#' + tickId).style.left = `calc(8px + (100% - 16px) * ${rec / 100})`;
+/* ---------------------------------------------- 스페셜 무드 카드 (최상단) */
+function renderMood() {
+  const box = document.getElementById('moodRow');
+  if (!box) return;
+  box.innerHTML = MOODS.map(m => {
+    const on = (state.moodId || null) === m.id;
+    const name = m.id ? m.label : L3('없음', 'なし', 'None');
+    const sub = m.id
+      ? L3('화양연화 무드', '花様年華ムード', 'In the Mood for Love mood')
+      : L3('클래식 단독', 'クラシックのみ', 'Classic only');
+    return `<button type="button" class="mood${on ? ' on' : ''}" data-mood="${m.id || 'none'}" aria-pressed="${on}">` +
+      `<span class="em" aria-hidden="true">${m.emoji}</span>` +
+      `<span class="nm">${name}<span class="sub">${sub}</span></span></button>`;
+  }).join('');
+  box.querySelectorAll('[data-mood]').forEach(b => {
+    b.onclick = () => selectMood(b.dataset.mood === 'none' ? null : b.dataset.mood);
   });
+  const note = document.getElementById('moodNote');
+  if (note) note.innerHTML = moodStock()
+    ? L3('위 무드를 고른 채 아래 클래식 필름을 고르면 두 겹이 겹쳐 적용됩니다.',
+        '上のムードを選んだまま下のクラシックフィルムを選ぶと、2枚のレイヤーが重なって適用されます。',
+        'Pick a classic film below while a mood is on and the two layers blend together.')
+    : L3('스페셜 무드 없이 클래식 필름 한 겹으로만 현상합니다.',
+        'スペシャルムードなしで、クラシックフィルム1枚だけで現像します。',
+        'No special mood — developed with the classic film alone.');
+  updateCombo();
+}
+
+/* 지금 걸린 두 겹을 한 줄로 */
+function updateCombo() {
+  const box = document.getElementById('comboBox');
+  if (!box) return;
+  const ms = moodStock();
+  const base = shortName(S[state.stockId]);
+  box.innerHTML = ms
+    ? `${L3('적용 조합', '適用の組み合わせ', 'Active layers')} · <b>${ms.short} ${moodPct()}%</b> + <b>${base}</b>`
+    : `${L3('적용 조합', '適用の組み合わせ', 'Active layers')} · <b>${base}</b> ${L3('단독', 'のみ', 'only')}`;
+}
+
+function selectMood(id) {
+  const next = id || null;
+  if (next && !S[next]) return;
+  if ((state.moodId || null) === next) return;
+  state.moodId = next;
+  if (next && state.mood < 0.05) state.mood = 0.80;   /* 꺼져 있던 무드를 다시 켜면 기본 농도로 */
+  renderMood();
+  paintDetail();
+  const tag = comboLabel();
+  $('#tagAfter').textContent = tag;
+  $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + tag;
+  if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
+  else render();
+  if (state.developed) renderCurator();
+  track('mood_select', {mood: next || 'none', base: state.stockId, amount: moodPct()});
+  toast(next
+    ? `${S[next].short} ${moodPct()}% · ${L3('클래식 필름 위에 겹쳐 적용', 'クラシックフィルムに重ねて適用', 'layered over the classic film')}`
+    : L3('스페셜 무드 없음 · 클래식 단독', 'スペシャルムードなし・クラシックのみ', 'No special mood — classic only'));
+}
+
+/* ---------------------------------------------- 레시피 요약 · 응모 */
+function recipeHead() {
+  const ms = moodStock();
+  const base = shortName(S[state.stockId]);
+  return ms ? `${moodName(ms)}(${moodPct()}%) + ${base}` : base;
+}
+function updateRecipe() {
+  const box = document.getElementById('recipeBox');
+  if (!box) return;
+  box.innerHTML = `${L3('내 레시피', 'マイレシピ', 'My recipe')} <b>${recipeHead()}</b>` +
+    `<span class="vals">${L3('그레인', '粒子', 'grain')} ${Math.round(state.grain * 100)} · ` +
+    `${L3('빛번짐', '光のにじみ', 'glow')} ${Math.round(state.hal * 100)} · ` +
+    `${L3('색온도', '色温度', 'warmth')} ${warmText()}</span>`;
+}
+/* 응모 폼에 붙여넣을 한 줄 — 폼이 한국어라 문구도 한국어로 고정한다 */
+function contestRecipeString() {
+  return `[디지털 암실 레시피] ${recipeHead()} | 그레인 ${Math.round(state.grain * 100)} · ` +
+    `할레이션 ${Math.round(state.hal * 100)} · 색온도 ${warmText()}`;
+}
+const CONTEST_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScfsSperMD6oVFZ4Nd06uNOG-5aMo7tJ9QM9eI9K4lNhRmKTg/viewform';
+function renderContest() {
+  const t = document.getElementById('contestTitle');
+  if (!t) return;
+  t.textContent = L3('🏆 1등 네이버페이 1만 원! 나만의 필름 레시피 응모하기',
+    '🏆 1位はNaverペイ1万ウォン！自分だけのフィルムレシピに応募',
+    '🏆 First prize ₩10,000 Naver Pay — enter your film recipe');
+  document.getElementById('contestLead').textContent = L3(
+    '지금 화면의 스페셜 무드·필름·슬라이더 값을 한 줄 레시피로 복사해 드려요. 열린 응모 창에 그대로 붙여넣기만 하면 끝!',
+    'いまの画面のスペシャルムード・フィルム・スライダーの値を1行のレシピにしてコピーします。開いた応募フォームにそのまま貼り付けるだけ！',
+    'We copy your current mood, film and slider values as a one-line recipe — just paste it into the entry form that opens.');
+  document.getElementById('contestBtn').textContent = L3('🏆 나만의 레시피 응모하기', '🏆 レシピに応募する', '🏆 Enter my recipe');
+  document.getElementById('contestRule').textContent = L3(
+    '~12.31까지 응모 · 투표 1등 네이버페이 10,000원권 증정 · 수상 레시피는 디지털 암실 공식 스페셜 프리셋으로 영구 등록',
+    '12.31まで応募・投票1位にNaverペイ1万ウォン券・受賞レシピはデジタル暗室の公式スペシャルプリセットとして永久登録',
+    'Entries until 12.31 · top vote wins a ₩10,000 Naver Pay voucher · winning recipes become official special presets');
+}
+async function copyRecipeText(txt) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+function bindContest() {
+  const btn = document.getElementById('contestBtn');
+  if (!btn) return;
+  btn.onclick = async () => {
+    const txt = contestRecipeString();
+    let win = null;
+    try { win = window.open(CONTEST_FORM, '_blank', 'noopener'); } catch (e) {}
+    const ok = await copyRecipeText(txt);
+    track('contest_entry_click', {
+      mood: state.moodId || 'none', base: state.stockId, mood_amount: moodPct(),
+      grain: Math.round(state.grain * 100), halation: Math.round(state.hal * 100),
+      warmth: warmNum(), copied: ok, popup_blocked: !win, lang: LANG
+    });
+    toast(ok
+      ? L3('레시피가 복사됐어요! 열린 응모 창에 그대로 붙여넣어 주세요',
+          'レシピをコピーしました！開いた応募フォームにそのまま貼り付けてください',
+          'Recipe copied! Paste it straight into the entry form that opened')
+      : L3('응모 창을 열었어요 · 아래 레시피를 복사해 붙여넣어 주세요',
+          '応募フォームを開きました・下のレシピをコピーして貼り付けてください',
+          'Entry form opened — copy the recipe below and paste it in'));
+  };
+}
+
+/* ------------------------------------------------------------------ detail sliders */
+/* ① 무드 농도 ② 필름 그레인 ③ 할레이션(빛번짐) ④ 색온도 — 슬라이더는 표시값만 다루고 값은 state 에 산다. */
+const DETAIL = [
+  {key: 'mood', out: 'moodOut', rec: 'moodRec', tick: 'moodTick', min: 0, max: 100,
+   get: () => moodPct(), set: v => { state.mood = v / 100; }},
+  {key: 'grain', out: 'grainOut', rec: 'grainRec', tick: 'grainTick', min: 0, max: 100,
+   get: () => Math.round(state.grain * 100), set: v => { state.grain = v / 100; }},
+  {key: 'hal', out: 'halOut', rec: 'halRec', tick: 'halTick', min: 0, max: 100,
+   get: () => Math.round(state.hal * 100), set: v => { state.hal = v / 100; }},
+  {key: 'warm', out: 'warmOut', rec: 'warmRec', tick: 'warmTick', min: -50, max: 50,
+   get: () => warmNum(), set: v => { state.warm = v / 50; }}
+];
+function detailRec(d) {
+  if (d.key === 'mood') return moodStock() ? 80 : 0;
+  if (d.key === 'warm') return 0;
+  const st = S[state.stockId];
+  return Math.round((d.key === 'hal' ? st.defaults.hal : st.defaults.grain) * 100);
+}
+function paintDetail() {
+  DETAIL.forEach(d => {
+    const el = document.getElementById(d.key);
+    if (!el) return;
+    el.min = String(d.min);
+    el.max = String(d.max);
+    const v = d.get();
+    el.value = String(v);
+    const out = document.getElementById(d.out);
+    out.textContent = String(v);
+    const rec = detailRec(d);
+    document.getElementById(d.rec).innerHTML = `${T('권장')} <b>${rec}</b>`;
+    out.classList.toggle('diff', Math.abs(v - rec) >= 1);
+    const rp = (rec - d.min) / (d.max - d.min);
+    document.getElementById(d.tick).style.left = `calc(8px + (100% - 16px) * ${rp})`;
+    el.disabled = (d.key === 'mood' && !moodStock());
+  });
+  updateRecipe();
   updateMeta();
 }
 
@@ -2729,10 +3039,11 @@ function selectStock(id, quiet, source) {
   state.group = S[id].group;
   if (groupChanged) { renderTabs(); renderStocks(); }
   else document.querySelectorAll('.stock').forEach(x => x.classList.toggle('on', x.dataset.stock === id));
-  $('#tagAfter').textContent = S[id].short;
+  $('#tagAfter').textContent = comboLabel();
   applyDefaults(id);
   updateFilmInfo();
-  $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + S[id].short;
+  updateCombo();
+  $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + comboLabel();
   if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
   if (state.developed) renderCurator();
@@ -2750,7 +3061,8 @@ function selectStock(id, quiet, source) {
 
 function updateMeta() {
   const st = S[state.stockId];
-  $('#meta').innerHTML = `<b>${st.label}</b> · ${state.imgW}×${state.imgH}px · <b>${Math.round(state.hal*100)}</b> / <b>${Math.round(state.rollOff*100)}</b> / <b>${Math.round(state.grain*100)}</b>`;
+  $('#meta').innerHTML = `<b>${comboLabel()}</b> · ${state.imgW}×${state.imgH}px · ` +
+    `<b>${Math.round(state.hal*100)}</b> / <b>${Math.round(state.grain*100)}</b> / <b>${warmText()}</b>`;
 }
 
 /* ------------------------------------------------------------------ recommendation */
@@ -2841,6 +3153,7 @@ function recommend(f) {
   };
   let best = null;
   for (const st of FILM_DATA.stocks) {
+    if (st.group === 'special') continue;      /* 스페셜 무드는 추천 베이스가 아니다 */
     const rules = RULES[st.id]; if (!rules) continue;
     let score = 0, topKey = null, topVal = -Infinity;
     for (const [k, w] of Object.entries(rules)) {
@@ -2982,7 +3295,7 @@ async function drawSheet(canvas, cellW) {
   ctx.fillText('DIGITAL DARKROOM', margin, margin * 0.62);
   ctx.font = `400 ${Math.round(cellW * 0.085)}px "SF Mono", ui-monospace, Menlo, monospace`;
   ctx.fillStyle = '#6d675e';
-  ctx.fillText(`CONTACT SHEET · ${st.label} · ${n} EXP · ${todayStamp()}`, margin, margin * 0.62 + cellW * 0.17);
+  ctx.fillText(`CONTACT SHEET · ${comboLabel()} · ${n} EXP · ${todayStamp()}`, margin, margin * 0.62 + cellW * 0.17);
   ctx.textAlign = 'right';
   ctx.fillText(`ISO ${st.iso.replace('ISO ', '')} · 35mm`, W - margin, margin * 0.62);
   ctx.textAlign = 'left';
@@ -3014,7 +3327,7 @@ async function drawSheet(canvas, cellW) {
 
   ctx.fillStyle = '#8a8378';
   ctx.font = `400 ${Math.round(cellW * 0.062)}px "SF Mono", ui-monospace, Menlo, monospace`;
-  ctx.fillText(`HALATION ${Math.round(state.hal*100)} · ROLL-OFF ${Math.round(state.rollOff*100)} · GRAIN ${Math.round(state.grain*100)}`,
+  ctx.fillText(`MOOD ${moodStock() ? moodPct() : 0}% · GRAIN ${Math.round(state.grain*100)} · GLOW ${Math.round(state.hal*100)} · WARM ${warmText()}`,
     margin, H - foot * 0.55);
 
   // 인화지 하단 우측 서명 워터마크
@@ -3582,10 +3895,10 @@ function syncPassOptions() {
 
 async function ensureDeveloped() {
   if (state.developed) return true;
-  await playDarkroom(T('필름 현상'), `${S[state.stockId].label} · ${state.imgW}×${state.imgH}`);
+  await playDarkroom(T('필름 현상'), `${comboLabel()} ${moodStock() ? moodPct() + '%' : ''} · ${state.imgW}×${state.imgH}`);
   state.developed = true;
   $('#dot').classList.remove('idle');
-  $('#stateText').textContent = 'DEVELOPED · ' + S[state.stockId].short;
+  $('#stateText').textContent = 'DEVELOPED · ' + comboLabel();
   $('#devHint').textContent = T('완료 · 다시 보기');
   $('#hero').classList.add('gone');
   $('#heroMini').classList.add('on');
@@ -3657,7 +3970,7 @@ async function exportSheet() {
     if (!ok || !canExportSheet()) return;
   }
   if (!chargeExport()) return;   /* 인화지 저장 1회 = 1컷 (롤 패스 잔여 컷에서) */
-  await playDarkroom(T('롤 현상'), `${state.roll.length}${L3('컷', 'カット', ' shots')} · ${S[state.stockId].label}`, {per: 380});
+  await playDarkroom(T('롤 현상'), `${state.roll.length}${L3('컷', 'カット', ' shots')} · ${comboLabel()}`, {per: 380});
 
   const canvas = document.createElement('canvas');
   await drawSheet(canvas, 560);
@@ -3684,7 +3997,7 @@ function useImage(img, id) {
   $('#curator').classList.remove('on');
   document.querySelectorAll('.thumb').forEach(x => x.classList.toggle('on', x.dataset.sample === id));
   $('#tagBefore').textContent = 'BEFORE';
-  $('#tagAfter').textContent = S[state.stockId].short;
+  $('#tagAfter').textContent = comboLabel();
   $('#devHint').textContent = T('암실 11단계');
   refreshRecommendation();
   render();
@@ -4067,20 +4380,37 @@ function buildUI() {
   renderTabs();
   renderStocks();
   renderSamples();
+  updateRecipe();
+  renderContest();
+  bindContest();
   document.querySelectorAll('#seg button').forEach(b => b.onclick = () => setView(b.dataset.mode));
   document.querySelectorAll('#modetabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode, 'tab'));
 
-  DETAIL.forEach(([key]) => {
-    const el = $('#' + key);
+  renderMood();
+  DETAIL.forEach(d => {
+    const el = document.getElementById(d.key);
+    if (!el) return;
     el.addEventListener('input', () => {
-      state[DETAIL_KEY[key]] = el.value / 100;
+      d.set(Number(el.value));
       paintDetail();
       if (state.mode === 'contact') buildSheetPreview();
       else render();
       if (state.developed) renderCurator();
     });
+    el.addEventListener('change', () => track('recipe_slider', {
+      control: d.key, value: d.get(), mood: state.moodId || 'none', base: state.stockId
+    }));
   });
-  $('#resetDetail').onclick = () => { applyDefaults(); render(); toast(T('권장값으로 되돌렸어요')); };
+  $('#resetDetail').onclick = () => {
+    applyDefaults();                          /* 그레인·할레이션·롤오프 = 이 필름의 권장값 */
+    state.mood = moodStock() ? 0.80 : 0;
+    state.warm = 0;
+    paintDetail();
+    if (state.mode === 'contact') buildSheetPreview();
+    else render();
+    toast(T('권장값으로 되돌렸어요'));
+    track('recipe_reset', {mood: state.moodId || 'none', base: state.stockId});
+  };
 
   bindSwitch('swFrame', 'frameOn', () => setSaveFrame(state.frameOn ? 'signature' : 'plain', 'switch'));
   renderSaveFrameUI();
@@ -4282,7 +4612,7 @@ $('#swFrame').classList.toggle('on', state.frameOn);
 $('#swFrame').setAttribute('aria-checked', String(state.frameOn));
 buildUI();
 applyDefaults();
-$('#stockCount').textContent = FILM_DATA.stocks.length + ' STOCKS';
+$('#stockCount').textContent = FILM_DATA.stocks.filter(s => s.group !== 'special').length + ' STOCKS';
 $('#stampText').value = todayStamp();
 state.stamp = todayStamp();
 setMode('single');
