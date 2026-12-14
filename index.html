@@ -18,7 +18,7 @@
 
 <title>디지털 암실 — 사진 한 장을 클래식 필름 17종으로 현상하는 웹 암실</title>
 <meta name="description" content="사진 한 장을 올리면 Kodak Portra 400·Tri-X 400 등 클래식 필름 17종으로 현상합니다. 실제 암실 11단계 애니메이션, 35mm 필름 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭까지 — 설치·회원가입 없이 브라우저에서 무료로. 사진은 서버로 전송되지 않습니다.">
-<meta name="keywords" content="필름 현상, 디지털 암실, 필름 시뮬레이션, 필름 감성, Kodak Portra 400, Kodak Tri-X 400, Fuji Velvia 50, Kodachrome 64, CineStill 800T, 35mm 필름 프레임, 밀착 인화지, 컨택트 시트, 라이트룸 필름 프리셋, film simulation, digital darkroom, free online film lab">
+<meta name="keywords" content="필름 현상, 디지털 암실, 필름 시뮬레이션, 필름 감성, Kodak Portra 400, Kodak Tri-X 400, Fuji Velvia 50, Kodachrome 64, CineStill 800T, 35mm 필름 프레임, 밀착 인화지, 컨택트 시트, film simulation, digital darkroom, free online film lab">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="text/markdown" href="https://callest2017-dev.github.io/Digital-darkroom/llms.txt" title="llms.txt — AI 검색·LLM용 서비스 요약">
 <link rel="canonical" href="https://callest2017-dev.github.io/Digital-darkroom/">
@@ -54,7 +54,7 @@
   "browserRequirements": "WebGL을 지원하는 최신 브라우저(Chrome·Edge·Safari·Firefox)",
   "inLanguage": ["ko", "ja", "en"],
   "isAccessibleForFree": true,
-  "description": "디지털 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 17종(Kodak Portra 400, Tri-X 400, Fuji Velvia 50, CineStill 800T 등)의 감광 특성으로 현상하는 브라우저 웹 앱. 35mm 필름 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭, 라이트룸 필름 프리셋 16종을 제공하며 사진은 서버로 전송되지 않는다.",
+  "description": "디지털 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 17종(Kodak Portra 400, Tri-X 400, Fuji Velvia 50, CineStill 800T 등)의 감광 특성으로 현상하는 브라우저 웹 앱. 35mm 필름 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭을 제공하며 사진은 서버로 전송되지 않는다.",
   "featureList": [
     "실제 암실 11단계 현상 애니메이션(장전·교반·현상·건조·노광·정착·수세)",
     "클래식 필름 17종 — 컬러 네거티브 6종, 슬라이드 3종, 흑백 7종, 스페셜 무드 1종(화양연화 무드 Hong Kong 2000)",
@@ -68,8 +68,7 @@
   ],
   "offers": [
     {"@type": "Offer", "name": "24컷 롤 패스 (크몽·한국)", "description": "24컷 고화질 저장 + 밀착 인화지", "price": "5000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/901115", "availability": "https://schema.org/InStock"},
-    {"@type": "Offer", "name": "24-Cut Film Roll Pass (Gumroad)", "description": "24 high-res cuts + contact sheet", "price": "5", "priceCurrency": "USD", "url": "https://callest.gumroad.com/l/digital-darkroom-24-pass", "availability": "https://schema.org/InStock"},
-    {"@type": "Offer", "name": "라이트룸 필름 프리셋 16종 팩 (Gumroad)", "price": "19", "priceCurrency": "USD", "url": "https://callest.gumroad.com/l/digital-darkroom-16", "availability": "https://schema.org/InStock"}
+    {"@type": "Offer", "name": "24-Cut Film Roll Pass (Gumroad)", "description": "24 high-res cuts + contact sheet", "price": "5", "priceCurrency": "USD", "url": "https://callest.gumroad.com/l/digital-darkroom-24-pass", "availability": "https://schema.org/InStock"}
   ],
   "screenshot": "https://callest2017-dev.github.io/Digital-darkroom/og-cover.png"
 }
@@ -185,7 +184,7 @@
   .modetabs button.on b{color:var(--amber); border-color:rgba(216,185,138,.35)}
 
   main{display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:22px; align-items:start;}
-  /* PC 2열: 왼쪽 열 = 예시사진 + 아날로그 디테일 + 프리셋 팩, 오른쪽 열 = 필름 스톡·저장.
+  /* PC 2열: 왼쪽 열 = 예시사진 + 아날로그 디테일, 오른쪽 열 = 필름 스톡·저장.
      두 열 높이를 맞춰 사진 아래에 의미 없는 빈 공간이 남지 않게 한다. */
   .stagecol{min-width:0; display:flex; flex-direction:column; gap:22px}
   .stagecol > .sec.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
@@ -196,7 +195,6 @@
     #stageSingle,#stageContact{order:1}
     aside.panel{order:2}
     #secDetail{order:3}
-    #presetSection{order:4}
     .stagecol > .sec.card{border-radius:var(--radius)}
   }
 
@@ -325,6 +323,12 @@
   .sizeseg button:hover{border-color:#3d3d45; color:var(--ink)}
   .sizeseg button.on{background:rgba(226,85,60,.18); border-color:rgba(226,85,60,.55); color:#f4e7dc}
   .sizeseg.off{opacity:.38; pointer-events:none}
+  /* 시그니처 프레임일 때 날짜 스탬프 줄은 잠근다 (사진 안 주황 날짜 없음) */
+  .opt.off{opacity:.45}
+  .opt.off .sw{pointer-events:none}
+  .sighint{margin:2px 0 8px; padding:8px 10px; border-radius:8px; font-size:10.5px; line-height:1.65;
+    color:#d3c2a6; background:rgba(216,185,138,.09); border:1px solid rgba(216,185,138,.26);
+    word-break:keep-all; overflow-wrap:anywhere}
   /* 저장 프레임 선택 — 기본(사진만 꽉 차게) / 시그니처(필름 테두리 + 서명) */
   .saveseg{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2px 0 0; grid-column:1 / -1}
   .saveseg button{appearance:none; border:1px solid var(--line); background:#111114; color:var(--muted);
@@ -514,14 +518,6 @@
   .passbox li{font-size:10.5px; line-height:1.7; color:#a49b8d; padding-left:13px; position:relative}
   .passbox li::before{content:"·"; position:absolute; left:2px; color:var(--amber)}
   #payModal .btn, #codeModal .btn{margin-top:9px}
-  /* 프리셋 팩 구매 줄 — 링크가 없는 채널은 숨김 */
-  .presetpack{margin-top:18px; padding-top:14px; border-top:1px dashed rgba(216,185,138,.28); text-align:left}
-  .presetpack .pphead{display:flex; align-items:baseline; justify-content:space-between; gap:10px;
-    font-size:12px; color:#f6efe3; margin-bottom:8px}
-  .presetpack .pphead .ppp{font-size:12px; color:#fff; font-weight:700; white-space:nowrap}
-  .presetpack .pprow{display:flex; gap:8px; flex-wrap:wrap}
-  .presetpack .pprow .btn{flex:1 1 150px; margin-top:0; font-size:11.5px; padding:11px 8px}
-  .presetpack .ppnote{margin-top:9px; font-size:10px; line-height:1.7; color:#9c9385}
   /* ---------- 결제 채널 카드 (크몽 · 검로드) — 장점만 나란히 ---------- */
   .payopt{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; text-align:left}
   .payopt.one{grid-template-columns:1fr}
@@ -540,32 +536,6 @@
   .payopt .payfee b{color:var(--amber); font-weight:600}
   .payopt .payfee:empty{display:none}
   @media (max-width:330px){ .payopt{grid-template-columns:1fr} }
-  /* ---------- 프리셋 16종 팩 · 본문 하단 상시 카드 (푸터 바로 위) ---------- */
-  .packsec{margin-top:0}
-  .packin{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:22px; align-items:start;
-    border:1px solid rgba(216,185,138,.26); border-radius:14px; padding:20px 20px 18px;
-    background:linear-gradient(135deg,rgba(216,185,138,.075),rgba(216,185,138,.015) 55%,rgba(0,0,0,0))}
-  .packeyebrow{display:block; font-size:9.5px; letter-spacing:.18em; color:#8a7a63; margin-bottom:8px}
-  .packsec h2{font-size:17px; line-height:1.35; letter-spacing:-.01em; color:#f6efe3; margin:0 0 7px}
-  .packlead{margin:0; font-size:12px; line-height:1.7; color:#a49b8d; word-break:keep-all}
-  .packprice{display:flex; align-items:baseline; gap:8px; margin-top:14px; flex-wrap:wrap}
-  .packprice b{font-size:22px; color:#fff; letter-spacing:-.01em; font-weight:700}
-  .packprice span{font-size:13px; color:#b6ad9f}
-  .packprice .slash{color:#5f5c58; font-size:12px}
-  .packright{min-width:0}
-  .packright .payopt{margin-top:0}
-  .packsec .payopt .poc{padding:12px 12px 13px}
-  .packsec .payopt .pocn{font-size:12px; margin-bottom:7px}
-  .packsec .payopt li{font-size:11px; line-height:1.7}
-  .packsec .payopt .btn{font-size:11.5px; padding:11px 8px}
-  .packnote{margin-top:10px; font-size:10.5px; line-height:1.7; color:#8d8478; word-break:keep-all}
-  @media (max-width:760px){
-    .packin{grid-template-columns:1fr; gap:15px; padding:17px 15px 15px}
-    .packsec h2{font-size:15.5px}
-    .packlead{font-size:11.5px}
-    .packprice{margin-top:10px}
-    .packprice b{font-size:19px}
-  }
   .codein{width:100%; margin-top:16px; padding:14px 12px; border-radius:10px; text-align:center;
     background:#0d0d0f; border:1px solid #303038; color:var(--ink); font-size:14px; letter-spacing:.08em;
     outline:none; transition:.15s; text-transform:uppercase}
@@ -943,32 +913,6 @@
         <button class="ghost" id="resetDetail" style="margin-top:13px">이 필름의 권장값으로 되돌리기</button>
       </div>
 
-  <!-- 프리셋 16종 팩 — 무료 체험 중에도 누구나 보이는 상시 카드 (모달의 채널 카드와 같은 구조) -->
-  <section class="packsec" id="presetSection" aria-labelledby="presetSecTitle">
-    <div class="packin">
-      <div class="packleft">
-        <span class="packeyebrow mono">PRESET PACK · 16 FILMS</span>
-        <h2 id="presetSecTitle">🎞️ 라이트룸 필름 프리셋 16종 팩</h2>
-        <p class="packlead">지금 암실에서 고른 그 필름 감성 그대로, 라이트룸에서 한 번 더.</p>
-        <div class="packprice"><b>₩15,000</b><span class="slash">/</span><span>$19</span></div>
-      </div>
-      <div class="packright">
-        <div class="payopt one" id="presetPageRow">
-          <div class="poc" id="presetPageKmong" hidden>
-            <span class="pocn">크몽</span>
-            <ul id="presetPageKmongUl"></ul>
-            <button class="btn ghost2" id="presetPageBuyKmong" type="button"></button>
-          </div>
-          <div class="poc" id="presetPageGumroad">
-            <span class="pocn">검로드</span>
-            <ul id="presetPageGumroadUl"></ul>
-            <button class="btn ghost2" id="presetPageBuyGumroad" type="button"></button>
-          </div>
-        </div>
-        <div class="packnote" id="presetPageNote">구매 후 바로 다운로드 · 평생 사용 · 라이트룸 클래식·CC용 XMP 16종</div>
-      </div>
-    </div>
-  </section>
 
     </div>
 
@@ -996,15 +940,16 @@
           <span class="lb">35mm 필름 프레임<small>스프로킷 홀 + 필름명 각인</small></span>
           <span class="sw on" id="swFrame" role="switch" aria-checked="true"></span>
         </div>
-        <div class="opt">
+        <div class="opt" id="optStamp">
           <span class="lb">빈티지 날짜 스탬프<small>필름 카메라의 주황색 데이트백</small></span>
-          <span class="sw on" id="swStamp" role="switch" aria-checked="true"></span>
+          <span class="sw" id="swStamp" role="switch" aria-checked="false"></span>
         </div>
-        <div class="opt">
+        <div class="sighint" id="sigStampHint" hidden>시그니처 프레임에서는 사진 안 주황 날짜 대신 아래 필름 마진에 필기체 날짜로 인화됩니다.</div>
+        <div class="opt" id="optStampText">
           <span class="lb">날짜 문구<small>8자리 · 오늘 날짜</small></span>
           <input class="datein" id="stampText" maxlength="10" value="98 11 30">
         </div>
-        <div class="opt">
+        <div class="opt" id="optStampSize">
           <span class="lb">날짜 스탬프 크기<small>세로 사진은 짧은 변 기준으로 자동 보정</small></span>
         </div>
         <div class="sizeseg" id="stampSize" role="group" aria-label="날짜 스탬프 크기">
@@ -1052,7 +997,7 @@
 
       <div class="fine" data-i18n-html="fine">
         모든 처리는 <b>이 브라우저 안에서</b> 끝납니다 · 서버 전송 없음<br>
-        저장한 이미지에는 <b class="mono">DIGITAL DARKROOM · 디지털 암실</b> 서명이 작게 함께 인화됩니다<br>
+        시그니처 프레임에는 하단 필름 마진에 <b>필름명과 필기체 날짜</b>만 인화됩니다<br>
         원본 화질 그대로 · 무료 체험 5장 · 24컷 롤 패스 ₩5,000 / $5
       </div>
     </aside>
@@ -1085,10 +1030,10 @@
       <li>한국어 · 日本語 · English 인터페이스</li>
     </ul>
     <h3>가격과 무료 범위</h3>
-    <p>무료 체험 5장은 가입 없이 바로 쓸 수 있습니다. 5장을 다 쓰면 24컷 롤 패스(크몽 5,000원 · 검로드 $5)를 구매하거나 인증 코드 · 라이선스 키를 넣어 이 브라우저에 24컷을 충전합니다. 밀착 인화지 저장도 1컷으로 계산합니다. 라이트룸 필름 프리셋 16종 팩은 별도 상품(₩15,000 / $19)입니다.</p>
-    <p>공식 주소 <a href="https://callest2017-dev.github.io/Digital-darkroom/">callest2017-dev.github.io/Digital-darkroom</a> · 24컷 롤 패스 <a href="https://kmong.com/gig/901115">크몽</a> · <a href="https://callest.gumroad.com/l/digital-darkroom-24-pass">검로드</a> · <a href="https://callest.gumroad.com/l/digital-darkroom-16">프리셋 팩</a> · <a href="https://dreamboat.kr/discover/digital-darkroom-film-develop">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/Digital-darkroom/llms.txt">llms.txt</a></p>
+    <p>무료 체험 5장은 가입 없이 바로 쓸 수 있습니다. 5장을 다 쓰면 24컷 롤 패스(크몽 5,000원 · 검로드 $5)를 구매하거나 인증 코드 · 라이선스 키를 넣어 이 브라우저에 24컷을 충전합니다. 밀착 인화지 저장도 1컷으로 계산합니다.</p>
+    <p>공식 주소 <a href="https://callest2017-dev.github.io/Digital-darkroom/">callest2017-dev.github.io/Digital-darkroom</a> · 24컷 롤 패스 <a href="https://kmong.com/gig/901115">크몽</a> · <a href="https://callest.gumroad.com/l/digital-darkroom-24-pass">검로드</a> · <a href="https://dreamboat.kr/discover/digital-darkroom-film-develop">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/Digital-darkroom/llms.txt">llms.txt</a></p>
     <h3>English</h3>
-    <p class="en">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,000 on Kmong or $5 on Gumroad; the Lightroom preset pack of 16 films is $19.</p>
+    <p class="en">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,000 on Kmong or $5 on Gumroad.</p>
   </section>
 
   <div class="shareRow" data-i18n-skip>
@@ -1247,22 +1192,6 @@
       </div>
     </div>
     <button class="btn ghost2" id="payCode">🔑 인증코드 입력</button>
-    <!-- 프리셋 16종 팩 (별도 상품). 링크가 있는 채널 카드만 보인다. -->
-    <div class="presetpack" id="presetPack" hidden>
-      <div class="pphead"><span>🎞️ 라이트룸 필름 프리셋 16종 팩</span><span class="ppp">₩15,000 / $19</span></div>
-      <div class="payopt" id="presetOptRow">
-        <div class="poc" id="pocKmongPreset" hidden>
-          <span class="pocn">크몽</span>
-          <ul id="pocKmongPresetUl"></ul>
-          <button class="btn ghost2" id="presetBuyKmong"></button>
-        </div>
-        <div class="poc" id="pocGumroadPreset" hidden>
-          <span class="pocn">검로드</span>
-          <ul id="pocGumroadPresetUl"></ul>
-          <button class="btn ghost2" id="presetBuyGumroad"></button>
-        </div>
-      </div>
-    </div>
     <div class="note" id="payNote" data-i18n-html="payNote">이미 구매해 코드를 받으셨다면 <b>인증코드 입력</b>으로 바로 충전하세요.<br>크몽은 메시지로, 검로드는 영수증 메일의 라이선스 키로 코드가 옵니다.</div>
   </div>
 </div>
@@ -1326,9 +1255,6 @@ const I18N = {
     "크몽 코드 · 검로드 라이선스 키로 이 브라우저에 24컷 충전": ["Kmongのコード・Gumroadのライセンスキーでこのブラウザに24カットをチャージ", "Load 24 shots in this browser with a Kmong code or a Gumroad license key"],
     "크몽": ["Kmong", "Kmong"],
     "검로드": ["Gumroad", "Gumroad"],
-    "🎞️ 라이트룸 필름 프리셋 16종 팩": ["🎞️ ライトルーム・フィルムプリセット16種", "🎞️ Lightroom film presets · 16 films"],
-    "지금 암실에서 고른 그 필름 감성 그대로, 라이트룸에서 한 번 더.": ["いま暗室で選んだフィルムの色を、Lightroomでもう一度。", "The film look you picked here, once more in Lightroom."],
-    "구매 후 바로 다운로드 · 평생 사용 · 라이트룸 클래식·CC용 XMP 16종": ["購入後すぐダウンロード・永続利用・Lightroom クラシック/CC 用 XMP 16種", "Instant download · lifetime use · 16 XMP presets for Lightroom Classic & CC"],
     "디지털 암실": ["デジタル暗室", "Digital Darkroom"],
     "DIGITAL DARKROOM · 온라인 현상소": ["DIGITAL DARKROOM · オンライン現像所", "DIGITAL DARKROOM · online film lab"],
     "🎟️ 24컷 롤 패스 구매": ["🎟️ 24カット・ロールパスを購入", "🎟️ Buy a 24-shot roll pass"],
@@ -1367,6 +1293,7 @@ const I18N = {
     "필름 프레임 · 날짜 스탬프": ["フィルムフレーム・日付スタンプ", "Film frame · date stamp"],
     "35mm 필름 프레임": ["35mmフィルムフレーム", "35mm film frame"],
     "스프로킷 홀 + 필름명 각인": ["スプロケット穴＋フィルム名の刻印", "Sprocket holes + film name imprint"],
+    "시그니처 프레임에서는 사진 안 주황 날짜 대신 아래 필름 마진에 필기체 날짜로 인화됩니다.": ["シグネチャーフレームでは写真の中のオレンジの日付の代わりに、下のフィルム余白に筆記体の日付で焼き込みます。", "With the signature frame the date is printed in cursive in the bottom film margin, not as an orange stamp inside the photo."],
     "빈티지 날짜 스탬프": ["ヴィンテージ日付スタンプ", "Vintage date stamp"],
     "필름 카메라의 주황색 데이트백": ["フィルムカメラのオレンジのデートバック", "The orange date-back of a film camera"],
     "날짜 문구": ["日付の文字", "Date text"],
@@ -1437,8 +1364,8 @@ const I18N = {
   },
   "html": {
     "about": [
-      "<h2>デジタル暗室 — デジタル写真をクラシックフィルムで現像するウェブ暗室</h2><p class=\"tagline\">写真を1枚アップすると、実際の暗室の11工程（装填・攪拌・現像・乾燥・露光・定着・水洗）を経て、クラシックフィルムの感光特性で現像します。インストールも会員登録も不要でブラウザですぐ使え、写真はサーバーに送信されません。</p><h3>対応クラシックフィルム17種</h3><ul><li>カラーネガ6種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>スライド（リバーサル）3種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>モノクロ7種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>スペシャルムード1種 — <b>Hong Kong 2000</b>・花様年華ムード（深い緑青の影・琥珀色のゴールデンハイライト）</li></ul><h3>できること</h3><ul><li>フィルム17種の現像 — Kodak・Ilford・Fujifilmのデータシートの分光感度・特性曲線・RMS粒子度を移したチャンネルミックス</li><li>BEFORE / AFTER 分割比較スライダーとハレーション・ハイライトロールオフ・粒子の調整</li><li>35mmスプロケットのフィルムフレームとヴィンテージ日付スタンプ</li><li>最大24カットのコンタクトプリントを1枚にまとめて保存</li><li>結果に似ている巨匠写真家16名のキュレーターノート（光・トーン・視線の比較）</li><li>日本語・한국어・English インターフェース</li></ul><h3>価格と無料範囲</h3><p>無料体験5枚は登録なしですぐ使えます。5枚を使い切ると24カットのロールパス（Kmong 5,000ウォン・Gumroad $5）を購入するか、認証コード・ライセンスキーを入れてこのブラウザに24カットをチャージします。コンタクトプリントの保存も1カットとして数えます。Lightroomフィルムプリセット16種パックは別商品（₩15,000 / $19）です。</p><p>公式 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24カットロールパス <a href=\"https://kmong.com/gig/901115\">Kmong</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad</a> · <a href=\"https://callest.gumroad.com/l/digital-darkroom-16\">プリセットパック</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,000 on Kmong or $5 on Gumroad; the Lightroom preset pack of 16 films is $19.</p>",
-      "<h2>Digital Darkroom — develop digital photos with classic film</h2><p class=\"tagline\">Upload one photo and it goes through the 11 real darkroom steps — tank loading, agitation, development, drying, exposure, fixing and washing — then renders with the spectral response of a classic film stock. No install, no sign-up, and your photo never leaves the browser.</p><h3>17 film stocks (16 classic + 1 special)</h3><ul><li>Colour negative (6) — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li><li>Slide / reversal (3) — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li><li>Black &amp; white (7) — Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200</li><li>Special mood (1) — <b>Hong Kong 2000</b>: In the Mood for Love mood, deep teal-green shadows and amber golden highlights</li></ul><h3>What you can do</h3><ul><li>Film rendering built from Kodak, Ilford and Fujifilm datasheets — spectral sensitivity, characteristic curves and RMS granularity as a channel mix</li><li>Split BEFORE / AFTER comparison plus halation, highlight roll-off and grain controls</li><li>35mm sprocket film frame and a vintage date stamp</li><li>Contact sheet that binds up to 24 cuts into one print and saves it</li><li>Curator note on the master photographer your result resembles — light, tone, gaze (16 masters)</li><li>Korean, Japanese and English interface</li></ul><h3>Price and free range</h3><p>Five free photos, no account needed. After those five, buy a 24-cut roll pass (₩5,000 on Kmong, $5 on Gumroad) or enter a code or license key to load 24 cuts into this browser. Saving a contact sheet also counts as one cut. The Lightroom preset pack of 16 films is a separate product (₩15,000 / $19).</p><p>Official <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24-cut roll pass <a href=\"https://kmong.com/gig/901115\">Kmong</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad</a> · <a href=\"https://callest.gumroad.com/l/digital-darkroom-16\">preset pack</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p>"
+      "<h2>デジタル暗室 — デジタル写真をクラシックフィルムで現像するウェブ暗室</h2><p class=\"tagline\">写真を1枚アップすると、実際の暗室の11工程（装填・攪拌・現像・乾燥・露光・定着・水洗）を経て、クラシックフィルムの感光特性で現像します。インストールも会員登録も不要でブラウザですぐ使え、写真はサーバーに送信されません。</p><h3>対応クラシックフィルム17種</h3><ul><li>カラーネガ6種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>スライド（リバーサル）3種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>モノクロ7種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>スペシャルムード1種 — <b>Hong Kong 2000</b>・花様年華ムード（深い緑青の影・琥珀色のゴールデンハイライト）</li></ul><h3>できること</h3><ul><li>フィルム17種の現像 — Kodak・Ilford・Fujifilmのデータシートの分光感度・特性曲線・RMS粒子度を移したチャンネルミックス</li><li>BEFORE / AFTER 分割比較スライダーとハレーション・ハイライトロールオフ・粒子の調整</li><li>35mmスプロケットのフィルムフレームとヴィンテージ日付スタンプ</li><li>最大24カットのコンタクトプリントを1枚にまとめて保存</li><li>結果に似ている巨匠写真家16名のキュレーターノート（光・トーン・視線の比較）</li><li>日本語・한국어・English インターフェース</li></ul><h3>価格と無料範囲</h3><p>無料体験5枚は登録なしですぐ使えます。5枚を使い切ると24カットのロールパス（Kmong 5,000ウォン・Gumroad $5）を購入するか、認証コード・ライセンスキーを入れてこのブラウザに24カットをチャージします。コンタクトプリントの保存も1カットとして数えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24カットロールパス <a href=\"https://kmong.com/gig/901115\">Kmong</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,000 on Kmong or $5 on Gumroad.</p>",
+      "<h2>Digital Darkroom — develop digital photos with classic film</h2><p class=\"tagline\">Upload one photo and it goes through the 11 real darkroom steps — tank loading, agitation, development, drying, exposure, fixing and washing — then renders with the spectral response of a classic film stock. No install, no sign-up, and your photo never leaves the browser.</p><h3>17 film stocks (16 classic + 1 special)</h3><ul><li>Colour negative (6) — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li><li>Slide / reversal (3) — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li><li>Black &amp; white (7) — Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200</li><li>Special mood (1) — <b>Hong Kong 2000</b>: In the Mood for Love mood, deep teal-green shadows and amber golden highlights</li></ul><h3>What you can do</h3><ul><li>Film rendering built from Kodak, Ilford and Fujifilm datasheets — spectral sensitivity, characteristic curves and RMS granularity as a channel mix</li><li>Split BEFORE / AFTER comparison plus halation, highlight roll-off and grain controls</li><li>35mm sprocket film frame and a vintage date stamp</li><li>Contact sheet that binds up to 24 cuts into one print and saves it</li><li>Curator note on the master photographer your result resembles — light, tone, gaze (16 masters)</li><li>Korean, Japanese and English interface</li></ul><h3>Price and free range</h3><p>Five free photos, no account needed. After those five, buy a 24-cut roll pass (₩5,000 on Kmong, $5 on Gumroad) or enter a code or license key to load 24 cuts into this browser. Saving a contact sheet also counts as one cut.</p><p>Official <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24-cut roll pass <a href=\"https://kmong.com/gig/901115\">Kmong</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p>"
     ],
     "heroTitle": [
       "デジタル写真が1枚、<em>11工程の暗室</em>を通って印画紙になります",
@@ -1453,8 +1380,8 @@ const I18N = {
       "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          The film and settings you have now apply to the whole roll."
     ],
     "fine": [
-      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        保存した画像には<b class=\"mono\">DIGITAL DARKROOM</b> の署名が小さく一緒に焼き込まれます<br>\n        オリジナル画質のまま・無料体験5枚・24カットロールパス ₩5,000 / $5",
-      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Saved images carry a small <b class=\"mono\">DIGITAL DARKROOM</b> signature<br>\n        Full original quality · 5 free shots · 24-shot roll pass ₩5,000 / $5"
+      "すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        オリジナル画質のまま・無料体験5枚・24カットロールパス ₩5,000 / $5",
+      "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        Full original quality · 5 free shots · 24-shot roll pass ₩5,000 / $5"
     ],
     "footer": [
       "デジタル暗室 · DIGITAL DARKROOM v0.3 — 17 stocks · チャンネルミックス · 35mmフレーム・コンタクトプリント",
@@ -1767,7 +1694,7 @@ const state = {
   mode: 'single', view: 'split', split: 0.5,
   img: null, imgW: 0, imgH: 0,
   sampleId: 'xmas',
-  frameOn: true, stampOn: true, stamp: '98 11 30', stampScale: 'm', saveFrame: 'signature',
+  frameOn: true, stampOn: false, stamp: '98 11 30', stampScale: 'm', saveFrame: 'signature',
   developed: false,
   roll: [],
   recId: null,
@@ -1919,7 +1846,6 @@ function setLang(l) {
   LANG = l;
   try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
   applyLang();
-  syncPresetPack();
   syncPassOptions();
   track('lang_change', {lang: l});
 }
@@ -2390,6 +2316,7 @@ function setSaveFrame(kind, from) {
   if (sw) { sw.classList.toggle('on', state.frameOn); sw.setAttribute('aria-checked', String(state.frameOn)); }
   try { localStorage.setItem(SAVE_FRAME_KEY, state.saveFrame); } catch (e) {}
   renderSaveFrameUI();
+  syncStampSize();                    /* 시그니처면 날짜 스탬프 줄을 잠그고 안내를 띄운다 */
   render();
   try { paintView(); } catch (e) {}   /* 토글 즉시 미리보기 캔버스를 다시 그린다 */
   if (from) track('save_frame', {frame: state.saveFrame, from});
@@ -2543,10 +2470,12 @@ function drawStamp(ctx, w, h, text) {
 function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   const o = opts || {};
   const frame = o.frame !== undefined ? o.frame : state.frameOn;
-  const stamp = o.stamp !== undefined ? o.stamp : state.stampOn;
+  const sig = !!o.sig && frame;
+  /* 시그니처 프레임은 사진 안에 주황 데이트백도 워터마크도 넣지 않는다 —
+     하단 블랙 마진의 필름명·필기체 날짜만 남긴다. 어떤 호출이 와도 여기서 한 번 더 막는다. */
+  const stamp = sig ? false : (o.stamp !== undefined ? o.stamp : state.stampOn);
   const split = o.split !== undefined ? o.split : (state.view === 'split' ? state.split : (state.view === 'before' ? 1 : 0));
   const st = S[o.stockId || state.stockId];
-  const sig = !!o.sig && frame;
   const band = frame ? Math.round(h * 0.085) : 0;
   const margin = sig ? Math.round(h * 0.15) : 0;
   const W = w, H = h + band * 2 + margin;
@@ -2577,7 +2506,7 @@ function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
     ctx.restore();
   }
   if (stamp) drawStamp(ctx, w, h + band, o.stampText !== undefined ? o.stampText : state.stamp);
-  if (o.watermark !== false) {
+  if (o.watermark !== false && !sig) {
     // 데이트백(주황 날짜)이 있으면 그 위로 비켜 앉는다
     const stampFs = stampFontSize(w, h + band);
     const wmFs = Math.max(9, Math.min(56, W * 0.0140, h * 0.045));
@@ -2661,8 +2590,7 @@ function paintView() {
   const sigStyle = saveFrameStyle() === 'signature';
   const out = composeInto(viewCtx, w, h, beforeCanvas, glCanvas, {
     divider: state.view === 'split', frameNo: 12, stockId: st.id,
-    frame: sigStyle, sig: sigStyle, watermark: sigStyle,
-    stamp: sigStyle ? state.stampOn : false
+    frame: sigStyle, sig: sigStyle, watermark: false
   });
   $('#frame').style.aspectRatio = `${out.W} / ${out.H}`;
   $('#tagBefore').style.top = (out.band + 12) + 'px';
@@ -2938,21 +2866,38 @@ function refreshRecommendation() {
 }
 
 /* ------------------------------------------------------------------ frame / stamp opts */
+/* 날짜 스탬프 UI. 시그니처 프레임에서는 사진 안 주황 날짜를 인화하지 않고
+   하단 마진의 필기체 날짜가 그 자리를 대신하므로, 그동안은 스탬프 줄을 잠그고 안내를 띄운다. */
 function syncStampSize() {
+  const sig = saveFrameStyle() === 'signature';
+  const active = !!state.stampOn && !sig;
   document.querySelectorAll('#stampSize button').forEach(b => {
     const on = b.dataset.size === (state.stampScale || 'm');
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
   });
+  ['optStamp', 'optStampText', 'optStampSize'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('off', !active);
+  });
   const box = $('#stampSize');
-  if (box) box.classList.toggle('off', !state.stampOn);
+  if (box) box.classList.toggle('off', !active);
   const ti = $('#stampText');
-  if (ti) ti.disabled = !state.stampOn;
+  if (ti) ti.disabled = !active;
+  const sw = $('#swStamp');
+  if (sw) {
+    sw.classList.toggle('on', active);
+    sw.setAttribute('aria-checked', String(active));
+    sw.setAttribute('aria-disabled', String(sig));
+  }
+  const hint = $('#sigStampHint');
+  if (hint) hint.hidden = !sig;
 }
 
 function bindSwitch(id, key, after) {
   const el = $('#' + id);
   el.onclick = () => {
+    if (el.getAttribute('aria-disabled') === 'true') return;   /* 시그니처 프레임에서 잠근 스탬프 스위치 */
     state[key] = !state[key];
     el.classList.toggle('on', state[key]);
     el.setAttribute('aria-checked', String(state[key]));
@@ -3168,12 +3113,6 @@ const PASS = {
   codeHashes: PASS_CODE_HASHES
 };
 
-/* --- 채널별 판매 링크 (라이트룸 프리셋 16종 팩 · 롤 패스와 별도 상품) ---
-   값을 채우면 그 버튼이 나타나고, 비어 있으면 다른 채널 버튼만 남는다.
-   크몽 #904196 은 2026-12-09 심사 제출(승인 전)이라 주소를 비워 두었다.
-   검로드 상품도 아직 없으므로 비어 있다. 승인·등록 뒤 URL만 넣으면 바로 살아난다. */
-const KMONG_PRESET_URL = '';      /* 크몽 #904196 · 2026-12-09 심사 제출(승인 전) — 승인 뒤 'https://kmong.com/gig/904196' */
-const GUMROAD_PRESET_URL = 'https://callest.gumroad.com/l/digital-darkroom-16';   /* 검로드 공개 2026-12-09 · $19 */
 const PASS_KEY = 'dd-rollpass-v1';
 
 function loadPassStore() {
@@ -3413,11 +3352,11 @@ function openPaywall(ctx) {
     const modal = $('#payModal'), sub = $('#paySub');
     const buy = $('#payBuy'), codeBtn = $('#payCode');
     if (ctx === 'header') {
-      /* 헤더의 ' 롤 패스 구매' — 무료 체험 중에도 누르면 결제·코드·프리셋 카드를 한 화면에 보여 준다. */
-      $('#payTitle').textContent = L3('24컷 롤 패스 · 프리셋 팩', '24カット・ロールパスとプリセット', 'Roll pass · preset pack');
-      sub.innerHTML = L3('24컷을 한 번에 현상하고 저장하세요.<br>라이트룸 프리셋 16종 팩도 같은 화면에서 바로 살 수 있어요.',
-        '24カットをまとめて現像・保存。<br>Lightroomプリセット16種パックもこの画面ですぐ購入できます。',
-        'Develop and save 24 shots at once.<br>The 16-preset Lightroom pack is right here too.');
+      /* 헤더의 ' 롤 패스 구매' — 무료 체험 중에도 누르면 결제·코드 카드를 한 화면에 보여 준다. */
+      $('#payTitle').textContent = L3('24컷 롤 패스', '24カット・ロールパス', '24-shot roll pass');
+      sub.innerHTML = L3('24컷을 한 번에 현상하고 저장하세요.',
+        '24カットをまとめて現像・保存。',
+        'Develop and save 24 shots at once.');
     } else if (ctx === 'roll' && freeLeft() > 0) {
       $('#payTitle').textContent = L3('밀착 인화지 · 롤 패스', 'コンタクトプリント・ロールパス', 'Contact sheet · roll pass');
       sub.innerHTML = L3('밀착 인화지와 24컷 묶음 현상은 <b>24컷 롤 패스</b>에 들어 있어요.',
@@ -3441,8 +3380,7 @@ function openPaywall(ctx) {
     codeBtn.textContent = L3('🔑 인증코드 입력', '🔑 コードを入力', '🔑 Enter your code');
     codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
     syncPassOptions();
-    syncPresetPack();
-
+  
     const close = ok => {
       modal.classList.remove('on');
       $('#payBuy').onclick = null; $('#payCode').onclick = null; $('#payClose').onclick = null;
@@ -3586,14 +3524,13 @@ function sharePage() {
 }
 
 /* 채널별 구매 클릭 — 기존 pass_buy_click 은 그대로 두어 이전 데이터와 이어지고,
-   어느 채널인지 붙인 이벤트를 함께 보낸다 (product 로 롤 패스·프리셋 팩을 구분). */
+   어느 채널인지 붙인 이벤트를 함께 보낸다 (product 로 상품을 구분). */
 function trackBuyClick(channel, from, product) {
   const p = {from: from || 'unknown', product: product || 'pass', channel: channel};
   track('pass_buy_click', p);
   track(channel === 'gumroad' ? 'pass_buy_click_gumroad' : 'pass_buy_click_kmong', p);
 }
 
-/* 프리셋 16종 팩 구매 줄: 주소가 있는 버튼만 보이고, 없으면 클릭 이벤트도 나가지 않는다. */
 /* 결제 채널 카드의 장점 목록·버튼 글자를 지금 언어로 채운다.
    크몽 = 한국어·간편결제·국내 문의, 검로드 = 가입 없이 카드·이메일·해외 카드.
    단점·경고 나열은 두지 않고 각 채널의 장점만 적는다. */
@@ -3613,56 +3550,6 @@ function fillChannelCard(ulId, channel) {
   const ul = document.getElementById(ulId);
   if (!ul) return;
   ul.innerHTML = channelPoints(channel).map(t => '<li>' + t + '</li>').join('');
-}
-
-function openPresetChannel(channel, from) {
-  const url = channel === 'gumroad' ? GUMROAD_PRESET_URL : KMONG_PRESET_URL;
-  if (!url) return;
-  trackBuyClick(channel, from || 'preset', 'preset');
-  window.open(url, '_blank', 'noopener');
-}
-function syncPresetPack() {
-  const box = $('#presetPack');
-  if (!box) return;
-  const ck = $('#pocKmongPreset'), cg = $('#pocGumroadPreset');
-  const row = $('#presetOptRow');
-  const k = $('#presetBuyKmong'), g = $('#presetBuyGumroad');
-  const hasK = !!KMONG_PRESET_URL, hasG = !!GUMROAD_PRESET_URL;
-  box.hidden = !(hasK || hasG);
-  if (ck) ck.hidden = !hasK;
-  if (cg) cg.hidden = !hasG;
-  if (row) row.classList.toggle('one', !(hasK && hasG));
-  if (k) {
-    k.textContent = L3('크몽에서 구매 · 15,000원', 'Kmongで購入・15,000ウォン', 'Buy on Kmong · ₩15,000');
-    k.onclick = () => openPresetChannel('kmong');
-  }
-  if (g) {
-    g.textContent = L3('검로드에서 구매 · $19', 'Gumroadで購入・$19', 'Buy on Gumroad · $19');
-    g.onclick = () => openPresetChannel('gumroad');
-  }
-  fillChannelCard('pocKmongPresetUl', 'kmong');
-  fillChannelCard('pocGumroadPresetUl', 'gumroad');
-
-  /* 본문 하단 상시 카드 — 모달과 같은 채널 카드 구조를 그대로 쓴다.
-     크몽 주소가 채워지면 자동으로 나란히 서고, 지금은 검로드 하나만 선다. */
-  const sec = $('#presetSection');
-  const pageRow = $('#presetPageRow');
-  const pageK = $('#presetPageKmong'), pageG = $('#presetPageGumroad');
-  const bk = $('#presetPageBuyKmong'), bg = $('#presetPageBuyGumroad');
-  if (sec) sec.hidden = !(hasK || hasG);
-  if (pageK) pageK.hidden = !hasK;
-  if (pageG) pageG.hidden = !hasG;
-  if (pageRow) pageRow.classList.toggle('one', !(hasK && hasG));
-  if (bk) {
-    bk.textContent = L3('크몽에서 구매 · 15,000원', 'Kmongで購入・15,000ウォン', 'Buy on Kmong · ₩15,000');
-    bk.onclick = () => openPresetChannel('kmong', 'page_section');
-  }
-  if (bg) {
-    bg.textContent = L3('검로드에서 구매 · $19', 'Gumroadで購入・$19', 'Buy on Gumroad · $19');
-    bg.onclick = () => openPresetChannel('gumroad', 'page_section');
-  }
-  fillChannelCard('presetPageKmongUl', 'kmong');
-  fillChannelCard('presetPageGumroadUl', 'gumroad');
 }
 
 /* 롤 패스 카드 — 크몽(5,000원)과 검로드($5)를 나란히 세운다. 주소가 없는 채널은 숨긴다. */
@@ -3737,8 +3624,7 @@ async function exportSingle(type) {
     divider: false, split: 0, frameNo: 12,
     frame: style === 'signature',
     sig: style === 'signature',
-    watermark: style === 'signature',
-    stamp: style === 'plain' ? false : state.stampOn
+    watermark: false
   });
 
   await playDarkroom(T('인화'), T('노광 · 현상 · 정지 · 정착 · 수세 · 건조'),
@@ -4247,7 +4133,6 @@ function buildUI() {
 
   /* 헤더 구매 버튼은 바로 결제창을 열지 않고 결제 모달을 연다(크몽·검로드·코드 입력을 한 화면에). */
   $('#navBuy').onclick = () => openPaywall('header');
-  syncPresetPack();
   syncPassOptions();
   $('#navCode').onclick = async () => {
     track('pass_code_open', {from: 'header'});
