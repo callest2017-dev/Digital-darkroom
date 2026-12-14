@@ -2421,15 +2421,9 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo) {
       ctx.fill();
     }
   }
-  /* 필름 가장자리 각인 — 위 왼쪽 필름명, 아래 오른쪽 프레임 번호 */
-  const fs = Math.max(7, Math.round(band * 0.26));
-  ctx.fillStyle = 'rgba(206,170,116,0.9)';
-  ctx.font = `600 ${fs}px "SF Mono", ui-monospace, Menlo, monospace`;
+  /* 시그니처는 테두리에 글자를 넣지 않는다 — 필름명·날짜는 아래 마진이 맡는다 */
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.fillText(st.short, W * 0.035, band * 0.34);
-  ctx.textAlign = 'right';
-  ctx.fillText(`${String(frameNo).padStart(2, '0')}A   DIGITAL DARKROOM`, W * 0.975, band + imgH + band * 0.70);
 
   /* 하단 블랙 마진 — 위쪽 왼쪽에 필름명·EXP 24, 아래쪽 오른쪽에 15도 기운 필기체 날짜 */
   const mFs = Math.max(9, Math.round(margin * 0.24));
