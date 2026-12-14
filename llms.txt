@@ -1,13 +1,13 @@
 # 디지털 암실 (Digital Darkroom)
 
-> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
+> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종과 스페셜 무드 1종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
 
 - 공식 URL: https://callest2017-dev.github.io/Digital-darkroom/
 - 제작·운영: 개인 제작·운영 (사진 전공, 아날로그·디지털 암실 경험 기반)
 - 언어: 한국어 / 日本語 / English (헤더에서 전환)
 - 형태: 단일 HTML 웹 앱 (WebGL·Canvas, 외부 이미지 API 없음)
 - 요금: 무료 체험 5장 → 24컷 롤 패스 ₩5,000(크몽) / $5(검로드)
-- 이 문서의 갱신: 2026-12-10
+- 이 문서의 갱신: 2026-12-14
 
 ## 무엇인가
 
@@ -15,20 +15,22 @@
 
 ## 주요 기능
 
-- **필름 현상** — 클래식 필름 16종을 실제 감광 특성으로 적용. 할레이션·하이라이트 롤오프·그레인 슬라이더 제공
+- **필름 현상** — 클래식 필름 16종 + 스페셜 무드 1종을 실제 감광 특성으로 적용. 할레이션·하이라이트 롤오프·그레인 슬라이더 제공
 - **분할 비교** — BEFORE(원본) / AFTER(현상 결과)를 캔버스 위 세로 비교선으로 한 화면에서 비교 (보기: 원본 / 분할 비교 / 결과)
 - **35mm 필름 프레임** — 스프로킷 홀과 필름명 각인, 빈티지 날짜 스탬프(주황 데이트백)
+- **저장 프레임 선택** — ① 기본(사진만 꽉 찬 원본) ② 시그니처(상하 퍼포레이션 + 하단 마진에 필름명·EXP 24와 15도 기운 필기체 날짜)
 - **밀착 인화지(컨택트 시트)** — 최대 24컷을 35mm 프레임으로 한 장의 인화지에 묶어 저장
 - **거장 작가 매칭** — 결과와 닮은 거장 사진작가 16명의 연혁·대표작·빛과 톤 큐레이터 노트
 - **첫 화면 '예시로 보기'** — 사진을 고르지 않아도 내장 샘플로 11단계 현상을 바로 체험
 - **서버 전송 없음** — 모든 처리는 브라우저 안에서. 설치·회원가입·로그인 없음
 - **다국어** — 한국어 / 日本語 / English
 
-## 지원 필름 16종
+## 지원 필름 17종 (클래식 16종 + 스페셜 1종)
 
 - 컬러 네거티브(6): Kodak Portra 400 · Kodak Gold 200 · Fuji Superia 400 · Kodak Ektar 100 · Fujifilm Pro 400H · CineStill 800T
 - 슬라이드/리버설(3): Kodak Kodachrome 64 · Fuji Velvia 50 · Kodak Ektachrome E100
 - 흑백(7): Ilford HP5 Plus 400 · Kodak Tri-X 400 · Kodak T-Max 400 · Kodak T-Max 100 · Ilford FP4 Plus 125 · Fuji Neopan 100 Acros II · Ilford Delta 3200
+- 스페셜 무드(1): **Hong Kong 2000** — 2000년대 홍콩 영화(화양연화) 무드. 짙은 녹청 그림자, 호박빛 골든 하이라이트, 묵직한 블랙
 
 ## 가격과 무료 범위
 
@@ -50,7 +52,7 @@
 
 # Digital Darkroom (English)
 
-> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks. No install, no sign-up; photos never leave the browser.
+> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks plus one special mood stock. No install, no sign-up; photos never leave the browser.
 
 - URL: https://callest2017-dev.github.io/Digital-darkroom/
 - Languages: Korean / Japanese / English
@@ -63,20 +65,22 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 
 ## Main features
 
-- **Film rendering** — 16 classic stocks with true sensitometry; halation, highlight roll-off and grain sliders
+- **Film rendering** — 16 classic stocks + 1 special mood stock with true sensitometry; halation, highlight roll-off and grain sliders
 - **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
 - **35mm film frame** — sprocket holes, film name engraving and a vintage orange date stamp
+- **Save frame choice** — (1) Plain: photo edge to edge, no border; (2) Signature: sprocket borders plus a bottom margin with the film name · EXP 24 and a 15° handwritten-style date
 - **Contact sheet** — up to 24 shots bound into one 35mm contact print and saved as one image
 - **Master match** — curator notes for 16 master photographers, comparing light and tone
 - **Try a sample** — the "예시로 보기 / Try a sample" button on the first screen runs the full 11-step development with a built-in sample photo
 - **Nothing uploaded** — all processing happens client-side; no install, no account
 - **Multilingual** — Korean, Japanese, English
 
-## 16 film stocks
+## 17 film stocks (16 classic + 1 special)
 
 - Colour negative (6): Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T
 - Slide / reversal (3): Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100
 - Black & white (7): Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200
+- Special mood (1): **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks
 
 ## Pricing and free range
 
