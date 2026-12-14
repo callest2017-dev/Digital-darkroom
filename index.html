@@ -2436,11 +2436,11 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo) {
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(226,200,158,0.92)';
   ctx.font = `600 ${mFs}px "SF Mono", ui-monospace, Menlo, monospace`;
-  ctx.fillText(`${String(st.label || st.short).toUpperCase()} · EXP 24`, W * 0.035, H - margin * 0.60);
+  ctx.fillText(`${String(st.label || st.short).toUpperCase()} · EXP 24`, W * 0.035, H - margin * 0.82);
 
-  const dFs = Math.max(13, Math.round(margin * 0.52));
+  const dFs = Math.max(13, Math.round(margin * 0.42));
   ctx.save();
-  ctx.translate(W * 0.955, H - margin * 0.26);
+  ctx.translate(W * 0.955, H - margin * 0.60);
   ctx.rotate(-15 * Math.PI / 180);
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(246,238,222,0.95)';
@@ -2552,7 +2552,7 @@ function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   const st = S[o.stockId || state.stockId];
   const sig = !!o.sig && frame;
   const band = frame ? Math.round(h * 0.085) : 0;
-  const margin = sig ? Math.round(h * 0.11) : 0;
+  const margin = sig ? Math.round(h * 0.15) : 0;
   const W = w, H = h + band * 2 + margin;
   ctx.canvas.width = W; ctx.canvas.height = H;
   ctx.clearRect(0, 0, W, H);
