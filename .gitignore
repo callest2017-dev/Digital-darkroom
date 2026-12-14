@@ -6,3 +6,4 @@ _check*.py
 _check*.js
 *.before.html
 _wip/
+_verify/
