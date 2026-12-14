@@ -1663,11 +1663,21 @@ const $ = s => document.querySelector(s);
 const LANGS = ['ko', 'ja', 'en'];
 const LANG_KEY = 'dd-lang';
 function detectLang() {
+  // 1순위: URL의 ?lang=ko|ja|en — 공유할 때 언어를 그대로 고정한다
+  try {
+    const q = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+    if (LANGS.indexOf(q) !== -1) {
+      try { localStorage.setItem(LANG_KEY, q); } catch (e) {}
+      return q;
+    }
+  } catch (e) {}
+  // 2순위: 이 브라우저에 저장된 언어
   try {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved && LANGS.indexOf(saved) !== -1) return saved;
   } catch (e) {}
-  const n = (navigator.language || 'ko').toLowerCase();
+  // 3순위: 브라우저 언어 — 한국어·일본어가 아니면 영어
+  const n = (navigator.language || 'en').toLowerCase();
   if (n.indexOf('ko') === 0) return 'ko';
   if (n.indexOf('ja') === 0) return 'ja';
   return 'en';
