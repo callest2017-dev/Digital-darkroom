@@ -864,7 +864,7 @@
         <div class="frame" id="frame">
           <canvas id="view"></canvas>
           <div class="tag before" id="tagBefore">BEFORE</div>
-          <div class="tag after" id="tagAfter">PORTRA 400</div>
+          <div class="tag after" id="tagAfter">HONG KONG 2000</div>
         </div>
       </div>
 
@@ -1760,8 +1760,9 @@ const PASS_CODE_HASHES = [
 
 /* ------------------------------------------------------------------ state */
 const state = {
-  stockId: 'portra',
-  group: 'negative',
+  /* 첫 화면 기본 필름 — 어두운 실내 전구 빛(샘플 크리스마스 트리)에서 할레이션과 색이 가장 극적으로 사는 Hong Kong 2000 */
+  stockId: 'hk2000',
+  group: 'special',
   hal: 0.65, rollOff: 0.58, grain: 0.40,
   mode: 'single', view: 'split', split: 0.5,
   img: null, imgW: 0, imgH: 0,
@@ -2390,6 +2391,7 @@ function setSaveFrame(kind, from) {
   try { localStorage.setItem(SAVE_FRAME_KEY, state.saveFrame); } catch (e) {}
   renderSaveFrameUI();
   render();
+  try { paintView(); } catch (e) {}   /* 토글 즉시 미리보기 캔버스를 다시 그린다 */
   if (from) track('save_frame', {frame: state.saveFrame, from});
 }
 function loadSaveFrame() {
