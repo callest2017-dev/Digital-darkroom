@@ -2429,7 +2429,7 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo) {
   ctx.textAlign = 'left';
   ctx.fillText(st.short, W * 0.035, band * 0.34);
   ctx.textAlign = 'right';
-  ctx.fillText(`${String(frameNo).padStart(2, '0')}A   DIGITAL DARKROOM`, W * 0.975, band + imgH + band * 0.92);
+  ctx.fillText(`${String(frameNo).padStart(2, '0')}A   DIGITAL DARKROOM`, W * 0.975, band + imgH + band * 0.70);
 
   /* 하단 블랙 마진 — 위쪽 왼쪽에 필름명·EXP 24, 아래쪽 오른쪽에 15도 기운 필기체 날짜 */
   const mFs = Math.max(9, Math.round(margin * 0.24));
@@ -2438,7 +2438,7 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo) {
   ctx.font = `600 ${mFs}px "SF Mono", ui-monospace, Menlo, monospace`;
   ctx.fillText(`${String(st.label || st.short).toUpperCase()} · EXP 24`, W * 0.035, H - margin * 0.82);
 
-  const dFs = Math.max(13, Math.round(margin * 0.42));
+  const dFs = Math.max(13, Math.round(margin * 0.40));
   ctx.save();
   ctx.translate(W * 0.955, H - margin * 0.60);
   ctx.rotate(-15 * Math.PI / 180);
