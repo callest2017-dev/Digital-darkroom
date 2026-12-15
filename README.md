@@ -9,4 +9,4 @@ T-Max 400·100, FP4 Plus, Acros II, Delta 3200)으로 현상하는 브라우저 
 - 배포 주소: https://callest2017-dev.github.io/Digital-darkroom/
 - 구성: `index.html` (단일 파일, 외부 라이브러리 없음), `og-cover.png` (공유 카드 이미지),
   `llms.txt` (AI 검색·LLM용 서비스 요약), `robots.txt`·`sitemap.xml` (검색 크롤러용), `samples/` (모바일 랜딩 샘플 2종)
-- 언어: 한국어 / 日本語 / English
+- 언어: 한국어 / 日本語 / English / 繁體中文 · `?lang=zh-TW`(zh-Hant·zh-HK 포함)로 고정 가능

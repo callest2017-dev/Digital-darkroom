@@ -4,7 +4,7 @@
 
 - 공식 URL: https://callest2017-dev.github.io/Digital-darkroom/
 - 제작·운영: 개인 제작·운영 (사진 전공, 아날로그·디지털 암실 경험 기반)
-- 언어: 한국어 / 日本語 / English (헤더에서 전환)
+- 언어: 한국어 / 日本語 / English / 繁體中文 (헤더에서 전환 · ?lang=zh-TW 로 고정)
 - 형태: 단일 HTML 웹 앱 (WebGL·Canvas, 외부 이미지 API 없음)
 - 요금: 무료 체험 5장 → 24컷 롤 패스 ₩5,000(크몽) / $5(검로드)
 - 이 문서의 갱신: 2026-12-15
@@ -23,7 +23,7 @@
 - **거장 작가 매칭** — 결과와 닮은 거장 사진작가 16명의 연혁·대표작·빛과 톤 큐레이터 노트
 - **첫 화면 '예시로 보기'** — 사진을 고르지 않아도 내장 샘플로 11단계 현상을 바로 체험
 - **서버 전송 없음** — 모든 처리는 브라우저 안에서. 설치·회원가입·로그인 없음
-- **다국어** — 한국어 / 日本語 / English
+- **다국어** — 한국어 / 日本語 / English / 繁體中文(대만·홍콩 번체)
 
 ## 지원 필름 18종 (클래식 16종 + 스페셜 무드 2종)
 
@@ -53,7 +53,7 @@
 > A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks plus two special cinema moods. No install, no sign-up; photos never leave the browser.
 
 - URL: https://callest2017-dev.github.io/Digital-darkroom/
-- Languages: Korean / Japanese / English
+- Languages: Korean / Japanese / English / Traditional Chinese (zh-TW)
 - Form: single-page web app (WebGL + Canvas, no external image API)
 - Pricing: 5 free photos → 24-cut roll pass $5 (Gumroad) / ₩5,000 (Kmong)
 
@@ -71,7 +71,7 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 - **Master match** — curator notes for 16 master photographers, comparing light and tone
 - **Try a sample** — the "예시로 보기 / Try a sample" button on the first screen runs the full 11-step development with a built-in sample photo
 - **Nothing uploaded** — all processing happens client-side; no install, no account
-- **Multilingual** — Korean, Japanese, English
+- **Multilingual** — Korean, Japanese, English, Traditional Chinese
 
 ## 18 film stocks (16 classic + 2 special moods)
 
