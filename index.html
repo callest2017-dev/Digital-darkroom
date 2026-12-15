@@ -239,7 +239,9 @@
 .masterhead{display:flex; align-items:baseline; gap:6px; margin:10px 0 5px; font-size:9.5px;
   letter-spacing:.18em; text-transform:uppercase; color:var(--dim)}
 .masterhead em{font-style:normal; font-size:8.5px; letter-spacing:.14em; color:var(--muted); opacity:.75}
-.masterrow{display:flex; gap:6px; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain;
+/* contain:inline-size — 이 줄의 내용 폭이 패널(그리드 트랙)을 밀어내지 않게 한다(390px 가로 넘침 방지) */
+.masterrow{display:flex; gap:6px; width:100%; max-width:100%; contain:inline-size;
+  overflow-x:auto; overscroll-behavior-x:contain;
   -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:1px 1px 6px}
 .masterrow::-webkit-scrollbar{display:none}
 .masterrow .mcard{flex:0 0 auto; min-height:44px; padding:7px 11px;
