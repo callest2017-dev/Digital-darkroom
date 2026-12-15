@@ -4705,9 +4705,9 @@ function openPaywall(ctx) {
     if (ctx === 'header') {
       /* 헤더의 ' 롤 패스 구매' — 무료 체험 중에도 누르면 결제·코드 카드를 한 화면에 보여 준다. */
       $('#payTitle').textContent = L3('24컷 롤 패스', '24カット・ロールパス', '24-shot roll pass', '24 張底片通行證');
-      sub.innerHTML = L3('24컷을 한 번에 현상하고 저장하세요.',
-        '24カットをまとめて現像・保存。',
-        'Develop and save 24 shots at once.', '一次顯影並儲存 24 張。');
+      sub.innerHTML = L3('결제 후 기간 제한 없이 24컷을 나눠서 현상하고 저장하세요.',
+        '購入後は有効期限なしで、24カットを分けて現像・保存できます。',
+        'No expiration — develop and save your 24 cuts across as many visits as you like.', '購買後無使用期限，24 張可隨時分次顯影與儲存。');
     } else if (ctx === 'backup') {
       /* 패스 상태 줄의 '백업 코드' — 결제 유도가 아니라 남은 컷을 다른 기기로 옮기는 안내 */
       $('#payTitle').textContent = L3('잔여 컷 백업 코드', '残りカットのバックアップコード', 'Remaining-cuts backup code', '剩餘張數備份碼');
