@@ -1,6 +1,6 @@
 # 디지털 암실 (Digital Darkroom)
 
-> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종과 스페셜 시네마 무드 2종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
+> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종·시네마 무드 2종·거장 필터 6종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
 
 - 공식 URL: https://callest2017-dev.github.io/Digital-darkroom/
 - 제작·운영: 개인 제작·운영 (사진 전공, 아날로그·디지털 암실 경험 기반)
@@ -15,7 +15,8 @@
 
 ## 주요 기능
 
-- **필름 현상** — 클래식 필름 16종 + 스페셜 무드 2종을 실제 감광 특성으로 적용. 스페셜 무드와 클래식 필름을 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
+- **필름 현상** — 클래식 필름 16종 + 시네마 무드 2종 + 거장 필터 6종을 실제 감광 특성으로 적용. 무드·거장 필터를 클래식 필름 위에 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
+- **거장 필터 6종** — 안셀 애덤스·카르티에-브레송·모리야마 다이도·세바스찬 살가도·솔 라이더·윌리엄 에글스턴의 필름과 프린트 공정을 옮긴 스페셜 필터. 시네마 무드 아래 가로 스크롤 한 줄에서 고르고, 베이스 필름과 겹쳐 쓴다
 - **분할 비교** — BEFORE(원본) / AFTER(현상 결과)를 캔버스 위 세로 비교선으로 한 화면에서 비교 (보기: 원본 / 분할 비교 / 결과)
 - **35mm 필름 프레임** — 시그니처 프레임은 상하 퍼포레이션 테두리와 하단 블랙 마진에 필름명·EXP 24, 15도 기운 필기체 날짜를 인화합니다. 사진 안에는 주황 날짜 스탬프도 워터마크도 넣지 않습니다
 - **저장 프레임 선택** — ① 기본(사진만 꽉 찬 원본, 원하면 빈티지 주황 데이트백) ② 시그니처(필름 테두리 + 필기체 날짜)
@@ -25,12 +26,13 @@
 - **서버 전송 없음** — 모든 처리는 브라우저 안에서. 설치·회원가입·로그인 없음
 - **다국어** — 한국어 / 日本語 / English / 繁體中文(대만·홍콩 번체)
 
-## 지원 필름 18종 (클래식 16종 + 스페셜 무드 2종)
+## 지원 필름 24종 (클래식 16종 + 시네마 무드 2종 + 거장 필터 6종)
 
 - 컬러 네거티브(6): Kodak Portra 400 · Kodak Gold 200 · Fuji Superia 400 · Kodak Ektar 100 · Fujifilm Pro 400H · CineStill 800T
 - 슬라이드/리버설(3): Kodak Kodachrome 64 · Fuji Velvia 50 · Kodak Ektachrome E100
 - 흑백(7): Ilford HP5 Plus 400 · Kodak Tri-X 400 · Kodak T-Max 400 · Kodak T-Max 100 · Ilford FP4 Plus 125 · Fuji Neopan 100 Acros II · Ilford Delta 3200
-- 스페셜 무드(2): **Hong Kong 2000** — 2000년대 홍콩 영화(화양연화) 무드. 짙은 녹청 그림자, 호박빛 골든 하이라이트, 묵직한 블랙 / **Aug Christmas** — 1998년 영화 《8월의 크리스마스》 무드. 부드러운 자연광, 매트하게 들린 암부, 따뜻한 올리브·아이보리 톤
+- 시네마 무드(2): **Hong Kong 2000** — 2000년대 홍콩 영화(화양연화) 무드. 짙은 녹청 그림자, 호박빛 골든 하이라이트, 묵직한 블랙 / **Aug Christmas** — 1998년 영화 《8월의 크리스마스》 무드. 부드러운 자연광, 매트하게 들린 암부, 따뜻한 올리브·아이보리 톤
+- 거장 필터(6): **ADAMS 1941** — 존 시스템 은염, 눌러 번인한 하늘과 종이 같은 흰색, 아주 고운 입자 / **BRESSON 1932** — 낮은 대비로 그림자·하이라이트 디테일을 끝까지 남기는 회색 / **MORIYAMA 1971** — 푸시 트라이액스, 굵은 입자와 타 버린 흰색 / **SALGADO 1993** — 과노광·저현상의 회색 네거티브를 하드 프린트, 두꺼운 중간톤과 열린 그림자 / **LEITER 1957** — 유효기간 지난 코닥크롬과 일포크롬, 회색 안개와 장미빛 하이라이트 / **EGGLESTON 76** — 다이 트랜스퍼의 쨍한 원색과 크림빛 흰색
 
 ## 가격과 무료 범위
 
@@ -50,7 +52,7 @@
 
 # Digital Darkroom (English)
 
-> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks plus two special cinema moods. No install, no sign-up; photos never leave the browser.
+> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks, two cinema moods and six master filters. No install, no sign-up; photos never leave the browser.
 
 - URL: https://callest2017-dev.github.io/Digital-darkroom/
 - Languages: Korean / Japanese / English / Traditional Chinese (zh-TW)
@@ -63,7 +65,8 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 
 ## Main features
 
-- **Film rendering** — 16 classic stocks + 2 special mood stocks with true sensitometry; stack the special mood over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
+- **Film rendering** — 16 classic stocks, 2 cinema moods and 6 master filters with true sensitometry; stack a mood or a master filter over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
+- **Master filters (6)** — Ansel Adams, Cartier-Bresson, Daido Moriyama, Sebastião Salgado, Saul Leiter and William Eggleston, built from their films and print processes; picked from a single horizontal row under the cinema moods and blended over the base stock
 - **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
 - **35mm film frame** — the signature frame prints sprocket borders and a bottom black margin with the film name · EXP 24 and a 15° handwritten date. No orange date stamp or watermark inside the photo
 - **Save frame choice** — (1) Plain: photo edge to edge, with an optional vintage orange dateback; (2) Signature: film borders plus the handwritten date in the bottom margin
@@ -73,12 +76,13 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 - **Nothing uploaded** — all processing happens client-side; no install, no account
 - **Multilingual** — Korean, Japanese, English, Traditional Chinese
 
-## 18 film stocks (16 classic + 2 special moods)
+## 24 film stocks (16 classic + 2 cinema moods + 6 master filters)
 
 - Colour negative (6): Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T
 - Slide / reversal (3): Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100
 - Black & white (7): Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200
-- Special mood (2): **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks / **Aug Christmas** — 1998 film *Christmas in August*: soft natural light, matte lifted shadows, warm olive and ivory tones
+- Cinema mood (2): **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks / **Aug Christmas** — 1998 film *Christmas in August*: soft natural light, matte lifted shadows, warm olive and ivory tones
+- Master filters (6): **ADAMS 1941** — Zone System gelatin silver, skies burned in, paper-white highlights, very fine grain / **BRESSON 1932** — low-contrast grey that keeps shadow and highlight detail to the end / **MORIYAMA 1971** — pushed Tri-X, coarse grain, burned whites / **SALGADO 1993** — overexposed, underdeveloped grey negative printed hard: thick midtones, open shadows / **LEITER 1957** — expired Kodachrome and Ilfochrome: grey mist and rose highlights / **EGGLESTON 76** — dye transfer: hot pure colour and cream whites
 
 ## Pricing and free range
 
