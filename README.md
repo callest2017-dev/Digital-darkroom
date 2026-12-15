@@ -12,3 +12,6 @@ MORIYAMA 1971 · SALGADO 1993 · LEITER 1957 · EGGLESTON 76)을 베이스 필�
 - 구성: `index.html` (단일 파일, 외부 라이브러리 없음), `og-cover.png` (공유 카드 이미지),
   `llms.txt` (AI 검색·LLM용 서비스 요약), `robots.txt`·`sitemap.xml` (검색 크롤러용), `samples/` (모바일 랜딩 샘플 2종)
 - 언어: 한국어 / 日本語 / English / 繁體中文 · `?lang=zh-TW`(zh-Hant·zh-HK 포함)로 고정 가능
+- 공유 카드용 언어 주소: `/zh-TW/` · `/en/` · `/ja/` — 각 폴더의 `index.html`은 그 언어 OG 태그만 담은 정적 스텁이고,
+  크롤러에게는 200 OK로 그 언어 카드를 주며 사람 브라우저는 `../?lang=xx`로 즉시 넘긴다.
+  스텁은 `work/og-lang-pages-20261215/gen_pages.py`에서 생성한다(앱 본문을 복사하지 않아 고칠 곳이 한 곳뿐).
