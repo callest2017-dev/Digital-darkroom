@@ -239,6 +239,14 @@
 .masterhead{display:flex; align-items:baseline; gap:6px; margin:10px 0 5px; font-size:9.5px;
   letter-spacing:.18em; text-transform:uppercase; color:var(--dim)}
 .masterhead em{font-style:normal; font-size:8.5px; letter-spacing:.14em; color:var(--muted); opacity:.75}
+/* 거장 필터 줄 좌우 화살표 — 헤더 오른쪽 끝에 두어 카드·글자를 가리지 않는다 */
+.masterhead .mnav{margin-left:auto; align-self:center; display:inline-flex; align-items:center; gap:5px}
+.mnavbtn{appearance:none; -webkit-appearance:none; width:25px; height:25px; padding:0; display:grid; place-items:center;
+  border-radius:7px; border:1px solid var(--line); background:var(--panel-2); color:var(--muted);
+  font-size:9px; line-height:1; letter-spacing:0; cursor:pointer; transition:border-color .16s, color .16s, opacity .16s}
+.mnavbtn:hover:not(:disabled){border-color:#3a3a42; color:var(--ink)}
+.mnavbtn:active:not(:disabled){background:#26262b}
+.mnavbtn:disabled{opacity:.26; cursor:default}
 /* contain:inline-size — 이 줄의 내용 폭이 패널(그리드 트랙)을 밀어내지 않게 한다(390px 가로 넘침 방지) */
 .masterrow{display:flex; gap:6px; width:100%; max-width:100%; contain:inline-size;
   overflow-x:auto; overscroll-behavior-x:contain;
@@ -3767,7 +3775,11 @@ function renderMood() {
   if (mbox) {
     const head = document.getElementById('masterHead');
     if (head) head.innerHTML = `<span>${L3('거장 필터', '巨匠フィルター', 'Master filters', '大師濾鏡')}</span>` +
-      `<em class="mono">6 ${L3('종', '種', 'FILTERS', '款')}</em>`;
+      `<em class="mono">6 ${L3('종', '種', 'FILTERS', '款')}</em>` +
+      `<span class="mnav" role="group" aria-label="${L3('거장 필터 넘기기', '巨匠フィルターを送る', 'Scroll master filters', '切換大師濾鏡')}">` +
+        `<button type="button" class="mnavbtn" id="masterPrev" aria-label="${L3('이전 거장 필터', '前の巨匠フィルター', 'Previous master filter', '上一款大師濾鏡')}">◀</button>` +
+        `<button type="button" class="mnavbtn" id="masterNext" aria-label="${L3('다음 거장 필터', '次の巨匠フィルター', 'Next master filter', '下一款大師濾鏡')}">▶</button>` +
+      `</span>`;
     mbox.innerHTML = MASTER_FILTERS.filter(m => S[m.id]).map(m => {
       const on = (state.moodId || null) === m.id;
       return `<button type="button" class="mood mcard${on ? ' on' : ''}" data-mood="${m.id}" aria-pressed="${on}">` +
@@ -3778,6 +3790,7 @@ function renderMood() {
   document.querySelectorAll('#secMood [data-mood]').forEach(b => {
     b.onclick = () => selectMood(b.dataset.mood === 'none' ? null : b.dataset.mood);
   });
+  bindMasterNav(mbox);
   const note = document.getElementById('moodNote');
   if (note) {
     const ms = moodStock();
@@ -3789,6 +3802,56 @@ function renderMood() {
           'No special mood — developed with the classic film alone.', '不使用特別氛圍，只用一層經典底片顯影。');
   }
   updateCombo();
+}
+
+/* ---------------------------------------------- 거장 필터 줄 좌우 화살표 (◀ / ▶) */
+/* 카드 경계에 맞춰 한 번에 1~2장씩 부드럽게 넘긴다. 맨 앞/뒤에서는 그 방향 버튼을 흐리게. */
+function masterCardOffsets(mbox) {
+  const box = mbox.getBoundingClientRect().left;
+  return [...mbox.querySelectorAll('.mcard')].map(c =>
+    Math.round(c.getBoundingClientRect().left - box + mbox.scrollLeft));
+}
+function masterArrows(mbox) {
+  if (!mbox) return;
+  const prev = document.getElementById('masterPrev');
+  const next = document.getElementById('masterNext');
+  if (!prev || !next) return;
+  const max = mbox.scrollWidth - mbox.clientWidth;
+  if (max <= 2) { prev.disabled = true; next.disabled = true; return; }
+  prev.disabled = mbox.scrollLeft <= 2;
+  next.disabled = mbox.scrollLeft >= max - 2;
+}
+function masterScroll(mbox, dir) {
+  if (!mbox) return;
+  const offs = masterCardOffsets(mbox);
+  if (!offs.length) return;
+  const cardW = offs.length > 1 ? offs[1] - offs[0] : mbox.clientWidth;
+  const max = Math.max(0, mbox.scrollWidth - mbox.clientWidth);
+  const step = Math.max(cardW, Math.round(mbox.clientWidth * 0.55));
+  let target = Math.min(Math.max(mbox.scrollLeft + dir * step, 0), max);
+  if (target < max) {                       /* 카드 왼쪽 경계에 스냅 */
+    let best = offs[0], bestD = Infinity;
+    offs.forEach(o => { const d = Math.abs(o - target); if (d < bestD) { bestD = d; best = o; } });
+    target = best;
+  }
+  if (Math.abs(target - mbox.scrollLeft) < 1) return;
+  try { mbox.scrollTo({left: target, behavior: 'smooth'}); }
+  catch (e) { mbox.scrollLeft = target; }
+  setTimeout(() => masterArrows(mbox), 420);
+}
+function bindMasterNav(mbox) {
+  if (!mbox) return;
+  const prev = document.getElementById('masterPrev');
+  const next = document.getElementById('masterNext');
+  if (prev) prev.onclick = () => masterScroll(mbox, -1);
+  if (next) next.onclick = () => masterScroll(mbox, 1);
+  if (!mbox.dataset.navBound) {
+    mbox.dataset.navBound = '1';
+    mbox.addEventListener('scroll', () => masterArrows(mbox), {passive: true});
+    window.addEventListener('resize', () => masterArrows(mbox));
+  }
+  masterArrows(mbox);
+  requestAnimationFrame(() => { masterArrows(mbox); setTimeout(() => masterArrows(mbox), 120); });
 }
 
 /* 지금 걸린 두 겹을 한 줄로 */
