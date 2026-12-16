@@ -3,10 +3,10 @@
 사진 한 장을 올리면 클래식 필름 16종(Kodak Portra 400, Gold 200, Fuji Superia 400, Ektar 100,
 Fujifilm Pro 400H, CineStill 800T, Kodachrome 64, Velvia 50, Ektachrome E100, HP5 Plus, Tri-X 400,
 T-Max 400·100, FP4 Plus, Acros II, Delta 3200)으로 현상하는 브라우저 전용 웹 앱입니다.
-시네마 무드 2종(Hong Kong 2000 · Aug Christmas)과 거장 스페셜 필터 6종(ADAMS 1941 · BRESSON 1932 ·
+시네마 무드 4종(Chungking 1994 · Hong Kong 2000 · Aug Christmas · Love Letter 1995)과 거장 스페셜 필터 6종(ADAMS 1941 · BRESSON 1932 ·
 MORIYAMA 1971 · SALGADO 1993 · LEITER 1957 · EGGLESTON 76)을 베이스 필름 위에 겹쳐 쓸 수 있습니다.
 실제 암실 11단계 애니메이션, 35mm 필름 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭을 제공합니다.
-설치 없이 무료로 5장까지 쓸 수 있고, 사진은 서버로 전송되지 않습니다(모두 브라우저 안에서 처리).
+설치 없이 무료로 5장까지 쓸 수 있고, 사진은 서버로 전송되지 않고(모두 브라우저 안에서 처리), 저장 파일에는 원본 EXIF·촬영 위치(GPS)가 남지 않습니다.
 
 - 배포 주소: https://callest2017-dev.github.io/Digital-darkroom/
 - 구성: `index.html` (단일 파일, 외부 라이브러리 없음), `og-cover.png` (공유 카드 이미지),
