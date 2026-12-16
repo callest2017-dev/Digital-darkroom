@@ -7,3 +7,5 @@ _check*.js
 *.before.html
 _wip/
 _verify/
+downloads/
+tmp/
