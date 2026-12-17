@@ -1132,7 +1132,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           </span>
           <button id="recApply">적용</button>
         </div>
-        <!-- 1단: 대표 추천 4종 (첫 화면) -->
+        <!-- 1단: 대표 추천 4종 — 클래식 베이스 4종 (첫 화면) -->
         <div class="qphead" id="qpHead" data-i18n-skip></div>
         <div class="quickpick" id="quickPick" data-i18n-skip></div>
         <!-- 2단: 전체 스톡 — 토글로 펼친다 -->
@@ -3825,11 +3825,11 @@ function setView(v) {
    ko 는 여기, ja/en/zh-TW 는 같은 객체 안에. 가이드가 없는 스톡은 태그로 대신한다. */
 const STOCK_GUIDE = {
   portra:         {ko: '인물·웨딩 스냅',                ja: '人物・ウェディング',          en: 'Portraits · weddings',             zh: '人物・婚禮'},
-  gold200:        {ko: '가족·여행 스냅',                ja: '家族・旅行スナップ',          en: 'Family · travel snaps',            zh: '家庭・旅行隨拍'},
+  gold200:        {ko: '가족·여행·따뜻한 스냅',          ja: '家族・旅行・あたたかいスナップ', en: 'Family · travel · warm snaps',     zh: '家庭・旅行・溫暖隨拍'},
   superia:        {ko: '일상·거리 스냅',                ja: '日常・街スナップ',            en: 'Everyday · street',                zh: '日常・街拍'},
   ektar100:       {ko: '풍경·여행',                      ja: '風景・旅行',                  en: 'Landscape · travel',                zh: '風景・旅行'},
   pro400h:        {ko: '야외 인물·웨딩',                ja: '屋外の人物・ウェディング',    en: 'Outdoor portraits · weddings',     zh: '戶外人物・婚禮'},
-  cinestill800t:  {ko: '야경·네온',                      ja: '夜景・ネオン',                en: 'Night · neon',                     zh: '夜景・霓虹'},
+  cinestill800t:  {ko: '네온·야경·시네마',              ja: 'ネオン・夜景・シネマ',        en: 'Neon · night · cinema',            zh: '霓虹・夜景・電影'},
   kodachrome64:   {ko: '낮 풍경·잡지 화보',              ja: '昼の風景・雑誌',              en: 'Daylight landscape · editorial',   zh: '白天風景・雜誌'},
   velvia50:       {ko: '자연·산과 들',                  ja: '自然・山野',                  en: 'Nature · mountains',               zh: '自然・山林'},
   e100:           {ko: '제품·인물 인상',                ja: '商品・人物',                  en: 'Products · portraits',             zh: '商品・人物'},
@@ -3859,9 +3859,9 @@ function stockGuide(st) {
 /* '이런 사진에 어울려요' — 네 언어 (추천 4종 카드에만 쓴다. 전체 목록은 기존 태그만 보여 준다) */
 
 /* 1단 — 첫 화면에 먼저 보이는 대표 추천 4종.
-   스페셜(시네마 무드) 둘 + 클래식 컬러 하나 + 흑백 하나. 스페셜을 누르면 무드 레이어,
-   클래식을 누르면 베이스 필름이 바뀐다(둘은 서로 다른 층이라 같이 쓰인다). */
-const QUICK_PICKS = ['chungking1994', 'loveletter1995', 'portra', 'trix'];
+   클래식 대표 베이스 4종(컬러 3 + 흑백 1). 시네마 무드·거장 필터는 바로 위 스페셜 바에서
+   이미 펼쳐져 있어 여기서 또 보여 주지 않는다. 누르면 베이스 필름이 그 스톡으로 바뀐다. */
+const QUICK_PICKS = ['portra', 'gold200', 'cinestill800t', 'trix'];
 function renderQuickPick() {
   const box = document.getElementById('quickPick');
   if (!box) return;
