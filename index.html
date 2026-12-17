@@ -4418,7 +4418,7 @@ function selectStock(id, quiet, source) {
   }
   track('film_select', {
     film_id: S[id].id, film_name: S[id].label, film_type: S[id].group,
-    film_iso: S[id].iso, source: source || 'card'
+    film_iso: S[id].iso, source: source || 'card', mood: state.moodId || 'none'
   });
   if (!quiet) toast(`${S[id].label} · ${L3('선택 · 권장값 적용', 'を選択・推奨値を適用', 'selected · defaults applied', '已選取 · 套用建議值')}`);
 }
@@ -5535,9 +5535,12 @@ function funnelPhotoSelected(p) {
     {source: (p && p.source) || 'unknown', mode: state.mode});
 }
 function funnelDevelopStart(p) {
-  track('develop_start', p);
+  /* 프리셋 사용량 조사용 — 어떤 베이스 필름 + 어떤 스페셜 무드/거장 필터로 현상했는지 함께 남긴다.
+     GA4 맞춤 측정기준 'film_stock'·'mood'로 집계한다(2026-12-17 추가). */
+  const preset = { mood: state.moodId || 'none', mood_amount: moodPct() };
+  track('develop_start', Object.assign({}, p, preset));
   funnel(3, 'darkroom_funnel_step3_develop_start',
-    {film_stock: state.stockId, mode: state.mode, from: (p && p.from) || 'upload'});
+    Object.assign({film_stock: state.stockId, mode: state.mode, from: (p && p.from) || 'upload'}, preset));
 }
 
 /* 페이지 공유 — 카카오톡·쓰레드로 보낼 링크.
@@ -5876,7 +5879,7 @@ async function exportSingle(type) {
     {steps: stepsList().slice(5), offset: 5, per: 340});
 
   downloadCanvas(out, `digital-darkroom-${S[state.stockId].id}-${Date.now().toString().slice(-6)}.${type}`, type);
-  track('download_photo', { film_stock: state.stockId, file_type: type, width: w, height: h });
+  track('download_photo', { film_stock: state.stockId, file_type: type, width: w, height: h, mood: state.moodId || 'none', mood_amount: moodPct() });
   toast(T('현상 완료 · 파일을 저장했어요'));
   maybeShowPassCard();          /* 첫 저장 직후 · 1회만 (이미 봤거나 패스 보유 시 없음) */
   render();
@@ -5908,7 +5911,7 @@ async function exportSheet() {
   await playDarkroom(T('밀착 인화'), T('인화지 노광 · 현상 · 정착 · 수세 · 건조'),
     {steps: stepsList().slice(5), offset: 5, per: 340});
   downloadCanvas(canvas, `digital-darkroom-contact-${Date.now().toString().slice(-6)}.png`, 'png');
-  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length, cuts_left: passStore.cuts, free_left: freeLeft(), per_cut: !sheetUniform() });
+  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length, cuts_left: passStore.cuts, free_left: freeLeft(), per_cut: !sheetUniform(), mood: state.moodId || 'none', mood_amount: moodPct() });
   toast(L3(`밀착 인화지 1장을 저장했어요 · 1컷 사용`,
     'コンタクトプリントを1枚保存しました・1カット使用', 'Contact sheet saved · 1 shot used', '已儲存 1 張印樣 · 使用 1 張'));
   updateRollMeta();
