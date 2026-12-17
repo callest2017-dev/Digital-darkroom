@@ -3862,6 +3862,9 @@ function stockGuide(st) {
    클래식 대표 베이스 4종(컬러 3 + 흑백 1). 시네마 무드·거장 필터는 바로 위 스페셜 바에서
    이미 펼쳐져 있어 여기서 또 보여 주지 않는다. 누르면 베이스 필름이 그 스톡으로 바뀐다. */
 const QUICK_PICKS = ['portra', 'gold200', 'cinestill800t', 'trix'];
+/* 카드에 적는 이름 — 스톡 short 는 35mm 프레임 각인·레시피에도 쓰여서 그대로 두고,
+   퀵 픽 카드에서만 알아보기 쉬운 이름으로 바꾼다(800TUNGSTEN → CINESTILL 800T). */
+const QP_NAME = {cinestill800t: 'CINESTILL 800T'};
 function renderQuickPick() {
   const box = document.getElementById('quickPick');
   if (!box) return;
@@ -3876,7 +3879,7 @@ function renderQuickPick() {
     return `<button type="button" class="qp${on ? ' on' : ''}" data-qp="${st.id}" aria-pressed="${on}">` +
       `<span class="qsw" style="background:${swatchStyle(st)}"></span>` +
       `<span class="kind">${tag}</span>` +
-      `<span class="nm">${st.short}</span>` +
+      `<span class="nm">${QP_NAME[st.id] || st.short}</span>` +
       `<span class="gd">${stockGuide(st)}</span></button>`;
   }).join('');
   box.querySelectorAll('[data-qp]').forEach(b => b.onclick = () => pickQuick(b.dataset.qp));
