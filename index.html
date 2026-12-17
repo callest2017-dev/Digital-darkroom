@@ -3684,22 +3684,38 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo, variant) {
   const dateFont = s => uri
     ? `400 ${s}px "DDHangul", "Nanum Pen Script", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`
     : `700 ${s}px "DDMarker", "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive`;
-  let dFs = Math.max(13, Math.round(margin * (uri ? 0.28 : 0.40)));
-  const maxW = W * (uri ? 0.58 : 0.62);
-  ctx.font = dateFont(dFs);
-  /* 우리말 날짜는 글자가 많아 폭을 넘으면 한 단계씩 줄인다 */
-  while (dFs > 11 && ctx.measureText(dateTx).width > maxW) {
-    dFs -= 1;
-    ctx.font = dateFont(dFs);
-  }
-  ctx.save();
-  ctx.translate(W * 0.955, H - margin * (uri ? 0.56 : 0.60));
-  /* 우리말 문장은 길어서 15도로 기울이면 마진 위로 넘친다 — 조금 눕힌 8도 */
-  ctx.rotate((uri ? -8 : -15) * Math.PI / 180);
-  ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(246,238,222,0.95)';
-  ctx.fillText(dateTx, 0, 0);
-  ctx.restore();
+  ctx.textAlign = 'right';
+  if (uri) {
+    /* 우리말 날짜는 두 줄 — '병오년 열두째 달,' / '열이레'.
+       한 줄로 길게 두면 왼쪽 필름명 각인 위로 기울어 올라와 겹치고, 세로 사진에서는 글자가 작아진다. */
+    const cut = dateTx.split(',');
+    const lines = [String(cut[0]).trim() + ',', String(cut[1] || '').trim()].filter(s => s && s !== ',');
+    let fs = Math.max(13, Math.round(margin * 0.34));
+    ctx.font = dateFont(fs);
+    while (fs > 11 && lines.some(s => ctx.measureText(s).width > W * 0.40)) {
+      fs -= 1;
+      ctx.font = dateFont(fs);
+    }
+    const lh = Math.round(fs * 1.18);
+    ctx.save();
+    ctx.translate(W * 0.955, H - margin * 0.26);
+    ctx.rotate(-6 * Math.PI / 180);   /* 15도로 기울이면 마진 위로 넘친다 */
+    lines.forEach((s, i) => ctx.fillText(s, 0, -(lines.length - 1 - i) * lh));
+    ctx.restore();
+  } else {
+    let fs = Math.max(13, Math.round(margin * 0.40));
+    ctx.font = dateFont(fs);
+    while (fs > 11 && ctx.measureText(dateTx).width > W * 0.62) {
+      fs -= 1;
+      ctx.font = dateFont(fs);
+    }
+    ctx.save();
+    ctx.translate(W * 0.955, H - margin * 0.60);
+    ctx.rotate(-15 * Math.PI / 180);
+    ctx.fillText(dateTx, 0, 0);
+    ctx.restore();
+  }
   ctx.textAlign = 'left';
 }
 
