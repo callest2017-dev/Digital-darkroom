@@ -2835,7 +2835,9 @@ function shortName(st) {
   if (st && st.short && /[^\x00-\x7F]/.test(lab)) return st.short;
   return lab.replace(/^(Kodak|Fuji|Fujifilm|Ilford)\s+/i, '');
 }
-function moodPct() { return Math.round(state.mood * 100); }
+/* 무드 농도 — 스페셜 무드가 꺼져 있으면 실제로 섞이는 양은 0이다.
+   state.mood 는 다시 켤 때 쓰도록 남겨 두고, 표시·계측은 적용된 값(0)을 따른다. */
+function moodPct() { return moodStock() ? Math.round(state.mood * 100) : 0; }
 function warmNum() { return Math.round(state.warm * 50); }
 function warmText() { const w = warmNum(); return w > 0 ? '+' + w : String(w); }
 /* 사진 테두리·밀착 인화지에 적는 조합 이름 — 예: HONG KONG 2000 + PORTRA 400 */
