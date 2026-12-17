@@ -2953,6 +2953,8 @@ function applyLang() {
   try { renderQuickPick(); } catch (e) {}
   try { syncStocksToggle(); } catch (e) {}
   try { renderMood(); } catch (e) {}
+  try { rollGrid(); } catch (e) {}          /* 컷 이름·안내줄도 지금 언어로 */
+  try { updateCutBar(); } catch (e) {}
   try { renderContest(); } catch (e) {}
   try { syncPanelSticky(); } catch (e) {}
   try { paintDetail(); } catch (e) {}
@@ -4574,8 +4576,14 @@ function updateCutBar() {
         'Tap any cut to give just that cut its own film and mood — right now your settings apply to <b>every</b> cut',
         '點一下任一張就能單獨換那張的底片與氛圍・目前設定會套用到<b>每一張</b>');
   const clear = $('#cutSelClear'), all = $('#cutAll');
-  if (clear) clear.hidden = !on;
-  if (all) all.hidden = n < 2;
+  if (clear) {
+    clear.hidden = !on;
+    clear.textContent = L3('전체 선택 해제', '選択を解除', 'Clear selection', '取消選擇');
+  }
+  if (all) {
+    all.hidden = n < 2;
+    all.textContent = L3('현재 설정을 모든 컷에', 'いまの設定を全カットに', 'Apply to every cut', '套用到每一張');
+  }
 }
 function rollGrid() {
   $('#rollGrid').innerHTML = state.roll.map((it, i) => `
