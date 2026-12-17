@@ -1,13 +1,13 @@
 # 디지털 암실 (Digital Darkroom)
 
-> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종·시네마 무드 4종·거장 필터 6종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
+> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종·시네마 무드 4종·거장 필터 6종·한국 전통 '종묘의 밤'까지 27종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
 
 - 공식 URL: https://callest2017-dev.github.io/Digital-darkroom/
 - 제작·운영: 개인 제작·운영 (사진 전공, 아날로그·디지털 암실 경험 기반)
 - 언어: 한국어 / 日本語 / English / 繁體中文 (헤더에서 전환 · ?lang=zh-TW 로 고정)
 - 공유 카드용 언어 주소: /en/ · /ja/ · /zh-TW/ (그 언어 OG 태그를 담은 정적 페이지, 열면 ?lang=xx 로 넘어감)
 - 형태: 단일 HTML 웹 앱 (WebGL·Canvas, 외부 이미지 API 없음)
-- 요금: 무료 체험 5장 → 24컷 롤 패스 ₩5,000(크몽) / $5(검로드)
+- 요금: 무료 체험 5장 → 24컷 롤 패스 크몽 5,900원(수수료 900원 포함) / 검로드 $5(한국 결제 기준 VAT 포함 약 ₩7,450)
 - 이 문서의 갱신: 2026-12-17
 
 ## 무엇인가
@@ -16,7 +16,7 @@
 
 ## 주요 기능
 
-- **필름 현상** — 클래식 필름 16종 + 시네마 무드 4종 + 거장 필터 6종을 실제 감광 특성으로 적용. 무드·거장 필터를 클래식 필름 위에 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
+- **필름 현상** — 클래식 필름 16종 + 시네마 무드 4종 + 거장 필터 6종 + 한국 전통 '종묘의 밤' 1종, 모두 27종을 실제 감광 특성으로 적용. 무드·거장 필터를 클래식 필름 위에 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
 - **거장 필터 6종** — 안셀 애덤스·카르티에-브레송·모리야마 다이도·세바스찬 살가도·솔 라이더·윌리엄 에글스턴의 필름과 프린트 공정을 옮긴 스페셜 필터. 시네마 무드 아래 가로 스크롤 한 줄에서 고르고, 베이스 필름과 겹쳐 쓴다
 - **분할 비교** — BEFORE(원본) / AFTER(현상 결과)를 캔버스 위 세로 비교선으로 한 화면에서 비교 (보기: 원본 / 분할 비교 / 결과)
 - **35mm 필름 프레임** — 시그니처 프레임은 상하 퍼포레이션 테두리와 하단 블랙 마진에 필름명·EXP 24, 15도 기운 필기체 날짜를 인화합니다. 사진 안에는 주황 날짜 스탬프도 워터마크도 넣지 않습니다
@@ -27,20 +27,21 @@
 - **서버 전송 없음 · EXIF 제거** — 모든 처리는 브라우저 안에서. 저장 파일에는 원본 EXIF·촬영 위치(GPS)가 남지 않는다. 설치·회원가입·로그인 없음
 - **다국어** — 한국어 / 日本語 / English / 繁體中文(대만·홍콩 번체)
 
-## 지원 필름 26종 (클래식 16종 + 시네마 무드 4종 + 거장 필터 6종)
+## 지원 필름 27종 (클래식 16종 + 시네마 무드 4종 + 거장 필터 6종 + 한국 전통 '종묘의 밤' 1종)
 
 - 컬러 네거티브(6): Kodak Portra 400 · Kodak Gold 200 · Fuji Superia 400 · Kodak Ektar 100 · Fujifilm Pro 400H · CineStill 800T
 - 슬라이드/리버설(3): Kodak Kodachrome 64 · Fuji Velvia 50 · Kodak Ektachrome E100
 - 흑백(7): Ilford HP5 Plus 400 · Kodak Tri-X 400 · Kodak T-Max 400 · Kodak T-Max 100 · Ilford FP4 Plus 125 · Fuji Neopan 100 Acros II · Ilford Delta 3200
 - 시네마 무드(4): **Chungking 1994** — 1994년 영화 《중경삼림》 무드. 형광등 아래 얕은 그린·시안 틴트, 네온 오렌지·레드 포인트, 거친 야간 그레인, 은은한 할레이션 / **Hong Kong 2000** — 2000년대 홍콩 영화(화양연화) 무드. 짙은 녹청 그림자, 호박빛 골든 하이라이트, 묵직한 블랙 / **Aug Christmas** — 1998년 영화 《8월의 크리스마스》 무드. 부드러운 자연광, 매트하게 들린 암부, 따뜻한 올리브·아이보리 톤 / **Love Letter 1995** — 1995년 영화 《러브레터》 무드. 겨울 자연광 하이키, 크림빛 하이라이트, 부드러운 할레이션
 - 거장 필터(6): **ADAMS 1941** — 존 시스템 은염, 눌러 번인한 하늘과 종이 같은 흰색, 아주 고운 입자 / **BRESSON 1932** — 낮은 대비로 그림자·하이라이트 디테일을 끝까지 남기는 회색 / **MORIYAMA 1971** — 푸시 트라이액스, 굵은 입자와 타 버린 흰색 / **SALGADO 1993** — 과노광·저현상의 회색 네거티브를 하드 프린트, 두꺼운 중간톤과 열린 그림자 / **LEITER 1957** — 유효기간 지난 코닥크롬과 일포크롬, 회색 안개와 장미빛 하이라이트 / **EGGLESTON 76** — 다이 트랜스퍼의 쨍한 원색과 크림빛 흰색
+- 한국 전통(1): **종묘의 밤** (JONGMYO NIGHT) — 고궁의 밤. 푸른 암부와 촛불빛 하이라이트, 눌린 채도, 깊은 콘트라스트. 클래식 필름 위에 얹어 쓰는 한국 전통 톤
 
 ## 가격과 무료 범위
 
 - **무료 체험 5장** — 가입 없이 현상·저장 5회(저장 1회 = 1컷)
-- **24컷 롤 패스** — 24컷 충전. 크몽 [5,000원](https://kmong.com/gig/901115) · 검로드 [$5](https://callest.gumroad.com/l/digital-darkroom-24-pass). 검로드 구매 시 라이선스 키(8-8-8-8)가 발급되며 사이트의 코드 입력에 넣으면 됩니다
+- **24컷 롤 패스** — 24컷 충전. 크몽 [5,900원(상품 5,000원 + 크몽 수수료 900원)](https://kmong.com/gig/901115) · 검로드 [$5 — 한국 결제 기준 VAT 포함 약 ₩7,450](https://callest.gumroad.com/l/digital-darkroom-24-pass). 검로드 구매 시 라이선스 키(8-8-8-8)가 발급되며 사이트의 코드 입력에 넣으면 됩니다
 - **밀착 인화지 저장** — 저장 1회 = 1컷 (24컷 롤 패스 잔여 컷에서 차감)
-- 결제 채널: 크몽(한국어·간편결제) / 검로드(가입 없이 카드·해외 카드)
+- 결제 채널: 크몽(한국어·간편결제, 한국어 화면의 기본) / 검로드(가입 없이 카드, 해외 카드 결제 전용)
 
 ## 공식 링크
 
@@ -53,12 +54,12 @@
 
 # Digital Darkroom (English)
 
-> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks, three cinema moods and six master filters. No install, no sign-up; photos never leave the browser.
+> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 27 looks — 16 classic film stocks, four cinema moods, six master filters and one Korean traditional tone (Jongmyo Night). No install, no sign-up; photos never leave the browser.
 
 - URL: https://callest2017-dev.github.io/Digital-darkroom/
 - Languages: Korean / Japanese / English / Traditional Chinese (zh-TW)
 - Form: single-page web app (WebGL + Canvas, no external image API)
-- Pricing: 5 free photos → 24-cut roll pass $5 (Gumroad) / ₩5,000 (Kmong)
+- Pricing: 5 free photos → 24-cut roll pass ₩5,900 on Kmong (incl. ₩900 fee) / $5 on Gumroad (about ₩7,450 with Korea VAT)
 
 ## What it is
 
@@ -66,7 +67,7 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 
 ## Main features
 
-- **Film rendering** — 16 classic stocks, 3 cinema moods and 6 master filters with true sensitometry; stack a mood or a master filter over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
+- **Film rendering** — 16 classic stocks, 4 cinema moods, 6 master filters and 1 Korean traditional tone (Jongmyo Night) with true sensitometry; stack a mood or a master filter over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
 - **Master filters (6)** — Ansel Adams, Cartier-Bresson, Daido Moriyama, Sebastião Salgado, Saul Leiter and William Eggleston, built from their films and print processes; picked from a single horizontal row under the cinema moods and blended over the base stock
 - **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
 - **35mm film frame** — the signature frame prints sprocket borders and a bottom black margin with the film name · EXP 24 and a 15° handwritten date. No orange date stamp or watermark inside the photo
@@ -77,18 +78,19 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 - **Nothing uploaded** — all processing happens client-side; no install, no account
 - **Multilingual** — Korean, Japanese, English, Traditional Chinese
 
-## 25 film stocks (16 classic + 3 cinema moods + 6 master filters)
+## 27 film stocks (16 classic + 4 cinema moods + 6 master filters + 1 Korean traditional tone)
 
 - Colour negative (6): Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T
 - Slide / reversal (3): Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100
 - Black & white (7): Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200
-- Cinema mood (3): **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks / **Aug Christmas** — 1998 film *Christmas in August*: soft natural light, matte lifted shadows, warm olive and ivory tones / **Love Letter 1995** — 1995 film *Love Letter*: winter daylight high key, cream highlights, soft halation
+- Cinema mood (4): **Chungking 1994** — 1994 film *Chungking Express*: fluorescent green-cyan tint, neon orange and red points, coarse night grain, soft halation / **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks / **Aug Christmas** — 1998 film *Christmas in August*: soft natural light, matte lifted shadows, warm olive and ivory tones / **Love Letter 1995** — 1995 film *Love Letter*: winter daylight high key, cream highlights, soft halation
+- Korean traditional (1): **Jongmyo Night** (JONGMYO NIGHT) — the old palace at night: blue shadows, candlelight highlights, muted colour, deep contrast
 - Master filters (6): **ADAMS 1941** — Zone System gelatin silver, skies burned in, paper-white highlights, very fine grain / **BRESSON 1932** — low-contrast grey that keeps shadow and highlight detail to the end / **MORIYAMA 1971** — pushed Tri-X, coarse grain, burned whites / **SALGADO 1993** — overexposed, underdeveloped grey negative printed hard: thick midtones, open shadows / **LEITER 1957** — expired Kodachrome and Ilfochrome: grey mist and rose highlights / **EGGLESTON 76** — dye transfer: hot pure colour and cream whites
 
 ## Pricing and free range
 
 - **5 free photos** — one save = one cut, no account needed
-- **24-cut roll pass** — $5 on [Gumroad](https://callest.gumroad.com/l/digital-darkroom-24-pass) (license key 8-8-8-8) or ₩5,000 on [Kmong](https://kmong.com/gig/901115)
+- **24-cut roll pass** — ₩5,900 on [Kmong](https://kmong.com/gig/901115) (₩5,000 + ₩900 Kmong fee) or $5 on [Gumroad](https://callest.gumroad.com/l/digital-darkroom-24-pass) (license key 8-8-8-8; about ₩7,450 with Korea VAT)
 - **Contact sheet save** — also counts as one cut
 
 ## Official links
