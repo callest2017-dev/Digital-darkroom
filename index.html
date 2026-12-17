@@ -559,6 +559,27 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     background:rgba(0,0,0,.65); color:#ffb3a2; font-style:normal; font-size:10px; display:grid;
     place-items:center; cursor:pointer; line-height:1}
   .rollcell i:hover{background:var(--accent); color:#fff}
+  /* 컷별 필름 — 지금 고른 컷은 테두리로, 각 칸 아래에는 그 컷의 필름명 */
+  .rollcell{cursor:pointer}
+  .rollcell.sel{border-color:var(--amber); box-shadow:inset 0 0 0 2px rgba(216,185,138,.55)}
+  .rollcell .rcf{position:absolute; left:0; right:0; bottom:0; padding:1px 3px 2px;
+    font-family:"SF Mono", ui-monospace, Menlo, monospace; font-size:7.5px; letter-spacing:.01em;
+    color:#efe7da; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    background:linear-gradient(transparent, rgba(0,0,0,.82))}
+  .rollcell.sel .rcf{color:var(--amber)}
+  /* 컷 편집 안내줄 — 컷을 누르면 여기에 지금 무엇을 고치는지 나온다 */
+  .cutselbar{display:none; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;
+    padding:7px 10px; border:1px solid var(--line); border-radius:9px;
+    background:rgba(216,185,138,.04); font-size:11px; line-height:1.65; color:var(--muted)}
+  .cutselbar.on{display:flex}
+  .cutselbar.sel{border-color:rgba(216,185,138,.42); background:rgba(216,185,138,.075); color:#d9d2c6}
+  .cutselbar .cs-tx{flex:1 1 12rem; min-width:0}
+  .cutselbar .cs-tx b{color:var(--amber); font-weight:600}
+  .cutselbar button{appearance:none; flex:0 0 auto; border:1px solid #2c2823; background:#16130f;
+    color:#c3baa9; font-size:10.5px; padding:3px 9px; border-radius:999px; cursor:pointer;
+    white-space:nowrap; transition:.15s}
+  .cutselbar button:hover{border-color:rgba(216,185,138,.5); color:var(--amber)}
+  #sheetView{cursor:pointer}
   .rollhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px}
   .rollhead span{font-size:10.5px; color:var(--dim); letter-spacing:.08em}
   .cutnote{margin-top:9px; font-size:10.5px; line-height:1.6; color:var(--dim); display:flex; align-items:center; gap:5px}
@@ -1062,12 +1083,17 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <canvas id="sheetView" width="1200" height="800"></canvas>
         <div class="sheetempty" id="sheetEmpty" data-i18n-html="sheetEmpty">
           24컷까지 올려 <b>밀착 인화지 한 장</b>으로 묶습니다.<br>
-          지금 고른 필름과 설정이 롤 전체에 똑같이 적용돼요.
+          기본은 지금 설정이 모든 컷에 적용되고, 올린 컷을 누르면 컷마다 다른 필름·무드를 고를 수 있어요.
         </div>
       </div>
       <div class="stagebar">
         <span class="meta mono" id="sheetMeta">0 / 24 CUT</span>
         <span class="meta mono">CONTACT SHEET · 8×10</span>
+      </div>
+      <div class="cutselbar" id="cutSelBar" data-i18n-skip>
+        <span class="cs-tx" id="cutSelTx"></span>
+        <button type="button" id="cutSelClear">전체 선택 해제</button>
+        <button type="button" id="cutAll">현재 설정을 모든 컷에</button>
       </div>
     </section>
 
@@ -1634,7 +1660,7 @@ const I18N = {
     "about": ["<h2>デジタル暗室 — デジタル写真をクラシックフィルムで現像するウェブ暗室</h2><p class=\"tagline\">写真を1枚アップすると、実際の暗室の11工程（装填・攪拌・現像・乾燥・露光・定着・水洗）を経て、クラシックフィルムの感光特性で現像します。インストールも会員登録も不要でブラウザですぐ使え、写真はサーバーに送信されません。元のEXIF（撮影位置のGPSを含む）も保存したファイルには残りません。</p><h3>対応クラシックフィルム16種＋シネマムード4＋巨匠フィルター6</h3><ul><li>カラーネガ6種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>スライド（リバーサル）3種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>モノクロ7種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>スペシャルムード4種 — <b>Chungking 1994</b>・恋する惑星ムード（蛍光灯のグリーン・シアン・ネオンのオレンジとレッド・荒い夜の粒子） / <b>Hong Kong 2000</b>・花様年華ムード（深い緑青の影・琥珀色のゴールデンハイライト） / <b>Aug Christmas</b>・八月のクリスマスのムード（柔らかな自然光・マットな暗部・暖かなオリーブ色） / <b>Love Letter 1995</b>・ラブレターのムード（冬の自然光ハイキー・クリーム色のハイライト・柔らかなハレーション）</li><li>巨匠フィルター6種 — <b>ADAMS 1941</b>・ゾーンシステムの銀塩（沈めた空・紙のような白） / <b>BRESSON 1932</b>・低コントラストの決定的瞬間 / <b>MORIYAMA 1971</b>・プッシュトライ-X（荒い粒子・焼けた白） / <b>SALGADO 1993</b>・厚い中間調と開いた影 / <b>LEITER 1957</b>・コダクロームの霧と薔薇色のハイライト / <b>EGGLESTON 76</b>・ダイトランスファーの鮮烈な原色</li></ul><h3>できること</h3><ul><li>フィルム16種＋シネマムード4＋巨匠フィルター6の現像 — Kodak・Ilford・Fujifilmのデータシートの分光感度・特性曲線・RMS粒子度を移したチャンネルミックス</li><li>BEFORE / AFTER 分割比較スライダーとムードの濃さ・粒子・ハレーション・色温度の4種調整</li><li>35mmスプロケットのフィルムフレームとヴィンテージ日付スタンプ</li><li>最大24カットのコンタクトプリントを1枚にまとめて保存</li><li>結果に似ている巨匠写真家16名のキュレーターノート（光・トーン・視線の比較）</li><li>日本語・한국어・English・繁體中文 インターフェース</li></ul><h3>価格と無料範囲</h3><p>無料体験5枚は登録なしですぐ使えます。5枚を使い切ると24カットのロールパス（Kmong 5,000ウォン・Gumroad $5）を購入するか、認証コード・ライセンスキーを入れてこのブラウザに24カットをチャージします。コンタクトプリントの保存も1カットとして数えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24カットロールパス <a href=\"https://kmong.com/gig/901115\">Kmong</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Four special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August) and Love Letter 1995 (Love Letter) — and six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) can be stacked over any of them. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,000 on Kmong or $5 on Gumroad.</p>", "<h2>Digital Darkroom — develop digital photos with classic film</h2><p class=\"tagline\">Upload one photo and it goes through the 11 real darkroom steps — tank loading, agitation, development, drying, exposure, fixing and washing — then renders with the spectral response of a classic film stock. No install, no sign-up, and your photo never leaves the browser; the original EXIF, including the GPS location, is never written into the saved file.</p><h3>26 looks — 16 classic stocks + 4 cinema moods + 6 master filters</h3><ul><li>Colour negative (6) — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li><li>Slide / reversal (3) — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li><li>Black &amp; white (7) — Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200</li><li>Special mood (4) — <b>Chungking 1994</b>: Chungking Express mood, fluorescent green-cyan tint, neon orange and red points, coarse night grain / <b>Hong Kong 2000</b>: In the Mood for Love mood, deep teal-green shadows and amber golden highlights / <b>Aug Christmas</b>: Christmas in August mood, soft natural light, matte shadows and warm olive tones / <b>Love Letter 1995</b>: Love Letter mood, winter daylight high key, cream highlights and soft halation</li><li>Master filters (6) — <b>ADAMS 1941</b>: Zone System gelatin silver, pressed-down skies and paper whites / <b>BRESSON 1932</b>: the decisive moment in low contrast / <b>MORIYAMA 1971</b>: pushed Tri-X, coarse grain and burned whites / <b>SALGADO 1993</b>: thick midtones with open shadows / <b>LEITER 1957</b>: Kodachrome mist and rose highlights / <b>EGGLESTON 76</b>: dye transfer, hot pure colour</li></ul><h3>What you can do</h3><ul><li>Film rendering and master filters built from Kodak, Ilford and Fujifilm datasheets and real print processes — spectral sensitivity, characteristic curves and RMS granularity as a channel mix</li><li>Split BEFORE / AFTER comparison plus mood strength, grain, halation and warmth controls</li><li>35mm sprocket film frame and a vintage date stamp</li><li>Contact sheet that binds up to 24 cuts into one print and saves it</li><li>Curator note on the master photographer your result resembles — light, tone, gaze (16 masters)</li><li>Korean, Japanese, English and Traditional Chinese interface</li></ul><h3>Price and free range</h3><p>Five free photos, no account needed. After those five, buy a 24-cut roll pass (₩5,000 on Kmong, $5 on Gumroad) or enter a code or license key to load 24 cuts into this browser. Saving a contact sheet also counts as one cut.</p><p>Official <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24-cut roll pass <a href=\"https://kmong.com/gig/901115\">Kmong</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p>", "<h2>數位暗房 — 用經典底片顯影數位照片的線上暗房</h2><p class=\"tagline\">上傳一張照片，就會像真實暗房一樣走過 11 道程序（裝片 · 攪拌 · 顯影 · 烘乾 · 曝光 · 定影 · 水洗），再以經典底片的感光特性顯影。免安裝、免註冊，打開瀏覽器就能用，照片不會上傳到伺服器。原始 EXIF（含拍攝位置的 GPS）也不會留在儲存的檔案中。</p><h3>支援 16 種經典底片 + 3 款電影氛圍 + 6 款大師濾鏡</h3><ul><li>彩色負片 6 種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>正片（反轉片）3 種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>黑白 7 種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>特別氛圍 4 種 — <b>Chungking 1994</b> · 重慶森林氛圍（日光燈綠青偏色 · 霓虹橘紅點綴 · 粗獷夜間顆粒） / <b>Hong Kong 2000</b> · 花樣年華氛圍（深青綠陰影 · 琥珀金光高光） / <b>Aug Christmas</b> · 八月照相館氛圍（柔和自然光 · 霧面暗部 · 溫暖橄欖色調） / <b>Love Letter 1995</b> · 情書氛圍（冬日自然光高調 · 奶油色高光 · 柔和光暈）</li><li>大師濾鏡 6 款 — <b>ADAMS 1941</b> · 分區系統銀鹽（壓暗的天空 · 紙般白） / <b>BRESSON 1932</b> · 低對比的決定性瞬間 / <b>MORIYAMA 1971</b> · 增感 Tri-X（粗顆粒 · 燒白的亮部） / <b>SALGADO 1993</b> · 厚實中間調與敞開的陰影 / <b>LEITER 1957</b> · 柯達克羅姆的霧與玫瑰色高光 / <b>EGGLESTON 76</b> · 染料轉印的鮮豔原色</li></ul><h3>可以做什麼</h3><ul><li>16 種底片 + 電影氛圍 4 + 大師濾鏡 6 顯影 — 依 Kodak、Ilford、Fujifilm 數據表的光譜感度、特性曲線與 RMS 粒子度做的色版混合</li><li>BEFORE / AFTER 分割比較滑桿，以及氛圍濃度 · 顆粒 · 光暈 · 色溫 4 項調整</li><li>35mm 齒孔片框與復古日期打印</li><li>最多 24 張拼成一張印樣（接觸印相）儲存</li><li>與成果相似的 16 位名家策展筆記（光線 · 調性 · 視線比較）</li><li>韓語 · 日語 · English · 繁體中文介面</li></ul><h3>價格與免費範圍</h3><p>免費 5 張不用註冊就能用。5 張用完後，可購買 24 張底片通行證（Gumroad $5；韓國可用 Kmong 5,000 韓元），或輸入序號 · 授權碼在這個瀏覽器加值 24 張。儲存印樣也算 1 張。</p><p>官方網址 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24 張底片通行證 <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\">Gumroad（$5 · 海外信用卡）</a> / <a href=\"https://kmong.com/gig/901115\">Kmong（韓文 · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Four special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August) and Love Letter 1995 (Love Letter) — and six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) can be stacked over any of them. Free for 5 photos, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is $5 on Gumroad, or ₩5,000 on Kmong for Korean payment methods.</p>"],
     "heroTitle": ["デジタル写真が1枚、<em>11工程の暗室</em>を通って印画紙になります", "One digital photo, through an <em>11-step darkroom</em>, becomes a print", "一張數位照片，走過 <em>11 道暗房程序</em>，成為一張相紙"],
     "heroLead": ["写真をアップロードすると、実際の暗室のように現像タンクへの装填から水洗・乾燥まで工程を踏みます。結果はクラシックフィルム16種と巨匠フィルター6種・スペシャルムードの実際の感光特性で現像され、似ている巨匠写真家の光・トーン・視線と並べて見せます。", "Upload a photo and it goes through a real darkroom process — loading the tank, developing, washing, drying. The result is developed with the true sensitometry of 16 classic films, six master filters and a special cinema mood, then set beside the light, tone and gaze of the master photographer it resembles.", "\n      上傳照片後，就像真實暗房一樣，從裝進顯影罐一路走到水洗 · 烘乾。\n      成果會以 16 種經典底片、6 款大師濾鏡與特別電影氛圍的真實感光特性顯影，\n      再和相似名家的光線 · 調性 · 視線並排呈現。\n    "],
-    "sheetEmpty": ["24カットまでアップして<b>コンタクトプリント1枚</b>にまとめます。<br>\n          いま選んでいるフィルムと設定がロール全体にそのまま適用されます。", "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          The film and settings you have now apply to the whole roll.", "最多放 24 張，綁成 <b>一張印樣</b>。<br>\n          現在選的底片和設定會套用到整捲。"],
+    "sheetEmpty": ["24カットまでアップして<b>コンタクトプリント1枚</b>にまとめます。<br>\n          基本はいまの設定がすべてのカットに適用され、アップしたカットを押すとカットごとに別のフィルム・ムードを選べます。", "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          Your current settings apply to every cut by default — tap any cut to give just that one its own film and mood.", "最多放 24 張，綁成 <b>一張印樣</b>。<br>\n          預設把目前設定套用到每一張，點一下其中一張就能單獨換那張的底片與氛圍。"],
     "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        オリジナル画質のまま・無料体験5枚・24カットロールパス ₩5,000 / $5", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        Full original quality · 5 free shots · 24-shot roll pass ₩5,000 / $5", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        保留原始畫質 · 免費體驗 5 張 · 24 張底片通行證 ₩5,000 / $5"],
     "footer": ["デジタル暗室 · DIGITAL DARKROOM v0.3 — 16 stocks + 4 cinema moods + 6 master filters · チャンネルミックス · 35mmフレーム・コンタクトプリント", "Digital Darkroom v0.3 — 16 stocks + 4 cinema moods + 6 master filters · channel mix · 35mm frame · contact sheet", "數位暗房 · DIGITAL DARKROOM v0.3 — 16 stocks + 4 cinema moods + 6 master filters · 色版混合 · 35mm 片框 · 印樣"],
     "heroMini": ["11工程の暗室・巨匠マッチング・クラシックフィルム16種＋巨匠フィルター6種・35mmコンタクトプリント", "11-step darkroom · master match · 16 classic films + 6 master filters · 35mm contact sheet", "11 道暗房程序 · 名家配對 · 16 種經典底片 + 6 款大師濾鏡 · 35mm 印樣"],
@@ -2715,6 +2741,9 @@ const state = {
   frameOn: true, stampOn: false, stamp: '98 11 30', stampScale: 'm', saveFrame: 'signature',
   developed: false,
   roll: [],
+  /* 밀착 인화 컷별 편집 — null 이면 롤 전체(지금 설정을 모든 컷에), 숫자면 그 컷만 따로.
+     고른 컷은 자기 레시피(stockId·moodId·mood·grain·hal·warm·rollOff)를 들고 현상된다. */
+  cutSel: null,
   recId: null,
   /* 스톡 목록 2단 — false 면 대표 추천 4종만, true 면 전체 26종을 필다 */
   stockAll: false,
@@ -4093,6 +4122,7 @@ function selectMood(id) {
   const tag = comboLabel();
   $('#tagAfter').textContent = tag;
   $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + tag;
+  syncCutFromState();
   if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
   if (state.developed) renderCurator();
@@ -4251,6 +4281,7 @@ function selectStock(id, quiet, source) {
   updateFilmInfo();
   updateCombo();
   $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + comboLabel();
+  syncCutFromState();
   if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
   if (state.developed) renderCurator();
@@ -4431,25 +4462,162 @@ function bindSwitch(id, key, after) {
 }
 
 /* ------------------------------------------------------------------ contact sheet */
+/* ---- 컷별 레시피 -------------------------------------------------------
+   지금 걸린 필름·무드·슬라이더를 한 묶음으로 담는다. 사진을 올릴 때마다 이 묶음을
+   그 컷의 레시피로 복사해 두고, 컷을 하나 고르면 그 컷의 레시피만 고쳐 쓴다.
+   현상(drawSheet)은 컷마다 자기 레시피를 잠깐 state 에 걸어 놓고 그리고 되돌린다. */
+const RECIPE_KEYS = ['stockId', 'moodId', 'mood', 'warm', 'grain', 'hal', 'rollOff'];
+function snapshotRecipe() {
+  const r = {};
+  RECIPE_KEYS.forEach(k => { r[k] = state[k]; });
+  return r;
+}
+function restoreRecipe(r) {
+  if (!r) return;
+  RECIPE_KEYS.forEach(k => { if (r[k] !== undefined) state[k] = r[k]; });
+  if (S[state.stockId]) state.group = S[state.stockId].group;
+}
+/* 레시피가 없는 컷(이전에 담아 둔 롤)은 지금 설정으로 본다 */
+function cutRecipe(it) { return (it && it.recipe) || snapshotRecipe(); }
+function recipeMood(r) {
+  const st = r && r.moodId ? S[r.moodId] : null;
+  return (st && st.group === 'special') ? st : null;
+}
+/* 한 컷의 각인 이름 — comboLabel() 과 같은 규칙이지만 state 를 건드리지 않는다 */
+function recipeCombo(r) {
+  const st = S[(r && r.stockId) || state.stockId] || S[state.stockId];
+  const ms = recipeMood(r);
+  const base = shortName(st).toUpperCase();
+  return ms ? ms.short + ' + ' + base : base;
+}
+function sameRecipe(a, b) { return RECIPE_KEYS.every(k => a[k] === b[k]); }
+/* 롤 전체가 같은 조합인가 — 인화지 머리글·아래줄 문구를 고르는 기준 */
+function sheetUniform() {
+  const n = state.roll.length;
+  if (!n) return true;
+  const first = cutRecipe(state.roll[0]);
+  return state.roll.every(it => sameRecipe(cutRecipe(it), first));
+}
+/* 설정을 바꾼 뒤 — 고른 컷이 있으면 그 컷에만, 없으면 롤 전체에 지금 설정을 쓴다.
+   (컷을 고르지 않은 예전 방식도 그대로: 필름을 바꾸면 인화지 전체가 바뀐다) */
+function syncCutFromState() {
+  if (state.mode !== 'contact' || !state.roll.length) return;
+  const r = snapshotRecipe();
+  if (state.cutSel !== null && state.roll[state.cutSel]) {
+    state.roll[state.cutSel].recipe = r;
+  } else {
+    state.roll.forEach(it => { it.recipe = Object.assign({}, r); });
+  }
+  rollGrid();
+}
+function cutFilmLabel(it) {
+  const r = cutRecipe(it);
+  return recipeCombo(r).replace(/\s*\+\s*/g, ' + ');
+}
+/* 컷 하나 고르기 — 그 컷의 레시피를 패널(필름·무드·슬라이더)로 불러온다 */
+function selectCut(i) {
+  const n = state.roll.length;
+  if (i === null || i === undefined || i < 0 || i >= n) {
+    state.cutSel = null;
+  } else {
+    state.cutSel = i;
+    restoreRecipe(cutRecipe(state.roll[i]));
+    refreshRecipeUI();
+  }
+  rollGrid();
+  updateCutBar();
+  buildSheetPreview();
+}
+/* 패널이 지금 state 를 그대로 보여 주도록 다시 그린다(컷을 고를 때 쓴다) */
+function refreshRecipeUI() {
+  renderTabs();
+  renderStocks();
+  renderMood();
+  updateFilmInfo();
+  paintDetail();
+  updateCombo();
+  const tag = comboLabel();
+  const ta = $('#tagAfter'); if (ta) ta.textContent = tag;
+  const stx = $('#stateText'); if (stx) stx.textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + tag;
+}
+/* 지금 설정을 모든 컷에 복사 */
+function applyCurrentToAllCuts() {
+  const n = state.roll.length;
+  if (!n) return;
+  const r = snapshotRecipe();
+  state.roll.forEach(it => { it.recipe = Object.assign({}, r); });
+  rollGrid();
+  updateCutBar();
+  buildSheetPreview();
+  toast(L3(`현재 설정을 ${n}컷 모두에 적용했어요`,
+    `いまの設定を${n}カットすべてに適用しました`,
+    `Applied these settings to all ${n} cuts`, `已把目前設定套用到全部 ${n} 張`));
+}
+/* 컷 편집 안내줄 */
+function updateCutBar() {
+  const bar = $('#cutSelBar');
+  if (!bar) return;
+  const n = state.roll.length;
+  const i = state.cutSel;
+  const on = i !== null && i < n;
+  bar.classList.toggle('on', n > 0);
+  bar.classList.toggle('sel', on);
+  const tx = $('#cutSelTx');
+  if (tx) tx.innerHTML = on
+    ? L3(`<b>${i + 1}번 컷</b> 편집 중 · 지금 고르는 필름·무드·슬라이더는 이 컷에만 적용됩니다`,
+        `<b>${i + 1}カット目</b>を編集中・選んだフィルム・ムード・スライダーはこのカットだけに適用されます`,
+        `Editing <b>cut ${i + 1}</b> — the film, mood and sliders you pick now apply to this cut only`,
+        `正在編輯<b>第 ${i + 1} 張</b>・現在選的底片、氛圍與滑桿只會套用這一張`)
+    : L3('컷을 누르면 그 컷만 다른 필름·무드로 바꿀 수 있어요 · 지금은 고른 설정이 <b>모든 컷</b>에 적용됩니다',
+        'カットを押すとそのカットだけ別のフィルム・ムードにできます・いまは選んだ設定が<b>すべてのカット</b>に適用されます',
+        'Tap any cut to give just that cut its own film and mood — right now your settings apply to <b>every</b> cut',
+        '點一下任一張就能單獨換那張的底片與氛圍・目前設定會套用到<b>每一張</b>');
+  const clear = $('#cutSelClear'), all = $('#cutAll');
+  if (clear) clear.hidden = !on;
+  if (all) all.hidden = n < 2;
+}
 function rollGrid() {
   $('#rollGrid').innerHTML = state.roll.map((it, i) => `
-    <div class="rollcell">
+    <div class="rollcell${state.cutSel === i ? ' sel' : ''}" data-cut="${i}"
+         role="button" tabindex="0" aria-label="${L3(`컷 ${i + 1} 선택`, `カット${i + 1}を選択`, `Select cut ${i + 1}`, `選擇第 ${i + 1} 張`)}">
       <img src="${it.thumb}" alt="">
       <b>${String(i + 1).padStart(2, '0')}</b>
       <i data-del="${i}">×</i>
+      <span class="rcf">${cutFilmLabel(it)}</span>
     </div>`).join('');
-  document.querySelectorAll('[data-del]').forEach(el => el.onclick = () => {
-    state.roll.splice(+el.dataset.del, 1);
-    updateRollMeta(); buildSheetPreview();
+  document.querySelectorAll('#rollGrid .rollcell').forEach(el => {
+    const pick = e => {
+      if (e.target && e.target.matches && e.target.matches('[data-del]')) return;
+      const i = +el.dataset.cut;
+      selectCut(state.cutSel === i ? null : i);
+    };
+    el.onclick = pick;
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } };
+  });
+  document.querySelectorAll('[data-del]').forEach(el => el.onclick = e => {
+    e.stopPropagation();
+    const i = +el.dataset.del;
+    state.roll.splice(i, 1);
+    if (state.cutSel !== null) {
+      if (state.cutSel === i || state.cutSel >= state.roll.length) state.cutSel = null;
+      else if (state.cutSel > i) state.cutSel--;
+    }
+    updateRollMeta();
+    updateCutBar();
+    buildSheetPreview();
   });
   updateRollMeta();
+  updateCutBar();
 }
 
 function updateRollMeta() {
   const n = state.roll.length;
   $('#rollCount').textContent = `${n} / 24`;
   $('#sheetMeta').textContent = `${n} / 24 CUT`;
-  $('#rollFilm').textContent = S[state.stockId].short + ' · ' + S[state.stockId].iso;
+  const mixed = n > 1 && !sheetUniform();
+  $('#rollFilm').textContent = mixed
+    ? L3('컷마다 다른 필름 · 무드', 'カットごとに別フィルム・ムード', 'A different film on each cut', '每張不同底片・氛圍')
+    : S[state.stockId].short + ' · ' + S[state.stockId].iso;
   const note = $('#sheetCutNote');
   if (note) note.textContent = L3('밀착 인화지 저장 시 1컷이 차감됩니다',
     'コンタクトプリント保存で1カット消費されます',
@@ -4457,20 +4625,45 @@ function updateRollMeta() {
   updatePassText();
 }
 
+/* 밀착 인화지 미리보기의 칸 위치 — 캔버스를 눌렀을 때 어느 컷인지 찾는 데 쓴다 */
+let sheetLayout = null;
+
 async function buildSheetPreview() {
   const canvas = $('#sheetView');
   if (!state.roll.length) {
     $('#sheetEmpty').style.display = 'block';
     canvas.style.display = 'none';
+    sheetLayout = null;
+    updateCutBar();
     return;
   }
   if (!glReady()) return;   /* 컨텍스트 복구 중에는 이전 인화지 미리보기를 그대로 둔다 */
   $('#sheetEmpty').style.display = 'none';
   canvas.style.display = 'block';
-  await drawSheet(canvas, 300);
+  updateCutBar();
+  await drawSheet(canvas, 300, {sel: state.cutSel, preview: true});
 }
 
-async function drawSheet(canvas, cellW) {
+/* 캔버스에서 누른 자리가 몇 번 컷인가 — 미리보기를 그릴 때 기억해 둔 칸 위치로 찾는다 */
+function sheetCellAt(ev) {
+  const cv = $('#sheetView');
+  const L = sheetLayout;
+  if (!cv || !L || !cv.clientWidth) return null;
+  const r = cv.getBoundingClientRect();
+  const x = (ev.clientX - r.left) * cv.width / r.width;
+  const y = (ev.clientY - r.top) * cv.height / r.height;
+  for (let i = 0; i < L.n; i++) {
+    const cx = L.margin + (i % L.cols) * (L.cellW + L.gap);
+    const cy = L.head + Math.floor(i / L.cols) * (L.cellH + L.cap + L.gap);
+    /* 사진 칸과 그 아래 각인줄까지 한 컷으로 본다 (손가락으로 누르기 쉽게 여유를 둔다) */
+    if (x >= cx - L.gap && x <= cx + L.cellW + L.gap &&
+        y >= cy - L.gap && y <= cy + L.cellH + L.cap) return i;
+  }
+  return null;
+}
+
+async function drawSheet(canvas, cellW, opts) {
+  const o = opts || {};
   const n = state.roll.length;
   const cols = n <= 12 ? 4 : 6;
   const rows = Math.ceil(n / cols);
@@ -4496,45 +4689,74 @@ async function drawSheet(canvas, cellW) {
   }
   ctx.globalAlpha = 1;
 
-  const st = S[state.stockId];
+  const first = cutRecipe(state.roll[0]);
+  const uniform = state.roll.every(it => sameRecipe(cutRecipe(it), first));
+  const oneStock = state.roll.every(it => cutRecipe(it).stockId === first.stockId);
+  const st0 = S[first.stockId] || S[state.stockId];
   ctx.fillStyle = '#1b1a18';
   ctx.font = `600 ${Math.round(cellW * 0.115)}px "SF Mono", ui-monospace, Menlo, monospace`;
   ctx.fillText('DIGITAL DARKROOM', margin, margin * 0.62);
   ctx.font = `400 ${Math.round(cellW * 0.085)}px "SF Mono", ui-monospace, Menlo, monospace`;
   ctx.fillStyle = '#6d675e';
-  ctx.fillText(`CONTACT SHEET · ${comboLabel()} · ${n} EXP · ${todayStamp()}`, margin, margin * 0.62 + cellW * 0.17);
+  /* 롤 전체가 같은 조합이면 그 이름을, 컷마다 다르면 섞였다고 적는다 */
+  const headCombo = uniform ? recipeCombo(first) : (oneStock ? 'MIXED MOOD' : 'MIXED STOCKS');
+  ctx.fillText(`CONTACT SHEET · ${headCombo} · ${n} EXP · ${todayStamp()}`, margin, margin * 0.62 + cellW * 0.17);
   ctx.textAlign = 'right';
-  ctx.fillText(`ISO ${st.iso.replace('ISO ', '')} · 35mm`, W - margin, margin * 0.62);
+  ctx.fillText(oneStock ? `ISO ${st0.iso.replace('ISO ', '')} · 35mm` : 'MIXED ISO · 35mm', W - margin, margin * 0.62);
   ctx.textAlign = 'left';
 
+  /* 컷마다 자기 레시피를 잠깐 걸어 놓고 현상한 뒤 원래대로 되돌린다 */
+  const keep = snapshotRecipe();
   for (let i = 0; i < n; i++) {
+    const it = state.roll[i];
+    const r = cutRecipe(it);
+    restoreRecipe(r);
+    const stCut = S[r.stockId] || st0;
     const cx = margin + (i % cols) * (cellW + gap);
     const cy = head + Math.floor(i / cols) * (cellH + cap + gap);
     // render frame
-    uploadImage(state.roll[i].img, cellW, cellH);
+    uploadImage(it.img, cellW, cellH);
     if (beforeCanvas.width !== cellW || beforeCanvas.height !== cellH) {
       beforeCanvas.width = cellW; beforeCanvas.height = cellH;
     }
     const bx = beforeCanvas.getContext('2d');
     bx.clearRect(0, 0, cellW, cellH);
-    bx.drawImage(state.roll[i].img, 0, 0, cellW, cellH);
-    drawChain(cellW, cellH, Math.max(1.2, 1.6 * cellW / state.roll[i].img.width));
+    bx.drawImage(it.img, 0, 0, cellW, cellH);
+    drawChain(cellW, cellH, Math.max(1.2, 1.6 * cellW / it.img.width));
     ctx.drawImage(glCanvas, cx, cy, cellW, cellH);
     ctx.strokeStyle = 'rgba(20,18,16,.55)';
     ctx.lineWidth = Math.max(1, cellW * 0.006);
     ctx.strokeRect(cx + 0.5, cy + 0.5, cellW - 1, cellH - 1);
-    // caption
-    ctx.fillStyle = '#8a8378';
+    // caption — 그 컷의 조합 이름을 각인한다
+    const sel = o.preview && state.cutSel === i;
+    ctx.fillStyle = sel ? '#c9482f' : '#8a8378';
     ctx.font = `400 ${Math.round(cellW * 0.072)}px "SF Mono", ui-monospace, Menlo, monospace`;
     ctx.fillText(`${String(i + 1).padStart(2, '0')}`, cx, cy + cellH + cellW * 0.105);
-    ctx.fillStyle = '#3a3730';
-    ctx.font = `400 ${Math.round(cellW * 0.062)}px -apple-system, "Noto Sans KR", sans-serif`;
-    ctx.fillText(st.short, cx + cellW * 0.135, cy + cellH + cellW * 0.105);
+    const capX = cx + cellW * 0.135, capY = cy + cellH + cellW * 0.105;
+    let fs = Math.round(cellW * 0.062);
+    const capTx = recipeCombo(r) || stCut.short;
+    const fontOf = s => `400 ${s}px -apple-system, "Noto Sans KR", sans-serif`;
+    ctx.font = fontOf(fs);
+    while (fs > Math.round(cellW * 0.040) && ctx.measureText(capTx).width > cellW * 0.855) {
+      fs -= 1; ctx.font = fontOf(fs);
+    }
+    ctx.fillStyle = sel ? '#8f3520' : '#3a3730';
+    ctx.fillText(capTx, capX, capY);
+    if (sel) {
+      const pad = Math.max(2, cellW * 0.030);
+      ctx.strokeStyle = '#e2553c';
+      ctx.lineWidth = Math.max(2, cellW * 0.011);
+      ctx.strokeRect(cx - pad, cy - pad, cellW + pad * 2, cellH + pad * 2);
+    }
   }
+  restoreRecipe(keep);
 
   ctx.fillStyle = '#8a8378';
   ctx.font = `400 ${Math.round(cellW * 0.062)}px "SF Mono", ui-monospace, Menlo, monospace`;
-  ctx.fillText(`MOOD ${moodStock() ? moodPct() : 0}% · GRAIN ${Math.round(state.grain*100)} · GLOW ${Math.round(state.hal*100)} · WARM ${warmText()}`,
+  const w0 = Math.round(first.warm * 50), w0t = w0 > 0 ? '+' + w0 : String(w0);
+  ctx.fillText(uniform
+    ? `MOOD ${recipeMood(first) ? Math.round(first.mood * 100) : 0}% · GRAIN ${Math.round(first.grain*100)} · GLOW ${Math.round(first.hal*100)} · WARM ${w0t}`
+    : 'PER-CUT RECIPE · GRAIN / GLOW / WARM SET ON EACH CUT',
     margin, H - foot * 0.55);
 
   // 인화지 하단 우측 서명 워터마크
@@ -4548,6 +4770,8 @@ async function drawSheet(canvas, cellW) {
   ctx.fillStyle = '#8a8378';
   ctx.fillText(`${SIGN.ko} · 8×10 CONTACT`, W - margin, H - foot * 0.44);
   ctx.textAlign = 'left';
+
+  if (o.preview) sheetLayout = {W, H, cellW, cellH, gap, cap, head, cols, rows, n, margin};
 }
 
 function todayStamp() {
@@ -5537,14 +5761,16 @@ async function exportSheet() {
     if (!ok || !canExportSheet()) return;
   }
   if (!chargeExport()) return;   /* 인화지 저장 1회 = 1컷 (롤 패스 잔여 컷에서) */
-  await playDarkroom(T('롤 현상'), `${state.roll.length}${L3('컷', 'カット', ' shots', ' 張')} · ${comboLabel()}`, {per: 380});
+  const sheetTag = sheetUniform() ? comboLabel()
+    : L3('여러 필름', '複数のフィルム', 'several films', '多種底片');
+  await playDarkroom(T('롤 현상'), `${state.roll.length}${L3('컷', 'カット', ' shots', ' 張')} · ${sheetTag}`, {per: 380});
 
   const canvas = document.createElement('canvas');
   await drawSheet(canvas, 560);
   await playDarkroom(T('밀착 인화'), T('인화지 노광 · 현상 · 정착 · 수세 · 건조'),
     {steps: stepsList().slice(5), offset: 5, per: 340});
   downloadCanvas(canvas, `digital-darkroom-contact-${Date.now().toString().slice(-6)}.png`, 'png');
-  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length, cuts_left: passStore.cuts, free_left: freeLeft() });
+  track('contact_sheet_download', { film_stock: state.stockId, frames: state.roll.length, cuts_left: passStore.cuts, free_left: freeLeft(), per_cut: !sheetUniform() });
   toast(L3(`밀착 인화지 1장을 저장했어요 · 1컷 사용`,
     'コンタクトプリントを1枚保存しました・1カット使用', 'Contact sheet saved · 1 shot used', '已儲存 1 張印樣 · 使用 1 張'));
   updateRollMeta();
@@ -5657,7 +5883,7 @@ function addRollFiles(files) {
       const t = document.createElement('canvas');
       t.width = 240; t.height = Math.round(240 * img.height / img.width);
       t.getContext('2d').drawImage(img, 0, 0, t.width, t.height);
-      state.roll.push({img, thumb: t.toDataURL('image/jpeg', 0.7)});
+      state.roll.push({img, thumb: t.toDataURL('image/jpeg', 0.7), recipe: snapshotRecipe()});
       rollGrid();
       buildSheetPreview();
     };
@@ -5701,7 +5927,7 @@ function setMode(m, from) {
   $('#secSingle').style.display = m === 'single' ? '' : 'none';
   $('#secFrame').style.display = m === 'single' ? '' : 'none';
   $('#secRoll').style.display = m === 'contact' ? '' : 'none';
-  if (m === 'contact') { updateRollMeta(); buildSheetPreview(); }
+  if (m === 'contact') { updateRollMeta(); updateCutBar(); buildSheetPreview(); }
   else render();
   updateMobileBar();
   if (m === 'contact' && prevMode !== 'contact') {
@@ -5978,6 +6204,18 @@ function buildUI() {
   document.querySelectorAll('#seg button').forEach(b => b.onclick = () => setView(b.dataset.mode));
   document.querySelectorAll('#modetabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode, 'tab'));
 
+  /* 밀착 인화 — 캔버스나 컷 목록에서 한 컷을 누르면 그 컷만 필름·무드를 바꾼다 */
+  const sheetCv = $('#sheetView');
+  if (sheetCv) sheetCv.addEventListener('click', e => {
+    const i = sheetCellAt(e);
+    if (i === null) return;
+    selectCut(state.cutSel === i ? null : i);
+  });
+  const cutClear = $('#cutSelClear'), cutAllBtn = $('#cutAll');
+  if (cutClear) cutClear.onclick = () => selectCut(null);
+  if (cutAllBtn) cutAllBtn.onclick = () => applyCurrentToAllCuts();
+  updateCutBar();
+
   renderMood();
   DETAIL.forEach(d => {
     const el = document.getElementById(d.key);
@@ -5985,6 +6223,7 @@ function buildUI() {
     el.addEventListener('input', () => {
       d.set(Number(el.value));
       paintDetail();
+      syncCutFromState();
       if (state.mode === 'contact') buildSheetPreview();
       else render();
       if (state.developed) renderCurator();
@@ -5998,6 +6237,7 @@ function buildUI() {
     state.mood = moodStock() ? 0.80 : 0;
     state.warm = 0;
     paintDetail();
+    syncCutFromState();
     if (state.mode === 'contact') buildSheetPreview();
     else render();
     toast(T('권장값으로 되돌렸어요'));
