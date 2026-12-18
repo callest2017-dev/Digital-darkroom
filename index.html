@@ -762,6 +762,22 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .passbar .baklink:hover{background:rgba(216,185,138,.14); border-color:rgba(216,185,138,.6)}
   .passbar .baklink[hidden]{display:none}
   .passkeep{margin-top:8px; font-size:10px; line-height:1.65; color:#a49b8d; word-break:keep-all}
+  /* 페이월 단가 강조 — 24컷 롤 패스가 '한 장당 얼마'인지, 기한이 없다는 걸 한 줄로 못박는다 */
+  .passunit{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 9px; margin-top:10px;
+    padding:8px 10px; border-radius:9px; text-align:left; word-break:keep-all;
+    border:1px solid rgba(216,185,138,.55);
+    background:linear-gradient(180deg,rgba(216,185,138,.20),rgba(216,185,138,.07))}
+  .passunit b{font-size:15.5px; font-weight:800; color:#fff; letter-spacing:-.015em; white-space:nowrap}
+  .passunit span{font-size:10.5px; line-height:1.5; color:#d9c9ae; letter-spacing:.01em}
+  /* 크몽 결제 버튼 바로 위 단가 한 줄 — 결제 직전에 눈에 걸리게 */
+  .payunit{margin:0 0 6px; padding:6px 8px; border-radius:8px; text-align:center;
+    border:1px solid rgba(226,85,60,.45); background:rgba(226,85,60,.12);
+    font-size:10.5px; line-height:1.45; color:#ffd0c4; letter-spacing:.01em; word-break:keep-all}
+  .payunit b{font-size:12.5px; font-weight:800; color:#fff; letter-spacing:-.01em}
+  .payunit[hidden]{display:none}
+  /* 검로드 보조 카드 — 간편결제로 바로 끝난다는 점을 같은 모양으로, 색만 차분하게 */
+  .payunit.ghost{border-color:rgba(216,185,138,.38); background:rgba(216,185,138,.10); color:#e3d6c2}
+  .payunit.ghost b{font-size:11.5px; font-weight:700; color:#fff}
   .backupbox{margin-top:15px; padding-top:13px; border-top:1px solid #26262b; text-align:left}
   .backupbox .bkhead{display:flex; align-items:center; gap:8px; justify-content:space-between}
   .backupbox .bkhead b{font-size:11.5px; color:#f0e6d8; letter-spacing:.02em}
@@ -1561,6 +1577,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="bigsub" id="paySub">무료 체험 <b>3장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
     <div class="passbox">
       <div class="row"><b>🎟️ 24컷 롤 패스</b><span class="pp" id="passPrice">₩5,000 / $5</span></div>
+      <div class="passunit" id="passUnit" data-i18n-skip><b id="passUnitMain">1장당 약 245원</b><span id="passUnitSub">24컷 · 유효기간 없음</span></div>
       <ul>
         <li>24장 고화질 현상 · 워터마크 없는 원본 저장</li>
         <li>밀착 인화지 1장 · 35mm 프레임 · 날짜 스탬프</li>
@@ -1578,6 +1595,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <div class="poc" id="pocKmongPass">
         <span class="pocn">크몽<em id="pocKmongBadge" hidden>추천</em></span>
         <ul id="pocKmongPassUl"></ul>
+        <div class="payunit" id="kmongUnit" data-i18n-skip><b>1장당 약 245원</b> · 24컷 · 유효기간 없음</div>
         <button class="btn primary" id="payBuy"></button>
         <div class="payfee" id="payKmongFee"></div>
       </div>
@@ -1585,6 +1603,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <span class="pocn">검로드</span>
         <span class="pocnote" id="pocGumroadNote"></span>
         <ul id="pocGumroadPassUl"></ul>
+        <div class="payunit ghost" id="gumroadUnit" data-i18n-skip><b>가입 없이 애플페이·구글페이·카드로 10초 결제</b></div>
         <button class="btn ghost2" id="payBuyGumroad" type="button"></button>
         <div class="payfee" id="payGumroadFee"></div>
       </div>
@@ -6175,6 +6194,21 @@ function syncPassOptions() {
     '海外カード決済専用', 'International cards only', '僅限海外信用卡');
   const pp = $('#passPrice');
   if (pp) pp.textContent = L3('5,900원 / $5', '5,900ウォン / $5', '₩5,900 / $5', '5,900 韓元 / $5');
+  /* 단가 강조 — 24컷 롤 패스가 한 장당 얼마인지(크몽 5,900원 → 약 245원, 검로드 $5 → 약 $0.21),
+     그 패스에 기한이 없다는 걸 가격줄과 결제 버튼 양쪽에 같이 붙인다. */
+  const pu = $('#passUnitMain'), ps = $('#passUnitSub');
+  if (pu) pu.textContent = L3('1장당 약 245원', '1枚あたり約$0.21', '~$0.21 per photo', '每張約 $0.21');
+  if (ps) ps.textContent = L3('24컷 · 유효기간 없음', '24枚 · 有効期限なし', '$5 / 24 cuts · Never expires', '24 張 · 永久有效');
+  const ku = $('#kmongUnit');
+  if (ku) ku.innerHTML = L3('<b>1장당 약 245원</b> · 24컷 · 유효기간 없음',
+    '<b>1枚あたり約$0.21</b>（24枚 · 有効期限なし）',
+    '<b>~$0.21 per photo</b> ($5 / 24 cuts · Never expires)',
+    '<b>每張約 $0.21</b>（24 張 · 永久有效）');
+  const gu = $('#gumroadUnit');
+  if (gu) gu.innerHTML = L3('<b>가입 없이 애플페이·구글페이·카드로 10초 결제</b>',
+    '<b>登録不要・Apple Pay／Google Pay／カードで10秒決済</b>',
+    '<b>Pay in 10s with Apple Pay, Google Pay, or card — no sign-up</b>',
+    '<b>免註冊，支援 Apple Pay、Google Pay 或信用卡 10 秒付款</b>');
   const b = $('#payBuy');
   if (b) b.textContent = L3('크몽에서 5,900원 결제 →', 'Kmongで5,900ウォンで決済 →', 'Pay ₩5,900 on Kmong →', '在 Kmong 支付 5,900 韓元 →');
   const kf = $('#payKmongFee');
