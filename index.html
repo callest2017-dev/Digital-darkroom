@@ -626,6 +626,19 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .rollhead span{font-size:10.5px; color:var(--dim); letter-spacing:.08em}
   .cutnote{margin-top:9px; font-size:10.5px; line-height:1.6; color:var(--dim); display:flex; align-items:center; gap:5px}
   .cutnote::before{content:'◷'; color:var(--amber); opacity:.75; font-size:10px}
+  /* 무료 체험 마지막 1장 — 저장 버튼 바로 아래 한 줄 리마인드 (2~3장·0장·패스 보유자는 나오지 않는다) */
+  .lastone{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:11px; padding:9px 10px 9px 12px;
+    border:1px solid rgba(226,85,60,.40); border-left:3px solid #e2553c; border-radius:10px;
+    background:linear-gradient(90deg, rgba(226,85,60,.15), rgba(226,85,60,.03) 72%, transparent)}
+  .lastone[hidden]{display:none}
+  .lastone .lo-tx{flex:1 1 190px; min-width:0; font-size:10.5px; line-height:1.55; color:#d9cdbb;
+    letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere}
+  .lastone .lo-tx b{color:#ffb9a4; font-weight:700}
+  .lastone .lo-go{flex:0 0 auto; margin-left:auto; appearance:none; cursor:pointer; white-space:nowrap;
+    font-size:10px; font-weight:600; letter-spacing:.01em; padding:6px 10px; border-radius:999px;
+    border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#ffdcd2; transition:.15s}
+  .lastone .lo-go:hover{background:rgba(226,85,60,.32); border-color:rgba(226,85,60,.8)}
+  @media (max-width:420px){ .lastone{padding:8px 9px 8px 10px; gap:6px} .lastone .lo-tx{font-size:10px} }
 
   /* ---------- modals ---------- */
   .modal{position:fixed; inset:0; z-index:60; display:none; place-items:center; padding:18px;
@@ -738,6 +751,18 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     white-space:normal; line-height:1.3}
   .paysend{margin:9px 2px 0; font-size:10.5px; line-height:1.55; color:#b0a798; text-align:center;
     word-break:keep-all; overflow-wrap:anywhere; letter-spacing:.01em}
+  /* 결제 수단 한눈 비교 — 크몽·검로드의 차이(결제 수단·실결제액·코드 받는 방식)만 두 줄로 (한국어 화면 전용) */
+  .paycmp{margin:12px 0 2px; padding:9px 11px 10px; border:1px solid rgba(216,185,138,.26); border-radius:11px;
+    background:rgba(8,8,10,.38); text-align:left}
+  .paycmp[hidden]{display:none}
+  .paycmp .pccap{display:block; font-size:8.5px; letter-spacing:.18em; color:var(--amber); opacity:.9; margin-bottom:5px}
+  .paycmp .pcrow{display:flex; gap:8px; align-items:flex-start; padding:4px 0}
+  .paycmp .pcrow + .pcrow{border-top:1px solid rgba(255,255,255,.06)}
+  .paycmp .pcn{flex:0 0 42px; font-size:10px; font-weight:700; color:#ffb9a4; letter-spacing:.01em; padding-top:1px}
+  .paycmp .pcn.gum{color:#cfc8bc}
+  .paycmp .pct{flex:1; min-width:0; font-size:10px; line-height:1.55; color:#b6ad9f;
+    word-break:keep-all; overflow-wrap:anywhere}
+  .paycmp .pct b{color:#f6efe3; font-weight:600}
   /* 페이월 상단 혜택 띠 — ~12.31 크몽 결제 시 옛사진 복원 1장 무료 (검로드 제외) */
   #payBonus{margin:-4px -6px 14px; padding:9px 32px 9px 16px; border-radius:10px; text-align:center;
     border:1px solid rgba(226,85,60,.55);
@@ -945,6 +970,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .mbar .info{flex:1; min-width:0; font-size:11.5px; color:#a09a91; line-height:1.35; letter-spacing:.01em}
   .mbar .info b{color:var(--amber); font-weight:600}
   .mbar .info .sub{display:block; font-size:9.5px; color:#66625b; letter-spacing:.02em; margin-top:2px}
+  .mbar .info .sub.remind{color:#c0ae92}
   .mbar .go{appearance:none; cursor:pointer; flex:0 0 auto; display:inline-flex; align-items:center;
     justify-content:center; gap:6px; min-height:44px; padding:0 18px; border-radius:11px;
     font-size:13.5px; font-weight:600; border:1px solid #ea6c52;
@@ -1372,6 +1398,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           </div>
           <div class="saveseg uriseg" id="uriStyle" role="group" hidden data-i18n-skip></div>
         </div>
+        <!-- 무료 체험이 마지막 1장 남았을 때만 — 저장 버튼 아래 한 줄 리마인드 (JS: updateLastOneNote) -->
+        <div class="lastone" id="lastOne" data-i18n-skip hidden>
+          <span class="lo-tx" id="lastOneTx"></span>
+          <button class="lo-go" id="lastOneGo" type="button"></button>
+        </div>
         <div class="contest" id="contest" data-i18n-skip>
           <div class="eyebrow">RECIPE CONTEST · ~2026.12.31</div>
           <h4 id="contestTitle">🏆 1등 네이버페이 1만 원! 나만의 필름 레시피 응모하기</h4>
@@ -1597,6 +1628,18 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <span class="ia-ico" aria-hidden="true">⋮</span>
       <span class="ia-tx" id="inappNoteTx"></span>
       <button class="ia-copy" id="inappNoteCopy" type="button"></button>
+    </div>
+    <!-- 결제 수단 한눈 비교 — 한국어 화면에서만 표시(비한국어는 기존 검로드 흐름 그대로). JS: syncPassOptions -->
+    <div class="paycmp" id="payCmp" data-i18n-skip hidden>
+      <span class="pccap">결제 수단 한눈에</span>
+      <div class="pcrow">
+        <span class="pcn">크몽</span>
+        <span class="pct">국내 카드·간편결제(카카오·네이버페이 등) · 실결제 <b>5,900원</b> · 결제 후 평균 10분 이내 메일 발송</span>
+      </div>
+      <div class="pcrow">
+        <span class="pcn gum">검로드</span>
+        <span class="pct">해외결제 카드(Visa·Master) · <b>$5</b> · 결제 즉시 코드 화면 발급</span>
+      </div>
     </div>
     <!-- 결제 채널 카드: 크몽(한국어·간편결제·국내 문의) / 검로드(가입 없이 카드·이메일, 해외 카드) -->
     <div class="payopt" id="passPayOpt">
@@ -5450,8 +5493,40 @@ function updatePassText() {
   const kb = $('#passBackupBtn'); if (kb) kb.hidden = !passActive();
   const kn = $('#passKeepNote'); if (kn) kn.style.display = passActive() ? 'flex' : 'none';
   try { syncBackupUI(); } catch (e) {}
+  try { updateLastOneNote(); } catch (e) {}
   updateHeroCta();
   updateMobileBar();
+}
+
+/* 무료 체험 마지막 1장 — 저장 버튼 아래 한 줄 리마인드.
+   패스 미보유 + 남은 무료 1장일 때만 보이고, 2~3장 남음·0장(페이월 전환)·패스 보유자는
+   기존 화면 그대로 둔다. 복원 1+1 문구는 이벤트 기간(~12.31)에만 붙는다. */
+let lastOneTracked = false;
+function updateLastOneNote() {
+  const box = $('#lastOne');
+  if (!box) return;
+  const show = !passActive() && freeLeft() === 1;
+  box.hidden = !show;
+  if (!show) return;
+  let live = false;
+  try { live = restoreEventLive(); } catch (e) { live = false; }
+  const tail = live
+    ? L3(' · ~12.31 복원 1장 무료(크몽)', '・12.31まで1:1復元1枚無料（Kmong）',
+        ' · one free 1:1 restoration until 12.31 (Kmong)', ' · 至 12.31 1:1 修復 1 張免費（Kmong）')
+    : '';
+  const tx = $('#lastOneTx'), go = $('#lastOneGo');
+  if (tx) tx.innerHTML = L3(
+    '<b>마지막 1장</b> 남았어요 · 24컷 5,900원(1장당 약 245원)' + tail,
+    '<b>残り1枚</b>です・24カット5,900ウォン（1枚あたり約$0.21）' + tail,
+    '<b>One free shot</b> left · 24 shots ₩5,900 (~$0.21 each)' + tail,
+    '<b>只剩 1 張</b> · 24 張 5,900 韓元（每張約 $0.21）' + tail);
+  if (go) {
+    go.textContent = L3('이용권 보기 →', 'パスを見る →', 'See the pass →', '看通行證 →');
+    go.setAttribute('aria-label', L3('24컷 롤 패스 이용권 보기', '24カットロールパスを見る',
+      'See the 24-shot roll pass', '查看 24 張底片通行證'));
+    go.onclick = () => { track('last_one_click', {free_left: 1}); openPaywall('lastone'); };
+  }
+  if (!lastOneTracked) { lastOneTracked = true; track('last_one_view', {free_left: 1}); }
 }
 
 /* 첫 화면 주 버튼(A) 문구 — 남은 컷과 언어에 맞춰 다시 씀 */
@@ -5484,6 +5559,10 @@ function updateMobileBar() {
   bar.classList.add('on');
   if (passActive()) info.innerHTML = L3(`롤 패스 <b>${passStore.cuts}컷</b> 남음`,
     `ロールパス <b>残り${passStore.cuts}カット</b>`, `<b>${passStore.cuts}</b> shots left on your pass`, `底片通行證剩 <b>${passStore.cuts} 張</b>`);
+  else if (freeLeft() === 1) info.innerHTML = L3('<b>마지막 1장</b> 남았어요<span class="sub remind">24컷 패스 5,900원 · 1장당 약 245원</span>',
+    '<b>残り1枚</b>です<span class="sub remind">24カットパス5,900ウォン・1枚あたり約$0.21</span>',
+    '<b>One free shot</b> left<span class="sub remind">24-shot pass ₩5,900 · ~$0.21 per photo</span>',
+    '<b>只剩 1 張</b><span class="sub remind">24 張通行證 5,900 韓元 · 每張約 $0.21</span>');
   else if (freeLeft() > 0) info.innerHTML = L3(`무료 3장 중 <b>${freeLeft()}장</b> 남음`,
     `無料3枚のうち<b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> of 3 free shots left`, `免費 3 張中剩 <b>${freeLeft()} 張</b>`);
   else info.innerHTML = L3('무료 체험 <b>완료</b> · 24컷 패스 ₩5,000',
@@ -5922,12 +6001,17 @@ function openPaywall(ctx) {
   return new Promise(resolve => {
     const modal = $('#payModal'), sub = $('#paySub');
     const buy = $('#payBuy'), codeBtn = $('#payCode');
-    if (ctx === 'header') {
-      /* 헤더의 ' 롤 패스 구매' — 무료 체험 중에도 누르면 결제·코드 카드를 한 화면에 보여 준다. */
+    if (ctx === 'header' || ctx === 'lastone') {
+      /* 헤더의 '롤 패스 구매'와 마지막 1장 리마인드의 '이용권 보기' — 무료 체험 중에도 결제·코드 카드를 한 화면에 보여 준다. */
       $('#payTitle').textContent = L3('24컷 롤 패스', '24カット・ロールパス', '24-shot roll pass', '24 張底片通行證');
-      sub.innerHTML = L3('결제 후 기간 제한 없이 24컷을 나눠서 현상하고 저장하세요.',
-        '購入後は有効期限なしで、24カットを分けて現像・保存できます。',
-        'No expiration — develop and save your 24 cuts across as many visits as you like.', '購買後無使用期限，24 張可隨時分次顯影與儲存。');
+      sub.innerHTML = ctx === 'lastone'
+        ? L3('마지막 무료 1장을 저장하고 나면, 24컷 패스는 <b>기간 제한 없이</b> 나눠서 쓸 수 있어요.',
+            '最後の無料1枚を保存したあとは、24カットパスを<b>有効期限なしで</b>分けて使えます。',
+            'After your last free save, a 24-shot pass keeps going — <b>no expiry</b>, use it across visits.',
+            '最後 1 張免費儲存之後，24 張通行證可<b>無期限</b>分次使用。')
+        : L3('결제 후 기간 제한 없이 24컷을 나눠서 현상하고 저장하세요.',
+            '購入後は有効期限なしで、24カットを分けて現像・保存できます。',
+            'No expiration — develop and save your 24 cuts across as many visits as you like.', '購買後無使用期限，24 張可隨時分次顯影與儲存。');
     } else if (ctx === 'backup') {
       /* 패스 상태 줄의 '백업 코드' — 결제 유도가 아니라 남은 컷을 다른 기기로 옮기는 안내 */
       $('#payTitle').textContent = L3('잔여 컷 백업 코드', '残りカットのバックアップコード', 'Remaining-cuts backup code', '剩餘張數備份碼');
@@ -6211,6 +6295,9 @@ function syncPassOptions() {
   if (ck) ck.classList.toggle('pick', both && LANG === 'ko');
   const bk = $('#pocKmongBadge');
   if (bk) { bk.hidden = !(both && LANG === 'ko'); bk.textContent = L3('추천', 'おすすめ', 'Pick', '推薦'); }
+  /* 결제 수단 한눈 비교 블록은 한국어 화면 전용 — 비한국어(EN·JA·zh-TW)는 기존 검로드 흐름을 그대로 둔다 */
+  const pc = $('#payCmp');
+  if (pc) pc.hidden = !(both && LANG === 'ko');
   const gn = $('#pocGumroadNote');
   if (gn) gn.textContent = L3('해외 카드 결제 전용',
     '海外カード決済専用', 'International cards only', '僅限海外信用卡');
