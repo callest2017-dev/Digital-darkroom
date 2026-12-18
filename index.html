@@ -1294,6 +1294,35 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .paybackup[hidden]{display:none}
   .paybackup b{color:var(--amber); font-weight:600}
   .paybackup span{display:block}
+  /* ---------- 2차 틈새 기능 (2026-12-19) ---------- */
+  /* #58 다크/라이트 스테이지 배경 — 어두운 암실 ↔ 밝은 인화지 */
+  .stagebar-right{display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+  .bgBtn{appearance:none; cursor:pointer; border:1px solid var(--line); background:var(--panel); color:var(--muted);
+    font-size:11px; padding:6px 10px; border-radius:999px; transition:.15s; white-space:nowrap}
+  .bgBtn:hover{border-color:#3d3d45; color:var(--ink)}
+  .bgBtn.on{border-color:rgba(216,185,138,.55); color:#3a2f1e; background:linear-gradient(180deg,#f2e6cf,#dcc8a4)}
+  body.lightStage .filmstrip{background:linear-gradient(#f7f2e8,#e8dfcf);
+    box-shadow:0 26px 60px -44px rgba(60,45,20,.55), 0 0 0 1px rgba(60,45,20,.14)}
+  body.lightStage .filmstrip .frame{box-shadow:0 10px 26px -14px rgba(40,30,12,.5)}
+  body.lightStage .stagebar .seg{background:#efe8db; border-color:#d8cdb8}
+  body.lightStage .stagebar .seg button{color:#6f6657}
+  body.lightStage .stagebar .seg button.on{background:#fffaf0; color:#221c14}
+  body.lightStage .stagebar .meta{color:#6c6253}
+  body.lightStage .stagebar .meta b{color:#3a3226}
+  body.lightStage .frame .tag{background:rgba(255,252,244,.78); color:#2b241b; border-color:rgba(50,38,20,.22)}
+  body.lightStage .frame .tag.after{color:#8a5a1c; border-color:rgba(180,130,50,.5)}
+  body.lightStage .bgBtn{background:#f3ecdf; border-color:#d3c6ae; color:#5d5342}
+  body.lightStage .stageTools .btn{background:#f3ecdf; border-color:#d3c6ae; color:#4a4133}
+  /* #51·#54·#59 새 옵션 · #52 16:9 영화 자막 프레임 옵션 */
+  .sizeseg button small{display:block; font-size:8.5px; opacity:.62; margin-top:2px; letter-spacing:0; font-weight:400}
+  #bwRow{margin-top:0}
+  .cinemarow{border-top:1px solid #1e1e22; padding-top:8px; margin-top:2px}
+  .cinemarow .opt{padding:6px 0}
+  .cinemarow .opt + .opt{border-top:0}
+  .cinemarow #cinemaSub{width:100%; text-align:left; letter-spacing:0; font-family:inherit; font-size:12px; color:var(--ink); padding:8px 9px; margin-bottom:4px}
+  .miniBtn{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid var(--line); background:#111114; color:#d9d1c4; font-size:11px; padding:6px 9px; border-radius:7px}
+  .miniBtn:hover{border-color:#3d3d45; color:var(--ink)}
+  .miniBtn.ghost{width:auto; padding:6px 8px}
 </style>
 </head>
 <body>
@@ -1439,7 +1468,10 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <button data-mode="split" class="on">분할 비교</button>
           <button data-mode="after">결과</button>
         </div>
-        <div class="meta mono" id="meta">—</div>
+        <div class="stagebar-right" data-i18n-skip>
+          <button class="bgBtn" id="bgToggle" type="button" aria-pressed="false">☀️ 밝은 인화지 배경</button>
+          <div class="meta mono" id="meta">—</div>
+        </div>
       </div>
       <!-- 29종 한눈 비교(썸네일 그리드) · 필름 입자 200% 돋보기 -->
       <div class="stageTools" data-i18n-skip>
@@ -1536,9 +1568,22 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <div class="track"><span class="tick" id="warmTick"></span>
             <input type="range" id="warm" min="-50" max="50" value="0"></div>
         </div>
+        <!-- #51 인물 피부톤 보정 ON/OFF -->
+        <div class="opt" id="optSkin" data-i18n-skip>
+          <span class="lb" id="skinLb">인물 피부톤 보정<small>인물 사진의 피부색을 자연스럽게 유지해요</small></span>
+          <span class="sw on" id="swSkin" role="switch" aria-checked="true"></span>
+        </div>
+        <!-- #54 흑백 필름 전용 콘트라스트 3단계 (패스 전용) -->
+        <div id="bwRow" data-i18n-skip hidden>
+          <div class="opt" style="border-top:1px solid #1e1e22">
+            <span class="lb" id="bwLb">흑백 필름 콘트라스트<small>부드러움 · 표준 · 강렬 · 패스 전용</small></span>
+          </div>
+          <div class="sizeseg" id="bwSeg" role="group" aria-label="흑백 콘트라스트"></div>
+        </div>
         <div class="recipe" id="recipeBox" data-i18n-skip></div>
         <div class="recipebar" id="recipeBar" data-i18n-skip>
           <button class="rbtn" id="recipeSaveBtn" type="button">💾 이 레시피 이름 붙여 저장</button>
+          <button class="rbtn" id="recipeShareBtn" type="button">🔗 이 색감 친구에게 링크로 공유</button>
           <div class="recipename" id="recipeNameRow" hidden>
             <input id="recipeName" maxlength="24" placeholder="레시피 이름 (예: 가을 카페 필름)">
             <button type="button" id="recipeNameOk">저장</button>
@@ -1619,6 +1664,25 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         </div>
         <!-- 날짜 스탬프 스타일 — 기본 오렌지 + 감성 필기체 2종(패스 전용) -->
         <div class="sizeseg" id="stampStyleSeg" role="group" aria-label="날짜 스탬프 스타일" data-i18n-skip></div>
+        <!-- #59 업로드 사진 EXIF(조리개·셔터스피드·ISO) 하단 자동 각인 — GPS는 읽지 않는다 -->
+        <div class="opt" id="optExif" data-i18n-skip>
+          <span class="lb" id="exifLb">EXIF 각인<small>조리개 · 셔터스피드 · ISO를 하단에 자동 각인</small></span>
+          <span class="sw on" id="swExif" role="switch" aria-checked="true"></span>
+        </div>
+        <div class="sighint" id="exifInfo" hidden></div>
+        <!-- #52 16:9 영화 자막 프레임 전용 옵션 (두 번째 가로 사진 · 자막 한 줄) -->
+        <div class="cinemarow" id="cinemaRow" hidden data-i18n-skip>
+          <div class="opt">
+            <span class="lb" id="cinema2Lb">두 번째 가로 사진 (선택)<small>두 장을 고르면 16:9 화면에 두 컷으로 나란히 담아요</small></span>
+            <button type="button" class="miniBtn" id="cinemaPick">사진 고르기</button>
+            <button type="button" class="miniBtn ghost" id="cinemaClear" hidden>비우기</button>
+            <input type="file" id="cinemaFile" accept="image/*" hidden>
+          </div>
+          <div class="opt">
+            <span class="lb" id="cinemaSubLb">영화 자막 한 줄<small>비우면 필름 조합 이름이 자막으로 들어가요</small></span>
+          </div>
+          <input class="datein" id="cinemaSub" maxlength="48" placeholder="예: 우리는 그날을 기억하지 못한다">
+        </div>
       </div>
 
       <div class="sec" id="secSingle">
@@ -3382,7 +3446,10 @@ const state = {
   recId: null,
   /* 스톡 목록 2단 — false 면 대표 추천 4종만, true 면 전체 29종을 펼다 */
   stockAll: false,
-  passOwned: false, freeExports: 3
+  passOwned: false, freeExports: 3,
+  /* 2차 틈새 기능 — 피부톤 보정(#51) · 흑백 콘트라스트(#54) · 배경(#58) · EXIF 각인(#59) · 16:9 영화 자막(#52) */
+  skinTone: true, bwContrast: 'std', bgMode: 'dark',
+  exif: null, exifOn: true, cinemaSub: '', cinemaImg: null, photoData: null
 };
 const S = Object.fromEntries(FILM_DATA.stocks.map(s => [s.id, s]));
 const $ = s => document.querySelector(s);
@@ -3680,6 +3747,8 @@ uniform float uHDesat;
 uniform float uHDesat2;
 uniform float uMood;         /* 무드 레이어 블렌딩 0~1 */
 uniform float uWarm;         /* 색온도 -1 ~ +1 */
+uniform float uSkin;         /* #51 인물 피부톤 보정 0/1 */
+uniform float uBwCon;        /* #54 흑백 콘트라스트 0=부드러움 1=표준 2=강렬 */
 
 float s2l1(float c){ return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
 vec3 s2l(vec3 c){ return vec3(s2l1(c.r), s2l1(c.g), s2l1(c.b)); }
@@ -3700,6 +3769,33 @@ vec3 shoulder(vec3 lin, float roll){
   return clamp(mix(x, y, step(vec3(knee), x)), 0.0, 1.0);
 }
 
+/* #51 인물 피부톤 마스크 — 사진 분석(analyze)과 같은 HSV 피부 영역 규칙 */
+float skinMask(vec3 c){
+  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+  float df = mx - mn;
+  if (df < 0.0001) return 0.0;
+  float h;
+  if (mx == c.r) h = mod((c.g - c.b) / df, 6.0);
+  else if (mx == c.g) h = (c.b - c.r) / df + 2.0;
+  else h = (c.r - c.g) / df + 4.0;
+  h = h / 6.0; if (h < 0.0) h += 1.0;
+  float s = df / max(mx, 1e-4);
+  float m = smoothstep(0.008, 0.028, h) * (1.0 - smoothstep(0.098, 0.128, h));
+  m *= smoothstep(0.10, 0.20, s) * (1.0 - smoothstep(0.52, 0.70, s));
+  m *= smoothstep(0.20, 0.34, mx) * (1.0 - smoothstep(0.94, 1.0, mx));
+  m *= smoothstep(-0.01, 0.03, c.r - c.g);
+  return clamp(m, 0.0, 1.0);
+}
+
+/* #54 흑백 콘트라스트 3단계 — 회색축에서만 계조를 눌러 펴거나 S커브로 조인다 */
+vec3 bwConGrade(vec3 c){
+  float y0 = clamp(dot(c, LUMA), 0.0, 1.0);
+  float y1 = y0;
+  if (uBwCon < 0.5) y1 = 0.5 + (y0 - 0.5) * 0.78;
+  else if (uBwCon > 1.5) y1 = mix(y0, smoothstep(0.03, 0.97, y0), 0.90);
+  return c + (y1 - y0);
+}
+
 /* 아래 레이어: 클래식 필름 한 겹 — 다이 게인 → 분광 믹스 → 롤오프 → LUT → 하이라이트 탈색 */
 vec3 toneBase(vec3 src){
   vec3 lin = s2l(clamp(src, 0.0, 1.0)) * uGains;
@@ -3716,7 +3812,9 @@ vec3 toneBase(vec3 src){
                 texture2D(uLut, vec2(disp.b, 0.5)).b);
   float cl = dot(c, LUMA);
   float t = clamp((cl - 0.60) / 0.40, 0.0, 1.0);
-  return mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat);
+  c = mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat);
+  if (uBW > 0.5) c = bwConGrade(c);
+  return c;
 }
 
 /* 위 레이어: 스페셜 시네마 무드 한 겹 — 베이스와 똑같은 현상 과정을 자기 파라미터로 한 번 더 */
@@ -3735,7 +3833,9 @@ vec3 toneMood(vec3 src){
                 texture2D(uLut2, vec2(disp.b, 0.5)).b);
   float cl = dot(c, LUMA);
   float t = clamp((cl - 0.60) / 0.40, 0.0, 1.0);
-  return mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat2);
+  c = mix(c, vec3(cl), t * t * (3.0 - 2.0 * t) * uHDesat2);
+  if (uBW2 > 0.5) c = bwConGrade(c);
+  return c;
 }
 
 /* 두 겹을 무드 농도(uMood)로 블렌딩 — 100%면 스페셜 무드 단독, 0%면 클래식 필름 단독.
@@ -3779,6 +3879,20 @@ float vnoise(vec2 p){
 
 void main(){
   vec3 c = tone(texture2D(uImage, vUv).rgb);
+  /* #51 인물 피부톤 보정 ON — 피부 영역의 과채도·색캐스트를 눌러 따뜻한 자연 피부축으로 살짝 모은다 */
+  if (uSkin > 0.5) {
+    float sm = skinMask(c);
+    if (sm > 0.001) {
+      float l = dot(c, LUMA);
+      vec3 gray = vec3(l);
+      float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+      float sat = (mx - mn) / max(mx, 1e-4);
+      float k = sat > 0.001 ? clamp(sat, 0.14, 0.42) / sat : 1.0;   /* 과채도 피부를 식힌다 */
+      vec3 desat = gray + (c - gray) * k;
+      vec3 nat = vec3(l * 1.06, l * 0.975, l * 0.90);                /* 자연스러운 피부색 축 */
+      c = mix(c, mix(desat, nat, 0.30), sm);
+    }
+  }
   /* 색온도 — 웜(+) / 쿨(−) 미세 보정 */
   vec3 lin = s2l(c) * vec3(1.0 + 0.13 * uWarm, 1.0 + 0.015 * uWarm, 1.0 - 0.14 * uWarm);
 
@@ -4016,6 +4130,8 @@ function bindStock(prog, st) {
   gl.uniform1f(u('uHDesat2'), ms.hdesat);
   gl.uniform1f(u('uMood'), moodStock() ? state.mood : 0.0);
   gl.uniform1f(u('uWarm'), state.warm);
+  gl.uniform1f(u('uSkin'), state.skinTone ? 1.0 : 0.0);
+  gl.uniform1f(u('uBwCon'), bwConValue());
   gl.uniform1i(u('uLut'), 1);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, TEX_LUT[st.id]);
@@ -4139,6 +4255,13 @@ function drawFilmBase(ctx, W, H, band, st, frameNo) {
   ctx.fillText(st.short, W * 0.035, band * 0.24);
   ctx.textAlign = 'right';
   ctx.fillText(`${String(frameNo).padStart(2, '0')}A   DIGITAL DARKROOM`, W * 0.975, H - band * 0.16);
+  /* #59 EXIF 각인 — 기본 35mm 프레임 하단 가장자리 왼쪽에 자동 각인 */
+  const exTx = exifStampText();
+  if (exTx) {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(226,200,158,0.86)';
+    ctx.fillText(exTx, W * 0.035, H - band * 0.16);
+  }
   ctx.textAlign = 'left';
 }
 
@@ -4178,7 +4301,7 @@ function ensureBrushFont() {
 }
 
 const SAVE_FRAME_KEY = 'dd-save-frame';
-const SAVE_FRAMES = ['plain', 'signature', 'uri', 'fourcut', 'pfp', 'wall', 'print46', 'polaroid', 'insta45', 'triptych', 'xmas'];
+const SAVE_FRAMES = ['plain', 'signature', 'uri', 'fourcut', 'pfp', 'wall', 'print46', 'polaroid', 'insta45', 'triptych', 'xmas', 'cinema169', 'viewfinder'];
 function filmDateText(d) {
   const t = d || new Date();
   const p = n => (n < 10 ? '0' : '') + n;
@@ -4227,7 +4350,11 @@ function renderSaveFrameUI() {
     ['insta45', L3('📸 인스타 4:5', '📸 インスタ 4:5', '📸 Instagram 4:5', '📸 IG 4:5'),
       L3('피드 세로형 · 1080×1350', 'フィード縦型・1080×1350', 'Feed portrait · 1080×1350', '貼文直式 · 1080×1350')],
     ['triptych', L3('🎬 3연작 필름 시트', '🎬 3連作フィルムシート', '🎬 Triptych film sheet', '🎬 三連作底片紙'),
-      L3('세 칸 필름 스트립 · 트립티크', '3コマのフィルムストリップ', '3 frames on one 35mm strip', '三格底片條 · 三連作')]
+      L3('세 칸 필름 스트립 · 트립티크', '3コマのフィルムストリップ', '3 frames on one 35mm strip', '三格底片條 · 三連作')],
+    ['cinema169', L3('🎬 16:9 영화 자막', '🎬 16:9 映画字幕', '🎬 16:9 cinema subtitle', '🎬 16:9 電影字幕'),
+      L3('가로 사진 2장 · 자막 프레임', '横写真2枚・字幕フレーム', '2 landscape shots · subtitle frame', '兩張橫照 · 字幕框')],
+    ['viewfinder', L3('👁️ 빈티지 뷰파인더', '👁️ ビンテージ・ビューファインダー', '👁️ Vintage viewfinder', '👁️ 復古觀景窗'),
+      L3('초점 프레임 · 날짜 오버레이', 'フォーカス枠・日付オーバーレイ', 'Focus frame · date overlay', '對焦框 · 日期疊加')]
   ];
   if (xmasFrameLive()) list.push(['xmas', L3('🎄 연말 한정 프레임', '🎄 年末限定フレーム', '🎄 Holiday limited frame', '🎄 年末限定框'),
     L3('눈·트리 · 12월 한정', '雪・ツリー・12月限定', 'Snow & tree · December only', '雪・樹・12 月限定')]);
@@ -4244,14 +4371,19 @@ function renderSaveFrameUI() {
     list.slice(4, 6).map(cellOf).join('') +
     `<span class="grp">${L3('패스 전용 프레임', 'パス専用フレーム', 'Pass-only frames', '通行證專用框')}</span>` +
     list.slice(6).map(cellOf).join('');
-  box.setAttribute('aria-label', L3('저장 프레임 (무료: 기본 / 시그니처 / 순우리말 / 4컷 · 크롭: 카톡 프사 / 배경화면 · 패스 전용: 4x6 인화 / 폴라로이드 / 인스타 4:5 / 3연작 / 연말)',
-    '保存フレーム（無料: 基本／シグネチャー／固有語／4コマ・クロップ: アイコン／壁紙・パス専用: 4x6／ポラロイド／インスタ4:5／3連作／年末）',
-    'Save frame (free: plain / signature / native Korean / 4-cut · crop: profile / wallpaper · pass-only: 4x6 print / polaroid / Instagram 4:5 / triptych / holiday)',
-    '儲存框（免費：基本／簽名框／純韓語／四格 · 裁切：頭像／桌布 · 通行證專用：4x6／拍立得／IG 4:5／三連作／年末）'));
+  box.setAttribute('aria-label', L3('저장 프레임 (무료: 기본 / 시그니처 / 순우리말 / 4컷 · 크롭: 카톡 프사 / 배경화면 · 패스 전용: 4x6 인화 / 폴라로이드 / 인스타 4:5 / 3연작 / 연말 / 16:9 영화 자막 / 뷰파인더)',
+    '保存フレーム（無料: 基本／シグネチャー／固有語／4コマ・クロップ: アイコン／壁紙・パス専用: 4x6／ポラロイド／インスタ4:5／3連作／年末／16:9 映画字幕／ビューファインダー）',
+    'Save frame (free: plain / signature / native Korean / 4-cut · crop: profile / wallpaper · pass-only: 4x6 print / polaroid / Instagram 4:5 / triptych / holiday / 16:9 cinema subtitle / viewfinder)',
+    '儲存框（免費：基本／簽名框／純韓語／四格 · 裁切：頭像／桌布 · 通行證專用：4x6／拍立得／IG 4:5／三連作／年末／16:9 電影字幕／復古觀景窗）'));
   box.querySelectorAll('button[data-frame]').forEach(btn => {
     btn.onclick = () => setSaveFrame(btn.dataset.frame, 'seg');
   });
   renderUriStyleUI();
+  try { renderBwUI(); } catch (e) {}
+  try { renderCinemaUI(); } catch (e) {}
+  try { renderSkinLabel(); } catch (e) {}
+  try { renderExifUI(); } catch (e) {}
+  try { renderBgUI(); } catch (e) {}
 }
 /* 순우리말 프레임일 때만 보이는 형식 선택 — 간지(병오년) / 계절어(겨울) */
 function renderUriStyleUI() {
@@ -4291,7 +4423,7 @@ function setSaveFrame(kind, from) {
   if (state.saveFrame === 'uri') {
     ensureBrushFont().then(() => { try { render(); paintView(); } catch (e) {} });
   }
-  if (state.saveFrame === 'fourcut' || state.saveFrame === 'xmas' || state.saveFrame === 'polaroid') {
+  if (state.saveFrame === 'fourcut' || state.saveFrame === 'xmas' || state.saveFrame === 'polaroid' || state.saveFrame === 'viewfinder') {
     ensureMarkerFont().then(() => { try { render(); paintView(); } catch (e) {} });
   }
   if (!passActive() && isPaidFrame(state.saveFrame)) {
@@ -4358,6 +4490,20 @@ function drawSignatureBase(ctx, W, H, band, margin, st, frameNo, variant) {
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(226,200,158,0.92)';
   ctx.fillText(stamp, W * 0.035, H - margin * 0.82);
+
+  /* #59 EXIF 각인 — 업로드 사진에 조리개·셔터스피드·ISO 가 있으면 마진 둘째 줄에 작게 인화 */
+  const exTx = exifStampText();
+  if (exTx) {
+    let eFs = Math.max(8, Math.round(margin * 0.20));
+    ctx.font = `500 ${eFs}px "SF Mono", ui-monospace, Menlo, monospace`;
+    while (eFs > 7 && ctx.measureText(exTx).width > W * 0.28) {
+      eFs -= 1;
+      ctx.font = `500 ${eFs}px "SF Mono", ui-monospace, Menlo, monospace`;
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(226,200,158,0.82)';
+    ctx.fillText(exTx, W * 0.035, H - margin * 0.40);
+  }
 
   const dateTx = uri ? uriDateText() : filmDateText();
   const dateFont = s => uri
@@ -5025,6 +5171,211 @@ function composePolaroid(ctx, w, h, beforeCanvas, afterCanvas, o) {
   return {W, H, band: cardY};
 }
 
+
+/* ---- #52 16:9 영화 자막 프레임 (패스 전용) --------------------------------
+   가로 사진을 16:9 와이드스크린으로 담고 아래에 영화 자막처럼 한 줄을 얹는다.
+   두 번째 가로 사진(state.cinemaImg)을 고르면 두 컷을 16:9 패널 두 장으로 나란히 담는다. */
+function composeCinema169(ctx, w, h, beforeCanvas, afterCanvas, o) {
+  const W = 1920, H = 1080;
+  ctx.canvas.width = W; ctx.canvas.height = H;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#050506'; ctx.fillRect(0, 0, W, H);
+  const split = o.split !== undefined ? o.split : (state.view === 'split' ? state.split : (state.view === 'before' ? 1 : 0));
+  const aw = (afterCanvas && afterCanvas.width) || w, ah = (afterCanvas && afterCanvas.height) || h;
+  const bw = (beforeCanvas && beforeCanvas.width) || aw, bh = (beforeCanvas && beforeCanvas.height) || ah;
+  const second = state.cinemaImg;
+  const sW = second ? (second.naturalWidth || second.width) : 0;
+  const sH = second ? (second.naturalHeight || second.height) : 0;
+  const has2 = !!(second && sW && sH);
+  if (has2) {
+    /* 두 컷 모드 — 960×540(16:9) 패널 두 장을 가로로 나란히 */
+    const py = 180, ph = 540, pw = 960;
+    const ca0 = coverCropRect(aw, ah, pw, ph, 0.5, 0.45);
+    const cb0 = coverCropRect(bw, bh, pw, ph, 0.5, 0.45);
+    const cs = coverCropRect(sW, sH, pw, ph, 0.5, 0.45);
+    [0, 1].forEach(idx => {
+      const x = idx * pw;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, py, pw, ph); ctx.clip();
+      if (idx === 0) {
+        if (beforeCanvas && split > 0.001) ctx.drawImage(beforeCanvas, cb0[0], cb0[1], cb0[2], cb0[3], x, py, pw, ph);
+        if (afterCanvas && split < 0.999) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(x + Math.round(pw * split), py, pw - Math.round(pw * split), ph); ctx.clip();
+          ctx.drawImage(afterCanvas, ca0[0], ca0[1], ca0[2], ca0[3], x, py, pw, ph);
+          ctx.restore();
+        }
+        if (o.divider && split > 0.004 && split < 0.996) {
+          const dx = Math.round(x + pw * split) + 0.5;
+          ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(dx, py); ctx.lineTo(dx, py + ph); ctx.stroke(); ctx.restore();
+        }
+      } else {
+        ctx.drawImage(second, cs[0], cs[1], cs[2], cs[3], x, py, pw, ph);
+      }
+      ctx.restore();
+    });
+    ctx.fillStyle = '#050506'; ctx.fillRect(958, py, 4, ph);     /* 두 컷 사이 검은 틈 */
+  } else {
+    /* 한 컷 모드 — 가로 사진을 16:9 가득 담고 아래에 자막용 그라데이션 */
+    const ca = coverCropRect(aw, ah, W, H, 0.5, 0.45);
+    const cb = coverCropRect(bw, bh, W, H, 0.5, 0.45);
+    if (beforeCanvas && split > 0.001) ctx.drawImage(beforeCanvas, cb[0], cb[1], cb[2], cb[3], 0, 0, W, H);
+    if (afterCanvas && split < 0.999) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(Math.round(W * split), 0, W - Math.round(W * split), H); ctx.clip();
+      ctx.drawImage(afterCanvas, ca[0], ca[1], ca[2], ca[3], 0, 0, W, H); ctx.restore();
+    }
+    if (o.divider && split > 0.004 && split < 0.996) {
+      const dx = Math.round(W * split) + 0.5;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(dx, 0); ctx.lineTo(dx, H); ctx.stroke(); ctx.restore();
+    }
+    const gt = ctx.createLinearGradient(0, 0, 0, 150);
+    gt.addColorStop(0, 'rgba(0,0,0,.68)'); gt.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 150);
+    const gb = ctx.createLinearGradient(0, H - 280, 0, H);
+    gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(0.55, 'rgba(0,0,0,.80)'); gb.addColorStop(1, 'rgba(0,0,0,.95)');
+    ctx.fillStyle = gb; ctx.fillRect(0, H - 280, W, 280);
+  }
+  /* 머리글 — 작은 필름 각인 */
+  ctx.textBaseline = 'alphabetic';
+  const hFs = 24;
+  ctx.font = `600 ${hFs}px "SF Mono", ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = 'rgba(246,238,222,.72)';
+  const hy = has2 ? 112 : 58;
+  ctx.textAlign = 'left';
+  fillTracked(ctx, '16:9 · CINEMA STILL', 46, hy, 2.4, false);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${String(comboLabel()).toUpperCase()} · ${filmDateText()}`, W - 46, hy);
+  /* 영화 자막 — 흰 글자 + 검은 테 · 아래에 작은 서비스 각인 */
+  const sub = String(state.cinemaSub || '').trim() || String(comboLabel()).toUpperCase();
+  let sFs = 56;
+  const subFont = f => `600 ${f}px "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Hiragino Sans", "PingFang TC", sans-serif`;
+  ctx.font = subFont(sFs);
+  while (sFs > 26 && ctx.measureText(sub).width > W * 0.86) { sFs -= 2; ctx.font = subFont(sFs); }
+  const sy = has2 ? 872 : 978;
+  ctx.textAlign = 'center';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(0,0,0,.78)'; ctx.lineWidth = Math.max(3, sFs * 0.12);
+  ctx.strokeText(sub, W / 2, sy);
+  ctx.fillStyle = 'rgba(248,244,234,.98)';
+  ctx.fillText(sub, W / 2, sy);
+  const exTx = exifStampText();
+  ctx.font = `500 22px "SF Mono", ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = 'rgba(226,200,158,.78)';
+  const meta = `DIGITAL DARKROOM · 16:9 · ${filmDateText()}${exTx ? ' · ' + exTx : ''}`;
+  ctx.fillText(meta, W / 2, has2 ? 998 : 1040);
+  ctx.textAlign = 'left';
+  return {W, H, band: 0};
+}
+
+/* ---- #53 빈티지 뷰파인더 오버레이 (패스 전용) -----------------------------
+   옛 SLR 파인더처럼 초점 브래킷 · 분할 프리즘 · AF 포인트와 데이트백 날짜를 사진 위에 겹쳐 인화한다. */
+function composeViewfinder(ctx, w, h, beforeCanvas, afterCanvas, o) {
+  const W = Math.min(w, 2400), H = Math.max(1, Math.round(h * W / w));
+  ctx.canvas.width = W; ctx.canvas.height = H;
+  ctx.clearRect(0, 0, W, H);
+  const split = o.split !== undefined ? o.split : (state.view === 'split' ? state.split : (state.view === 'before' ? 1 : 0));
+  const aw = (afterCanvas && afterCanvas.width) || w, ah = (afterCanvas && afterCanvas.height) || h;
+  const bw = (beforeCanvas && beforeCanvas.width) || aw, bh = (beforeCanvas && beforeCanvas.height) || ah;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const ca = coverCropRect(aw, ah, W, H, 0.5, 0.5);
+  const cb = coverCropRect(bw, bh, W, H, 0.5, 0.5);
+  if (beforeCanvas && split > 0.001) ctx.drawImage(beforeCanvas, cb[0], cb[1], cb[2], cb[3], 0, 0, W, H);
+  if (afterCanvas && split < 0.999) {
+    ctx.save(); ctx.beginPath(); ctx.rect(Math.round(W * split), 0, W - Math.round(W * split), H); ctx.clip();
+    ctx.drawImage(afterCanvas, ca[0], ca[1], ca[2], ca[3], 0, 0, W, H); ctx.restore();
+  }
+  if (o.divider && split > 0.004 && split < 0.996) {
+    const dx = Math.round(W * split) + 0.5;
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = Math.max(2, W / 900);
+    ctx.beginPath(); ctx.moveTo(dx, 0); ctx.lineTo(dx, H); ctx.stroke(); ctx.restore();
+  }
+  const S0 = Math.min(W, H);
+  const ink = 'rgba(246,240,226,';
+  /* 가장자리 비네팅 + 파인더 마스크 */
+  const rg = ctx.createRadialGradient(W / 2, H / 2, S0 * 0.34, W / 2, H / 2, S0 * 0.78);
+  rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.44)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  const m = Math.round(S0 * 0.018);
+  ctx.fillStyle = 'rgba(6,6,7,.92)';
+  ctx.fillRect(0, 0, W, m); ctx.fillRect(0, H - m, W, m); ctx.fillRect(0, 0, m, H); ctx.fillRect(W - m, 0, m, H);
+  /* 파인더 창 테두리 */
+  const pad = Math.round(S0 * 0.055);
+  ctx.strokeStyle = ink + '0.58)'; ctx.lineWidth = Math.max(2, S0 * 0.0036);
+  roundRect(ctx, pad, pad, W - pad * 2, H - pad * 2, S0 * 0.02); ctx.stroke();
+  /* 초점 브래킷 4모서리 + 중앙 눈금 */
+  const br = Math.round(S0 * 0.085);
+  const fx0 = pad + Math.round(S0 * 0.03), fy0 = pad + Math.round(S0 * 0.03);
+  const fx1 = W - pad - Math.round(S0 * 0.03), fy1 = H - pad - Math.round(S0 * 0.03);
+  ctx.strokeStyle = ink + '0.92)'; ctx.lineWidth = Math.max(3, S0 * 0.0058); ctx.lineCap = 'square';
+  [[fx0, fy0, 1, 1], [fx1, fy0, -1, 1], [fx0, fy1, 1, -1], [fx1, fy1, -1, -1]].forEach(([x, y, sx, sy]) => {
+    ctx.beginPath(); ctx.moveTo(x + sx * br, y); ctx.lineTo(x, y); ctx.lineTo(x, y + sy * br); ctx.stroke();
+  });
+  const cx = W / 2, cy = H / 2;
+  ctx.lineWidth = Math.max(1.5, S0 * 0.0028);
+  ctx.strokeStyle = ink + '0.58)';
+  ctx.beginPath();
+  ctx.moveTo(cx, fy0); ctx.lineTo(cx, fy0 + S0 * 0.034);
+  ctx.moveTo(cx, fy1); ctx.lineTo(cx, fy1 - S0 * 0.034);
+  ctx.moveTo(fx0, cy); ctx.lineTo(fx0 + S0 * 0.034, cy);
+  ctx.moveTo(fx1, cy); ctx.lineTo(fx1 - S0 * 0.034, cy);
+  ctx.stroke();
+  /* 중앙 분할 프리즘(초점) 원 + 마이크로프리즘 링 */
+  const cr = S0 * 0.082;
+  ctx.fillStyle = 'rgba(12,12,14,.26)';
+  ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = ink + '0.78)'; ctx.lineWidth = Math.max(1.6, S0 * 0.003);
+  ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - cr, cy); ctx.lineTo(cx + cr, cy); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * cr * 0.56, cy + Math.sin(a) * cr * 0.56, Math.max(1.2, S0 * 0.0028), 0, Math.PI * 2);
+    ctx.fillStyle = ink + '0.55)'; ctx.fill();
+  }
+  /* AF 포인트 9개 — 가운데가 비도록 8개만 */
+  const af = Math.max(2.2, S0 * 0.0046), gap = S0 * 0.15;
+  ctx.strokeStyle = ink + '0.42)'; ctx.lineWidth = Math.max(1.4, S0 * 0.0022);
+  for (let gy = -1; gy <= 1; gy++) for (let gx = -1; gx <= 1; gx++) {
+    if (!gx && !gy) continue;
+    const bx = cx + gx * gap - af, by = cy + gy * gap - af;
+    ctx.strokeRect(bx, by, af * 2, af * 2);
+  }
+  /* 파인더 표시 — 위 왼쪽 모델명 · 위 오른쪽 프레임 카운터 */
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `600 ${Math.round(S0 * 0.024)}px "SF Mono", ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = ink + '0.86)';
+  ctx.textAlign = 'left';
+  ctx.fillText('VIEWFINDER · 35mm', fx0 + br + S0 * 0.03, fy0 + S0 * 0.044);
+  ctx.textAlign = 'right';
+  ctx.fillText('12A', fx1 - br - S0 * 0.03, fy0 + S0 * 0.044);
+  /* 아래 왼쪽 서비스 각인 */
+  ctx.textAlign = 'left';
+  ctx.font = `500 ${Math.round(S0 * 0.018)}px "SF Mono", ui-monospace, Menlo, monospace`;
+  ctx.fillStyle = ink + '0.62)';
+  fillTracked(ctx, 'DIGITAL DARKROOM · 35mm', fx0 + br + S0 * 0.03, fy1 - S0 * 0.026, S0 * 0.003, false);
+  /* 데이트백 날짜 — 오른쪽 아래 주황 글씨 */
+  const dateTx = filmDateText();
+  const dFs = Math.round(S0 * 0.05);
+  ctx.font = `700 ${dFs}px "DDMarker", "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive`;
+  ctx.textAlign = 'right';
+  ctx.shadowColor = 'rgba(255,120,20,0.85)'; ctx.shadowBlur = dFs * 0.5;
+  ctx.fillStyle = 'rgba(255,150,48,0.96)';
+  ctx.fillText(dateTx, fx1 - br - S0 * 0.02, fy1 - S0 * 0.024);
+  ctx.shadowBlur = 0;
+  /* EXIF 가 있으면 왼쪽 위 모델명 아래 한 줄 */
+  const exTx = exifStampText();
+  if (exTx) {
+    ctx.font = `600 ${Math.round(S0 * 0.017)}px "SF Mono", ui-monospace, Menlo, monospace`;
+    ctx.fillStyle = ink + '0.76)';
+    ctx.textAlign = 'left';
+    ctx.fillText(exTx, fx0 + br + S0 * 0.03, fy0 + S0 * 0.074);
+  }
+  ctx.textAlign = 'left';
+  return {W, H, band: 0};
+}
+
 /* composites before/after + film frame into a 2D canvas */
 function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   const o = opts || {};
@@ -5039,6 +5390,8 @@ function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   if (style === 'insta45') return composeInsta45(ctx, w, h, beforeCanvas, afterCanvas, o);
   if (style === 'triptych') return composeTriptych(ctx, w, h, beforeCanvas, afterCanvas, o);
   if (style === 'xmas') return composeXmas(ctx, w, h, beforeCanvas, afterCanvas, o);
+  if (style === 'cinema169') return composeCinema169(ctx, w, h, beforeCanvas, afterCanvas, o);
+  if (style === 'viewfinder') return composeViewfinder(ctx, w, h, beforeCanvas, afterCanvas, o);
   /* 4컷 프레임은 사진 위에 아무것도 얹지 않고 세로 스트립으로 따로 합성한다 */
   if (style === 'fourcut') return composeFourCut(ctx, w, h, beforeCanvas, afterCanvas, o);
   /* 시그니처 프레임은 사진 안에 주황 데이트백도 워터마크도 넣지 않는다 —
@@ -5176,6 +5529,7 @@ function paintView() {
 
 let rafPending = false;
 function render() {
+  try { scheduleSaveWork(); } catch (e) {}     /* #55 직전 작업 자동 저장 (350ms 디바운스) */
   if (!state.img || !glReady()) return;
   if (rafPending) return;
   rafPending = true;
@@ -5687,6 +6041,7 @@ function selectStock(id, quiet, source) {
   applyDefaults(id);
   updateFilmInfo();
   updateCombo();
+  try { renderBwUI(); } catch (e) {}
   $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + comboLabel();
   syncCutFromState();
   if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
@@ -5949,6 +6304,7 @@ function refreshRecipeUI() {
   updateFilmInfo();
   paintDetail();
   updateCombo();
+  try { renderBwUI(); } catch (e) {}
   const tag = comboLabel();
   const ta = $('#tagAfter'); if (ta) ta.textContent = tag;
   const stx = $('#stateText'); if (stx) stx.textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + tag;
@@ -6319,7 +6675,7 @@ function markSpecialTasteUsed() { try { localStorage.setItem(SPECIAL_TASTE_KEY, 
 const CINEMA_MOODS = ['hk2000', 'chungking1994', 'augchristmas', 'loveletter1995', 'montmartre2001', 'y2k2003'];
 const isCinemaMood = id => !!id && CINEMA_MOODS.indexOf(id) !== -1;
 /* 유료 전용 저장 프레임 — 인스타 4:5 · 3연작 필름 시트 · 12월 한정 연말 프레임 */
-const PAID_FRAMES = ['insta45', 'triptych', 'xmas', 'print46', 'polaroid'];
+const PAID_FRAMES = ['insta45', 'triptych', 'xmas', 'print46', 'polaroid', 'cinema169', 'viewfinder'];
 const isPaidFrame = f => PAID_FRAMES.indexOf(f) !== -1;
 const xmasFrameLive = () => { const d = new Date(); return d.getFullYear() === 2026 && d.getMonth() === 11; };
 /* 5컷 맛보기 1,900원 · 선착순 10명 24컷 3,900원 타임세일 문구는 연말 이벤트 기간(~12.31) 동안만 붙는다 */
@@ -7056,10 +7412,16 @@ function openPaywall(ctx) {
         '預覽免費。<br><b>6 款電影氛圍</b>需用 24 張底片通行證儲存（首張免費試存）。');
     } else if (ctx === 'frame') {
       $('#payTitle').textContent = L3('유료 전용 저장 프레임', '有料専用の保存フレーム', 'Pass-only save frames', '通行證專用儲存框');
-      sub.innerHTML = L3('미리보기는 무료예요.<br><b>인스타 4:5 · 3연작 필름 시트 · 연말 한정 프레임</b>은 24컷 롤 패스로 저장할 수 있어요.',
-        'プレビューは無料です。<br><b>インスタ4:5・3連作フィルムシート・年末限定フレーム</b>は24カットロールパスで保存できます。',
-        'Previewing is free.<br><b>Instagram 4:5, the triptych film sheet and the holiday frame</b> save with the 24-shot roll pass.',
-        '預覽免費。<br><b>IG 4:5、三連作底片紙、年末限定框</b>需用 24 張底片通行證儲存。');
+      sub.innerHTML = L3('미리보기는 무료예요.<br><b>인스타 4:5 · 3연작 필름 시트 · 연말 한정 · 16:9 영화 자막 · 빈티지 뷰파인더</b>는 24컷 롤 패스로 저장할 수 있어요.',
+        'プレビューは無料です。<br><b>インスタ4:5・3連作フィルムシート・年末限定・16:9 映画字幕・ビンテージ・ビューファインダー</b>は24カットロールパスで保存できます。',
+        'Previewing is free.<br><b>Instagram 4:5, the triptych film sheet, the holiday frame, the 16:9 cinema subtitle frame and the vintage viewfinder</b> save with the 24-shot roll pass.',
+        '預覽免費。<br><b>IG 4:5、三連作底片紙、年末限定框、16:9 電影字幕框、復古觀景窗</b>需用 24 張底片通行證儲存。');
+    } else if (ctx === 'bwcon') {
+      $('#payTitle').textContent = L3('흑백 콘트라스트 3단계 · 패스 전용', 'モノクロコントラスト3段階・パス専用', 'B&W contrast levels · pass only', '黑白對比 3 段 · 通行證專用');
+      sub.innerHTML = L3('미리보기는 무료예요.<br><b>흑백 필름 전용 콘트라스트(부드러움 · 표준 · 강렬)</b>는 24컷 롤 패스로 저장할 수 있어요.',
+        'プレビューは無料です。<br><b>モノクロフィルム専用コントラスト（ソフト・標準・強烈）</b>は24カットロールパスで保存できます。',
+        'Previewing is free.<br><b>B&amp;W film contrast (Soft · Standard · Strong)</b> saves with the 24-shot roll pass.',
+        '預覽免費。<br><b>黑白底片專用對比（柔和 · 標準 · 強烈）</b>需用 24 張底片通行證儲存。');
     } else if (ctx === 'batch') {
       $('#payTitle').textContent = L3('여러 장 일괄 보정 · 패스 전용', '複数枚まとめて現像・パス専用', 'Batch develop · pass only', '多張批次顯影 · 通行證專用');
       sub.innerHTML = L3('같은 레시피로 사진 여러 장을 한 번에 현상·저장해요.<br><b>1장 = 1컷</b> · 24컷 롤 패스로 최대 24장.',
@@ -7848,6 +8210,11 @@ async function exportSingle(type) {
       const ok = await openPaywall('frame');
       if (!ok || !passActive()) return;
     }
+    if (stockIsBw() && bwContrastNow() !== 'std') {
+      track('locked_bw_contrast_save_click', {level: state.bwContrast, stock: state.stockId, trial: trial ? 1 : 0});
+      const ok = await openPaywall('bwcon');
+      if (!ok || !passActive()) return;
+    }
     if (style === 'plain' && state.stampOn && isPaidStamp(stampStyleNow())) {
       track('locked_stamp_save_click', {style: stampStyleNow()});
       const ok = await openPaywall('stamp');
@@ -7882,7 +8249,7 @@ async function exportSingle(type) {
   drawChain(w, h, 1.7);
 
   /* 저장 프레임 — 기본(사진만) / 시그니처(필름 테두리 + 필기체 날짜) / 순우리말 / 4컷 / 유료 전용 3종 */
-  if (style === 'signature' || style === 'fourcut' || style === 'xmas' || style === 'polaroid') {
+  if (style === 'signature' || style === 'fourcut' || style === 'xmas' || style === 'polaroid' || style === 'viewfinder') {
     try { await document.fonts.load('700 40px DDMarker'); } catch (e) {}
   } else if (style === 'uri') {
     await ensureBrushFont();   /* 캔버스에 한글 손글씨가 굳기 전에 기다린다 */
@@ -7968,7 +8335,7 @@ async function runBatch(files) {
   if (!passActive()) { const ok = await openPaywall('batch'); if (!ok || !passActive()) return; }
   batchBusy = true;
   const style = saveFrameStyle();
-  if (style === 'signature' || style === 'fourcut' || style === 'xmas' || style === 'polaroid') { try { await document.fonts.load('700 40px DDMarker'); } catch (e) {} }
+  if (style === 'signature' || style === 'fourcut' || style === 'xmas' || style === 'polaroid' || style === 'viewfinder') { try { await document.fonts.load('700 40px DDMarker'); } catch (e) {} }
   if (style === 'uri') { await ensureBrushFont(); }
   if (!glReady()) { batchBusy = false; return; }
   track('batch_start', {count: list.length, frame: style, film_stock: state.stockId, mood: state.moodId || 'none'});
@@ -7978,6 +8345,8 @@ async function runBatch(files) {
     let img;
     try { img = await loadImageFileFor(list[i]); } catch (e) { failed++; continue; }
     if (!chargeExport()) { stopped = true; break; }
+    const prevExif = state.exif;
+    try { state.exif = parseExif(await list[i].arrayBuffer()); } catch (e) { state.exif = null; }
     try {
       const out = renderExportCanvasFor(img, false);
       await new Promise(r => setTimeout(r, 420));            /* 브라우저 연속 다운로드 간격 */
@@ -7988,6 +8357,7 @@ async function runBatch(files) {
       toast(L3(`일괄 보정 ${done} / ${list.length} 저장 중…`, `一括現像 ${done} / ${list.length} 保存中…`,
         `Batch develop ${done} / ${list.length} saved…`, `批次顯影 ${done} / ${list.length} 儲存中…`));
     } catch (e) { failed++; }
+    state.exif = prevExif;
   }
   batchBusy = false;
   try { if (state.img && glReady()) render(); } catch (e) {}
@@ -8038,6 +8408,324 @@ async function exportSheet() {
   buildSheetPreview();
 }
 
+
+/* ================================================================ 2차 틈새 기능 도우미 (2026-12-19)
+   #51 피부톤 보정 · #54 흑백 콘트라스트 3단계 · #57 레시피 URL 공유 · #58 배경 전환
+   #59 EXIF 읽기/각인 · #55 직전 작업 자동 복구 · #52 16:9 자막 프레임 옵션 */
+
+/* ---- #51·#54 ---- */
+const BW_CON = ['soft', 'std', 'strong'];
+function bwContrastNow() { return BW_CON.indexOf(state.bwContrast) === -1 ? 'std' : state.bwContrast; }
+function bwConValue() { const v = bwContrastNow(); return v === 'soft' ? 0 : v === 'strong' ? 2 : 1; }
+function stockIsBw() { const st = S[state.stockId]; return !!(st && st.bw); }
+function renderSkinLabel() {
+  const lb = $('#skinLb'); if (!lb) return;
+  lb.innerHTML = L3('인물 피부톤 보정', '人物の肌色補正', 'Portrait skin-tone fix', '人像膚色校正') +
+    `<small>${L3('인물 사진의 피부색을 자연스럽게 유지해요 · ON/OFF', '人物写真の肌色を自然に保ちます・ON/OFF', 'Keeps skin tones natural in portraits · ON/OFF', '讓人物照片的膚色保持自然 · ON/OFF')}</small>`;
+  const sw = $('#swSkin');
+  if (sw) { sw.classList.toggle('on', !!state.skinTone); sw.setAttribute('aria-checked', String(!!state.skinTone)); }
+}
+function renderBwUI() {
+  const row = $('#bwRow'); if (!row) return;
+  const bw = stockIsBw();
+  row.hidden = !bw;
+  const lb = $('#bwLb');
+  if (lb) lb.innerHTML = L3('흑백 필름 콘트라스트', 'モノクロフィルムのコントラスト', 'B&W film contrast', '黑白底片對比') +
+    `<small>${L3('부드러움 · 표준 · 강렬 · 패스 전용', 'ソフト・標準・強烈・パス専用', 'Soft · Standard · Strong · pass-only', '柔和 · 標準 · 強烈 · 通行證專用')}</small>`;
+  if (!bw) return;
+  const cur = bwContrastNow(), paid = !passActive();
+  const seg = $('#bwSeg'); if (!seg) return;
+  const lock = paid ? ` <span class="lockpill">${L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')}</span>` : '';
+  const items = [
+    ['soft', L3('부드러움', 'ソフト', 'Soft', '柔和'), L3('넓은 중간톤', 'Soft tones', 'Soft midtones', '柔和階調')],
+    ['std', L3('표준', '標準', 'Standard', '標準'), L3('필름 기본값', 'フィルム標準', 'Film default', '底片預設')],
+    ['strong', L3('강렬', '強烈', 'Strong', '強烈'), L3('짙은 블랙 · 높은 대비', 'Deep blacks', 'Deep blacks', '深沉黑 · 高對比')]
+  ];
+  seg.innerHTML = items.map(([id, b, s2]) =>
+    `<button type="button" data-bw="${id}" class="${cur === id ? 'on' : ''}" aria-pressed="${cur === id}">${b}${id !== 'std' ? lock : ''}<small>${s2}</small></button>`).join('');
+  seg.querySelectorAll('button[data-bw]').forEach(btn => btn.onclick = () => setBwContrast(btn.dataset.bw, 'seg'));
+}
+function setBwContrast(kind, from) {
+  state.bwContrast = BW_CON.indexOf(kind) === -1 ? 'std' : kind;
+  renderBwUI();
+  render();
+  scheduleSaveWork();
+  track('bw_contrast', {level: state.bwContrast, stock: state.stockId, from: from || 'seg'});
+  if (!passActive() && state.bwContrast !== 'std') {
+    toast(L3('🔒 흑백 콘트라스트 3단계는 패스 전용 · 미리보기는 무료예요',
+      '🔒 モノクロコントラスト3段階はパス専用・プレビューは無料',
+      '🔒 B&W contrast levels are pass-only — preview is free',
+      '🔒 黑白對比 3 段為通行證專用 · 預覽免費'));
+  }
+}
+
+/* ---- #59 EXIF 읽기 — GPS·카메라 일련번호 등은 아예 읽지 않는다 ---- */
+function fmtFnum(v) { const r = Math.round(v * 10) / 10; return Math.abs(r - Math.round(r)) < 0.05 ? String(Math.round(r)) : r.toFixed(1); }
+function fmtShutter(v) { return v >= 1 ? (Math.round(v * 10) / 10) + 's' : '1/' + Math.round(1 / v) + 's'; }
+function readExifTiff(dv, start) {
+  const bo = dv.getUint16(start);
+  const little = bo === 0x4949;
+  if (!little && bo !== 0x4D4D) return null;
+  const u16 = o => dv.getUint16(o, little);
+  const u32 = o => dv.getUint32(o, little);
+  if (u16(start + 2) !== 42) return null;
+  const ifd0 = start + u32(start + 4);
+  const out = {};
+  const readIfd = (ifd, depth) => {
+    if (depth > 2 || ifd + 2 > dv.byteLength) return;
+    const n = Math.min(64, u16(ifd));
+    for (let i = 0; i < n; i++) {
+      const e = ifd + 2 + i * 12;
+      if (e + 12 > dv.byteLength) break;
+      const tag = u16(e), type = u16(e + 2), count = u32(e + 4);
+      if (tag === 0x8825) continue;                     /* GPS IFD 포인터 — 의도적으로 읽지 않는다 */
+      const size = type === 3 ? 2 : type === 4 ? 4 : type === 5 ? 8 : type === 9 ? 4 : 1;
+      let valOff = e + 8;
+      if (count * size > 4) valOff = start + u32(e + 8);
+      if (valOff < 0 || valOff + size > dv.byteLength) continue;
+      const numval = () => {
+        if (type === 5) { const num = u32(valOff), den = u32(valOff + 4); return den ? num / den : 0; }
+        if (type === 3) return u16(valOff);
+        if (type === 4) return u32(valOff);
+        return 0;
+      };
+      if (tag === 0x8769) readIfd(start + u32(e + 8), depth + 1);      /* Exif IFD */
+      else if (tag === 0x829D) out.f = numval();                       /* 조리개 FNumber */
+      else if (tag === 0x829A) out.s = numval();                       /* 셔터스피드 ExposureTime */
+      else if (tag === 0x920A) out.fl = numval();                      /* 초점거리 FocalLength */
+      else if (tag === 0x8827) out.iso = numval();                     /* ISO */
+      else if (tag === 0x8833 && !out.iso) out.iso = numval();         /* ISOSpeed (일부 기종) */
+    }
+  };
+  readIfd(ifd0, 0);
+  const parts = [];
+  if (out.f > 0.1) parts.push('f/' + fmtFnum(out.f));
+  if (out.s > 0) parts.push(fmtShutter(out.s));
+  if (out.iso > 0) parts.push('ISO ' + Math.round(out.iso));
+  if (!parts.length) return null;
+  return {f: out.f || 0, s: out.s || 0, iso: out.iso || 0, fl: out.fl || 0, text: parts.join(' · ')};
+}
+function parseExif(buf) {
+  try {
+    const dv = new DataView(buf);
+    if (dv.byteLength < 4 || dv.getUint16(0) !== 0xFFD8) return null;
+    let off = 2;
+    while (off + 4 <= dv.byteLength) {
+      if (dv.getUint8(off) !== 0xFF) break;
+      const marker = dv.getUint8(off + 1);
+      if (marker === 0xDA || marker === 0xD9) break;      /* 이미지 데이터 시작 · 끝 */
+      if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { off += 2; continue; }
+      const len = dv.getUint16(off + 2);
+      if (marker === 0xE1 && len > 8) {
+        const s2 = off + 4;
+        if (dv.getUint32(s2) === 0x45786966 && dv.getUint16(s2 + 4) === 0) {   /* "Exif\0\0" */
+          return readExifTiff(dv, s2 + 6);
+        }
+      }
+      if (len < 2) break;
+      off += 2 + len;
+    }
+  } catch (e) {}
+  return null;
+}
+function exifStampText() {
+  if (state.exifOn === false || !state.exif || !state.exif.text) return '';
+  return state.exif.text;
+}
+function renderExifUI() {
+  const lb = $('#exifLb'), info = $('#exifInfo'), sw = $('#swExif'), opt = $('#optExif');
+  if (lb) lb.innerHTML = L3('EXIF 각인', 'EXIF 焼き込み', 'EXIF stamp', 'EXIF 印記') +
+    `<small>${L3('조리개 · 셔터스피드 · ISO를 하단에 자동 각인 (위치정보 GPS는 읽지 않아요)', '絞り・シャッタースピード・ISOを下端に自動焼き込み（GPSは読みません）', 'Burns aperture · shutter · ISO into the bottom frame (GPS is never read)', '將光圈 · 快門 · ISO 自動印在下方（不讀取 GPS）')}</small>`;
+  const has = !!(state.exif && state.exif.text);
+  if (opt) opt.classList.toggle('off', !has);
+  if (info) {
+    info.hidden = !has;
+    if (has) info.textContent = L3(`업로드 사진 EXIF · ${state.exif.text} · GPS는 읽지 않고 결과 파일에도 남기지 않아요`,
+      `アップロード写真のEXIF · ${state.exif.text}・GPSは読まず、保存ファイルにも残しません`,
+      `Uploaded photo EXIF · ${state.exif.text} — GPS is never read and never written to the saved file`,
+      `上傳照片的 EXIF · ${state.exif.text} · 不讀取 GPS，也不會留在儲存檔案中`) + (state.exif.fl > 0.5 ? L3(` · ${Math.round(state.exif.fl)}mm`, `・${Math.round(state.exif.fl)}mm`, ` · ${Math.round(state.exif.fl)}mm`, ` · ${Math.round(state.exif.fl)}mm`) : '');
+  }
+  if (sw) {
+    sw.classList.toggle('on', has && state.exifOn !== false);
+    sw.setAttribute('aria-checked', String(has && state.exifOn !== false));
+    sw.setAttribute('aria-disabled', String(!has));
+  }
+}
+
+/* ---- #58 다크/라이트 배경 전환 ---- */
+const BG_KEY = 'dd-bg-mode';
+function loadBgMode() { try { const v = localStorage.getItem(BG_KEY); if (v === 'light' || v === 'dark') state.bgMode = v; } catch (e) {} }
+function renderBgUI() {
+  const b = $('#bgToggle');
+  const light = state.bgMode === 'light';
+  document.body.classList.toggle('lightStage', light);
+  if (!b) return;
+  b.classList.toggle('on', light);
+  b.setAttribute('aria-pressed', String(light));
+  b.textContent = light
+    ? L3('🌙 어두운 암실 배경', '🌙 暗い暗室の背景', '🌙 Dark darkroom', '🌙 暗房深色背景')
+    : L3('☀️ 밝은 인화지 배경', '☀️ 明るい印画紙の背景', '☀️ Light paper', '☀️ 明亮相紙背景');
+  b.title = light
+    ? L3('어두운 암실 배경으로 전환', '暗い暗室の背景に切り替え', 'Switch to the dark darkroom background', '切換成暗房深色背景')
+    : L3('밝은 인화지 배경으로 전환해 색감 비교', '明るい印画紙の背景に切り替えて色味を比較', 'Switch to the light paper background to judge colour', '切換成明亮相紙背景以比較色調');
+}
+function toggleBgMode() {
+  state.bgMode = state.bgMode === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem(BG_KEY, state.bgMode); } catch (e) {}
+  renderBgUI();
+  track('stage_bg', {mode: state.bgMode});
+  scheduleSaveWork();
+}
+
+/* ---- #52 16:9 영화 자막 프레임 전용 옵션 ---- */
+function renderCinemaUI() {
+  const row = $('#cinemaRow'); if (!row) return;
+  const on = saveFrameStyle() === 'cinema169';
+  row.hidden = !on;
+  if (!on) return;
+  const l2 = $('#cinema2Lb'), lsub = $('#cinemaSubLb'), pick = $('#cinemaPick'), clr = $('#cinemaClear'), inp = $('#cinemaSub');
+  if (l2) l2.innerHTML = L3('두 번째 가로 사진 (선택)', '2枚目の横写真（任意）', 'Second landscape photo (optional)', '第二張橫向照片（選填）') +
+    `<small>${L3('두 장을 고르면 16:9 화면에 두 컷으로 나란히 담아요', '2枚選ぶと16:9の画面に2カット並べて収めます', 'Pick 2 photos and they sit side by side in 16:9', '選兩張就會在 16:9 畫面裡並排兩格')}</small>`;
+  if (lsub) lsub.innerHTML = L3('영화 자막 한 줄', '映画字幕の一行', 'Movie subtitle line', '電影字幕一行') +
+    `<small>${L3('비우면 필름 조합 이름이 자막으로 들어가요', '空欄ならフィルムの組み合わせ名が字幕になります', 'Leave empty and the film combo becomes the subtitle', '留空就用底片組合名稱當字幕')}</small>`;
+  if (pick) pick.textContent = state.cinemaImg ? L3('사진 바꾸기', '写真を変更', 'Change photo', '更換照片') : L3('사진 고르기', '写真を選ぶ', 'Pick photo', '選擇照片');
+  if (clr) clr.hidden = !state.cinemaImg;
+  if (inp) {
+    if (document.activeElement !== inp) inp.value = state.cinemaSub || '';
+    inp.placeholder = L3('예: 우리는 그날을 기억하지 못한다', '例：私たちはあの日を覚えていない', 'e.g. We never forgot that day', '例：我們沒有忘記那一天');
+  }
+}
+
+/* ---- #57 레시피 URL 공유 (?recipe=v1.필름.무드.무드%.그레인.할레이션.색온도.피부.흑백.프레임.배경) ---- */
+function recipeShareString() {
+  return ['v1', state.stockId, state.moodId || '-', Math.round(state.mood * 100),
+    Math.round(state.grain * 100), Math.round(state.hal * 100), warmNum(),
+    state.skinTone ? 1 : 0, stockIsBw() ? bwContrastNow() : 'std', saveFrameStyle(),
+    state.bgMode === 'light' ? 'light' : 'dark'].join('.');
+}
+function recipeShareUrl() {
+  const p = new URLSearchParams();
+  p.set('recipe', recipeShareString());
+  p.set('lang', LANG);
+  return location.origin + location.pathname + '?' + p.toString();
+}
+function parseRecipeParam(raw) {
+  if (!raw) return null;
+  const a = String(raw).split('.');
+  if (a[0] !== 'v1' || a.length < 10) return null;
+  const num = (v, min, max, d) => { const n = Number(v); return isFinite(n) ? Math.min(max, Math.max(min, n)) : d; };
+  const stockId = a[1];
+  const moodId = a[2] === '-' ? null : a[2];
+  if (!S[stockId] || S[stockId].group === 'special') return null;
+  if (moodId !== null && !(S[moodId] && S[moodId].group === 'special')) return null;
+  return {
+    stockId, moodId,
+    mood: num(a[3], 0, 100, 80) / 100, grain: num(a[4], 0, 100, 40) / 100,
+    hal: num(a[5], 0, 100, 65) / 100, warm: num(a[6], -50, 50, 0) / 50,
+    skinTone: a[7] !== '0',
+    bwContrast: BW_CON.indexOf(a[8]) !== -1 ? a[8] : 'std',
+    saveFrame: SAVE_FRAMES.indexOf(a[9]) !== -1 ? a[9] : null,
+    bgMode: a[10] === 'light' ? 'light' : 'dark'
+  };
+}
+function applyRecipeObj(r) {
+  if (!r) return false;
+  if (S[r.stockId]) { state.stockId = r.stockId; state.group = S[r.stockId].group; }
+  state.moodId = r.moodId || null;
+  ['mood', 'grain', 'hal', 'warm', 'rollOff'].forEach(k => { if (typeof r[k] === 'number' && isFinite(r[k])) state[k] = r[k]; });
+  if (r.skinTone !== undefined) state.skinTone = !!r.skinTone;
+  if (r.bwContrast !== undefined) state.bwContrast = r.bwContrast;
+  if (r.bgMode !== undefined) state.bgMode = r.bgMode;
+  if (r.saveFrame && SAVE_FRAMES.indexOf(r.saveFrame) !== -1) { state.saveFrame = r.saveFrame; state.frameOn = r.saveFrame !== 'plain'; }
+  return true;
+}
+function refreshAllRecipeUI() {
+  try { renderTabs(); } catch (e) {}
+  try { renderStocks(); } catch (e) {}
+  try { renderQuickPick(); } catch (e) {}
+  try { renderMood(); } catch (e) {}
+  try { updateFilmInfo(); } catch (e) {}
+  try { paintDetail(); } catch (e) {}
+  try { updateCombo(); } catch (e) {}
+  try { renderSaveFrameUI(); } catch (e) {}
+  try { syncStampSize(); } catch (e) {}
+  try { renderBwUI(); } catch (e) {}
+  try { renderBgUI(); } catch (e) {}
+  try { renderExifUI(); } catch (e) {}
+  try { renderRecipeUI(); } catch (e) {}
+  const tag = comboLabel();
+  const ta = $('#tagAfter'); if (ta) ta.textContent = tag;
+  const stx = $('#stateText'); if (stx) stx.textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + tag;
+}
+
+/* ---- #55 직전 작업 자동 저장 · 복구 (localStorage) ---- */
+const WORK_KEY = 'dd-last-work-v1';
+let workSaveTimer = null;
+function capturePhotoDataUrl() {
+  if (!state.img || state.sampleId) return null;
+  try {
+    const ow = state.imgW || state.img.naturalWidth || state.img.width || 1;
+    const oh = state.imgH || state.img.naturalHeight || state.img.height || 1;
+    const k = Math.min(1, 1280 / Math.max(ow, oh));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(ow * k)); c.height = Math.max(1, Math.round(oh * k));
+    const x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(state.img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  } catch (e) { return null; }
+}
+function workSnapshot() {
+  return {
+    v: 1, ts: Date.now(),
+    stockId: state.stockId, moodId: state.moodId || null, mood: state.mood,
+    grain: state.grain, hal: state.hal, warm: state.warm, rollOff: state.rollOff,
+    skinTone: !!state.skinTone, bwContrast: bwContrastNow(), saveFrame: saveFrameStyle(),
+    bgMode: state.bgMode === 'light' ? 'light' : 'dark',
+    stampOn: !!state.stampOn, stamp: state.stamp, stampStyle: stampStyleNow(), stampScale: state.stampScale,
+    exifOn: state.exifOn !== false, exif: state.exif || null, sampleId: state.sampleId || null
+  };
+}
+function saveWorkNow() {
+  workSaveTimer = null;
+  try {
+    const d = workSnapshot();
+    d.photo = state.sampleId ? null : (state.photoData || null);
+    localStorage.setItem(WORK_KEY, JSON.stringify(d));
+  } catch (e) {
+    /* 용량 초과 등 — 사진을 빼고 상태만이라도 저장 */
+    try { const d2 = workSnapshot(); d2.photo = null; localStorage.setItem(WORK_KEY, JSON.stringify(d2)); } catch (e2) {}
+  }
+}
+function scheduleSaveWork() {
+  if (workSaveTimer) clearTimeout(workSaveTimer);
+  workSaveTimer = setTimeout(saveWorkNow, 350);
+}
+function loadSavedWork() {
+  try {
+    const raw = localStorage.getItem(WORK_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    return (d && d.v === 1) ? d : null;
+  } catch (e) { return null; }
+}
+function restoreSavedWork(d) {
+  if (!d) return false;
+  if (S[d.stockId] && S[d.stockId].group !== 'special') { state.stockId = d.stockId; state.group = S[d.stockId].group; }
+  if (d.moodId === null || (S[d.moodId] && S[d.moodId].group === 'special')) state.moodId = d.moodId || null;
+  ['mood', 'grain', 'hal', 'warm', 'rollOff'].forEach(k => { if (typeof d[k] === 'number' && isFinite(d[k])) state[k] = d[k]; });
+  state.skinTone = d.skinTone !== false;
+  state.bwContrast = BW_CON.indexOf(d.bwContrast) !== -1 ? d.bwContrast : 'std';
+  state.bgMode = d.bgMode === 'light' ? 'light' : 'dark';
+  if (SAVE_FRAMES.indexOf(d.saveFrame) !== -1) { state.saveFrame = d.saveFrame; state.frameOn = d.saveFrame !== 'plain'; }
+  state.stampOn = !!d.stampOn;
+  if (typeof d.stamp === 'string') state.stamp = d.stamp;
+  if (STAMP_STYLES.indexOf(d.stampStyle) !== -1) state.stampStyle = d.stampStyle;
+  if (STAMP_SIZES[d.stampScale] !== undefined) state.stampScale = d.stampScale;
+  state.exifOn = d.exifOn !== false;
+  return true;
+}
+
 /* ------------------------------------------------------------------ loading images */
 function useImage(img, id) {
   state.img = img;
@@ -8053,6 +8741,9 @@ function useImage(img, id) {
   state.imgW = img.naturalWidth || img.width;
   state.imgH = img.naturalHeight || img.height;
   state.sampleId = id || null;
+  /* 새 사진 — 이전 사진의 EXIF·저장용 축소본은 버린다 (업로드 사진은 loadFile 에서 다시 채운다) */
+  state.exif = null; state.photoData = null;
+  try { renderExifUI(); } catch (e) {}
   state.developed = false;
   viewPainted = false;
   state.curatorPick = null;
@@ -8097,16 +8788,35 @@ function trySample(id, from) {
 
 function loadFile(file, auto) {
   if (!file.type.startsWith('image/')) return;
+  const token = (loadFile.seq = (loadFile.seq || 0) + 1);
   const url = URL.createObjectURL(file);
   const img = new Image();
+  let exif = null, imgDone = false;
+  const applyEx = () => {
+    if (loadFile.seq !== token || !imgDone) return;
+    state.exif = exif;
+    try { renderExifUI(); render(); } catch (e) {}
+    scheduleSaveWork();
+  };
+  /* #59 업로드 사진의 EXIF(조리개·셔터·ISO)만 읽는다 — GPS 는 읽지 않는다 */
+  try {
+    file.arrayBuffer().then(buf => { exif = parseExif(buf); applyEx(); }).catch(() => {});
+  } catch (e) {}
   img.onload = () => {
+    imgDone = true;
     useImage(img, null);
+    state.exif = exif;
+    try { renderExifUI(); } catch (e) {}
+    /* #55 직전 작업 복구용 — 1280px JPEG 축소본을 이 브라우저에만 저장한다 */
+    state.photoData = capturePhotoDataUrl();
     URL.revokeObjectURL(url);
     funnelPhotoSelected({source: auto ? 'upload_hero' : 'upload_pick', mode: state.mode});
     requestAnimationFrame(() => {
       scrollToStage();
       if (auto) startAutoDevelop();
     });
+    applyEx();
+    saveWorkNow();
   };
   img.onerror = () => URL.revokeObjectURL(url);
   img.src = url;
@@ -8614,6 +9324,61 @@ function buildUI() {
   rollGrid();
   syncPanelSticky();
   attachStocksToggle();
+
+  /* ---- 2차 틈새 기능 바인딩 ---- */
+  const swSkin = $('#swSkin');
+  if (swSkin) swSkin.onclick = () => {
+    state.skinTone = !state.skinTone;
+    renderSkinLabel();
+    render();
+    scheduleSaveWork();
+    track('skin_tone_toggle', {on: state.skinTone ? 1 : 0, stock: state.stockId});
+  };
+  const swExif = $('#swExif');
+  if (swExif) swExif.onclick = () => {
+    if (!(state.exif && state.exif.text)) return;
+    state.exifOn = state.exifOn === false;
+    renderExifUI();
+    render();
+    scheduleSaveWork();
+    track('exif_stamp_toggle', {on: state.exifOn ? 1 : 0});
+  };
+  const bgT = $('#bgToggle');
+  if (bgT) bgT.onclick = toggleBgMode;
+  const cpk = $('#cinemaPick'), cfl = $('#cinemaFile'), cclr = $('#cinemaClear'), csub = $('#cinemaSub');
+  if (cpk && cfl) {
+    cpk.onclick = () => cfl.click();
+    cfl.onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      const im = new Image();
+      const u = URL.createObjectURL(f);
+      im.onload = () => {
+        URL.revokeObjectURL(u);
+        state.cinemaImg = im;
+        renderCinemaUI();
+        render();
+        try { paintView(); } catch (err) {}
+        toast(L3('두 번째 사진을 담았어요 · 16:9 두 컷 프레임', '2枚目の写真を入れました・16:9 2カットフレーム', 'Second photo added · 16:9 two-cut frame', '已加入第二張照片 · 16:9 兩格框'));
+        track('cinema_second_photo', {});
+      };
+      im.onerror = () => URL.revokeObjectURL(u);
+      im.src = u;
+    };
+  }
+  if (cclr) cclr.onclick = () => {
+    state.cinemaImg = null;
+    renderCinemaUI();
+    render();
+    try { paintView(); } catch (e) {}
+  };
+  if (csub) csub.oninput = e => { state.cinemaSub = e.target.value; render(); };
+  renderSkinLabel();
+  renderBwUI();
+  renderBgUI();
+  renderExifUI();
+  renderCinemaUI();
 }
 
 /* ------------------------------------------------------------------ 연말 1+1 복원 이벤트 팝업 */
@@ -9086,6 +9851,8 @@ function loadRecipes() { try { const r = JSON.parse(localStorage.getItem(RECIPES
 function saveRecipes(list) { try { localStorage.setItem(RECIPES_KEY, JSON.stringify(list.slice(0, 12))); } catch (e) {} }
 function renderRecipeUI() {
   const btn = $('#recipeSaveBtn'), list = $('#recipeList'), row = $('#recipeNameRow');
+  const sh = $('#recipeShareBtn');
+  if (sh) sh.innerHTML = L3('🔗 이 색감 친구에게 링크로 공유', '🔗 この色をリンクで友達に共有', '🔗 Share this look as a link', '🔗 把這個色調用連結分享給朋友');
   if (btn) {
     btn.innerHTML = L3('💾 이 레시피 이름 붙여 저장', '💾 このレシピに名前を付けて保存', '💾 Save this recipe with a name', '💾 為此配方命名並儲存') +
       (!passActive() ? ` <em>${L3('패스', 'パス', 'Pass', '通行證')}</em>` : '');
@@ -9136,6 +9903,22 @@ function bindRecipeUI() {
     track('recipe_save', {name});
   };
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ok.onclick(); } };
+  const sh = $('#recipeShareBtn');
+  if (sh) sh.onclick = async () => {
+    const url = recipeShareUrl();
+    const ok2 = await copyRecipeText(url);
+    track('recipe_share', {film_stock: state.stockId, mood: state.moodId || 'none', frame: saveFrameStyle(), copied: ok2 ? 1 : 0});
+    toast(ok2
+      ? L3('🔗 이 색감 링크를 복사했어요 — 친구가 열면 같은 필름·슬라이더가 그대로 적용돼요',
+          '🔗 この色のリンクをコピーしました — 開くと同じフィルム・スライダーがそのまま適用されます',
+          '🔗 Look link copied — opening it applies the same film and sliders',
+          '🔗 已複製色調連結 — 朋友打開就會套用相同的底片與滑桿')
+      : L3('링크를 복사하지 못했어요 · 아래 주소를 길게 눌러 복사해 주세요: ' + url,
+          'リンクをコピーできませんでした・下のURLを長押ししてコピーしてください：' + url,
+          'Could not copy the link — copy this URL: ' + url,
+          '無法複製連結 — 請複製這個網址：' + url));
+    if (!ok2) { try { window.prompt('URL', url); } catch (e) {} }
+  };
 }
 
 /* #15 날짜 스탬프 스타일 UI */
@@ -9244,17 +10027,40 @@ function bindPwaUI() {
 
 /* ------------------------------------------------------------------ boot */
 loadSaveFrame();
+loadBgMode();
 $('#swFrame').classList.toggle('on', state.frameOn);
 $('#swFrame').setAttribute('aria-checked', String(state.frameOn));
 buildUI();
 applyDefaults();
+/* #55 직전 작업 복구 — localStorage 에 자동 저장해 둔 필름·슬라이더·사진 1장 */
+const savedWork = loadSavedWork();
+const restoredWork = !!(savedWork && restoreSavedWork(savedWork));
+/* #57 공유 링크(?recipe=)가 있으면 복구한 작업 위에 레시피를 덮어쓴다 */
+const urlRecipe = parseRecipeParam((new URLSearchParams(location.search)).get('recipe'));
+if (urlRecipe) applyRecipeObj(urlRecipe);
 $('#stateText').textContent = 'READY · ' + comboLabel();
 $('#stockCount').textContent = FILM_DATA.stocks.length + ' STOCKS';
-$('#stampText').value = todayStamp();
-state.stamp = todayStamp();
+if (restoredWork && !urlRecipe) $('#stampText').value = state.stamp;
+else { $('#stampText').value = todayStamp(); state.stamp = todayStamp(); }
 setMode('single');
-if (gl && P_MAIN) loadSample('xmas');
+try { refreshAllRecipeUI(); } catch (e) {}
+if (gl && P_MAIN) {
+  if (restoredWork && savedWork.photo) {
+    const im = new Image();
+    im.onload = () => {
+      useImage(im, null);
+      state.photoData = savedWork.photo;
+      state.exif = savedWork.exif || null;
+      try { renderExifUI(); } catch (e) {}
+      render();
+    };
+    im.src = savedWork.photo;
+  } else if (urlRecipe || !restoredWork) loadSample('xmas');
+  else loadSample(savedWork.sampleId || 'xmas');
+}
 applyLang();
+if (urlRecipe) setTimeout(() => { try { toast(L3('🔗 공유받은 레시피를 적용했어요', '🔗 共有されたレシピを適用しました', '🔗 Shared recipe applied', '🔗 已套用分享的配方')); } catch (e) {} }, 700);
+else if (restoredWork) setTimeout(() => { try { toast(L3('↩️ 직전 작업을 이어서 불러왔어요', '↩️ 直前の作業を復元しました', '↩️ Restored your last session', '↩️ 已恢復上一次的工作')); } catch (e) {} }, 700);
 initRestoreEvent();
 bindPassCard();
 bindFollowBar();
