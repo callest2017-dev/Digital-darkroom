@@ -1162,6 +1162,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .payspecial[hidden]{display:none}
   .payspecial b{color:#fff; font-weight:700}
   .payspecial small{display:block; margin-top:2px; font-size:9.5px; color:#bdb09c}
+  .payspecial .pstaste{display:inline-block; margin:7px 0 1px; padding:7px 11px; border-radius:8px; background:#f6e2bd; color:#23170b; font-size:11.5px; font-weight:800; text-decoration:none}
+  .payspecial .pstaste:hover{filter:brightness(1.05)}
   /* 페이월 닫고 나간 유저 — 하단 5초 플로팅 배너 */
   .followbar{position:fixed; left:0; right:0; bottom:0; z-index:58; display:flex; align-items:center;
     padding:0 env(safe-area-inset-bottom, 0px); background:linear-gradient(180deg,#e2553c,#bf3923);
@@ -1269,7 +1271,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .exitmodal .ex-lead{margin:8px 0 10px; font-size:12px; line-height:1.65; color:#ded6c8; text-align:left}
   .exitmodal .ex-lead b{color:var(--amber)}
   .exitmodal .ex-opt{display:flex; flex-direction:column; gap:7px; margin-top:10px}
-  .exitmodal .ex-opt button{appearance:none; cursor:pointer; width:100%; padding:12px 10px; border-radius:10px; font:inherit; font-size:13px; font-weight:700; border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#fff}
+  .exitmodal .ex-opt button,.exitmodal .ex-opt a{appearance:none; cursor:pointer; width:100%; padding:12px 10px; border-radius:10px; font:inherit; font-size:13px; font-weight:700; border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#fff; box-sizing:border-box; display:block; text-align:center; text-decoration:none}
   .exitmodal .ex-opt button.ghost{border-color:var(--line); background:transparent; color:var(--muted); font-weight:500; font-size:11.5px; padding:9px}
   .mood .lockmark.dailyfree{color:#1b1510; background:#e6c693; border-color:#f2d9b0}
   /* ---------- steering round 2 (2026-12-19) ---------- */
@@ -2081,7 +2083,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <h2 id="exitTitle">1,900원 맛보기부터 시작해 볼까요?</h2>
     <p class="ex-lead">무료 3장을 다 쓰셨어요. <b>5컷 맛보기 1,900원</b>으로 워터마크 없이 원본 저장을 이어 가 보세요.<br>첫 구매라면 <b>선착순 10명 한정 24컷 3,900원</b> 타임세일도 있어요.</p>
     <div class="ex-opt">
-      <button type="button" id="exitTaste">5컷 맛보기 1,900원 보기 →</button>
+      <a id="exitTaste" href="https://litt.ly/callest2017/sale/xC8lqKa" target="_blank" rel="noopener noreferrer">5컷 맛보기 1,900원 보기 →</a>
       <button type="button" id="exitSale">24컷 3,900원 특가 보기 →</button>
       <button type="button" class="ghost" id="exitNo">오늘은 괜찮아요</button>
     </div>
@@ -6273,7 +6275,8 @@ const PASS = {
   cutsPerPass: 24,
   cutsPerTaste: 5,          /* 5컷 맛보기 코드(DR5-2026-XXXXXX) 충전 컷 (2026-12-19) */
   trialSide: 600,           /* 무료 3장 소진 후 600px 워터마크 체험 저장의 긴 변 */
-  littlyUrl: 'https://litt.ly/callest2017/sale/HPLTE83',   /* 리틀리 · 디지털 암실 24컷 롤 패스 5,900원 (2026-12-19 개통) */
+  littlyUrl: 'https://litt.ly/callest2017/sale/HPLTE83',   /* 리틀리 · 디지털 암실 24컷 롤 패스 3,900원 타임세일 (2026-12-19 개통) */
+  tasteUrl: 'https://litt.ly/callest2017/sale/xC8lqKa',    /* 리틀리 · 디지털 암실 5컷 맛보기 1,900원 전용 상품 (2026-12-19 개통) */
   /* 검로드 24컷 롤 패스 · $5 (2026-12-09 등록·공개) — 해외결제 카드(Visa·Master) 보조 결제
      구매자 영수증·Library에 붙는 라이선스 키(8-8-8-8 대문자)로 24컷을 충전한다. */
   gumroadUrl: 'https://callest.gumroad.com/l/digital-darkroom-24-pass',
@@ -7544,9 +7547,13 @@ function syncPassOptions() {
     const showOffer = showL && !passActive() && freeLeft() <= 0;
     ps2.hidden = !showOffer;
     if (showOffer) {
+      const tasteUrl = PASS.tasteUrl || PASS.littlyUrl;
+      const tasteBtn = '<a class="pstaste" data-paytaste="1" href="' + tasteUrl + '" target="_blank" rel="noopener noreferrer">5컷 맛보기 1,900원 결제 →</a>';
       ps2.innerHTML = saleLive()
-        ? L3('<b>무료 3장을 모두 쓰셨어요 — 지금이 가장 쌀 때예요.</b><br><b>1,900원(5컷 · 1장당 380원)</b> vs <b>선착순 10명 한정 3,900원(24컷 · 1장당 163원 · 정가 5,900원)</b> 타임세일<small>리틀리 결제 페이지에서 5컷 맛보기 · 타임세일 상품을 고를 수 있어요. 결제 후 코드 입력 1초면 적용됩니다.</small>', '', '', '')
-        : L3('<b>무료 3장을 모두 쓰셨어요.</b><br><b>1,900원(5컷 · 1장당 380원)</b>으로 가볍게 시작해 보세요.<small>리틀리 결제 페이지에서 5컷 맛보기 상품을 고를 수 있어요. 결제 후 코드 입력 1초면 적용됩니다.</small>', '', '', '');
+        ? L3('<b>무료 3장을 모두 쓰셨어요 — 지금이 가장 쌀 때예요.</b><br><b>1,900원(5컷 · 1장당 380원)</b> vs <b>선착순 10명 한정 3,900원(24컷 · 1장당 163원 · 정가 5,900원)</b> 타임세일' + tasteBtn + '<small>5컷은 이 버튼, 24컷 타임세일은 아래 3,900원 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.</small>', '', '', '')
+        : L3('<b>무료 3장을 모두 쓰셨어요.</b><br><b>1,900원(5컷 · 1장당 380원)</b>으로 가볍게 시작해 보세요.' + tasteBtn + '<small>5컷 맛보기는 이 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.</small>', '', '', '');
+      const ptl = ps2.querySelector('[data-paytaste]');
+      if (ptl) ptl.onclick = () => track('taste_buy_click', {from: 'paywall_special'});
     }
   }
   /* #31 절약 환산 · #40 야간 안심 배너 · #35 환불 보장 · #37 모바일 스티키 CTA · #48 검로드 $1 쿠폰 */
@@ -9176,7 +9183,7 @@ function renderExitPopup() {
         '無料3枚を使い切りました。<b>5カットお試し1,900ウォン</b>でウォーターマークなしの原本保存を続けませんか。',
         'You have used all 3 free shots. Keep saving originals without a watermark with the <b>5-shot taste pass, ₩1,900</b>.',
         '免費 3 張已用完。用 <b>5 張嚐鮮 1,900 韓元</b> 繼續免浮水印儲存原檔。');
-  if (e1) e1.textContent = L3('5컷 맛보기 1,900원 보기 →', '5カットお試し1,900ウォンを見る →', 'See the 5-shot taste pass ₩1,900 →', '查看 5 張嚐鮮 1,900 韓元 →');
+  if (e1) { e1.textContent = L3('5컷 맛보기 1,900원 보기 →', '5カットお試し1,900ウォンを見る →', 'See the 5-shot taste pass ₩1,900 →', '查看 5 張嚐鮮 1,900 韓元 →'); if (PASS.tasteUrl) e1.href = PASS.tasteUrl; }
   if (e2) e2.textContent = live
     ? L3('24컷 3,900원 특가 보기 →', '24カット3,900ウォン特価を見る →', 'See the 24-shot ₩3,900 deal →', '查看 24 張 3,900 韓元特價 →')
     : L3('24컷 패스 5,900원 보기 →', '24カットパス5,900ウォンを見る →', 'See the 24-shot pass ₩5,900 →', '查看 24 張通行證 5,900 韓元 →');
@@ -9202,7 +9209,7 @@ function bindExitPopup() {
   renderExitPopup();
   $('#exitX').onclick = () => closeExitPopup(false);
   $('#exitNo').onclick = () => closeExitPopup(false);
-  $('#exitTaste').onclick = () => { track('exit_popup_click', {pick: 'taste'}); closeExitPopup(true); };
+  $('#exitTaste').onclick = () => { track('exit_popup_click', {pick: 'taste'}); closeExitPopup(false); };
   $('#exitSale').onclick = () => { track('exit_popup_click', {pick: 'sale'}); closeExitPopup(true); };
   m.addEventListener('click', e => { if (e.target === m) closeExitPopup(false); });
 }
