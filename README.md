@@ -9,6 +9,7 @@ MORIYAMA 1971 · SALGADO 1993 · LEITER 1957 · EGGLESTON 76)을 베이스 필�
 설치 없이 무료로 5장까지 쓸 수 있고, 사진은 서버로 전송되지 않고(모두 브라우저 안에서 처리), 저장 파일에는 원본 EXIF·촬영 위치(GPS)가 남지 않습니다.
 
 - 배포 주소: https://callest2017-dev.github.io/Digital-darkroom/
+- ⚠️ GitHub Pages 소스 브랜치는 **`gh-pages`** — `main`에만 푸시하면 라이브가 바뀌지 않는다. 커밋 후 `git push origin main` 과 `git push origin main:gh-pages` 를 함께 한다.
 - 구성: `index.html` (단일 파일, 외부 라이브러리 없음), `og-cover.png` (공유 카드 이미지),
   `llms.txt` (AI 검색·LLM용 서비스 요약), `robots.txt`·`sitemap.xml` (검색 크롤러용), `samples/` (모바일 랜딩 샘플 2종)
 - 언어: 한국어 / 日本語 / English / 繁體中文 · `?lang=zh-TW`(zh-Hant·zh-HK 포함)로 고정 가능
