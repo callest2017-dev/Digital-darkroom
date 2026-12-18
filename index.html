@@ -751,6 +751,38 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     white-space:normal; line-height:1.3}
   .paysend{margin:9px 2px 0; font-size:10.5px; line-height:1.55; color:#b0a798; text-align:center;
     word-break:keep-all; overflow-wrap:anywhere; letter-spacing:.01em}
+  /* 페이월 상단 — 방금 만든 내 사진(또는 대표 예시) 비포/애프터 미니 프리뷰 + 레시피 저장 안내 */
+  .payprev{margin:12px 0 2px; text-align:left}
+  .payprev[hidden]{display:none}
+  .payprev .ppv-box{position:relative; border-radius:12px; overflow:hidden;
+    border:1px solid rgba(216,185,138,.36); background:#0b0b0d;
+    aspect-ratio:612 / 300; box-shadow:0 14px 30px -18px #000}
+  .payprev canvas, .payprev img{display:block; width:100%; height:100%; object-fit:cover}
+  .payprev canvas[hidden], .payprev img[hidden]{display:none}
+  .payprev .ppv-tag{position:absolute; top:8px; z-index:2; font-size:8px; line-height:1.3;
+    letter-spacing:.12em; font-weight:700; padding:2px 6px; border-radius:999px; color:#f4efe6;
+    background:rgba(10,10,12,.68); border:1px solid rgba(255,255,255,.26);
+    white-space:nowrap; max-width:58%; overflow:hidden; text-overflow:ellipsis}
+  .payprev .ppv-tag.before{left:8px}
+  .payprev .ppv-tag.after{right:8px; color:#ffe9c9; border-color:rgba(216,185,138,.55)}
+  .payprev .ppv-cap{margin-top:8px; font-size:11px; line-height:1.55; color:#ded6c8;
+    text-align:center; word-break:keep-all; overflow-wrap:anywhere}
+  .payprev .ppv-cap b{color:var(--amber); font-weight:700}
+  /* 결제 버튼 바로 아래 안심 배지 + 2줄 FAQ — 아코디언 없이 항상 보인다 */
+  .paytrust{margin-top:10px; padding:10px 11px 11px; border-radius:11px; text-align:left;
+    border:1px solid rgba(216,185,138,.32);
+    background:linear-gradient(180deg,rgba(216,185,138,.12),rgba(216,185,138,.03))}
+  .paytrust[hidden]{display:none}
+  .paytrust .ptr-safe{display:flex; gap:7px; align-items:flex-start; font-size:11px; line-height:1.5;
+    color:#f6efe3; font-weight:600; letter-spacing:.01em; word-break:keep-all; overflow-wrap:anywhere}
+  .paytrust .ptr-shield{flex:0 0 auto; width:16px; height:16px; margin-top:1px; color:var(--amber)}
+  .paytrust .ptr-faq{margin-top:9px; padding-top:8px; border-top:1px solid rgba(255,255,255,.07);
+    display:flex; flex-direction:column; gap:6px}
+  .paytrust .ptr-q{margin:0; font-size:10.5px; line-height:1.55; color:#b7ae9f;
+    word-break:keep-all; overflow-wrap:anywhere}
+  .paytrust .ptr-q b{color:var(--amber); font-weight:700; margin-right:1px}
+  .paytrust .ptr-q .ptr-arr{color:var(--amber); opacity:.85; margin:0 2px}
+  .paytrust .ptr-q .ptr-a{color:#e9e1d3}
   /* 결제 수단 한눈 비교 — 크몽·검로드의 차이(결제 수단·실결제액·코드 받는 방식)만 두 줄로 (한국어 화면 전용) */
   .paycmp{margin:12px 0 2px; padding:9px 11px 10px; border:1px solid rgba(216,185,138,.26); border-radius:11px;
     background:rgba(8,8,10,.38); text-align:left}
@@ -1614,6 +1646,16 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="stamp">🎞️</div>
     <h2 id="payTitle">무료 체험 완료</h2>
     <div class="bigsub" id="paySub">무료 체험 <b>3장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
+    <!-- 페이월 상단 — 방금 만든 내 사진(또는 대표 예시) 비포/애프터 미니 프리뷰 + 레시피 저장 안내 -->
+    <div class="payprev" id="payPrev" data-i18n-skip hidden>
+      <div class="ppv-box">
+        <canvas id="payPrevCanvas" width="612" height="300" aria-hidden="true"></canvas>
+        <img id="payPrevImg" src="assets/paywall-example.jpg" alt="" width="612" height="300" decoding="async" hidden>
+        <span class="ppv-tag before">BEFORE</span>
+        <span class="ppv-tag after" id="payPrevAfter">HONG KONG 2000 + PORTRA 400</span>
+      </div>
+      <div class="ppv-cap" id="payPrevCap"></div>
+    </div>
     <div class="passbox">
       <div class="row"><b>🎟️ 24컷 롤 패스</b><span class="pp" id="passPrice">₩5,000 / $5</span></div>
       <div class="passunit" id="passUnit" data-i18n-skip><b id="passUnitMain">1장당 약 245원</b><span id="passUnitSub">(24컷 · 유효기간 없음)</span></div>
@@ -1657,6 +1699,17 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="payunit ghost" id="gumroadUnit" data-i18n-skip><b>가입 없이 해외결제 카드(Visa·Master)로 10초 결제</b></div>
         <a class="btn ghost2" id="payBuyGumroad" href="https://callest.gumroad.com/l/digital-darkroom-24-pass" target="_blank" rel="noopener noreferrer"></a>
         <div class="payfee" id="payGumroadFee"></div>
+      </div>
+    </div>
+    <!-- 결제 버튼 바로 아래 안심 배지 + 2줄 FAQ — 접지 않고 바로 보이게 -->
+    <div class="paytrust" id="payTrust" data-i18n-skip>
+      <div class="ptr-safe">
+        <svg class="ptr-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6l7-3z"/><path d="M9 12.2l2.1 2.1L15 10.4"/></svg>
+        <span id="payTrustLine">1회 결제(자동구독 X) · 미사용 100% 환불 · 평균 10분 이내 코드 발송(크몽)</span>
+      </div>
+      <div class="ptr-faq">
+        <p class="ptr-q"><b>Q.</b> <span id="ptrQ1">휴대폰·PC를 바꿔도 남은 컷을 쓰나요?</span> <span class="ptr-arr" aria-hidden="true">→</span> <span class="ptr-a" id="ptrA1">네, 백업 코드로 기기를 옮겨 그대로 쓸 수 있어요.</span></p>
+        <p class="ptr-q"><b>Q.</b> <span id="ptrQ2">매달 자동 결제되나요?</span> <span class="ptr-arr" aria-hidden="true">→</span> <span class="ptr-a" id="ptrA2">아니오, 1회 결제로 24컷을 기간 제한 없이 씁니다.</span></p>
       </div>
     </div>
     <p class="paysend" id="paySendNote" data-i18n-skip></p>
@@ -4352,6 +4405,7 @@ function paintView() {
   viewCanvas.style.width = '100%';
   viewCanvas.style.height = 'auto';
   updateMeta();
+  viewPainted = true;
 }
 
 let rafPending = false;
@@ -5998,6 +6052,7 @@ function openCodeEntry(opts) {
 
 /* 롤 패스 안내 모달 — true 면 이어서 진행 */
 function openPaywall(ctx) {
+  payCtxName = ctx || 'paywall';
   return new Promise(resolve => {
     const modal = $('#payModal'), sub = $('#paySub');
     const buy = $('#payBuy'), codeBtn = $('#payCode');
@@ -6278,6 +6333,103 @@ function fillChannelCard(ulId, channel) {
   ul.innerHTML = channelPoints(channel).map(t => '<li>' + t + '</li>').join('');
 }
 
+/* ---------------------------------------------- 페이월 미리보기 · 안심 배지 · FAQ
+   결제 직전 화면에서 '방금 만든 내 사진'을 이어 보여 주고, 결제 버튼 바로 아래에
+   안심 배지와 2줄 FAQ를 접지 않고 펼쳐 보인다.
+   - 사진을 올렸거나(state.sampleId 없음) 현상까지 끝낸 결과가 있으면 그 사진의 비포/애프터를
+     지금 레시피 그대로 잘라 보여 준다.
+   - 아직 사진이 없는 상태(첫 방문에서 헤더로 바로 연 경우·WebGL 없음)면 대표 예시
+     (HONG KONG 2000 + PORTRA 400) 이미지를 보여 준다.
+   - 백업 코드를 열려고 들어온 backup 맥락은 결제 안내 화면이 아니므로 둘 다 숨긴다. */
+let payCtxName = null;
+let viewPainted = false;
+function payPreviewMode() {
+  if (!state.img || !glReady() || !viewPainted) return 'example';
+  if (!beforeCanvas || beforeCanvas.width < 2 || beforeCanvas.height < 2) return 'example';
+  if (!glCanvas || glCanvas.width < 2 || glCanvas.height < 2) return 'example';
+  if (state.sampleId == null || state.developed) return 'mine';
+  return 'example';
+}
+function drawPayPreview(mode) {
+  const cv = $('#payPrevCanvas'), ex = $('#payPrevImg');
+  if (!cv || !ex) return;
+  if (mode === 'mine') {
+    const W = cv.width, H = cv.height, halfW = W / 2;
+    const g = cv.getContext('2d');
+    g.clearRect(0, 0, W, H);
+    /* 왼쪽 = 원본, 오른쪽 = 현상 결과 — 각 반쪽을 사진 가운데 기준으로 상자 비율에 꽉 차게 잘라 그린다 */
+    const crop = (src, dx) => {
+      const sw0 = src.width, sh0 = src.height;
+      const aspect = halfW / H;
+      let sw = sw0, sh = sw0 / aspect;
+      if (sh > sh0) { sh = sh0; sw = sh0 * aspect; }
+      const sx = (sw0 - sw) / 2, sy = (sh0 - sh) / 2;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(src, sx, sy, sw, sh, dx, 0, halfW, H);
+    };
+    crop(beforeCanvas, 0);
+    crop(glCanvas, halfW);
+    /* 분할선 + 가운데 손잡이 — 본 화면의 분할 비교와 같은 모양 */
+    g.fillStyle = 'rgba(255,255,255,.82)';
+    g.fillRect(halfW - 1, 0, 2, H);
+    const r = 13, cx = halfW, cy = H / 2;
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(14,14,16,.72)'; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = '#fff'; g.font = '12px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('◀▶', cx, cy + 1);
+    cv.hidden = false; ex.hidden = true;
+  } else {
+    cv.hidden = true; ex.hidden = false;
+  }
+  const after = $('#payPrevAfter');
+  if (after) after.textContent = mode === 'mine' ? comboLabel() : 'HONG KONG 2000 + PORTRA 400';
+}
+function syncPayPreview() {
+  const box = $('#payPrev'), trust = $('#payTrust');
+  if (!box || !trust) return;
+  const hide = payCtxName === 'backup';
+  box.hidden = hide; trust.hidden = hide;
+  if (hide) return;
+
+  const mode = payPreviewMode();
+  drawPayPreview(mode);
+
+  const cap = $('#payPrevCap');
+  if (cap) {
+    if (mode === 'mine') {
+      const recipe = recipeHead();
+      cap.innerHTML = L3(
+        `지금 결제하면 방금 만든 '<b>${recipe}</b>' 레시피 그대로 바로 저장할 수 있어요`,
+        `今ご購入なら、いま作った「<b>${recipe}</b>」のレシピのまま、すぐ保存できます`,
+        `Check out now and save this photo with the <b>${recipe}</b> recipe you just made — exactly as it is.`,
+        `現在付款，就能把剛做好的「<b>${recipe}</b>」配方原樣儲存。`);
+    } else {
+      cap.innerHTML = L3(
+        `대표 예시 <b>HONG KONG 2000 + PORTRA 400</b> — 지금 결제하면 이 레시피 그대로 24컷을 바로 저장할 수 있어요`,
+        `代表例 <b>HONG KONG 2000 + PORTRA 400</b> — 今ご購入なら、このレシピのまま24カットすぐ保存できます`,
+        `Featured example <b>HONG KONG 2000 + PORTRA 400</b> — pay now and save 24 cuts with this exact recipe.`,
+        `代表範例 <b>HONG KONG 2000 + PORTRA 400</b> — 現在付款，就能用這個配方馬上儲存 24 張。`);
+    }
+  }
+
+  /* 안심 배지 — 한국어는 크몽 기준, 나머지 언어는 검로드 즉시 발급·7일 환불 기준 */
+  const tl = $('#payTrustLine');
+  if (tl) tl.textContent = L3(
+    '1회 결제(자동구독 X) · 미사용 100% 환불 · 평균 10분 이내 코드 발송(크몽)',
+    '1回払い（自動更新なし）・Gumroadで即時発行・7日以内の返金対応',
+    'One-time payment (no subscription) · Instant code via Gumroad · 7-day refund',
+    '一次付款（無自動訂閱）・Gumroad 即時發放・7 天內退款');
+
+  const qa = [
+    ['#ptrQ1', L3('휴대폰·PC를 바꿔도 남은 컷을 쓰나요?', 'スマホやPCを買い替えても、残りカットは使えますか？', 'Switching phones or PCs — can I keep my remaining cuts?', '換手機或電腦後，剩下的張數還能用嗎？')],
+    ['#ptrA1', L3('네, 백업 코드로 기기를 옮겨 그대로 쓸 수 있어요.', 'はい、バックアップコードで端末を移し、そのまま使えます。', 'Yes — move them to your new device with your backup code.', '可以，用備份碼把額度移到新裝置，就能照樣使用。')],
+    ['#ptrQ2', L3('매달 자동 결제되나요?', '毎月自動で請求されますか？', 'Am I charged every month?', '會每個月自動扣款嗎？')],
+    ['#ptrA2', L3('아니오, 1회 결제로 24컷을 기간 제한 없이 씁니다.', 'いいえ、1回の購入で24カットを有効期限なしで使えます。', 'No — one payment gives you 24 cuts that never expire.', '不會，一次付款就有 24 張，沒有期限、可用到完。')]
+  ];
+  for (const [sel, tx] of qa) { const el = $(sel); if (el) el.textContent = tx; }
+}
+
 /* 롤 패스 카드 — 한국어 화면은 크몽을 기본(추천)으로, 검로드는 해외 카드용 보조로 둔다.
    주소가 없는 채널은 숨기고, 가격은 상품가가 아니라 실제 결제액으로 적는다.
    상품가 5,000원 / $5 → 크몽은 수수료 4.5%(최소 900원)가 붙어 5,900원,
@@ -6348,6 +6500,7 @@ function syncPassOptions() {
       'Until 12.31 on Kmong: <b>one free 1:1 old-photo restoration</b> <span>(Gumroad excluded)</span>',
       '至 12.31 在 Kmong 付款：<b>老照片 1:1 修復 1 張免費</b> <span>（Gumroad 不適用）</span>');
   }
+  try { syncPayPreview(); } catch (e) {}
 }
 
 /* ---------------------------------------------- 0.3초 축소본 선프리뷰 + 인라인 11단계
@@ -6634,6 +6787,7 @@ function useImage(img, id) {
   state.imgH = img.naturalHeight || img.height;
   state.sampleId = id || null;
   state.developed = false;
+  viewPainted = false;
   state.curatorPick = null;
   state.features = analyze(img);
   $('#curator').classList.remove('on');
