@@ -1603,7 +1603,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <span class="pocn">검로드</span>
         <span class="pocnote" id="pocGumroadNote"></span>
         <ul id="pocGumroadPassUl"></ul>
-        <div class="payunit ghost" id="gumroadUnit" data-i18n-skip><b>가입 없이 애플페이·구글페이·카드로 10초 결제</b></div>
+        <div class="payunit ghost" id="gumroadUnit" data-i18n-skip><b>가입 없이 해외결제 카드(Visa·Master)로 10초 결제</b></div>
         <button class="btn ghost2" id="payBuyGumroad" type="button"></button>
         <div class="payfee" id="payGumroadFee"></div>
       </div>
@@ -6205,7 +6205,7 @@ function syncPassOptions() {
     '<b>~$0.21 per photo</b> ($5 / 24 cuts · Never expires)',
     '<b>每張約 $0.21</b>（24 張 · 永久有效）');
   const gu = $('#gumroadUnit');
-  if (gu) gu.innerHTML = L3('<b>가입 없이 애플페이·구글페이·카드로 10초 결제</b>',
+  if (gu) gu.innerHTML = L3('<b>가입 없이 해외결제 카드(Visa·Master)로 10초 결제</b>',
     '<b>登録不要・Apple Pay／Google Pay／カードで10秒決済</b>',
     '<b>Pay in 10s with Apple Pay, Google Pay, or card — no sign-up</b>',
     '<b>免註冊，支援 Apple Pay、Google Pay 或信用卡 10 秒付款</b>');
