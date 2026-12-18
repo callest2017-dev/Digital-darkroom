@@ -263,6 +263,22 @@
   .seg button.on{background:#26262b; color:var(--ink); box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
   .meta{font-size:11.5px; color:var(--dim); letter-spacing:.1em; text-align:right}
   .meta b{color:var(--muted); font-weight:500}
+  /* '예시로 보기' 결과 바로 아래 — 같은 느낌 그대로 내 사진으로 이어 보는 직결 버튼 */
+  .samplecta{display:none; width:100%; margin-top:14px; appearance:none; cursor:pointer;
+    align-items:center; justify-content:flex-start; gap:10px; text-align:left;
+    padding:13px 14px; border-radius:12px; border:1px solid #e6cda4;
+    background:linear-gradient(180deg,#e4c99f,#c8a678); color:#1b1510;
+    font-size:13.5px; font-weight:700; line-height:1.38; letter-spacing:-.01em;
+    box-shadow:0 16px 38px -20px rgba(216,185,138,.95); animation:ctaPop .42s ease both}
+  .samplecta.on{display:flex}
+  .samplecta:hover{filter:brightness(1.05)}
+  .samplecta:active{transform:translateY(1px)}
+  .samplecta .ic{flex:0 0 auto; width:32px; height:32px; border-radius:9px;
+    display:grid; place-items:center; font-size:15px;
+    background:rgba(27,21,16,.12); border:1px solid rgba(27,21,16,.18)}
+  .samplecta .tx{flex:1 1 auto; min-width:0; word-break:keep-all; text-wrap:balance}
+  .samplecta .ar{flex:0 0 auto; font-size:19px; line-height:1; opacity:.55}
+  @keyframes ctaPop{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
 
   
 /* ---------- special mood / two-layer ---------- */
@@ -1164,6 +1180,12 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         </div>
         <div class="meta mono" id="meta">—</div>
       </div>
+      <!-- 예시로 본 결과 아래에만 — 누르면 같은 필름·무드 그대로 내 사진 올리기(파일 선택)가 열린다 -->
+      <button class="samplecta" id="sampleToMine" type="button" data-i18n-skip hidden>
+        <span class="ic" aria-hidden="true">📷</span>
+        <span class="tx" id="sampleToMineTx">방금 느낌 그대로 내 사진으로 해 보기 (무료 3장)</span>
+        <span class="ar" aria-hidden="true">›</span>
+      </button>
       <div class="no-webgl" id="noWebgl">
         이 브라우저에서는 WebGL을 쓸 수 없어요. Chrome 최신 버전에서 열어 주세요.
       </div>
@@ -5429,6 +5451,31 @@ function updateMobileBar() {
   if (state.developed) { go.textContent = L3('PNG 저장', 'PNG保存', 'Save PNG', '儲存 PNG'); go.classList.add('save'); }
   else { go.textContent = L3('현상하기', '現像する', 'Develop', '開始顯影'); go.classList.remove('save'); }
   go.disabled = !state.img;
+  try { updateSampleCta(); } catch (e) {}
+}
+
+/* '예시로 보기' 샘플을 현상한 결과 바로 아래의 직결 버튼.
+   실제 내 사진을 현상한 결과(state.sampleId 없음)에서는 보이지 않는다. */
+function sampleCtaLabel() {
+  const n = freeLeft();
+  if (n > 0) {
+    return L3(`방금 느낌 그대로 내 사진으로 해 보기 (무료 ${n}장)`,
+      `この仕上がりのまま 自分の写真で試してみる（無料${n}枚）`,
+      `Try this same look with my own photo (${n} free)`,
+      `用剛才的感覺換成自己的照片試試看（免費 ${n} 張）`);
+  }
+  return L3('방금 느낌 그대로 내 사진으로 해 보기',
+    'この仕上がりのまま 自分の写真で試してみる',
+    'Try this same look with my own photo',
+    '用剛才的感覺換成自己的照片試試看');
+}
+function updateSampleCta() {
+  const btn = $('#sampleToMine'); if (!btn) return;
+  const show = !!(state.developed && state.sampleId && state.mode === 'single');
+  btn.hidden = !show;
+  btn.classList.toggle('on', show);
+  const tx = $('#sampleToMineTx');
+  if (tx) tx.textContent = sampleCtaLabel();
 }
 
 /* 내보내기 1회 = 1컷. 롤 패스가 있으면 컷에서, 없으면 무료 체험 3장에서 차감. */
@@ -5658,13 +5705,114 @@ async function hashCode(raw) {
   return sha256Hex(code).slice(0, 16);
 }
 
+/* 코드 1회 검증·충전 — 코드 입력 모달과 ?code= 자동 충전이 같은 로직을 쓴다.
+   - DD- 로 시작하면 충전 코드가 아니라 '잔여 컷 이어 쓰기' 백업 코드다(applyBackupCode)
+   - 크몽 코드는 해시 목록(PASS.codeHashes)으로, 검로드 라이선스 키(8-8-8-8 대문자 16진수)는 형식으로 확인한다.
+   반환: {ok, kind:'pass'|'restore', cuts?, added?, freeLeft?, keptMore?, before?, restoredCuts?, reason?} */
+async function redeemPassCode(raw, from) {
+  const code = String(raw == null ? '' : raw).trim();
+  if (!code) return {ok: false, kind: 'pass', reason: 'empty'};
+  if (/^DD[\s\-_]?/i.test(code)) {
+    const r = applyBackupCode(code);
+    if (r.ok) {
+      track('pass_backup_restored', {cuts: r.cuts, kept_more: r.keptMore ? 1 : 0, from: from || 'code_modal'});
+    } else {
+      track('pass_backup_fail', {reason: r.reason, from: from || 'code_modal'});
+    }
+    return Object.assign({kind: 'restore'}, r);
+  }
+  const norm = code.toUpperCase().replace(/\s+/g, '');
+  const isGumroadKey = /^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/.test(norm);
+  const h = await hashCode(norm);
+  if (passStore.used.indexOf(h) !== -1) {
+    track('pass_code_fail', {reason: 'used', from: from || 'code_modal'});
+    return {ok: false, kind: 'pass', reason: 'used'};
+  }
+  if (isGumroadKey || PASS.codeHashes.indexOf(h) !== -1) {
+    passStore.cuts += PASS.cutsPerPass;
+    passStore.used.push(h);
+    savePassStore(); syncPassState();
+    track('pass_code_redeemed', {cuts: PASS.cutsPerPass, from: from || 'code_modal'});
+    return {ok: true, kind: 'pass', cuts: passStore.cuts, added: PASS.cutsPerPass};
+  }
+  track('pass_code_fail', {reason: 'unknown', from: from || 'code_modal'});
+  return {ok: false, kind: 'pass', reason: 'unknown'};
+}
+
+/* ?code= 링크 자동 충전 — 판매 메시지에 코드를 붙인 링크로 들어오면 페이지가 열리자마자 한 번 검증·충전한다.
+   처리 뒤에는 주소창에서 code 파라미터만 지우고 lang 등 다른 파라미터·해시는 그대로 둔다. */
+function stripUrlCodeParam() {
+  try {
+    const u = new URL(location.href);
+    if (!u.searchParams.has('code')) return;
+    u.searchParams.delete('code');
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  } catch (e) {}
+}
+function backupFailPlain(reason) {
+  if (reason === 'format') return L3('백업 코드 형식을 확인해 주세요 · DD-로 시작하는 8자리 코드예요.',
+    'バックアップコードの形式を確認してください・DD-で始まる8文字のコードです。',
+    'Check the backup code · it is 8 characters and starts with DD-.',
+    '請確認備份碼格式 · 是 DD- 開頭的 8 個字元。');
+  return L3('코드가 정확하지 않아요 · 한 글자 틀렸거나 잘린 코드입니다. 복사한 코드를 다시 붙여넣어 주세요.',
+    'コードが正しくありません・1文字違うか、途中で切れています。コピーしたコードを貼り直してください。',
+    'That code is not quite right · one character is off or part is missing. Paste the code you copied again.',
+    '代碼不正確 · 有一個字錯了或被截斷，請重新貼上複製的代碼。');
+}
+let urlCodeBusy = false;
+async function redeemCodeFromUrl() {
+  if (urlCodeBusy) return null;
+  let raw = '';
+  try { raw = (new URLSearchParams(location.search).get('code') || '').trim(); } catch (e) { raw = ''; }
+  if (!raw) return null;
+  urlCodeBusy = true;
+  let r;
+  try { r = await redeemPassCode(raw, 'url'); }
+  catch (e) { r = {ok: false, kind: 'pass', reason: 'unknown'}; }
+  urlCodeBusy = false;
+  stripUrlCodeParam();
+  if (r.ok && r.kind === 'pass') {
+    toast(L3(`인증코드가 자동 등록되었어요 · ${PASS.cutsPerPass}컷 충전 완료`,
+      `コードを自動登録しました・${PASS.cutsPerPass}カット加算完了`,
+      `Code registered automatically · ${PASS.cutsPerPass} shots added`,
+      `序號已自動登入 · 已加值 ${PASS.cutsPerPass} 張`));
+    return r;
+  }
+  if (r.ok && r.kind === 'restore') {
+    toast(L3(`백업 코드로 잔여 ${r.cuts}컷을 이어 씁니다`, `バックアップコードで残り${r.cuts}カットを引き継ぎました`,
+      `Continuing with ${r.cuts} shots from your backup code`, `已用備份碼接著使用剩下的 ${r.cuts} 張`));
+    return r;
+  }
+  if (r.kind === 'restore') {
+    const err = backupFailPlain(r.reason);
+    toast(err);
+    openCodeEntry({prefill: raw, error: err});
+    return r;
+  }
+  if (r.reason === 'used') {
+    toast(L3('이미 등록된 코드예요 · 24컷은 이미 충전되어 있어요',
+      'すでに登録済みのコードです・24カットは加算済みです',
+      'This code is already registered · your 24 shots are already loaded',
+      '這組序號已經登入過 · 24 張已加值'));
+    return r;
+  }
+  const err = L3('코드를 확인해 주세요 · 크몽 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
+    'コードを確認してください・KmongのコードまたはGumroadのライセンスキーのみ使えます。',
+    'Check the code · only Kmong codes or Gumroad license keys work here.',
+    '請確認序號 · 只能使用 Kmong 序號或 Gumroad 授權碼。');
+  toast(err);
+  openCodeEntry({prefill: raw, error: err});   /* 잘못된 코드 — 입력창을 열어 바로 고칠 수 있게 */
+  return r;
+}
+
 /* 코드 입력 모달 — 24컷 충전되면 true */
-function openCodeEntry() {
+function openCodeEntry(opts) {
   codeEntryKind = 'pass';
+  const o = opts || {};
   return new Promise(resolve => {
     const modal = $('#codeModal'), input = $('#codeInput'), msg = $('#codeMsg');
-    input.value = '';
-    msg.textContent = ''; msg.className = 'codemsg';
+    input.value = o.prefill || '';
+    msg.textContent = o.error || ''; msg.className = 'codemsg' + (o.error ? ' err' : '');
     const close = ok => {
       modal.classList.remove('on');
       $('#codeApply').onclick = null; $('#codeClose').onclick = null; input.onkeydown = null;
@@ -5677,57 +5825,45 @@ function openCodeEntry() {
         msg.textContent = L3('인증코드를 입력해 주세요.', 'コードを入力してください。', 'Please enter your code.', '請輸入序號。');
         return;
       }
-      /* DD-로 시작하면 충전 코드가 아니라 '잔여 컷 이어 쓰기' 백업 코드다 */
-      if (/^DD[\s\-_]?/i.test(raw)) {
-        const r = applyBackupCode(raw);
+      const isBackup = /^DD[\s\-_]?/i.test(raw);
+      const btn = $('#codeApply');
+      if (!isBackup) {
+        btn.disabled = true; btn.textContent = L3('확인 중…', '確認中…', 'Checking…', '確認中…');
+      }
+      let r;
+      try { r = await redeemPassCode(raw, 'code_modal'); }
+      catch (e) { r = {ok: false, kind: isBackup ? 'restore' : 'pass', reason: isBackup ? 'format' : 'unknown'}; }
+      if (!isBackup) { btn.disabled = false; btn.textContent = T('24컷 충전하기'); }
+      if (r.kind === 'restore') {
         msg.className = 'codemsg ' + (r.ok ? 'ok' : 'err');
         msg.innerHTML = backupResultText(r);
         if (r.ok) {
           codeEntryKind = 'restore';
-          track('pass_backup_restored', {cuts: r.cuts, kept_more: r.keptMore ? 1 : 0, from: 'code_modal'});
           toast(L3(`백업 코드로 잔여 ${r.cuts}컷을 이어 씁니다`, `バックアップコードで残り${r.cuts}カットを引き継ぎました`,
             `Continuing with ${r.cuts} shots from your backup code`, `已用備份碼接著使用剩下的 ${r.cuts} 張`));
           setTimeout(() => close(true), 1100);
-        } else {
-          track('pass_backup_fail', {reason: r.reason, from: 'code_modal'});
         }
         return;
       }
-      const btn = $('#codeApply');
-      btn.disabled = true; btn.textContent = L3('확인 중…', '確認中…', 'Checking…', '確認中…');
-      /* 검로드 라이선스 키 = 8-8-8-8 대문자 16진수 (예: 6F0E4C97-B72A4E69-A11BF6C4-AF6517E7).
-         크몽 코드는 해시 목록(PASS.codeHashes)으로, 검로드 키는 이 형식으로 확인한다. */
-      const norm = raw.toUpperCase().replace(/\s+/g, '');
-      const isGumroadKey = /^[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}-[A-F0-9]{8}$/.test(norm);
-      const h = await hashCode(norm);
-      btn.disabled = false; btn.textContent = T('24컷 충전하기');
-      if (passStore.used.indexOf(h) !== -1) {
-        msg.className = 'codemsg err';
-        msg.textContent = L3('이미 사용한 코드입니다 · 다른 코드를 입력해 주세요.',
-          'すでに使用されたコードです・別のコードを入力してください。',
-          'That code has already been used · please enter another one.', '這組序號已經用過 · 請輸入其他序號。');
-        track('pass_code_fail', {reason: 'used'});
-        return;
-      }
-      if (isGumroadKey || PASS.codeHashes.indexOf(h) !== -1) {
-        passStore.cuts += PASS.cutsPerPass;
-        passStore.used.push(h);
-        savePassStore(); syncPassState();
+      if (r.ok) {
         msg.className = 'codemsg ok';
         msg.textContent = L3(`${PASS.cutsPerPass}컷이 충전되었습니다! 이제 마음껏 현상하세요.`,
           `${PASS.cutsPerPass}カットをチャージしました！さあ現像しましょう。`,
           `${PASS.cutsPerPass} shots loaded. Develop as much as you like.`, `${PASS.cutsPerPass} 張已加值！現在可以盡情顯影了。`);
-        track('pass_code_redeemed', {cuts: PASS.cutsPerPass});
         toast(L3(`${PASS.cutsPerPass}컷 롤 패스가 충전되었어요`,
           `${PASS.cutsPerPass}カットのロールパスをチャージしました`,
           `Your ${PASS.cutsPerPass}-shot roll pass is loaded`, `已加值 ${PASS.cutsPerPass} 張底片通行證`));
         setTimeout(() => close(true), 900);
+      } else if (r.reason === 'used') {
+        msg.className = 'codemsg err';
+        msg.textContent = L3('이미 사용한 코드입니다 · 다른 코드를 입력해 주세요.',
+          'すでに使用されたコードです・別のコードを入力してください。',
+          'That code has already been used · please enter another one.', '這組序號已經用過 · 請輸入其他序號。');
       } else {
         msg.className = 'codemsg err';
         msg.textContent = L3('코드를 확인해 주세요 · 크몽 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
           'コードを確認してください・KmongのコードまたはGumroadのライセンスキーのみ使えます。',
           'Check the code · only Kmong codes or Gumroad license keys work here.', '請確認序號 · 只能使用 Kmong 序號或 Gumroad 授權碼。');
-        track('pass_code_fail', {reason: 'unknown'});
       }
     };
     $('#codeApply').onclick = submit;
@@ -6220,6 +6356,7 @@ function markDeveloped() {
   $('#heroMini').classList.add('on');
   renderCurator();
   updateMobileBar();
+  try { updateSampleCta(); } catch (e) {}
   /* 첫 화면 진입 때는 띄우지 않던 연말 1+1 복원 팝업 — 현상을 마친 뒤에 한 번만 연다 */
   setTimeout(() => { try { maybeOpenRestoreAfterDevelop(0); } catch (e) {} }, 900);
 }
@@ -6364,6 +6501,7 @@ function useImage(img, id) {
   refreshRecommendation();
   render();
   updateMobileBar();
+  try { updateSampleCta(); } catch (e) {}
 }
 
 function loadSample(id) {
@@ -6490,6 +6628,7 @@ function setMode(m, from) {
   if (m === 'contact') { updateRollMeta(); updateCutBar(); buildSheetPreview(); }
   else render();
   updateMobileBar();
+  try { updateSampleCta(); } catch (e) {}
   if (m === 'contact' && prevMode !== 'contact') {
     track('contact_sheet_open', { cut_count: state.roll.length, film_stock: state.stockId, from: from || 'tab' });
   }
@@ -6822,6 +6961,14 @@ function buildUI() {
   let fileAuto = false;
   $('#pick').onclick = () => { fileAuto = false; $('#file').click(); };
   $('#heroCta').onclick = () => { fileAuto = true; track('photo_pick_open', {from: 'hero'}); $('#file').click(); };
+  const smBtn = $('#sampleToMine');
+  if (smBtn) smBtn.onclick = () => {
+    /* 예시 결과 그대로(지금 필름·무드·슬라이더) 내 사진을 올리면 바로 11단계 현상이 시작된다 */
+    fileAuto = true;
+    track('photo_pick_open', {from: 'sample_result'});
+    track('sample_to_upload_click', {sample_id: state.sampleId || 'none', film_stock: state.stockId, mood: state.moodId || 'none'});
+    $('#file').click();
+  };
   const demoBtn = $('#heroDemo');
   if (demoBtn) demoBtn.onclick = () => trySample('xmas', 'hero');
   $('#file').onchange = e => {
@@ -7111,6 +7258,8 @@ if (gl && P_MAIN) loadSample('xmas');
 applyLang();
 initRestoreEvent();
 bindPassCard();
+/* ?code= 로 들어온 인증코드는 페이지가 준비되자마자 한 번 자동 등록한다 */
+redeemCodeFromUrl();
 /* GA4 3단 퍼널 1단계 — 첫 화면 도달 (로드당 1회) */
 track('first_view', {page: 'home', lang: LANG, viewport: window.innerWidth < 900 ? 'mobile' : 'desktop'});
 /* 페이지 공유 버튼 — 글자는 현재 언어로 */
