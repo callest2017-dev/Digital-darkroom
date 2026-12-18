@@ -1874,10 +1874,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="paysave" id="paySave" data-i18n-skip hidden></div>
     <div class="paynight" id="payNight" data-i18n-skip hidden></div>
     <!-- 상단 코드·백업 코드 2줄 안내 — 결제 후 ?code= 링크 1초 자동 충전 · 다른 기기 이어쓰기 -->
-    <div class="paybackup" id="payBackupGuide" data-i18n-skip>
-      <span>🔑 <b>결제 후 코드·링크는 크롬/사파리에서 열면 1초 만에 자동 충전</b> — 카톡·인스타 인앱에서 받은 <b>?code=</b> 링크를 '다른 브라우저로 열기'로 눌러 주세요.</span>
-      <span>💾 <b>다른 기기 이어쓰기</b> — 상단 '코드 입력'에 백업 코드(DD-XXXX-XXXX)나 받은 코드를 붙여넣으면 남은 컷이 그대로 이어집니다.</span>
-    </div>
+    <div class="paybackup" id="payBackupGuide" data-i18n-skip></div>
     <!-- 페이월 상단 — 방금 만든 내 사진(또는 대표 예시) 비포/애프터 미니 프리뷰 + 레시피 저장 안내 -->
     <div class="payprev" id="payPrev" data-i18n-skip hidden>
       <div class="ppv-box">
@@ -7573,6 +7570,19 @@ function syncPassOptions() {
   if (prf) prf.hidden = !showL;
   const pmk = $('#payMaker');
   if (pmk) pmk.hidden = !showL;
+  const pbg = $('#payBackupGuide');
+  if (pbg) {
+    pbg.hidden = (payCtxName === 'backup');
+    if (!pbg.hidden) pbg.innerHTML =
+      '<span>' + L3('🔑 <b>결제 후 코드·링크는 크롬/사파리에서 열면 1초 만에 자동 충전</b> — 카톡·인스타 인앱에서 받은 <b>?code=</b> 링크를 \'다른 브라우저로 열기\'로 눌러 주세요.',
+        '🔑 <b>決済後のコード・リンクはChrome/Safariで開くと1秒で自動チャージ</b> — アプリ内ブラウザで受け取った <b>?code=</b> リンクは「別のブラウザで開く」で開いてください。',
+        '🔑 <b>Open the code or ?code= link in Chrome/Safari — it loads in one second.</b> In an in-app browser, open it with “Open in browser”.',
+        '🔑 <b>付款後的序號或 ?code= 連結在 Chrome／Safari 開啟，1 秒自動加值</b> — 在 App 內建瀏覽器收到的 <b>?code=</b> 連結請選「在其他瀏覽器開啟」。') + '</span>' +
+      '<span>' + L3('💾 <b>다른 기기 이어쓰기</b> — 상단 \'코드 입력\'에 백업 코드(DD-XXXX-XXXX)나 받은 코드를 붙여넣으면 남은 컷이 그대로 이어집니다.',
+        '💾 <b>別の端末へ引き継ぎ</b> — 上の「コード入力」にバックアップコード（DD-XXXX-XXXX）を貼れば、残りカットがそのまま続きます。',
+        '💾 <b>Continue on another device</b> — paste your backup code (DD-XXXX-XXXX) into “Enter code” at the top to carry over remaining shots.',
+        '💾 <b>在其他裝置沿用</b> — 在上方「輸入序號」貼上備份碼（DD-XXXX-XXXX），剩餘張數就會接續。') + '</span>';
+  }
   const cpn = $('#payCoupon');
   if (cpn) {
     const showC = !(LANG === 'ko') && hasG;
