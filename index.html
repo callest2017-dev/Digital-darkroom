@@ -9,12 +9,28 @@
 <meta name="appmikke-site-verification" content="a2b64504a292346588bde51fd1b9a274382305b3b13ea2520833603de628e288">
 
 <!-- 방문자 통계: Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-W1395YERLZ"></script>
+<!-- 내부(검증) 트래픽 분리 — 주소에 ?internal=1 로 한 번 들어오면 이 브라우저는 GA4 집계에서 빠진다.
+     ?internal=0 으로 해제. 내부일 때는 gtag.js 를 아예 내려받지 않고 config·이벤트도 보내지 않는다. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  window.gaInternal = (function () {
+    try {
+      var f = new URLSearchParams(location.search).get('internal');
+      if (f === '1') localStorage.setItem('ga_internal', '1');
+      else if (f === '0') localStorage.removeItem('ga_internal');
+      return localStorage.getItem('ga_internal') === '1';
+    } catch (e) { return window.gaInternal === true; }
+  })();
   gtag('js', new Date());
-  gtag('config', 'G-W1395YERLZ');
+  if (!window.gaInternal) {
+    var gaS = document.createElement('script');
+    gaS.async = true;
+    gaS.src = 'https://www.googletagmanager.com/gtag/js?id=G-W1395YERLZ';
+    document.head.appendChild(gaS);
+    gtag('config', 'G-W1395YERLZ');
+  }
 </script>
 
 <title>디지털 암실 — 필름 감성 사진 보정 · 필름 시뮬레이션 29종 무료 웹앱 (Portra 400·Tri-X·인생네컷)</title>
@@ -1191,6 +1207,20 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .payspecial small{display:block; margin-top:2px; font-size:9.5px; color:#bdb09c}
   .payspecial .pstaste{display:inline-block; margin:7px 0 1px; padding:7px 11px; border-radius:8px; background:#f6e2bd; color:#23170b; font-size:11.5px; font-weight:800; text-decoration:none}
   .payspecial .pstaste:hover{filter:brightness(1.05)}
+  /* 페이월 상단 1,900원 맛보기 vs 3,900원 선착순 타임세일 한눈 비교 */
+  .payspecial .pstaste-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:7px 0 1px}
+  .payspecial .psopt{display:flex; flex-direction:column; gap:1px; min-width:0; padding:8px 9px; border-radius:10px;
+    border:1px solid rgba(216,185,138,.42); background:rgba(255,255,255,.05); color:#f0e3cd; text-decoration:none}
+  .payspecial .psopt.best{border-color:rgba(226,85,60,.72); background:linear-gradient(160deg, rgba(226,85,60,.26), rgba(226,85,60,.08))}
+  .payspecial .psopt:hover{filter:brightness(1.06)}
+  .payspecial .psopt-cap{font-size:8.5px; font-weight:800; letter-spacing:.03em; color:#d8b98a}
+  .payspecial .psopt.best .psopt-cap{color:#ffb9a4}
+  .payspecial .psopt-price{font-size:16px; font-weight:800; line-height:1.15; color:#fff}
+  .payspecial .psopt-name{font-size:9.5px; line-height:1.4; color:#e7dac4; word-break:keep-all}
+  .payspecial .psopt-name s{opacity:.55}
+  .payspecial .psopt-go{margin-top:5px; display:block; text-align:center; padding:5px 4px; border-radius:7px;
+    background:#f6e2bd; color:#23170b; font-size:10px; font-weight:800; line-height:1.3}
+  .payspecial .psopt.best .psopt-go{background:#e2553c; color:#fff}
   /* 페이월 닫고 나간 유저 — 하단 5초 플로팅 배너 */
   .followbar{position:fixed; left:0; right:0; bottom:0; z-index:58; display:flex; align-items:center;
     padding:0 env(safe-area-inset-bottom, 0px); background:linear-gradient(180deg,#e2553c,#bf3923);
@@ -7912,6 +7942,7 @@ const UTM = (function () {
 })();
 function track(name, params) {
   try {
+    if (window.gaInternal === true) return;
     if (typeof gtag === 'function') gtag('event', name, Object.assign({}, UTM, params || {}));
   } catch (e) {}
 }
@@ -8272,16 +8303,44 @@ function syncPassOptions() {
   }
   const ps2 = $('#paySpecial');
   if (ps2) {
-    const showOffer = showL && !passActive() && freeLeft() <= 0;
+    const showOffer = showL && !passActive();
     ps2.hidden = !showOffer;
     if (showOffer) {
       const tasteUrl = PASS.tasteUrl || PASS.littlyUrl;
-      const tasteBtn = '<a class="pstaste" data-paytaste="1" href="' + tasteUrl + '" target="_blank" rel="noopener noreferrer">5컷 맛보기 1,900원 결제 →</a>';
-      ps2.innerHTML = saleLive()
-        ? L3('<b>무료 3장을 모두 쓰셨어요 — 지금이 가장 쌀 때예요.</b><br><b>1,900원(5컷 · 1장당 380원)</b> vs <b>선착순 10명 한정 3,900원(24컷 · 1장당 163원 · 정가 5,900원)</b> 타임세일' + tasteBtn + '<small>5컷은 이 버튼, 24컷 타임세일은 아래 3,900원 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.</small>', '', '', '')
-        : L3('<b>무료 3장을 모두 쓰셨어요.</b><br><b>1,900원(5컷 · 1장당 380원)</b>으로 가볍게 시작해 보세요.' + tasteBtn + '<small>5컷 맛보기는 이 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.</small>', '', '', '');
+      const sale = saleLive();
+      const head = freeLeft() <= 0
+        ? L3('<b>무료 3장을 모두 쓰셨어요 — 지금이 가장 쌀 때예요.</b>', '', '', '')
+        : L3('<b>가볍게 시작하거나, 가장 쌀 때 한 번에 가거나.</b>', '', '', '');
+      const optTaste = '<a class="psopt" data-paytaste="1" href="' + tasteUrl + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="psopt-cap">가볍게 시작</span>' +
+        '<b class="psopt-price">1,900원</b>' +
+        '<span class="psopt-name">5컷 맛보기 · 1장당 380원</span>' +
+        '<span class="psopt-go">1,900원 결제 →</span></a>';
+      const optSale = sale
+        ? '<a class="psopt best" data-paysale="1" href="' + PASS.littlyUrl + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="psopt-cap">선착순 10명 · BEST</span>' +
+            '<b class="psopt-price">3,900원</b>' +
+            '<span class="psopt-name">24컷 패스 · 1장당 163원 <s>5,900원</s></span>' +
+            '<span class="psopt-go">3,900원 결제 →</span></a>'
+        : '<a class="psopt best" data-paysale="1" href="' + PASS.littlyUrl + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="psopt-cap">24컷 · BEST</span>' +
+            '<b class="psopt-price">5,900원</b>' +
+            '<span class="psopt-name">24컷 패스 · 1장당 245원 · 유효기간 없음</span>' +
+            '<span class="psopt-go">5,900원 결제 →</span></a>';
+      ps2.innerHTML = head +
+        '<div class="pstaste-grid">' + optTaste + optSale + '</div>' +
+        '<small>' + (sale
+          ? '5컷은 왼쪽 버튼, 24컷 타임세일은 오른쪽 버튼이나 아래 3,900원 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.'
+          : '5컷은 왼쪽 버튼, 24컷은 오른쪽 버튼이나 아래 5,900원 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.') + '</small>';
       const ptl = ps2.querySelector('[data-paytaste]');
       if (ptl) ptl.onclick = () => track('taste_buy_click', {from: 'paywall_special'});
+      const psl = ps2.querySelector('[data-paysale]');
+      if (psl) psl.onclick = () => {
+        trackBuyClick('littly', 'paywall_special', 'pass');
+        toast(L3('리틀리에서 결제한 뒤 이메일로 받은 인증코드를 입력해 주세요',
+          'Littlyで決済後、メールで届いたコードを入力してください',
+          'After checkout on Littly, enter the code you receive by email', '在 Littly 付款後請輸入 Email 收到的序號'));
+      };
     }
   }
   /* #31 절약 환산 · #40 야간 안심 배너 · #35 환불 보장 · #37 모바일 스티키 CTA · #48 검로드 $1 쿠폰 */
