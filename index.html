@@ -7916,7 +7916,7 @@ function openPaywall(ctx) {
     $('#payClose').onclick = () => close(false);
     modal.classList.add('on');
     if (ctx === 'backup') setTimeout(() => { try { $('#backupBox').scrollIntoView({block: 'center'}); } catch (e) {} }, 80);
-    track('paywall_view', {from: ctx || 'paywall'});
+    track('paywall_view', {from: ctx || 'paywall', page: ddPage()});
   });
 }
 
@@ -7967,6 +7967,50 @@ function track(name, params) {
     if (typeof gtag === 'function') gtag('event', name, Object.assign({transport_type: 'beacon'}, UTM, params || {}));
   } catch (e) {}
 }
+
+/* GA4 참여도 이벤트 — 방문자가 어디까지 보고 얼마나 머물다 나가는지.
+   · scroll_depth: 페이지의 25·50·75·100% 지점에 닿을 때 각 1회 (percent)
+   · dwell_time:   체류 15·30·60초에 각 1회 (seconds)
+   · page:         그 시점의 화면 이름 (home · develop · contact — 예시 샘플만 보는 첫 화면 / 내 사진 현상·편집 / 밀착 인화지)
+   내부(검증) 트래픽(?internal=1)은 track() 안의 gaInternal 가드에서 그대로 걸러진다. */
+function ddPage() {
+  try {
+    if (state.mode === 'contact') return 'contact';
+    if (state.sampleId) return 'home';   /* 아직 내 사진 없이 예시 샘플만 보고 있는 첫 화면 */
+    return 'develop';                    /* 내 사진을 올려 현상·편집 중 */
+  } catch (e) { return 'home'; }
+}
+(function bindDdEngagement() {
+  const marks = [25, 50, 75, 100];
+  const hit = {};
+  function depthPercent() {
+    const de = document.documentElement, b = document.body;
+    const docH = Math.max(de.scrollHeight, b ? b.scrollHeight : 0);
+    const vh = window.innerHeight || de.clientHeight || 0;
+    const top = window.pageYOffset || de.scrollTop || 0;
+    if (docH <= vh + 1) return 100;
+    return Math.min(100, Math.round((top + vh) * 100 / docH));
+  }
+  function checkScroll() {
+    const p = depthPercent();
+    for (const m of marks) {
+      if (!hit[m] && p >= m) { hit[m] = true; track('scroll_depth', {percent: m, page: ddPage()}); }
+    }
+  }
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    const run = () => { ticking = false; try { checkScroll(); } catch (e) {} };
+    if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 60);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll, {passive: true});
+  [15, 30, 60].forEach(sec => {
+    setTimeout(() => { track('dwell_time', {seconds: sec, page: ddPage()}); }, sec * 1000);
+  });
+  setTimeout(checkScroll, 0);
+})();
 
 /* GA4 3칸 퍼널 — 방문 → 사진 선택 → 현상 시작.
    같은 세션에서 같은 칸이 여러 번 찍히지 않도록 sessionStorage 로 한 번만 보낸다.
