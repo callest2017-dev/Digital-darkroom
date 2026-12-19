@@ -160,6 +160,14 @@
     opacity:.5}
   .hero.gone{display:none}
   .hero .eyebrow{font-size:9.5px; letter-spacing:.28em; color:var(--amber); text-transform:uppercase}
+  /* 누적 현상 100건 돌파 — GA4 실측 마일스톤 칩 (허수 카운터 아님) */
+  .hero .herotop{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .hero .milestone{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:600;
+    letter-spacing:.015em; line-height:1.25; padding:4px 10px 4px 8px; border-radius:999px;
+    color:#ecd9b4; border:1px solid rgba(216,185,138,.34); background:rgba(216,185,138,.08);
+    word-break:keep-all}
+  .hero .milestone::before{content:""; flex:0 0 auto; width:5px; height:5px; border-radius:50%;
+    background:var(--amber); box-shadow:0 0 8px rgba(216,185,138,.85)}
   .hero h2{margin:9px 0 0; font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
     font-size:clamp(21px,3.2vw,29px); line-height:1.28; font-weight:500; color:#f7f1e7; letter-spacing:-.005em}
   .hero h2 em{font-style:normal; color:var(--amber)}
@@ -380,7 +388,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     color:var(--amber); font:inherit; font-size:12px; font-weight:700; padding:8px 11px; border-radius:8px; cursor:pointer; white-space:nowrap}
   .rec .rec-apply:hover:not(:disabled){background:rgba(216,185,138,.24)}
   .rec .rec-apply:disabled{opacity:.55; cursor:default}
-  .rec .rec-why{margin:7px 0 0; font-size:11.5px; line-height:1.55; color:#d8d2c8; word-break:keep-all}
+  .rec .rec-why{margin:7px 0 0; font-size:11.5px; line-height:1.55; color:#d8d2c8; word-break:keep-all; overflow-wrap:anywhere}
   .rec .rec-alts{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:8px}
   .rec .al-lb{font-size:10px; color:var(--dim); margin-right:2px}
   .rec .rec-alt{appearance:none; border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cfc9c0;
@@ -499,11 +507,12 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     color:#d3c2a6; background:rgba(216,185,138,.09); border:1px solid rgba(216,185,138,.26);
     word-break:keep-all; overflow-wrap:anywhere}
   /* 저장 프레임 선택 — 기본(사진만 꽉 차게) / 시그니처(필름 테두리 + 서명) */
-  .saveseg{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2px 0 0; grid-column:1 / -1}
+  .saveseg{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:2px 0 0; grid-column:1 / -1}
   .saveseg button{appearance:none; border:1px solid var(--line); background:#111114; color:var(--muted);
-    border-radius:9px; padding:7px 8px; font:inherit; cursor:pointer; transition:.15s;
+    border-radius:9px; padding:7px 8px; font:inherit; cursor:pointer; transition:.15s; min-width:0;
     display:flex; flex-direction:column; align-items:center; gap:1px; text-align:center}
-  .saveseg button b{font-weight:600; font-size:11.5px; letter-spacing:.01em; white-space:nowrap}
+  /* 긴 영문·일문 프레임 이름이 2열 폭을 밀어내 390px 화면에 가로 넘침을 만들지 않도록 줄바꿈을 허용한다 */
+  .saveseg button b{font-weight:600; font-size:11.5px; letter-spacing:.01em; white-space:normal; overflow-wrap:break-word; max-width:100%}
   .saveseg button small{font-size:9.5px; opacity:.7; letter-spacing:.01em; line-height:1.35}
   .saveseg button:hover{border-color:#3d3d45; color:var(--ink)}
   .saveseg button.on{background:rgba(226,85,60,.18); border-color:rgba(226,85,60,.55); color:#f4e7dc}
@@ -1376,7 +1385,10 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   </div>
 
   <section class="hero" id="hero">
-    <div class="eyebrow">Digital Darkroom · 35mm Film Lab</div>
+    <div class="herotop">
+      <div class="eyebrow">Digital Darkroom · 35mm Film Lab</div>
+      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 현상 100건 돌파 (2026.12 기준)</span>
+    </div>
     <h2 data-i18n-html="heroTitle">디지털 사진 한 장, <em>11단계 암실</em>을 지나 인화지가 됩니다</h2>
     <p class="lead" data-i18n-html="heroLead">
       사진을 올리면 실제 암실처럼 현상탱크 장전부터 수세·건조까지 과정을 거칩니다.
@@ -2301,6 +2313,7 @@ const I18N = {
     "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        オリジナル画質のまま・無料体験3枚・24カットロールパス 5,900ウォン（Littly）/ $5（Gumroad）", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        Full original quality · 3 free shots · 24-shot roll pass ₩5,900 (Littly) / $5 (Gumroad)", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        保留原始畫質 · 免費體驗 3 張 · 24 張底片通行證 5,900 韓元（Littly）/ $5（Gumroad）"],
     "footer": ["デジタル暗室 · DIGITAL DARKROOM v0.3 — 29種（クラシック16＋ムード6＋巨匠6＋宗廟の夜）・チャンネルミックス・35mmフレーム・コンタクトプリント", "Digital Darkroom v0.3 — 29 looks (16 classic + 6 cinema moods + 6 master filters + Jongmyo Night) · channel mix · 35mm frame · contact sheet", "數位暗房 · DIGITAL DARKROOM v0.3 — 29 種（16 經典 + 氛圍 6 + 大師 6 + 宗廟之夜）· 色版混合 · 35mm 片框 · 印樣"],
     "heroMini": ["11工程の暗室・巨匠マッチング・フィルムトーン29種・35mmコンタクトプリント", "11-step darkroom · master match · 29 film looks · 35mm contact sheet", "11 道暗房程序 · 名家配對 · 29 種底片調性 · 35mm 印樣"],
+    "milestone": ["累計現像100件突破（2026年12月時点）", "100+ photos developed (Dec 2026)", "累計沖洗突破 100 張（2026年12月）"],
     "payNote": ["購入済みでコードを受け取った方は<b>コードを入力</b>してすぐチャージできます。<br>Littlyは決済後のメールでワンクリックコード、Gumroadはレシートメールのライセンスキーでコードが届きます。", "Already bought one? <b>Enter your code</b> to load it right away.<br>Littly emails the one-click code after payment; Gumroad puts the license key in your receipt email.", "已經購買、拿到序號的話，用 <b>輸入序號</b> 就能立刻加值。<br>Littly 會把一鍵序號寄到付款用的 Email，Gumroad 則把授權碼寄到收據信裡。"]
   },
   "groups": {
