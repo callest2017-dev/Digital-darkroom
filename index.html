@@ -367,16 +367,27 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .tabs button.on b{color:var(--amber)}
 
   .rec{border:1px solid rgba(216,185,138,.35); background:linear-gradient(180deg, rgba(216,185,138,.10), rgba(216,185,138,.03));
-    border-radius:10px; padding:9px 10px; margin-bottom:9px; display:flex; gap:9px; align-items:center}
-  .rec .ic{width:24px;height:24px;border-radius:50%; flex:0 0 auto; display:grid;place-items:center;
-    background:rgba(216,185,138,.16); color:var(--amber); font-size:12px}
+    border-radius:12px; padding:10px 11px; margin-bottom:10px; display:block}
+  .rec-head{display:flex; gap:9px; align-items:center}
+  .rec .ic{width:26px;height:26px;border-radius:50%; flex:0 0 auto; display:grid;place-items:center;
+    background:rgba(216,185,138,.16); color:var(--amber); font-size:13px}
   .rec .tx{flex:1; min-width:0}
-  .rec .t1{font-size:10px; letter-spacing:.12em; color:var(--amber); text-transform:uppercase}
-  .rec .t2{font-size:12.5px; margin-top:2px; line-height:1.3}
-  .rec .t2 span{color:var(--muted); font-size:11px}
-  .rec button{appearance:none; border:1px solid rgba(216,185,138,.4); background:rgba(216,185,138,.12);
-    color:var(--amber); font-size:11px; padding:6px 9px; border-radius:7px; cursor:pointer; white-space:nowrap}
-  .rec button:hover{background:rgba(216,185,138,.2)}
+  .rec .t1{display:block; font-size:9.5px; letter-spacing:.06em; color:var(--amber)}
+  .rec .t1 b{font-weight:700; letter-spacing:.1em; text-transform:uppercase}
+  .rec .t2{display:block; font-size:14px; font-weight:700; margin-top:2px; line-height:1.25; letter-spacing:.01em}
+  .rec .t2 .mood{ font-weight:500; color:var(--muted); font-size:10px; margin-left:6px; letter-spacing:.02em}
+  .rec .rec-apply{appearance:none; border:1px solid rgba(216,185,138,.45); background:rgba(216,185,138,.14);
+    color:var(--amber); font:inherit; font-size:12px; font-weight:700; padding:8px 11px; border-radius:8px; cursor:pointer; white-space:nowrap}
+  .rec .rec-apply:hover:not(:disabled){background:rgba(216,185,138,.24)}
+  .rec .rec-apply:disabled{opacity:.55; cursor:default}
+  .rec .rec-why{margin:7px 0 0; font-size:11.5px; line-height:1.55; color:#d8d2c8; word-break:keep-all}
+  .rec .rec-alts{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:8px}
+  .rec .al-lb{font-size:10px; color:var(--dim); margin-right:2px}
+  .rec .rec-alt{appearance:none; border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cfc9c0;
+    font:inherit; font-size:10.5px; padding:4px 8px; border-radius:999px; cursor:pointer; white-space:nowrap}
+  .rec .rec-alt:hover{border-color:#3a3a42; color:var(--ink)}
+  .rec .rec-alt.on{border-color:rgba(226,85,60,.75); color:#fff; background:rgba(226,85,60,.18)}
+  .rec .rec-note{margin:8px 0 0; font-size:9.5px; line-height:1.45; color:var(--dim)}
 
   .stocks{display:flex; flex-direction:column; gap:7px}
 
@@ -1613,14 +1624,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
 
       <div class="sec" id="secStock">
         <h3>🎞️ 필름 스톡 <em id="stockCount">28 STOCKS</em></h3>
-        <div class="rec" id="recBox" style="display:none">
-          <span class="ic">◎</span>
-          <span class="tx">
-            <span class="t1">이 사진 추천</span>
-            <span class="t2" id="recName">—<span id="recWhy"></span></span>
-          </span>
-          <button id="recApply">적용</button>
-        </div>
+        <!-- 사진 분위기 자동 추천 — 업로드 직후 refreshRecommendation() 이 이 카드를 채운다 -->
+        <div class="rec" id="recBox" data-i18n-skip style="display:none"></div>
         <!-- 1단: 대표 추천 4종 — 클래식 베이스 4종 (첫 화면) -->
         <div class="qphead" id="qpHead" data-i18n-skip></div>
         <div class="quickpick" id="quickPick" data-i18n-skip></div>
@@ -3443,7 +3448,7 @@ const state = {
   /* 밀착 인화 컷별 편집 — null 이면 롤 전체(지금 설정을 모든 컷에), 숫자면 그 컷만 따로.
      고른 컷은 자기 레시피(stockId·moodId·mood·grain·hal·warm·rollOff)를 들고 현상된다. */
   cutSel: null,
-  recId: null,
+  recId: null, rec: null,
   /* 스톡 목록 2단 — false 면 대표 추천 4종만, true 면 전체 29종을 펼다 */
   stockAll: false,
   passOwned: false, freeExports: 3,
@@ -6016,6 +6021,7 @@ function paintDetail() {
   });
   updateRecipe();
   updateMeta();
+  try { syncRecState(); } catch (e) {}
 }
 
 function applyDefaults(stockId) {
@@ -6047,11 +6053,7 @@ function selectStock(id, quiet, source) {
   if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
   else render();
   if (state.developed) renderCurator();
-  const rb = $('#recApply');
-  if (rb) {
-    rb.textContent = (state.recId === id) ? T('적용됨') : T('적용');
-    rb.disabled = (state.recId === id);
-  }
+  try { syncRecState(); } catch (e) {}
   track('film_select', {
     film_id: S[id].id, film_name: S[id].label, film_type: S[id].group,
     film_iso: S[id].iso, source: source || 'card', mood: state.moodId || 'none'
@@ -6065,7 +6067,9 @@ function updateMeta() {
     `<b>${Math.round(state.hal*100)}</b> / <b>${Math.round(state.grain*100)}</b> / <b>${warmText()}</b>`;
 }
 
-/* ------------------------------------------------------------------ recommendation */
+/* ------------------------------------------------------------------ recommendation · 사진 분위기 자동 추천 */
+/* 사진은 서버로 보내지 않는다. 브라우저 안에서 128px 로 줄인 캔버스 픽셀만 읽어
+   밝기(평균 루마)·대비(루마 표준편차)·명부/암부 비율·색온도(R-B)·채도·피부톤·초록(풍경)·파랑·네온 불빛 비율을 잰다. */
 function analyze(imgEl) {
   const w = 128, h = Math.max(1, Math.round(imgEl.height * w / imgEl.width));
   const c = document.createElement('canvas');
@@ -6074,6 +6078,7 @@ function analyze(imgEl) {
   x.drawImage(imgEl, 0, 0, w, h);
   const d = x.getImageData(0, 0, w, h).data;
   let L = 0, L2 = 0, skin = 0, green = 0, blue = 0, warm = 0, sat = 0, n = 0, hi = 0, lo = 0;
+  let neon = 0, gray = 0, bright = 0, face = 0;   /* 네온 불빛 · 회색빛 · 밝은 영역 · 피부(좁은 피부톤 상자) 비율 */
   const lum = new Float32Array(w * h);
   for (let i = 0, p = 0; i < d.length; i += 4, p++) {
     const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
@@ -6082,10 +6087,13 @@ function analyze(imgEl) {
     L += l; L2 += l * l; n++;
     if (l > 0.96) hi++;
     if (l < 0.04) lo++;
+    if (l > 0.70) bright++;
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b), df = mx - mn;
     const s = mx > 0 ? df / mx : 0;
     sat += s;
     warm += r - b;
+    if (s < 0.12) gray++;
+    if (s > 0.45 && mx > 0.55) neon++;      /* 채도 높고 밝은 색면 — 네온사인·가로등·전구 */
     if (g > r * 1.08 && g > b * 1.08) green++;
     if (b > r * 1.08 && b > g * 1.02) blue++;
     // skin: HSV box (hue 2°–41°, moderate saturation) — rejects warm sunset light
@@ -6097,6 +6105,9 @@ function analyze(imgEl) {
       hue = (hue / 6 + 1) % 1;
       if (hue > 0.005 && hue < 0.115 && s > 0.15 && s < 0.55 && mx > 0.28 && mx < 0.95
           && r > g * 1.01 && g > b * 0.90) skin++;
+      /* 얼굴·피부 판별용 좁은 상자 — 모래·노란 조명·나무 같은 넓은 '피부색'을 걸러낸다 */
+      if (hue > 0.012 && hue < 0.095 && s > 0.17 && s < 0.50 && mx > 0.42 && mx < 0.95
+          && r > g * 1.02 && g > b * 0.92) face++;
     }
   }
   const lmean = L / n;
@@ -6111,73 +6122,407 @@ function analyze(imgEl) {
     skin: skin / n, green: green / n, blue: blue / n,
     warm: warm / n, sat: sat / n,
     hi: hi / n, lo: lo / n,
+    neon: neon / n, gray: gray / n, bright: bright / n, face: face / n,
     texture: grad / Math.max(1, gc)
   };
 }
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
-const RULES = {
-  portra:      {skin: 3.0, warm: 0.9, bright: 0.5},
-  gold200:     {warm: 2.1, bright: 0.8, skin: 1.0, sat: 0.4},
-  superia:     {cool: 1.6, green: 1.2, sat: 0.5},
-  kodachrome64:{contrast: 1.4, sky: 1.2, warm: 0.5, dark: 0.4},
-  velvia50:    {sky: 2.0, green: 1.7, sat: 1.4, contrast: 1.0, skin: -1.6},
-  e100:        {bright: 1.2, cool: 0.8, sat: 0.7, skin: 0.8},
-  hp5:         {dark: 1.6, texture: 1.4, cool: 0.5},
-  trix:        {dark: 1.8, contrast: 1.4, texture: 1.2},
-  tmax400:     {dark: 0.8, texture: 1.0, bright: 0.5, contrast: 0.8},
-  tmax100:     {bright: 1.4, texture: 1.2, sky: 0.5},
-  fp4:         {texture: 1.4, bright: 0.8, contrast: 0.6},
-  acros:       {dark: 1.2, sky: 1.0, bright: 0.7},
-  hk2000:      {dark: 1.5, warm: 1.1, green: 0.9, contrast: 0.6}
-};
-const WHY = {
-  skin: '피부톤이 많은 인물 사진', warm: '따뜻한 색온도', cool: '차가운 색온도',
-  bright: '밝고 열린 하이라이트', dark: '어두운 장면', contrast: '강한 대비',
-  sat: '채도 높은 피사체', green: '초록(자연)이 많은 화면', sky: '하늘·물이 넓은 화면',
-  texture: '디테일이 많은 장면'
-};
 
-function recommend(f) {
-  const fx = {
-    skin: clamp01((f.skin - 0.08) / 0.25),
-    warm: clamp01((f.warm + 0.02) / 0.22),
-    cool: clamp01((-f.warm + 0.02) / 0.20),
-    bright: clamp01((f.lmean - 0.45) / 0.25),
-    dark: clamp01((0.30 - f.lmean) / 0.22),
-    contrast: clamp01(f.contrast / 0.28),
-    sat: clamp01((f.sat - 0.12) / 0.32),
-    green: clamp01(f.green / 0.22),
-    sky: clamp01(f.blue / 0.18) * clamp01((f.lmean - 0.12) / 0.25),
-    texture: clamp01(f.texture / 0.11)
-  };
-  let best = null;
-  for (const st of FILM_DATA.stocks) {
-    if (st.group === 'special') continue;      /* 스페셜 무드는 추천 베이스가 아니다 */
-    const rules = RULES[st.id]; if (!rules) continue;
-    let score = 0, topKey = null, topVal = -Infinity;
-    for (const [k, w] of Object.entries(rules)) {
-      const v = w * (fx[k] || 0);
-      score += v;
-      const mag = (v > 0 ? v : -v * 1.1);
-      if (mag > topVal && fx[k] > 0.25) { topVal = mag; topKey = k; }
-    }
-    if (!best || score > best.score) best = {id: st.id, score, key: topKey};
+/* 분위기별 추천표 — label·why 는 [한국어, 日本語, English, 繁體中文] 순.
+   프리셋의 필름 id 는 전부 FILM_DATA.stocks 에 실재하는 29종 안에서만 고른다.
+   stock: 베이스 필름 / mood: 스페셜 레이어(시네마 무드·거장 필터) / moodAmt: 무드 농도(%)
+   warm: 색온도 슬라이더(-50~50) / grain·hal: 그레인·할레이션 슬라이더(0~100) — 비우면 그 필름의 권장값 */
+const REC_SCENES = {
+  night_neon: {
+    label: ['밤 · 네온 야경', '夜・ネオン夜景', 'Night · neon', '夜晚・霓虹夜景'],
+    why: [
+      '어두운 밤에 파란 네온·불빛이 있어요. 야경용 800T가 네온을 쨍하게, 불빛 번짐은 붉게 살려줘요.',
+      '暗い夜に青いネオンや灯りがあります。夜景向けの800Tがネオンを鮮やかに、光のにじみを赤く引き立てます。',
+      'Blue neon and city lights in the dark — 800T, made for nights, keeps neon crisp and halation red.',
+      '黑夜裡有藍色霓虹與燈光 — 專為夜景而生的 800T 讓霓虹更鮮亮，光暈泛紅。'
+    ],
+    primary: {stock: 'cinestill800t', warm: 5, hal: 82},
+    alts: [
+      {stock: 'portra', mood: 'hk2000', moodAmt: 80, warm: 2},
+      {stock: 'portra', mood: 'chungking1994', moodAmt: 80, warm: -2}
+    ]
+  },
+  night_warm: {
+    label: ['밤 · 따뜻한 불빛', '夜・あたたかい灯り', 'Night · warm lights', '夜晚・溫暖燈光'],
+    why: [
+      '어두운 장면에 따뜻한 불빛이 있어요. 텅스텐 균형 800T가 불빛을 몽글하게 살려줘요.',
+      '暗い場面に暖かい灯りがあります。タングステンバランスの800Tが灯りをやわらかく生かしてくれます。',
+      'A dark scene lit by warm lamps — tungsten-balanced 800T keeps the glow soft and cosy.',
+      '昏暗場景裡透著溫暖燈光 — 鎢絲燈平衡的 800T 能把燈光柔和地留住。'
+    ],
+    primary: {stock: 'cinestill800t', warm: 8},
+    alts: [
+      {stock: 'portra', mood: 'hk2000', moodAmt: 80, warm: 4},
+      {stock: 'portra', mood: 'augchristmas', moodAmt: 80}
+    ]
+  },
+  mono: {
+    label: ['흑백 · 강한 대비', 'モノクロ・強いコントラスト', 'B&W · high contrast', '黑白・強烈對比'],
+    why: [
+      '이미 흑백이거나 명암이 강한 사진이에요. 거친 입자의 TRI-X 400이 깊은 검정과 입자를 살려줘요.',
+      'すでにモノクロか、明暗の強い写真です。粒状感のあるTRI-X 400が深い黒と粒子を引き出します。',
+      'Already black & white, or high contrast — grainy TRI-X 400 brings out deep blacks and texture.',
+      '已是黑白或明暗對比強烈的照片 — 顆粒感十足的 TRI-X 400 能留下深邃的黑與質感。'
+    ],
+    primary: {stock: 'trix'},
+    alts: [
+      {stock: 'hp5'},
+      {stock: 'trix', mood: 'moriyama1971', moodAmt: 80}
+    ]
+  },
+  golden: {
+    label: ['노을 · 따뜻한 오후', '夕焼け・あたたかい午後', 'Golden hour · warm afternoon', '夕陽・溫暖午後'],
+    why: [
+      '노을처럼 노란 빛이 화면을 채워요. 황금빛 GOLD 200이 한층 더 포근하게 만들어줘요.',
+      '夕焼けのように黄色い光が画面いっぱいに広がっています。黄金色のGOLD 200がさらにあたたかく仕上げます。',
+      'Golden light fills the frame — GOLD 200 turns it even warmer and more nostalgic.',
+      '像夕陽一樣的暖黃光線充滿畫面 — 金黃的 GOLD 200 讓它更加溫暖耐看。'
+    ],
+    primary: {stock: 'gold200', warm: 8},
+    alts: [
+      {stock: 'portra', mood: 'montmartre2001', moodAmt: 80},
+      {stock: 'portra', warm: 4}
+    ]
+  },
+  portrait_warm: {
+    label: ['인물 · 따뜻한 피부톤', '人物・あたたかい肌色', 'Portrait · warm skin', '人物・溫暖膚色'],
+    why: [
+      '피부톤이 많고 빛이 따뜻해요. PORTRA 400이 피부를 부드럽고 자연스럽게 살려줘요.',
+      '肌の色が多く、光もあたたかいです。PORTRA 400が肌をやわらかく自然に仕上げます。',
+      'Lots of skin tones in warm light — PORTRA 400 renders skin soft and natural.',
+      '膚色佔比高、光線也溫暖 — PORTRA 400 能把肌膚拍得柔和自然。'
+    ],
+    primary: {stock: 'portra', warm: 5},
+    alts: [
+      {stock: 'gold200', warm: 4},
+      {stock: 'pro400h'}
+    ]
+  },
+  portrait_cool: {
+    label: ['인물 · 서늘한 빛', '人物・涼やかな光', 'Portrait · cool light', '人物・冷調光線'],
+    why: [
+      '피부톤이 많고 빛이 서늘해요. PRO 400H가 파스텔처럼 맑고 부드럽게 표현해줘요.',
+      '肌の色が多く、光が涼やかです。PRO 400Hがパステル調に明るくやわらかく仕上げます。',
+      'Skin tones in cool light — PRO 400H keeps them pastel-soft and airy.',
+      '膚色佔比高、光線偏冷 — PRO 400H 以粉霧般的柔和色調呈現。'
+    ],
+    primary: {stock: 'pro400h', warm: -3},
+    alts: [
+      {stock: 'portra'},
+      {stock: 'e100'}
+    ]
+  },
+  nature: {
+    label: ['자연 · 초록 풍경', '自然・緑の風景', 'Nature · greens', '自然・綠色風景'],
+    why: [
+      '초록이 많은 야외 풍경이에요. VELVIA 50이 산과 들의 초록을 진하고 선명하게 담아줘요.',
+      '緑の多い屋外の風景です。VELVIA 50が山や野原の緑を濃く鮮やかに描きます。',
+      'An outdoor scene full of greens — VELVIA 50 makes foliage deep and vivid.',
+      '綠意豐富的戶外風景 — VELVIA 50 能把山林草木的綠拍得濃郁鮮明。'
+    ],
+    primary: {stock: 'velvia50'},
+    alts: [
+      {stock: 'ektar100'},
+      {stock: 'gold200'}
+    ]
+  },
+  snow: {
+    label: ['겨울 · 설경', '冬・雪景色', 'Winter · snow', '冬季・雪景'],
+    why: [
+      '하얗고 밝은 겨울 풍경이에요. LOVE LETTER 1995가 눈빛을 부드럽고 따뜻하게 감싸줘요.',
+      '白く明るい冬の風景です。LOVE LETTER 1995が雪の光をやわらかく包み込みます。',
+      'A bright, white winter scene — LOVE LETTER 1995 wraps the snowlight in a soft warm glow.',
+      '明亮潔白的冬日景象 — LOVE LETTER 1995 為雪光裹上一層柔和暖意。'
+    ],
+    primary: {stock: 'portra', mood: 'loveletter1995', moodAmt: 80, warm: 2},
+    alts: [
+      {stock: 'acros'},
+      {stock: 'e100'}
+    ]
+  },
+  bright_travel: {
+    label: ['쨍한 낮 · 여행', 'まぶしい昼・旅行', 'Bright day · travel', '晴朗白天・旅行'],
+    why: [
+      '밝고 색이 선명한 낮 사진이에요. EKTAR 100이 하늘과 색을 맑고 쨍하게 담아줘요.',
+      '明るく色鮮やかな昼の写真です。EKTAR 100が空と色を澄んでくっきり描きます。',
+      'A bright, vivid daytime shot — EKTAR 100 keeps skies and colours crisp and clean.',
+      '明亮、色彩鮮明的白天照片 — EKTAR 100 讓天空與色彩乾淨俐落。'
+    ],
+    primary: {stock: 'ektar100'},
+    alts: [
+      {stock: 'gold200', warm: 3},
+      {stock: 'velvia50'}
+    ]
+  },
+  bright_warm: {
+    label: ['밝은 낮 · 따뜻한 스냅', '明るい昼・あたたかいスナップ', 'Bright day · warm snap', '明亮白天・溫暖隨拍'],
+    why: [
+      '밝고 노란 빛이 감도는 사진이에요. GOLD 200이 가족·여행 스냅처럼 따뜻하게 물들여요.',
+      '明るく黄色い光が漂う写真です。GOLD 200が家族・旅行のスナップのようにあたたかく色づけます。',
+      'Bright with a warm yellow cast — GOLD 200 gives it that cosy family-trip feel.',
+      '明亮又帶著暖黃光線 — GOLD 200 把它染成家庭旅遊般的溫暖色調。'
+    ],
+    primary: {stock: 'gold200', warm: 4},
+    alts: [
+      {stock: 'portra', warm: 2},
+      {stock: 'ektar100'}
+    ]
+  },
+  bright_airy: {
+    label: ['밝고 맑은 사진', '明るく澄んだ写真', 'Bright & airy', '明亮清透'],
+    why: [
+      '밝고 색이 담백한 사진이에요. EKTACHROME E100이 맑고 깨끗한 공기를 살려줘요.',
+      '明るく色が淡い写真です。EKTACHROME E100が澄んで清らかな空気を残します。',
+      'Bright with gentle colour — EKTACHROME E100 keeps the air clean and clear.',
+      '明亮、色彩淡雅的照片 — EKTACHROME E100 留下清透乾淨的空氣感。'
+    ],
+    primary: {stock: 'e100'},
+    alts: [
+      {stock: 'pro400h'},
+      {stock: 'superia'}
+    ]
+  },
+  rain_calm: {
+    label: ['비·흐린 날 · 차분한 톤', '雨・曇り・落ち着いたトーン', 'Rainy · calm tones', '雨天・陰天・沉靜色調'],
+    why: [
+      '색이 차분하고 회색빛이 감도는 사진이에요. LOVE LETTER 1995가 안개 낀 듯 부드럽게 감싸줘요.',
+      '色が落ち着き、灰色がかった写真です。LOVE LETTER 1995が霧のようにやわらかく包みます。',
+      'Muted, greyish tones — LOVE LETTER 1995 softens them like a misty day.',
+      '色彩沉靜、帶著灰調的照片 — LOVE LETTER 1995 像薄霧般輕柔包覆。'
+    ],
+    primary: {stock: 'portra', mood: 'loveletter1995', moodAmt: 70, warm: -2},
+    alts: [
+      {stock: 'pro400h'},
+      {stock: 'portra', mood: 'leiter1957', moodAmt: 80}
+    ]
+  },
+  cool_city: {
+    label: ['차가운 도시 · 일상', '冷たい街・日常', 'Cool city · everyday', '冷調城市・日常'],
+    why: [
+      '파란빛이 도는 차가운 사진이에요. SUPERIA 400이 시원한 시안 블루로 거리를 담아줘요.',
+      '青みがかった冷たい写真です。SUPERIA 400が涼しげなシアンブルーで街を描きます。',
+      'A cool, blue-leaning scene — SUPERIA 400 gives the street a fresh cyan cast.',
+      '偏藍的冷調照片 — SUPERIA 400 以清爽的青色藍調描繪街景。'
+    ],
+    primary: {stock: 'superia'},
+    alts: [
+      {stock: 'e100'},
+      {stock: 'portra', mood: 'y2k2003', moodAmt: 80}
+    ]
+  },
+  vivid_everyday: {
+    label: ['색이 쨍한 일상', '色の強い日常', 'Vivid everyday', '色彩鮮豔的日常'],
+    why: [
+      '색이 진하고 활기찬 사진이에요. EKTAR 100이 빨강·파랑을 선명하게 살려줘요.',
+      '色が濃く元気な写真です。EKTAR 100が赤や青を鮮やかに引き立てます。',
+      'Colourful and lively — EKTAR 100 makes reds and blues pop.',
+      '色彩濃烈、充滿活力 — EKTAR 100 讓紅與藍更鮮明。'
+    ],
+    primary: {stock: 'ektar100', warm: 2},
+    alts: [
+      {stock: 'portra', mood: 'eggleston1976', moodAmt: 80},
+      {stock: 'gold200'}
+    ]
+  },
+  everyday: {
+    label: ['무난한 일상 스냅', '無難な日常スナップ', 'Everyday snap', '百搭日常隨拍'],
+    why: [
+      '어느 필름에나 잘 어울리는 사진이에요. PORTRA 400으로 부드럽고 자연스럽게 마무리해요.',
+      'どのフィルムにも合う写真です。PORTRA 400でやわらかく自然に仕上げます。',
+      'A photo that suits any film — PORTRA 400 finishes it soft and natural.',
+      '適合各種底片的照片 — PORTRA 400 以柔和自然的色調收尾。'
+    ],
+    primary: {stock: 'portra'},
+    alts: [
+      {stock: 'gold200'},
+      {stock: 'superia'}
+    ]
   }
-  return best;
+};
+const REC_MASTER_IDS = MASTER_FILTERS.map(m => m.id);
+const recT = a => L3(a[0], a[1], a[2], a[3]);
+
+/* 분위기 판별 — 위에서부터 먼저 맞는 규칙 하나를 고른다. 수치는 analyze() 실측치
+   (lmean·contrast·sat·skin·green·blue 는 0~1 비율, warm 은 픽셀 평균 R-B(−1~1)) */
+function classifyScene(f) {
+  const lum = f.lmean, ct = f.contrast, sat = f.sat, warm = f.warm;
+  const face = (f.face !== undefined ? f.face : f.skin), green = f.green, blue = f.blue;
+  /* 이미 흑백인 사진 → 모노 */
+  if (sat < 0.06) return 'mono';
+  /* 아주 어두운 사진(평균 루마 0.22 미만) — 밤·야경. 따뜻한 빛이면 실내 조명, 아니면 네온·가로등 */
+  if (lum < 0.22) return (warm > 0.05 || (warm > 0.03 && green > 0.2)) ? 'night_warm' : 'night_neon';
+  /* 명암이 세고 색이 거의 없는 드라마틱 흑백 */
+  if (ct > 0.30 && sat < 0.24 && warm < 0.02) return 'mono';
+  /* 노을·따뜻한 오후 — 노란 빛이 화면을 채우고 아직 밝지 않은 (색이 쨍한 화면은 뺀다) */
+  if (warm > 0.085 && lum < 0.52 && sat < 0.48) return 'golden';
+  /* 인물 — 좁은 피부톤 상자(얼굴·목·팔)가 화면의 6% 이상 */
+  if (face > 0.06) return warm >= 0.03 ? 'portrait_warm' : 'portrait_cool';
+  /* 자연 — 초록이 많은 야외 */
+  if (green > 0.18 && lum > 0.28) return 'nature';
+  /* 설경 — 아주 밝고 색이 적은 하얀 화면 */
+  if (lum > 0.70 && sat < 0.20 && warm <= 0.03) return 'snow';
+  /* 비·흐린 날 — 회색빛이 많고 대비가 낮은 차분한 화면 */
+  if (sat < 0.21 && ct < 0.24 && lum < 0.64) return 'rain_calm';
+  /* 밝은 낮 */
+  if (lum > 0.55) {
+    if (sat > 0.30) return 'bright_travel';
+    if (warm > 0.035) return 'bright_warm';
+    return 'bright_airy';
+  }
+  /* 차가운 도시 — 파랑이 많거나 전체가 푸른 쪽으로 기운 화면 (따뜻한 색이 섞인 쨍한 화면은 아래 vivid 로) */
+  if (warm < -0.03 || (blue > 0.14 && warm < 0.04)) return 'cool_city';
+  /* 색이 쨍한 일상 */
+  if (sat > 0.40) return 'vivid_everyday';
+  return 'everyday';
 }
 
+/* 추천 프리셋의 필름 이름 — 화면 카드와 같은 짧은 이름(800TUNGSTEN → CINESTILL 800T) */
+function recFilmName(p) {
+  const id = p.mood || p.stock;
+  return QP_NAME[id] || (S[id] ? S[id].short : id);
+}
+function recSubName(p) {
+  if (!p.mood) return '';
+  return REC_MASTER_IDS.indexOf(p.mood) !== -1
+    ? L3('거장 필터', '巨匠フィルター', 'master filter', '大師濾鏡')
+    : L3('시네마 무드', 'シネマムード', 'cinema mood', '電影氛圍');
+}
+/* 프리셋을 적용했을 때 슬라이더에 들어갈 최종값 — applyDefaults 의 무드 믹스 공식 그대로 */
+function recResolved(p) {
+  const st = S[p.stock], ms = p.mood ? S[p.mood] : null;
+  const m = ms ? ((p.moodAmt !== undefined ? p.moodAmt : 80) / 100) : 0;
+  const mix2 = (a, b) => a * (1 - m) + b * m;
+  let grain = Math.round(mix2(st.defaults.grain, ms ? ms.defaults.grain : 0) * 100);
+  let hal = Math.round(mix2(st.defaults.hal, ms ? ms.defaults.hal : 0) * 100);
+  if (p.grain !== undefined) grain = p.grain;
+  if (p.hal !== undefined) hal = p.hal;
+  return {grain, hal, moodAmount: Math.round(m * 100)};
+}
+/* 지금 화면이 이 프리셋과 같은 상태인지 (필름·무드·무드 농도·색온도·그레인·할레이션) */
+function recPresetActive(p) {
+  if (!p || !S[p.stock]) return false;
+  if (state.stockId !== p.stock) return false;
+  if ((state.moodId || null) !== (p.mood || null)) return false;
+  const exp = recResolved(p);
+  if (p.mood && Math.round(state.mood * 100) !== exp.moodAmount) return false;
+  if (warmNum() !== (p.warm !== undefined ? p.warm : 0)) return false;
+  if (Math.round(state.grain * 100) !== exp.grain) return false;
+  if (Math.round(state.hal * 100) !== exp.hal) return false;
+  return true;
+}
+
+/* 분위기를 다시 고르고 카드를 그린다 — 새 사진을 열 때(useImage)와 언어를 바꿀 때(setLang) */
 function refreshRecommendation() {
-  if (!state.img) return;
-  const f = analyze(state.img);
-  const r = recommend(f);
-  state.recId = r.id;
-  const st = S[r.id];
-  $('#recBox').style.display = 'flex';
-  $('#recName').innerHTML = `${st.label} <span>· ${whyText(r.key) || stockText(st).tags[0]}</span>`;
-  $('#recApply').textContent = (r.id === state.stockId) ? T('적용됨') : T('적용');
-  $('#recApply').disabled = (r.id === state.stockId);
+  const box = $('#recBox');
+  if (!box) return;
+  if (!state.img) { box.style.display = 'none'; state.rec = null; state.recId = null; return; }
+  const f = (state.features && state.features.lmean !== undefined && state.features.neon !== undefined)
+    ? state.features : analyze(state.img);
+  const scene = classifyScene(f);
+  const def = REC_SCENES[scene] || REC_SCENES.everyday;
+  state.rec = {scene, def, features: f};
+  state.recId = def.primary.mood || def.primary.stock;
+  box.style.display = 'block';
+  renderRecCard();
   renderStocks();
+}
+
+/* 추천 카드 — 컴팩트: 한 줄 요약(분위기·1순위 필름·적용 버튼) + 이유 한 줄 + 보조 추천 칩 1~2개 + 프라이버시 한 줄 */
+function renderRecCard() {
+  const box = $('#recBox');
+  const rec = state.rec;
+  if (!box || !rec) return;
+  const def = rec.def, primary = def.primary, alts = (def.alts || []).slice(0, 2);
+  const onP = recPresetActive(primary);
+  const chip = (p, i) => {
+    const on = recPresetActive(p);
+    return `<button type="button" class="rec-alt${on ? ' on' : ''}" data-rec="${i}" aria-pressed="${on}">${recFilmName(p)}</button>`;
+  };
+  box.innerHTML =
+    `<div class="rec-head">
+      <span class="ic" aria-hidden="true">◎</span>
+      <span class="tx">
+        <span class="t1"><b>${L3('이 사진 무드 추천', 'この写真のムード提案', 'Mood match for this photo', '這張照片的氛圍推薦')}</b> · ${recT(def.label)}</span>
+        <span class="t2" id="recName">${recFilmName(primary)}${primary.mood ? `<span class="mood">${recSubName(primary)}</span>` : ''}</span>
+      </span>
+      <button type="button" class="rec-apply" id="recApply" data-rec="p"${onP ? ' disabled' : ''}>${onP ? T('적용됨') : T('적용')}</button>
+    </div>
+    <p class="rec-why" id="recWhy">${recT(def.why)}</p>
+    ${alts.length ? `<div class="rec-alts" id="recAlts">
+      <span class="al-lb">${L3('다른 추천', 'ほかの提案', 'Also try', '其他推薦')}</span>
+      ${alts.map(chip).join('')}
+    </div>` : ''}
+    <p class="rec-note">${L3('🔒 사진은 서버로 전송하지 않고 이 브라우저 안에서 밝기·색감·대비만 살펴봤어요.', '🔒 写真はサーバーに送らず、このブラウザ内で明るさ・色味・コントラストだけを見ました。', '🔒 Your photo never leaves this browser — only brightness, colour and contrast are read here.', '🔒 照片不會上傳伺服器，只在這個瀏覽器裡讀取亮度、色調與對比。')}</p>`;
+  syncRecState();
+}
+
+/* 카드 안 '적용/적용됨' 표시만 지금 상태에 맞춘다 — 필름·무드를 바꿀 때마다 불린다 */
+function syncRecState() {
+  const rec = state.rec, box = $('#recBox');
+  if (!rec || !box || box.style.display === 'none') return;
+  const rb = $('#recApply');
+  if (rb) {
+    const on = recPresetActive(rec.def.primary);
+    rb.textContent = on ? T('적용됨') : T('적용');
+    rb.disabled = on;
+  }
+  box.querySelectorAll('.rec-alt').forEach(b => {
+    const p = rec.def.alts && rec.def.alts[+b.dataset.rec];
+    const on = !!p && recPresetActive(p);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+/* 원탭 적용 — 추천 필름·무드와 색온도·그레인·할레이션(기존 슬라이더)을 한 번에 건다 */
+function applyRecPreset(p, source, slot) {
+  if (!p || !S[p.stock] || (p.mood && !S[p.mood])) return;
+  const wantMood = p.mood || null;
+  const curMood = state.moodId || null;
+  if (state.stockId !== p.stock) selectStock(p.stock, true, source || 'ai_rec');
+  if (curMood !== wantMood) {
+    if (wantMood) {
+      state.moodId = null;                       /* selectMood 의 '이미 켜짐' 조기 반환을 피한다 */
+      state.mood = (p.moodAmt !== undefined ? p.moodAmt : 80) / 100;
+      selectMood(wantMood);                      /* 무드 UI·권장값·렌더까지 */
+    } else {
+      selectMood(null);
+    }
+  } else {
+    if (wantMood) state.mood = (p.moodAmt !== undefined ? p.moodAmt : 80) / 100;
+    applyDefaults(p.stock);
+  }
+  state.warm = (p.warm !== undefined ? p.warm : 0) / 50;   /* 색온도는 프리셋 값(없으면 0)으로 되돌린다 */
+  if (p.grain !== undefined) state.grain = p.grain / 100;
+  if (p.hal !== undefined) state.hal = p.hal / 100;
+  paintDetail();
+  const tag = comboLabel();
+  $('#tagAfter').textContent = tag;
+  $('#stateText').textContent = (state.developed ? 'DEVELOPED · ' : 'READY · ') + tag;
+  syncCutFromState();
+  if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); }
+  else render();
+  if (state.developed) renderCurator();
+  syncRecState();
+  track('ai_rec_apply', {
+    scene: (state.rec && state.rec.scene) || 'none', slot: slot || 'primary',
+    film: p.stock, mood: wantMood || 'none', warm: p.warm !== undefined ? p.warm : 0
+  });
+  const parts = [
+    L3('색온도 ', '色温度 ', 'warmth ', '色溫 ') + warmText(),
+    L3('그레인 ', '粒子 ', 'grain ', '顆粒 ') + Math.round(state.grain * 100),
+    L3('할레이션 ', 'ハレーション ', 'halation ', '光暈 ') + Math.round(state.hal * 100)
+  ].join(' · ');
+  const lockHint = (wantMood && typeof isMoodLocked === 'function' && isMoodLocked(wantMood))
+    ? ' · ' + L3('저장은 패스 전용(미리보기 무료)', '保存はパス専用(プレビュー無料)', 'saving needs the pass (preview free)', '儲存需通行證（預覽免費）')
+    : '';
+  toast(`🎨 ${comboLabel()} · ${L3('자동 추천 적용', 'おすすめを適用', 'AI pick applied', '已套用推薦')} — ${parts}${lockHint}`);
 }
 
 /* ------------------------------------------------------------------ frame / stamp opts */
@@ -9291,7 +9636,16 @@ function buildUI() {
     };
   }
 
-  $('#recApply').onclick = () => { if (state.recId) selectStock(state.recId, false, 'recommend'); };
+  /* 사진 분위기 자동 추천 — 카드·보조 칩 모두 원탭 적용(이벤트 위임: 카드 내용은 다시 그려진다) */
+  const recBoxEl = $('#recBox');
+  if (recBoxEl) recBoxEl.onclick = e => {
+    const b = e.target.closest('[data-rec]');
+    if (!b || !state.rec) return;
+    const k = b.dataset.rec;
+    if (k === 'p') { applyRecPreset(state.rec.def.primary, 'ai_rec', 'primary'); return; }
+    const alt = state.rec.def.alts && state.rec.def.alts[+k];
+    if (alt) applyRecPreset(alt, 'ai_rec_alt', 'alt' + (+k + 1));
+  };
   $('#heroShow').onclick = () => {
     $('#hero').classList.remove('gone');
     $('#heroMini').classList.remove('on');
