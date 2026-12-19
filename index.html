@@ -7943,7 +7943,9 @@ const UTM = (function () {
 function track(name, params) {
   try {
     if (window.gaInternal === true) return;
-    if (typeof gtag === 'function') gtag('event', name, Object.assign({}, UTM, params || {}));
+    /* transport_type: 'beacon' — 외부 결제창(리틀리·검로드)으로 이동하는 순간 페이지가 내려가도
+       구매 클릭 이벤트가 유실되지 않게 beacon 으로 보낸다. */
+    if (typeof gtag === 'function') gtag('event', name, Object.assign({transport_type: 'beacon'}, UTM, params || {}));
   } catch (e) {}
 }
 
