@@ -814,6 +814,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     font-size:11px; line-height:1.5; color:#ffd9cf; letter-spacing:.01em; word-break:keep-all}
   #payBonus b{color:#fff; font-weight:700}
   #payBonus span{color:#c8a79e; font-weight:400; white-space:nowrap}
+  #payBonus .pbnote{display:block; margin-top:3px; font-size:10px; line-height:1.45; color:#f0cdc3; white-space:normal}
   #payBonus[hidden]{display:none}
   /* 한국어 화면의 기본 채널(리틀리) — 테두리를 밝히고 '추천' 배지를 붙인다 */
   .payopt .poc.pick{border-color:rgba(216,185,138,.62);
@@ -1075,6 +1076,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     font-size:12px; line-height:1.55; color:#f4e9dc; word-break:keep-all; overflow-wrap:anywhere;
     background:linear-gradient(180deg,rgba(226,85,60,.17),rgba(226,85,60,.04))}
   .restdeal b{color:#ffb9a6; font-weight:700}
+  .restpass{margin:10px 0 0; padding:8px 11px; border:1px solid rgba(216,185,138,.3); border-radius:9px;
+    background:rgba(216,185,138,.07); font-size:11.5px; line-height:1.55; color:#e8dcc6;
+    word-break:keep-all; overflow-wrap:anywhere}
+  .restpass::before{content:"🛡️"; margin-right:5px}
+  .restpass b{color:#ffd9a3; font-weight:700}
   #restCta{margin-top:12px; width:100%; font-size:13px; padding:13px 12px; line-height:1.3}
   .restfoot{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:11px}
   .restfoot button{appearance:none; border:0; background:transparent; color:#6b6760; font-size:10.5px;
@@ -1089,6 +1095,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     .restfiles .rf{grid-template-columns:1fr; gap:2px; padding:8px 10px}
     .restfiles .k{font-size:10px}
     .restdeal{font-size:11.5px; padding:9px 10px}
+    .restpass{font-size:11px; padding:7px 9px}
     #restCta{font-size:12.5px; padding:12px 10px}
   }
   /* 다시 열기 배너 — 팝업을 닫아도 페이지 하단에 남는다 */
@@ -2087,6 +2094,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <div class="rf"><span class="k" id="restWhereK"></span><span class="v" id="restWhereV"></span></div>
     </div>
     <div class="restdeal" id="restDeal"></div>
+    <p class="restpass" id="restPassNote"></p>
     <a class="btn primary" id="restCta" href="https://litt.ly/callest2017/sale/HPLTE83" target="_blank" rel="noopener noreferrer"></a>
     <div class="restfoot">
       <button type="button" id="restToday"></button>
@@ -8331,10 +8339,10 @@ function syncPassOptions() {
     try { live = restoreEventLive(); } catch (e) { live = false; }
     bn.hidden = !live;
     if (live) bn.innerHTML = L3(
-      '~12.31 리틀리 결제 시 <b>옛사진 1:1 복원 1장 무료</b> <span>(검로드 제외)</span>',
-      '12.31まで Littly決済で<b>昔の写真1:1復元1枚無料</b> <span>（Gumroadは対象外）</span>',
-      'Until 12.31 on Littly: <b>one free 1:1 old-photo restoration</b> <span>(Gumroad excluded)</span>',
-      '至 12.31 在 Littly 付款：<b>老照片 1:1 修復 1 張免費</b> <span>（Gumroad 不適用）</span>');
+      '~12.31 리틀리 결제 시 <b>옛사진 1:1 복원 1장 무료</b> <span>(검로드 제외)</span><span class="pbnote">복원이 어려운 사진은 패스 차감 없이 먼저 안내드립니다.</span>',
+      '12.31まで Littly決済で<b>昔の写真1:1復元1枚無料</b> <span>（Gumroadは対象外）</span><span class="pbnote">復元が難しいお写真は、パスを消費せず事前にご案内します。</span>',
+      'Until 12.31 on Littly: <b>one free 1:1 old-photo restoration</b> <span>(Gumroad excluded)</span><span class="pbnote">If a photo is too damaged to restore, we’ll let you know first without deducting a pass.</span>',
+      '至 12.31 在 Littly 付款：<b>老照片 1:1 修復 1 張免費</b> <span>（Gumroad 不適用）</span><span class="pbnote">若照片受損嚴重無法修復，會先通知您且不扣除通行證次數。</span>');
   }
   try { syncPayPreview(); } catch (e) {}
 }
@@ -9823,6 +9831,11 @@ function renderRestoreEvent() {
     : L3('디지털 암실 24컷 패스 <b>(5,900원 · 카카오페이·네이버페이 3초 결제)</b> + 전공자 1:1 사진 복원 <b>1장 무료</b>',
       'デジタル暗室 24カットパス<b>（5,900ウォン・カカオペイ／ネイバーペイ決済）</b>＋専攻者による1:1写真復元<b>1枚無料</b>',
       'Digital Darkroom 24-shot pass <b>(₩5,900 · KakaoPay / NaverPay)</b> + one <b>free 1:1 restoration</b> by the photographer', '數位暗房 24 張通行證 <b>（5,900 韓元 · KakaoPay／NaverPay）</b> ＋ 攝影師 1:1 修復 <b>1 張免費</b>');
+  el('restPassNote').innerHTML = L3(
+    '복원이 어려운 사진은 <b>패스 차감 없이</b> 먼저 안내드립니다.',
+    '復元が難しいお写真は、<b>パスを消費せず</b>事前にご案内します。',
+    'If a photo is too damaged to restore, we’ll let you know first <b>without deducting a pass</b>.',
+    '若照片受損嚴重無法修復，會先通知您且<b>不扣除通行證次數</b>。');
   el('restCta').textContent = saleLive()
     ? L3('3,900원에 24컷 패스 + 무료 복원 받기 (정가 5,900원) →', '', '', '')
     : L3('5,900원에 24컷 패스 + 무료 복원 받기 →',
