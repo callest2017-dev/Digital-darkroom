@@ -108,8 +108,8 @@
       </tr>
       <tr>
         <td data-label="구분">방문 통계(익명)</td>
-        <td data-label="항목">접속 기기·브라우저 정보, 화면 크기, 접속한 페이지·이용 이벤트, 대략적 지역(IP 기반), 쿠키 식별자</td>
-        <td data-label="보관 위치">Google Analytics 4(미국 소재 Google LLC)</td>
+        <td data-label="항목">접속 기기·브라우저 정보, 화면 크기, 접속한 페이지·이용 이벤트, 대략적 지역(IP 기반), 쿠키 식별자, 화면 이용 장면(세션 녹화·히트맵)</td>
+        <td data-label="보관 위치">Google Analytics 4(Google LLC) · Microsoft Clarity(Microsoft Corporation) — 미국 소재</td>
         <td data-label="목적">기능 개선을 위한 통계. 이름·연락처 등 이용자를 식별하는 정보는 수집하지 않습니다.</td>
       </tr>
     </tbody>
@@ -123,18 +123,19 @@
     <li>직전 작업 복구를 위해 마지막 사진의 축소본이 기기의 브라우저 저장소에 남을 수 있습니다. 이 값도 기기 밖으로 나가지 않으며, 아래 5항의 방법으로 언제든 지울 수 있습니다.</li>
   </ul>
 
-  <h2>3. 방문 통계(Google Analytics 4)</h2>
+  <h2>3. 방문 통계(Google Analytics 4 · Microsoft Clarity)</h2>
   <ul>
     <li>디지털 암실은 방문 흐름을 파악하기 위해 Google Analytics 4(측정 ID <code>G-W1395YERLZ</code>)를 사용합니다. 수집 항목은 페이지 조회, 기능 이용 이벤트(<code>scroll_depth</code>, <code>dwell_time</code>, <code>paywall_view</code>, <code>develop_start</code>, <code>download_photo</code>, <code>pass_buy_click_littly</code>·<code>pass_buy_click_gumroad</code> 등 구매 클릭 이벤트), 기기·브라우저 정보, IP에서 유추한 대략적 지역입니다.</li>
     <li>이벤트는 외부 결제창으로 이동하는 순간에도 유실되지 않도록 <code>transport_type: beacon</code> 방식으로 전송되며, 주소의 UTM 파라미터(<code>utm_source</code>·<code>utm_medium</code>·<code>utm_campaign</code>·<code>utm_content</code>·<code>utm_term</code>)가 통계에 함께 전달됩니다.</li>
     <li>GA4는 쿠키(<code>_ga</code>, <code>_ga_*</code>)와 유사 기술을 사용하며, 이 정보는 Google의 개인정보처리방침에 따라 처리됩니다.</li>
     <li>운영자가 내부 점검용으로 주소에 <code>?internal=1</code>을 붙여 방문한 브라우저는 통계에서 제외되며(<code>ga_internal</code> 표시가 기기에 남습니다), 그 브라우저에서는 통계 스크립트를 아예 내려받지 않습니다.</li>
     <li>통계 수집을 원하지 않으시면 브라우저의 쿠키·추적 차단 설정, 시크릿 창, 또는 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics 차단 브라우저 부가기능</a>을 사용하시면 됩니다. 이 경우에도 디지털 암실의 기능은 모두 그대로 동작합니다.</li>
+    <li>화면 사용 흐름을 살펴 기능을 개선하기 위해 <b>Microsoft Clarity</b>(Microsoft Corporation, 미국)의 무료 세션 녹화·히트맵도 함께 사용합니다. 클릭·스크롤·마우스 이동 등 화면 이용 장면이 익명으로 기록되고, <b>입력란에 입력한 값과 드롭다운 선택값은 자동으로 가려집니다(마스킹)</b>. Clarity는 쿠키(<code>_clck</code>, <code>_clsk</code>)를 사용하며, 녹화는 30일, 히트맵은 9개월 뒤 자동 삭제됩니다. 내부 점검용 주소(<code>?internal=1</code>)로 방문한 브라우저에서는 Clarity 스크립트도 내려받지 않습니다. Clarity 수집을 원하지 않으시면 브라우저의 쿠키·추적 차단 설정이나 시크릿 창을 사용하시면 되고, 이 경우에도 기능은 모두 그대로 동작합니다.</li>
   </ul>
 
   <h2>4. 쿠키·localStorage</h2>
   <ul>
-    <li>디지털 암실은 자체적으로 쿠키를 설정하지 않습니다. 쿠키는 위 Google Analytics 4가 방문 통계를 위해 사용합니다.</li>
+    <li>디지털 암실은 자체적으로 쿠키를 설정하지 않습니다. 쿠키는 위 Google Analytics 4와 Microsoft Clarity가 방문 통계를 위해 사용합니다.</li>
     <li>기능 제공을 위해 브라우저 저장소(localStorage)에 아래 값이 저장됩니다. 모두 <b>이용자 기기 안에만</b> 남으며 서버로 보내지 않습니다.
       <ul>
         <li><code>dd-rollpass-v1</code> — 무료 현상 횟수·보유 컷·사용 기록(인증 코드·백업 코드 포함)</li>
@@ -150,13 +151,14 @@
   <h2>5. 보관 기간과 파기</h2>
   <ul>
     <li>기기에 저장된 정보는 이용자가 지우거나 덮어쓸 때까지 남습니다. 브라우저의 <b>사이트 데이터 삭제</b>로 언제든 모두 지울 수 있습니다.</li>
-    <li>운영자는 이용자 데이터를 보관하지 않으므로 별도로 파기할 정보가 없습니다. 방문 통계는 Google Analytics 4의 보유 기간 설정(기본 14개월)에 따라 자동 삭제됩니다.</li>
+    <li>운영자는 이용자 데이터를 보관하지 않으므로 별도로 파기할 정보가 없습니다. 방문 통계는 Google Analytics 4의 보유 기간 설정(기본 14개월), Microsoft Clarity의 보관 기간(녹화 30일·히트맵 9개월)에 따라 자동 삭제됩니다.</li>
   </ul>
 
   <h2>6. 외부 서비스 연결</h2>
   <p>디지털 암실은 아래 외부 서비스를 연결합니다. 해당 서비스에는 접속 시 IP·브라우저 정보가 전달되며, 각 서비스의 개인정보처리방침이 적용됩니다. 글꼴은 페이지 안에 포함되어 있어 외부 글꼴 서버를 불러오지 않습니다.</p>
   <ul>
     <li><b>Google Analytics 4</b>(Google LLC, 미국) — 익명 방문 통계. 위 3항 참고.</li>
+    <li><b>Microsoft Clarity</b>(Microsoft Corporation, 미국) — 익명 세션 녹화·히트맵. 위 3항 참고.</li>
     <li><b>리틀리(Littly), 검로드(Gumroad)</b> — 이용자가 구매 버튼을 누를 때 해당 사이트로 이동하며, <b>결제 정보(카카오페이·네이버페이·카드 등)는 그 사이트와 결제 수단 제공사에서 처리</b>됩니다. 디지털 암실은 카드 정보를 받지 않습니다. 결제 후 이메일 등으로 받은 인증 코드는 디지털 암실 화면에 입력하며, 그 값은 이용자 기기에만 저장됩니다.</li>
     <li><b>GitHub Pages</b>(GitHub, Inc.) — 정적 웹사이트 호스팅. 접속 시 IP·브라우저 정보가 서버 접속 기록으로 남을 수 있습니다.</li>
   </ul>
@@ -202,23 +204,23 @@
     <li><b>Photos you pick</b> — processed with WebGL/Canvas <b>on your device</b> for developing, preview and saving. The file is <b>not uploaded</b> or sent to any server. Saved files carry no original EXIF and no GPS location.</li>
     <li><b>On-device storage (localStorage)</b> — free trial count, remaining cuts and usage records, backup code, cuts charged with a code, language, frame/date-stamp/background settings, per-cut recipes, a small downscaled copy of your last photo for resuming work, and an internal-traffic flag. Stored in your browser's localStorage on your device; the operator cannot read it.</li>
     <li><b>Session storage (sessionStorage)</b> — UTM parameters of the link you arrived from and a flag that keeps one event from being counted twice per session. Cleared when you close the tab.</li>
-    <li><b>Anonymous analytics</b> — device/browser information, screen size, pages and feature events, approximate region derived from IP, and cookie identifiers, collected by Google Analytics 4 (Google LLC, USA) to improve the app.</li>
+    <li><b>Anonymous analytics</b> — device/browser information, screen size, pages and feature events, approximate region derived from IP, cookie identifiers, and screen usage recordings/heatmaps, collected by Google Analytics 4 (Google LLC, USA) and Microsoft Clarity (Microsoft Corporation, USA) to improve the app.</li>
   </ul>
 
   <h2>2. How photos are processed — only on your device</h2>
   <p>Developing (film tone, grain, halation, frames, contact sheet) runs entirely in your browser via WebGL/Canvas, and saved files are written directly by your browser with original EXIF and GPS removed. DIGITAL DARKROOM is a static site served from GitHub Pages and has no server or database that receives your data.</p>
 
-  <h2>3. Google Analytics 4</h2>
-  <p>We use GA4 (measurement ID <code>G-W1395YERLZ</code>) for page views and feature events such as scroll depth, dwell time, paywall view and purchase-click events. Events are sent with <code>transport_type: beacon</code> so clicks on external checkout links are not lost, and UTM parameters are passed along. GA4 sets cookies (<code>_ga</code>, <code>_ga_*</code>) and processes data under Google's privacy policy. Browsers that visited with <code>?internal=1</code> are excluded from analytics. You can block analytics with your browser's cookie/tracking settings, private browsing, or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>; every feature keeps working.</p>
+  <h2>3. Google Analytics 4 and Microsoft Clarity</h2>
+  <p>We use GA4 (measurement ID <code>G-W1395YERLZ</code>) for page views and feature events such as scroll depth, dwell time, paywall view and purchase-click events. Events are sent with <code>transport_type: beacon</code> so clicks on external checkout links are not lost, and UTM parameters are passed along. GA4 sets cookies (<code>_ga</code>, <code>_ga_*</code>) and processes data under Google's privacy policy. Browsers that visited with <code>?internal=1</code> are excluded from analytics. You can block analytics with your browser's cookie/tracking settings, private browsing, or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>; every feature keeps working. We also use <b>Microsoft Clarity</b> (Microsoft Corporation, USA) for free session recordings and heatmaps: clicks, scrolling and pointer movement are recorded anonymously, and <b>values typed into input fields and dropdown selections are masked automatically</b>. Clarity uses cookies (<code>_clck</code>, <code>_clsk</code>) and deletes recordings after 30 days and heatmap data after 9 months. Browsers that visited with <code>?internal=1</code> do not download Clarity either. You can block it with your browser's cookie/tracking settings or private browsing; every feature keeps working.</p>
 
   <h2>4. Cookies and localStorage</h2>
-  <p>We set no cookies of our own; cookies are used only by Google Analytics 4. Feature settings, trial/cut records, backup code, recipes and a downscaled last-photo copy for resuming work are stored in your browser's localStorage on your device only. You can erase all of them at any time by clearing site data in your browser; your remaining cuts and settings are erased with them.</p>
+  <p>We set no cookies of our own; cookies are used only by Google Analytics 4 and Microsoft Clarity. Feature settings, trial/cut records, backup code, recipes and a downscaled last-photo copy for resuming work are stored in your browser's localStorage on your device only. You can erase all of them at any time by clearing site data in your browser; your remaining cuts and settings are erased with them.</p>
 
   <h2>5. Retention and deletion</h2>
-  <p>Data on your device stays until you delete or overwrite it — clear site data in your browser to remove it all. We keep no copy. Analytics data is deleted under Google Analytics' retention setting (14 months by default).</p>
+  <p>Data on your device stays until you delete or overwrite it — clear site data in your browser to remove it all. We keep no copy. Analytics data is deleted under Google Analytics' retention setting (14 months by default); Clarity recordings are deleted after 30 days and heatmaps after 9 months.</p>
 
   <h2>6. Third-party services</h2>
-  <p>Analytics (Google Analytics 4), purchase pages (Littly, Gumroad) and hosting (GitHub Pages). When you open one of these, your IP and browser information are shared with that service and its own policy applies. Payment details (KakaoPay, NaverPay, card, etc.) are handled by those checkout services; DIGITAL DARKROOM never receives your card details. A code you receive after purchase is entered in the app and stored only on your device. Fonts are embedded in the page; no external font server is contacted.</p>
+  <p>Analytics (Google Analytics 4, Microsoft Clarity), purchase pages (Littly, Gumroad) and hosting (GitHub Pages). When you open one of these, your IP and browser information are shared with that service and its own policy applies. Payment details (KakaoPay, NaverPay, card, etc.) are handled by those checkout services; DIGITAL DARKROOM never receives your card details. A code you receive after purchase is entered in the app and stored only on your device. Fonts are embedded in the page; no external font server is contacted.</p>
 
   <h2>7. Sharing and sale</h2>
   <p>We do not sell your personal information and do not share it with third parties except as described above or as required by law.</p>
