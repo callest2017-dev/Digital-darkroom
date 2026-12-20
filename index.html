@@ -713,6 +713,28 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .lastone .lo-go:hover{background:rgba(226,85,60,.32); border-color:rgba(226,85,60,.8)}
   @media (max-width:420px){ .lastone{padding:8px 9px 8px 10px; gap:6px} .lastone .lo-tx{font-size:10px} }
 
+  /* 현상 완료 직후 결과 화면의 저장 CTA — 결과 바로 아래에서 '무료 3장 저장'을 한 번에 누르고,
+     다음 단계(24컷 패스 페이월)로 자연스럽게 잇는 한 줄 안내 (내 사진 결과에서만 표시) */
+  .rescta{display:none; flex-direction:column; gap:7px; margin-top:12px}
+  .rescta.on{display:flex; animation:ctaPop .42s ease both}
+  .rescta[hidden]{display:none}
+  .rescta-save{appearance:none; cursor:pointer; width:100%; min-height:50px; display:flex; align-items:center; gap:10px;
+    text-align:left; padding:12px 14px; border-radius:12px; border:1px solid #e6cda4;
+    background:linear-gradient(180deg,#e4c99f,#c8a678); color:#1b1510;
+    font-size:14px; font-weight:700; line-height:1.3; letter-spacing:-.01em;
+    box-shadow:0 16px 38px -20px rgba(216,185,138,.95)}
+  .rescta-save:hover{filter:brightness(1.05)}
+  .rescta-save:active{transform:translateY(1px)}
+  .rescta-save .rc-ic{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    font-size:15px; background:rgba(27,21,16,.12); border:1px solid rgba(27,21,16,.18)}
+  .rescta-save .rc-tx{flex:1 1 auto; min-width:0; word-break:keep-all}
+  .rescta-save .rc-ar{flex:0 0 auto; font-size:19px; line-height:1; opacity:.55}
+  .rescta-next{appearance:none; cursor:pointer; width:100%; padding:9px 10px; border-radius:10px;
+    border:1px dashed rgba(216,185,138,.34); background:rgba(216,185,138,.055);
+    color:#d3c4a8; font-size:11px; line-height:1.5; letter-spacing:.005em; word-break:keep-all}
+  .rescta-next:hover{border-color:rgba(216,185,138,.55); background:rgba(216,185,138,.10); color:#f0e2c6}
+  .rescta-next[hidden]{display:none}
+
   /* ---------- modals ---------- */
   .modal{position:fixed; inset:0; z-index:60; display:none; place-items:center; padding:18px;
     background:rgba(6,6,8,.86); backdrop-filter:blur(6px)}
@@ -1444,6 +1466,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #payStickyBuy,
   html.app-mode .about,
   html.app-mode #lastOne,
+  html.app-mode #resCtaNext,
   html.app-mode #trialNoteGo,
   html.app-mode #inappBar,
   html.app-mode .fine-price { display:none !important; }
@@ -1588,6 +1611,16 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <div class="tag before" id="tagBefore">BEFORE</div>
           <div class="tag after" id="tagAfter">PORTRA 400</div>
         </div>
+      </div>
+      <!-- 현상 완료 직후 결과 화면의 저장 CTA — 결과 바로 아래 1탭 저장 + 다음 장(24컷 패스) 안내.
+           실제 내 사진 결과에서만 보인다(JS: updateResultCta). 예시 샘플은 기존 '내 사진으로 해 보기' CTA 그대로. -->
+      <div class="rescta" id="resCta" data-i18n-skip hidden>
+        <button type="button" class="rescta-save" id="resCtaSave">
+          <span class="rc-ic" aria-hidden="true" id="resCtaSaveIc">⬇</span>
+          <span class="rc-tx" id="resCtaSaveTx">무료 3장 저장 · PNG 원본</span>
+          <span class="rc-ar" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="rescta-next" id="resCtaNext" hidden></button>
       </div>
 
       <!-- 인라인 현상 스트립 — 화면을 가리지 않고 11단계를 보여 준다(축소본 미리보기를 보면서) -->
@@ -7396,12 +7429,72 @@ function updateMobileBar() {
   if (state.developed) {
     go.textContent = trialWatermarkMode()
       ? L3('600px JPG 저장', '600px JPG保存', 'Save 600px JPG', '儲存 600px JPG')
-      : L3('PNG 저장', 'PNG保存', 'Save PNG', '儲存 PNG');
+      : (freeLeft() > 0 && !passActive()
+          ? L3('무료 3장 저장', '無料3枚を保存', 'Save free shot', '儲存免費 3 張')
+          : L3('PNG 저장', 'PNG保存', 'Save PNG', '儲存 PNG'));
     go.classList.add('save');
   }
   else { go.textContent = L3('현상하기', '現像する', 'Develop', '開始顯影'); go.classList.remove('save'); }
   go.disabled = !state.img;
   try { updateSampleCta(); } catch (e) {}
+  try { updateResultCta(); } catch (e) {}
+}
+
+/* 현상 완료 직후 결과 화면의 저장 CTA(결과 바로 아래) — 저장과 다음 장(페이월) 유도를 같은 자리에서 안내.
+   · 무료 컷이 남아 있으면 '무료 3장 저장 · PNG 원본 (N장 남음)' 이 그대로 저장을 실행한다(기존 exportSingle 경로).
+   · 무료 3장을 다 쓰면 '워터마크 제거 + 원본 고화질 저장' 이 페이월을 열고, 600px JPG 체험 저장은 그대로 열려 있다.
+   · 아래 한 줄은 24컷 패스(선착순 3,900원) 페이월로 잇는다 — 클릭 시 paywall_view(from: result_cta) 집계.
+   · 내 사진 결과(state.sampleId 없음)에서만 보인다. 예시 샘플은 기존 sampleToMine CTA를 그대로 쓴다.
+   · 앱 모드(?app=1)에서는 가격·결제 문구를 띄우지 않는다(다음 줄 숨김, 코드 입력만). */
+function updateResultCta() {
+  const box = $('#resCta');
+  if (!box) return;
+  const show = !!(state.developed && state.mode === 'single' && state.sampleId == null);
+  box.hidden = !show;
+  box.classList.toggle('on', show);
+  if (!show) return;
+  const btn = $('#resCtaSave'), tx = $('#resCtaSaveTx'), ic = $('#resCtaSaveIc'), next = $('#resCtaNext');
+  const n = freeLeft();
+  if (btn && tx) {
+    if (passActive()) {
+      if (ic) ic.textContent = '⬇';
+      tx.textContent = L3(`PNG 원본 저장 (${passStore.cuts}컷 남음)`, `PNG原本を保存（残り${passStore.cuts}カット）`,
+        `Save PNG original (${passStore.cuts} left)`, `儲存 PNG 原檔（剩 ${passStore.cuts} 張）`);
+      btn.onclick = () => { track('result_cta_save_click', {state: 'pass', cuts_left: passStore.cuts}); exportSingle('png'); };
+    } else if (n > 0) {
+      if (ic) ic.textContent = '⬇';
+      tx.textContent = L3(`무료 3장 저장 · PNG 원본 (${n}장 남음)`, `無料3枚を保存 · PNG原本（残り${n}枚）`,
+        `Save free shot · PNG original (${n} left)`, `儲存免費 3 張 · PNG 原檔（剩 ${n} 張）`);
+      btn.onclick = () => { track('result_cta_save_click', {state: 'free', free_left: n}); exportSingle('png'); };
+    } else if (APP_MODE) {
+      if (ic) ic.textContent = '🔑';
+      tx.textContent = L3('이용 코드 입력 →', 'コードを入力 →', 'Enter code →', '輸入序號 →');
+      btn.onclick = () => { track('result_cta_save_click', {state: 'code'}); openPaywall('result_cta'); };
+    } else {
+      if (ic) ic.textContent = '🔓';
+      tx.textContent = L3('워터마크 제거 + 원본 고화질 저장', 'ウォーターマーク除去＋原本の高画質保存',
+        'Remove watermark + save full-quality original', '去除浮水印＋儲存原尺寸高畫質');
+      btn.onclick = () => { track('result_cta_save_click', {state: 'trial'}); openPaywall('result_cta'); };
+    }
+  }
+  if (next) {
+    if (passActive() || APP_MODE) { next.hidden = true; next.onclick = null; }
+    else if (n > 0) {
+      next.hidden = false;
+      next.textContent = saleLive()
+        ? L3('더 저장하려면 · 24컷 패스 선착순 3,900원 (정가 5,900원) →', 'もっと保存するなら・24カットパス 先着10名3,900ウォン（定価5,900）→',
+            'Save more · 24-shot pass first 10: ₩3,900 (list ₩5,900) →', '要存更多 · 24 張通行證 前 10 名 3,900 韓元（原價 5,900）→')
+        : L3('더 저장하려면 · 24컷 패스 5,900원 →', 'もっと保存するなら・24カットパス5,900ウォン →',
+            'Save more · 24-shot pass ₩5,900 →', '要存更多 · 24 張通行證 5,900 韓元 →');
+      next.setAttribute('aria-label', L3('24컷 롤 패스 안내 열기', '24カットロールパスの案内を開く', 'Open the 24-shot roll pass', '開啟 24 張底片通行證說明'));
+      next.onclick = () => { track('result_cta_next_click', {free_left: n}); openPaywall('result_cta'); };
+    } else {
+      next.hidden = false;
+      next.textContent = L3('600px JPG 체험 저장 →', '600px JPG体験保存 →', '600px JPG trial save →', '600px JPG 體驗儲存 →');
+      next.setAttribute('aria-label', L3('600px JPG 체험 저장', '600px JPG体験保存', '600px JPG trial save', '600px JPG 體驗儲存'));
+      next.onclick = () => { track('result_cta_next_click', {trial: 1}); exportSingle('jpg'); };
+    }
+  }
 }
 
 /* '예시로 보기' 샘플을 현상한 결과 바로 아래의 직결 버튼.
@@ -7957,6 +8050,13 @@ function openPaywall(ctx) {
         '同じレシピで複数の写真をまとめて現像・保存します。<br><b>1枚＝1カット</b>・24カットロールパスで最大24枚。',
         'Develop and save several photos at once with the same recipe.<br><b>1 photo = 1 cut</b> · up to 24 with the roll pass.',
         '用同一配方一次顯影・儲存多張照片。<br><b>1 張＝1 張</b> · 24 張通行證最多可存 24 張。');
+    } else if (ctx === 'result_cta' && freeLeft() > 0) {
+      /* 결과 화면 저장 CTA 아래 '더 저장하려면 · 24컷 패스' — 무료 컷이 남아 있을 때는 일반 패스 안내를 보여 준다 */
+      $('#payTitle').textContent = L3('24컷 롤 패스', '24カット・ロールパス', '24-shot roll pass', '24 張底片通行證');
+      sub.innerHTML = L3('무료 3장을 다 쓴 뒤에도 이어서 저장하려면 — 24컷 롤 패스로 <b>기간 제한 없이</b> 고화질 PNG 원본을 저장하세요.',
+        '無料3枚を使い切ったあとも続けて保存するなら — 24カットロールパスで<b>有効期限なしで</b>高画質PNG原本を保存できます。',
+        'Want to keep saving after your 3 free shots? A 24-shot roll pass saves <b>full-quality PNG originals, no expiry</b>.',
+        '免費 3 張用完後想繼續儲存 — 用 24 張底片通行證<b>無使用期限</b>儲存高畫質 PNG 原檔。');
     } else if (ctx === 'offer') {
       $('#payTitle').textContent = L3('무료 3장 사용 완료 · 지금이 특가 타이밍', '無料3枚使い切り・いまが特価タイミング', '3 free shots used · time for the deal', '免費 3 張已用完 · 現在最划算');
       sub.innerHTML = L3('600px 체험 저장은 계속 무료예요.<br><b>5컷 맛보기 1,900원</b> 또는 선착순 10명 한정 <b>24컷 3,900원</b> 타임세일로 워터마크 없이 원본 저장하세요.',
