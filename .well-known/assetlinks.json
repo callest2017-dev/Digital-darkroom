@@ -7,7 +7,10 @@
       "namespace": "android_app",
       "package_name": "io.github.callest2017dev.digitaldarkroom",
       "sha256_cert_fingerprints": [
-        "B1:9F:DE:64:98:2E:5D:93:C9:89:73:F2:22:D6:EF:7C:9B:31:67:7F:2D:42:B5:D2:CC:F6:9D:5A:19:9A:40:31"
+        "B1:9F:DE:64:98:2E:5D:93:C9:89:73:F2:22:D6:EF:7C:9B:31:67:7F:2D:42:B5:D2:CC:F6:9D:5A:19:9A:40:31",
+        "88:1B:D0:F3:DE:03:7B:02:D1:39:1F:C6:CE:37:BF:A8:5A:CD:DA:F3:68:A7:24:50:91:8B:B3:2E:81:CA:7E:D6",
+        "DA:90:28:D8:A0:D0:60:5C:40:14:16:F8:9F:3C:6D:29:0A:86:CB:4A:B9:9D:92:8B:DD:A0:78:30:5A:B9:83:B4",
+        "D6:F4:3E:C1:B4:E8:57:98:76:CA:37:26:F8:A0:78:B7:07:BB:5A:17:7B:10:31:91:2D:94:9D:BD:10:69:FD:B5"
       ]
     }
   }
