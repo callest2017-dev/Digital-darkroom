@@ -13,6 +13,16 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<!-- 앱 모드 감지 — 앱(TWA/WebView)이 ?app=1 로 열면 이 가이드에서도 요금·외부 결제 안내를 감춘다 -->
+<script>
+(function(){var app=false;try{var q=new URLSearchParams(location.search);if(q.get("app")==="0"){try{sessionStorage.removeItem("app_mode")}catch(e){}return}if(q.get("app")==="1")app=true;if(!app&&location.hash.indexOf("app=1")>=0)app=true;if(!app&&document.referrer&&document.referrer.indexOf("android-app://")===0)app=true;if(!app){try{if(sessionStorage.getItem("app_mode")==="1")app=true}catch(e){}}if(app){try{sessionStorage.setItem("app_mode","1")}catch(e){}}}catch(e){}if(app)document.documentElement.classList.add("app-mode")})();
+</script>
+<style>
+  /* 앱 모드(Google Play): 요금 섹션·가격 언급·카카오페이 안내는 앱 안에서 보이지 않게 한다 */
+  html.app-mode #howto, html.app-mode #howto + p, html.app-mode .price,
+  html.app-mode #faq details:first-of-type, html.app-mode .cta small,
+  html.app-mode .en { display:none !important; }
+</style>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="디지털 암실 · DIGITAL DARKROOM">
 <meta property="og:url" content="https://callest2017-dev.github.io/Digital-darkroom/film-guide.html">

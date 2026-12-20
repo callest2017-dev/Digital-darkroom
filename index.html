@@ -45,6 +45,30 @@
   }
 </script>
 
+<!-- 앱 모드 감지 — 안드로이드 앱(TWA/WebView)은 ?app=1 로 열린다.
+     앱 안에서는 외부 결제(리틀리·검로드) 버튼·가격·할인 배너·결제 유도 팝업을 화면에 내보내지 않는다
+     (Google Play 결제 정책: 앱 안에서 디지털 콘텐츠를 외부 결제로 판매하는 안내 금지).
+     ?app=1 이 한 번 붙으면 이 탭(sessionStorage app_mode=1)에서는 계속 앱 모드로 유지되고,
+     ?app=0 이면 해제한다. 일반 웹 방문(파라미터 없음)은 지금처럼 그대로 노출된다.
+     화면이 깜빡이지 않게 CSS보다 먼저 돈다. -->
+<script>
+(function(){
+  var app = false;
+  try{
+    var q = new URLSearchParams(location.search);
+    if(q.get("app") === "0"){ try{ sessionStorage.removeItem("app_mode"); }catch(e){} return; }
+    if(q.get("app") === "1") app = true;
+    if(!app && location.hash.indexOf("app=1") >= 0) app = true;
+    /* 앱이 공유 링크를 받아 열 때 남기는 referrer(android-app://패키지)도 앱 모드로 잡는다 */
+    if(!app && document.referrer && document.referrer.indexOf("android-app://") === 0) app = true;
+    if(!app){ try{ if(sessionStorage.getItem("app_mode") === "1") app = true; }catch(e){} }
+    if(app){ try{ sessionStorage.setItem("app_mode", "1"); }catch(e){} }
+  }catch(e){}
+  window.ddAppMode = app;
+  if(app) document.documentElement.classList.add("app-mode");
+})();
+</script>
+
 <title>디지털 암실 (DIGITAL DARKROOM) — 필름 감성 사진 보정 · 옛사진 복원 · 인생네컷 4컷 · 필름 29종 무료 웹앱</title>
 <meta name="description" content="필름 감성 사진 보정·옛사진 복원을 무료로 — 폰 사진 한 장을 Kodak Portra 400·Tri-X 400 등 클래식 필름과 시네마 무드·거장 필터까지 29종 필름 시뮬레이션으로 현상합니다. 인생네컷 4컷·인스타 4:5·폴라로이드·4x6 인화 프레임, 최대 24컷 밀착 인화지, 실제 암실 11단계 애니메이션까지 — 설치·회원가입 없이 브라우저에서 바로, 무료 3장. 사진은 서버로 전송되지 않습니다.">
 <meta name="keywords" content="필름 감성, 필름 감성 사진, 필름 현상, 필름 시뮬레이션, 디지털 암실, 필름 카메라 앱, 인생네컷 프레임, 폴라로이드 프레임, 4x6 인화, Kodak Portra 400, Kodak Tri-X 400, Fuji Velvia 50, Kodachrome 64, CineStill 800T, 35mm 필름 프레임, 밀착 인화지, 컨택트 시트, film simulation, digital darkroom, free online film lab">
@@ -1405,6 +1429,38 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .miniBtn{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid var(--line); background:#111114; color:#d9d1c4; font-size:11px; padding:6px 9px; border-radius:7px}
   .miniBtn:hover{border-color:#3d3d45; color:var(--ink)}
   .miniBtn.ghost{width:auto; padding:6px 8px}
+
+  /* ---------- 앱 모드(?app=1 · Google Play 심사 대응) ----------
+     앱 안에서는 외부 결제(리틀리·검로드) 버튼·가격·할인 배너·결제 유도 팝업을 화면에서 감춘다.
+     서비스 소개(.about)에는 가격 안내와 결제 링크가 들어 있어 함께 감춘다(SEO용 텍스트는 DOM에 그대로 남는다).
+     일반 웹 방문(?app=1 없음)에는 아무 영향이 없다. */
+  html.app-mode #navBuy,
+  html.app-mode #restTopBadge,
+  html.app-mode #restBanner,
+  html.app-mode #restModal,
+  html.app-mode #exitModal,
+  html.app-mode #passCard,
+  html.app-mode #followBar,
+  html.app-mode #payStickyBuy,
+  html.app-mode .about,
+  html.app-mode #lastOne,
+  html.app-mode #trialNoteGo,
+  html.app-mode #inappBar,
+  html.app-mode .fine-price { display:none !important; }
+  /* 페이월 안에서도 결제 카드·가격·외부 링크는 감추고 코드 입력(백업 코드)만 남긴다 */
+  html.app-mode #payModal .passbox,
+  html.app-mode #payModal #payBonus,
+  html.app-mode #payModal #paySpecial,
+  html.app-mode #payModal #paySave,
+  html.app-mode #payModal #payNight,
+  html.app-mode #payModal #payBackupGuide,
+  html.app-mode #payModal #inappNote,
+  html.app-mode #payModal #payCmp,
+  html.app-mode #payModal #payFlow,
+  html.app-mode #payModal #passPayOpt,
+  html.app-mode #payModal #payTrust,
+  html.app-mode #payModal #paySendNote,
+  html.app-mode #payModal #payNote { display:none !important; }
 </style>
 </head>
 <body>
@@ -1832,7 +1888,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         모든 처리는 <b>이 브라우저 안에서</b> 끝납니다 · 서버 전송 없음<br>
         원본 <b>EXIF·촬영 위치(GPS)</b>는 저장한 파일에 남지 않습니다<br>
         시그니처 프레임에는 하단 필름 마진에 <b>필름명과 필기체 날짜</b>만 인화됩니다<br>
-        원본 화질 그대로 · 무료 체험 3장 · 24컷 롤 패스 리틀리 선착순 10명 3,900원(정가 5,900원) / 검로드 $5
+        <span class="fine-price">원본 화질 그대로 · 무료 체험 3장 · 24컷 롤 패스 리틀리 선착순 10명 3,900원(정가 5,900원) / 검로드 $5</span>
       </div>
     </aside>
   </main>
@@ -2372,7 +2428,7 @@ const I18N = {
     "heroTitle": ["デジタル写真が1枚、<em>11工程の暗室</em>を通って印画紙になります", "One digital photo, through an <em>11-step darkroom</em>, becomes a print", "一張數位照片，走過 <em>11 道暗房程序</em>，成為一張相紙"],
     "heroLead": ["写真をアップロードすると、実際の暗室のように現像タンクへの装填から水洗・乾燥まで工程を踏みます。結果はクラシックフィルム16種・シネマムード6種・巨匠フィルター6種・韓国伝統「宗廟の夜」まで29種の実際の感光特性で現像され、似ている巨匠写真家の光・トーン・視線と並べて見せます。", "Upload a photo and it goes through a real darkroom process — loading the tank, developing, washing, drying. The result is developed with the true sensitometry of 29 looks — 16 classic films, six cinema moods, six master filters and one Korean traditional tone, Jongmyo Night — then set beside the light, tone and gaze of the master photographer it resembles.", "\n      上傳照片後，就像真實暗房一樣，從裝進顯影罐一路走到水洗 · 烘乾。\n      成果會以 29 種（16 種經典底片、6 款電影氛圍、6 款大師濾鏡與韓國傳統「宗廟之夜」）的真實感光特性顯影，\n      再和相似名家的光線 · 調性 · 視線並排呈現。\n    "],
     "sheetEmpty": ["24カットまでアップして<b>コンタクトプリント1枚</b>にまとめます。<br>\n          基本はいまの設定がすべてのカットに適用され、アップしたカットを押すとカットごとに別のフィルム・ムードを選べます。", "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          Your current settings apply to every cut by default — tap any cut to give just that one its own film and mood.", "最多放 24 張，綁成 <b>一張印樣</b>。<br>\n          預設把目前設定套用到每一張，點一下其中一張就能單獨換那張的底片與氛圍。"],
-    "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        オリジナル画質のまま・無料体験3枚・24カットロールパス 5,900ウォン（Littly）/ $5（Gumroad）", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        Full original quality · 3 free shots · 24-shot roll pass ₩5,900 (Littly) / $5 (Gumroad)", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        保留原始畫質 · 免費體驗 3 張 · 24 張底片通行證 5,900 韓元（Littly）/ $5（Gumroad）"],
+    "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        <span class=\"fine-price\">オリジナル画質のまま・無料体験3枚・24カットロールパス 5,900ウォン（Littly）/ $5（Gumroad）</span>", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        <span class=\"fine-price\">Full original quality · 3 free shots · 24-shot roll pass ₩5,900 (Littly) / $5 (Gumroad)</span>", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        <span class=\"fine-price\">保留原始畫質 · 免費體驗 3 張 · 24 張底片通行證 5,900 韓元（Littly）/ $5（Gumroad）</span>"],
     "footer": ["デジタル暗室 · DIGITAL DARKROOM v0.3 — 29種（クラシック16＋ムード6＋巨匠6＋宗廟の夜）・チャンネルミックス・35mmフレーム・コンタクトプリント", "Digital Darkroom v0.3 — 29 looks (16 classic + 6 cinema moods + 6 master filters + Jongmyo Night) · channel mix · 35mm frame · contact sheet", "數位暗房 · DIGITAL DARKROOM v0.3 — 29 種（16 經典 + 氛圍 6 + 大師 6 + 宗廟之夜）· 色版混合 · 35mm 片框 · 印樣"],
     "heroMini": ["11工程の暗室・巨匠マッチング・フィルムトーン29種・35mmコンタクトプリント", "11-step darkroom · master match · 29 film looks · 35mm contact sheet", "11 道暗房程序 · 名家配對 · 29 種底片調性 · 35mm 印樣"],
     "milestone": ["累計現像100件突破（2026年12月時点）", "100+ photos developed (Dec 2026)", "累計沖洗突破 100 張（2026年12月）"],
@@ -3652,6 +3708,9 @@ function detectLang() {
   return 'en';
 }
 let LANG = detectLang();
+/* 앱 모드(?app=1 · TWA/WebView) — head의 조기 감지 스크립트가 html.app-mode 를 붙인다.
+   앱 안에서는 가격·외부 결제 링크 대신 이용 코드 입력만 연다(Google Play 결제 정책). */
+const APP_MODE = document.documentElement.classList.contains('app-mode');
 /* ko / ja / en / zh-TW — 4번째(번체 중국어) 값이 없는 문장은 영어로 보인다 */
 const L3 = (ko, ja, en, zh) => (LANG === 'ko' ? ko : LANG === 'ja' ? ja : (LANG === 'zh-TW' ? (zh === undefined ? en : zh) : en));
 /* 사전의 [日本語, English, 繁體中文] 세 칸 — 지금 언어 칸을 고른다 */
@@ -3736,7 +3795,9 @@ function applyHtmlBlocks() {
 function updateNavLabels() {
   const nb = $('#navBuy'), nc = $('#navCode');
   if (nb) nb.textContent = LANG === 'ko' ? '🎟️ 24컷 롤 패스 구매' : L3('', '🎟️ 24カット・ロールパス', '🎟️ 24-shot roll pass', '🎟️ 24 張底片通行證');
-  if (nc) nc.textContent = LANG === 'ko' ? '🔑 코드 입력' : L3('', '🔑 コード入力', '🔑 Enter code', '🔑 輸入序號');
+  if (nc) nc.textContent = APP_MODE
+    ? L3('🔑 이용 코드 입력', '🔑 コードを入力', '🔑 Enter code', '🔑 輸入序號')
+    : (LANG === 'ko' ? '🔑 코드 입력' : L3('', '🔑 コード入力', '🔑 Enter code', '🔑 輸入序號'));
 }
 function applyLang() {
   document.documentElement.setAttribute('lang', LANG);
@@ -7168,6 +7229,7 @@ function updatePassText() {
       `ロールパス <b>残り${cuts}カット</b>・高画質保存OK`, `<b>${cuts}</b> shots left on your roll pass · full-quality save`, `底片通行證剩 <b>${cuts} 張</b> · 可高畫質儲存`);
     else if (freeLeft() > 0) el.innerHTML = L3(`무료 체험 <b>${freeLeft()}장</b> 남음`,
       `無料体験 <b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> free shots left`, `免費體驗剩 <b>${freeLeft()} 張</b>`);
+    else if (APP_MODE) el.innerHTML = L3(`무료 체험 <b>완료</b>`, `無料体験 <b>終了</b>`, `Free trial <b>finished</b>`, `免費體驗<b>已用完</b>`);
     else el.innerHTML = saleLive()
       ? L3(`무료 체험 <b>완료</b> · 선착순 10명 24컷 3,900원 (정가 5,900원)`,
           `無料体験 <b>終了</b>・先着10名24カット3,900ウォン（定価5,900）`, `Free trial <b>finished</b> · first 10: 24 shots ₩3,900 (list ₩5,900)`, '免費體驗<b>已用完</b> · 前 10 名 24 張 3,900 韓元（原價 5,900）')
@@ -7200,7 +7262,7 @@ let lastOneTracked = false;
 function updateLastOneNote() {
   const box = $('#lastOne');
   if (!box) return;
-  const show = !passActive() && freeLeft() === 1;
+  const show = !APP_MODE && !passActive() && freeLeft() === 1;
   box.hidden = !show;
   if (!show) return;
   let live = false;
@@ -7231,6 +7293,7 @@ function updateLastOneNote() {
 /* 무료 3장 소진 + 패스 없음 — 600px 워터마크 체험 저장 안내와 '워터마크 제거 + 원본 고화질 저장' 버튼,
    무료 소진 유저 특가 문구(5컷 맛보기 1,900원 · 선착순 10명 24컷 3,900원), 일괄 보정 버튼 문구를 맞춘다. */
 function offerLine() {
+  if (APP_MODE) return L3('🔑 이용 코드 입력 →', '🔑 コードを入力 →', '🔑 Enter code →', '🔑 輸入序號 →');
   return saleLive()
     ? L3('5컷 맛보기 1,900원 · 선착순 10명 24컷 3,900원 →', '5枚お試し1,900ウォン・先着10名24枚3,900ウォン →',
         '5-shot taste ₩1,900 · first 10: 24 shots ₩3,900 →', '5 張嚐鮮 1,900 韓元 · 前 10 名 24 張 3,900 韓元 →')
@@ -7282,6 +7345,7 @@ function updateHeroCta() {
       `ロールパス残り${passStore.cuts}カット・高画質保存`, `${passStore.cuts} shots left · full quality`, `底片通行證剩 ${passStore.cuts} 張 · 高畫質儲存`);
     else if (freeLeft() > 0) s.textContent = L3(`무료 ${freeLeft()}장 · 서버 전송 없음`,
       `無料${freeLeft()}枚・サーバー送信なし`, `${freeLeft()} free shots · no upload`, `免費 ${freeLeft()} 張 · 不上傳伺服器`);
+    else if (APP_MODE) s.textContent = L3('무료 체험 완료', '無料体験終了', 'Free trial finished', '免費體驗已用完');
     else s.textContent = saleLive()
       ? L3('무료 체험 완료 · 선착순 10명 24컷 3,900원 (정가 5,900원)',
           '無料体験終了・先着10名24カット3,900ウォン（定価5,900）', 'Free trial finished · first 10: 24 shots ₩3,900 (list ₩5,900)', '免費體驗已用完 · 前 10 名 24 張 3,900 韓元（原價 5,900）')
@@ -7306,7 +7370,9 @@ function updateMobileBar() {
   bar.classList.add('on');
   if (passActive()) info.innerHTML = L3(`롤 패스 <b>${passStore.cuts}컷</b> 남음`,
     `ロールパス <b>残り${passStore.cuts}カット</b>`, `<b>${passStore.cuts}</b> shots left on your pass`, `底片通行證剩 <b>${passStore.cuts} 張</b>`);
-  else if (freeLeft() === 1) info.innerHTML = saleLive()
+  else if (freeLeft() === 1) info.innerHTML = APP_MODE
+    ? L3('<b>마지막 1장</b> 남았어요', '<b>残り1枚</b>です', '<b>One free shot</b> left', '<b>只剩 1 張</b>')
+    : saleLive()
     ? L3('<b>마지막 1장</b> 남았어요<span class="sub remind">선착순 10명 24컷 3,900원(정가 5,900) · 1장당 약 163원</span>',
         '<b>残り1枚</b>です<span class="sub remind">先着10名24カット3,900ウォン（定価5,900）・1枚あたり約163ウォン</span>',
         '<b>One free shot</b> left<span class="sub remind">first 10: 24 shots ₩3,900 (list ₩5,900) · ~₩163 each</span>',
@@ -7317,7 +7383,9 @@ function updateMobileBar() {
         '<b>只剩 1 張</b><span class="sub remind">24 張通行證 5,900 韓元 · 每張約 $0.21</span>');
   else if (freeLeft() > 0) info.innerHTML = L3(`무료 3장 중 <b>${freeLeft()}장</b> 남음`,
     `無料3枚のうち<b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> of 3 free shots left`, `免費 3 張中剩 <b>${freeLeft()} 張</b>`);
-  else info.innerHTML = saleLive()
+  else info.innerHTML = APP_MODE
+    ? L3('무료 체험 <b>완료</b>', '無料体験<b>終了</b>', 'Free trial <b>finished</b>', '免費體驗<b>已用完</b>')
+    : saleLive()
     ? L3('무료 체험 <b>완료</b> · 선착순 10명 24컷 3,900원 (정가 5,900)',
         '無料体験<b>終了</b>・先着10名24カット3,900ウォン（定価5,900）', 'Free trial <b>finished</b> · first 10: 24 shots ₩3,900 (list ₩5,900)', '免費體驗<b>已用完</b> · 前 10 名 24 張 3,900 韓元（原價 5,900）')
     : L3('무료 체험 <b>완료</b> · 24컷 패스 5,900원',
@@ -7688,10 +7756,15 @@ async function redeemCodeFromUrl() {
       '這組序號已經登入過'));
     return r;
   }
-  const err = L3('코드를 확인해 주세요 · 리틀리 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
-    'コードを確認してください・LittlyのコードまたはGumroadのライセンスキーのみ使えます。',
-    'Check the code · only Littly codes or Gumroad license keys work here.',
-    '請確認序號 · 只能使用 Littly 序號或 Gumroad 授權碼。');
+  const err = APP_MODE
+    ? L3('코드를 확인해 주세요 · 사용할 수 없는 코드예요.',
+        'コードを確認してください・使用できないコードです。',
+        'Check the code · this code cannot be used.',
+        '請確認序號 · 無法使用的序號。')
+    : L3('코드를 확인해 주세요 · 리틀리 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
+        'コードを確認してください・LittlyのコードまたはGumroadのライセンスキーのみ使えます。',
+        'Check the code · only Littly codes or Gumroad license keys work here.',
+        '請確認序號 · 只能使用 Littly 序號或 Gumroad 授權碼。');
   toast(err);
   openCodeEntry({prefill: raw, error: err});   /* 잘못된 코드 — 입력창을 열어 바로 고칠 수 있게 */
   return r;
@@ -7703,6 +7776,25 @@ function codeApplyLabel() {
 /* 코드 입력 모달 문구 — 24컷 롤 패스 코드와 5컷 맛보기 코드(DR5-2026-XXXXXX)를 함께 안내 (applyLang 마다 다시 씀) */
 function renderCodeEntryUI() {
   const t = $('#codeTitle'), s2 = $('#codeSub'), b = $('#codeBackupHint'), a = $('#codeApply'), n = $('#codeNote'), i = $('#codeInput');
+  if (APP_MODE) {
+    /* 앱 모드(Google Play): 가격·외부 판매처(리틀리·검로드) 언급 없이 코드 입력 안내만 남긴다 */
+    if (t) t.textContent = L3('이용 코드 입력', 'コードを入力', 'Enter code', '輸入序號');
+    if (s2) s2.innerHTML = L3('이용 코드를 입력하면 이 브라우저에 컷이 충전됩니다.',
+      'コードを入力すると、このブラウザにカットがチャージされます。',
+      'Enter your code to load shots in this browser.',
+      '輸入序號，就會在這個瀏覽器加值張數。');
+    if (b) b.innerHTML = L3('💾 <b>다른 기기 이어쓰기</b> — 백업 코드(DD-XXXX-XXXX)를 여기에 붙여넣으면 남은 컷을 그대로 이어 씁니다.',
+      '💾 <b>別の端末へ引き継ぎ</b> — バックアップコード（DD-XXXX-XXXX）を貼り付けると残りカットがそのまま続きます。',
+      '💾 <b>Continue on another device</b> — paste your backup code (DD-XXXX-XXXX) here to carry over remaining shots.',
+      '💾 <b>在其他裝置沿用</b> — 把備份碼（DD-XXXX-XXXX）貼在這裡，剩餘張數就會接續。');
+    if (a) a.textContent = L3('이용 코드 충전하기', 'コードをチャージ', 'Load shots', '加值序號');
+    if (n) n.textContent = L3('코드는 1회용입니다 · 충전한 컷은 이 브라우저에 저장됩니다',
+      'コードは1回限り・チャージしたカットはこのブラウザに保存されます',
+      'Single use · shots are stored in this browser',
+      '序號為一次性使用 · 加值的張數會存在這個瀏覽器');
+    if (i) i.setAttribute('placeholder', 'DARKROOM-2026-XXXXXX / DR5-2026-XXXXXX');
+    return;
+  }
   if (t) t.textContent = L3('인증코드 입력', 'コードを入力', 'Enter your code', '輸入授權碼');
   if (s2) s2.innerHTML = L3('리틀리 구매 코드(24컷 · <b>5컷 맛보기 DR5-2026-XXXXXX</b>) 또는 검로드 라이선스 키를 입력하면 충전됩니다.',
     'Littlyの購入コード（24カット・<b>5カットお試し DR5-2026-XXXXXX</b>）またはGumroadのライセンスキーを入力するとチャージされます。',
@@ -7778,9 +7870,14 @@ function openCodeEntry(opts) {
           'That code has already been used · please enter another one.', '這組序號已經用過 · 請輸入其他序號。');
       } else {
         msg.className = 'codemsg err';
-        msg.textContent = L3('코드를 확인해 주세요 · 리틀리 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
-          'コードを確認してください・LittlyのコードまたはGumroadのライセンスキーのみ使えます。',
-          'Check the code · only Littly codes or Gumroad license keys work here.', '請確認序號 · 只能使用 Littly 序號或 Gumroad 授權碼。');
+        msg.textContent = APP_MODE
+          ? L3('코드를 확인해 주세요 · 사용할 수 없는 코드예요.',
+              'コードを確認してください・使用できないコードです。',
+              'Check the code · this code cannot be used.',
+              '請確認序號 · 無法使用的序號。')
+          : L3('코드를 확인해 주세요 · 리틀리 코드 또는 검로드 라이선스 키만 사용할 수 있어요.',
+              'コードを確認してください・LittlyのコードまたはGumroadのライセンスキーのみ使えます。',
+              'Check the code · only Littly codes or Gumroad license keys work here.', '請確認序號 · 只能使用 Littly 序號或 Gumroad 授權碼。');
       }
     };
     $('#codeApply').onclick = submit;
@@ -7794,6 +7891,10 @@ function openCodeEntry(opts) {
 /* 롤 패스 안내 모달 — true 면 이어서 진행 */
 function openPaywall(ctx) {
   payCtxName = ctx || 'paywall';
+  /* 앱 모드(Google Play): 가격·외부 결제 버튼이 있는 페이월 대신 이용 코드 입력만 연다.
+     백업 코드 확인(ctx === 'backup')은 결제 안내가 아니므로 기존 모달을 쓰되
+     app-mode CSS가 가격·결제 카드를 감추고 제목·백업 코드만 보이게 한다. */
+  if (APP_MODE && ctx !== 'backup') return openCodeEntry();
   return new Promise(resolve => {
     const modal = $('#payModal'), sub = $('#paySub');
     const buy = $('#payBuy'), codeBtn = $('#payCode');
@@ -7878,7 +7979,9 @@ function openPaywall(ctx) {
     /* 한국어는 리틀리(카카오페이·네이버페이 3초 결제), 일본어·영어는 코드 입력을 주 동선으로 안내.
        채널 카드 안의 버튼이라 짧게 적는다(카드 머리에 리틀리·검로드가 이미 있다). */
     buy.classList.add('primary'); buy.classList.remove('ghost2');
-    codeBtn.textContent = L3('🔑 인증코드 입력', '🔑 コードを入力', '🔑 Enter your code', '🔑 輸入授權碼');
+    codeBtn.textContent = APP_MODE
+      ? L3('🔑 이용 코드 입력', '🔑 コードを入力', '🔑 Enter code', '🔑 輸入序號')
+      : L3('🔑 인증코드 입력', '🔑 コードを入力', '🔑 Enter your code', '🔑 輸入授權碼');
     codeBtn.classList.add('ghost2'); codeBtn.classList.remove('primary');
     syncPassOptions();
     /* 백업 코드 블록 — 열 때마다 지금 남은 컷으로 코드를 다시 만들고 입력칸을 비운다 */
@@ -8077,7 +8180,7 @@ function inAppMsg() {
 function renderInAppUI() {
   const bar = $('#inappBar'), note = $('#inappNote');
   if (!bar && !note) return;
-  if (!IS_IN_APP) { if (bar) bar.hidden = true; if (note) note.hidden = true; return; }
+  if (APP_MODE || !IS_IN_APP) { if (bar) bar.hidden = true; if (note) note.hidden = true; return; }
   const msg = inAppMsg();
   const btn = L3('주소 복사', 'URLをコピー', 'Copy link', '複製連結');
   const barTx = $('#inappBarTx'), noteTx = $('#inappNoteTx');
@@ -10036,11 +10139,12 @@ function renderRestoreEvent() {
     'Year-end 1+1 until 12.31 · See the 1:1 photo restoration offer', '至 12.31 年末限定 1+1 · 查看攝影師 1:1 照片修復活動');
   const tb = el('restTopBadge');
   if (tb) {
-    tb.hidden = !restoreEventLive();
+    tb.hidden = APP_MODE || !restoreEventLive();
     tb.textContent = L3('🎁 연말 1+1 복원', '🎁 年末1+1復元', '🎁 Year-end 1+1', '🎁 年末 1+1 修復');
   }
 }
 function openRestoreEvent(from) {
+  if (APP_MODE) return;
   const m = document.getElementById('restModal');
   if (!m || !restoreEventLive()) return;
   renderRestoreEvent();
@@ -10050,6 +10154,7 @@ function openRestoreEvent(from) {
 }
 /* 사진 현상(또는 예시로 보기)을 마친 뒤 한 번만 — 다른 모달이 떠 있으면 비켜서 기다렸다 연다 */
 function maybeOpenRestoreAfterDevelop(tryNo) {
+  if (APP_MODE) return;
   const n = tryNo || 0;
   if (!restoreEventLive() || restoreSeenToday() || document.hidden) return;
   let busy = false;
@@ -10067,6 +10172,13 @@ function closeRestoreEvent(from) {
 function initRestoreEvent() {
   const m = document.getElementById('restModal');
   if (!m) return;
+  /* 앱 모드(Google Play): 복원 1+1 결제 안내 팝업·배너·배지는 앱 안에서 띄우지 않는다 */
+  if (APP_MODE) {
+    m.classList.remove('on');
+    const b0 = document.getElementById('restBanner'); if (b0) b0.hidden = true;
+    const t0 = document.getElementById('restTopBadge'); if (t0) t0.hidden = true;
+    return;
+  }
   renderRestoreEvent();
   const banner = document.getElementById('restBanner');
   if (!restoreEventLive()) {            /* 기간이 지나면 팝업도 배너도 띄우지 않는다 */
@@ -10143,7 +10255,7 @@ function hidePassCard() {
 }
 function showPassCard() {
   const c = document.getElementById('passCard');
-  if (!c || passCardSeen() || passActive()) return;
+  if (APP_MODE || !c || passCardSeen() || passActive()) return;
   renderPassCard();
   markPassCardSeen();          /* 한 번 뜨면 끝 — 새로고침해도 다시 자동 노출되지 않는다 */
   c.hidden = false;
@@ -10151,7 +10263,7 @@ function showPassCard() {
   track('pass_card_view', {lang: LANG});
 }
 function maybeShowPassCard() {
-  if (passCardSeen() || passActive()) return;
+  if (APP_MODE || passCardSeen() || passActive()) return;
   clearTimeout(passCardTimer);
   passCardTimer = setTimeout(showPassCard, PASS_CARD.delay);
 }
@@ -10184,7 +10296,7 @@ function renderFollowBar() {
 }
 function showFollowBar(from) {
   const bar = $('#followBar');
-  if (!bar || passActive()) return;
+  if (APP_MODE || !bar || passActive()) return;
   renderFollowBar();
   clearTimeout(followTimer); clearTimeout(followHideTimer);
   bar.hidden = false;
@@ -10213,7 +10325,7 @@ function bindFollowBar() {
    저장 버튼을 누르기 전에 페이월을 한 번 띄운다. 다른 모달(복원 이벤트)이 떠 있으면 비켜서 기다린다. */
 const PEAK_KEY = 'dd-peak-paywall-v1';
 function maybeShowPeakPaywall() {
-  if (!trialWatermarkMode() || state.sampleId != null || state.mode !== 'single') return;
+  if (APP_MODE || !trialWatermarkMode() || state.sampleId != null || state.mode !== 'single') return;
   try { if (sessionStorage.getItem(PEAK_KEY)) return; } catch (e) {}
   let tries = 0;
   const go = () => {
@@ -10527,7 +10639,7 @@ function renderExitPopup() {
   if (x) x.setAttribute('aria-label', L3('닫기', '閉じる', 'Close', '關閉'));
 }
 function maybeShowExitPopup(from) {
-  if (!trialWatermarkMode() || exitPopupSeen()) return;
+  if (APP_MODE || !trialWatermarkMode() || exitPopupSeen()) return;
   const m = $('#exitModal'); if (!m) return;
   if (document.querySelector('.modal.on')) return;
   markExitPopupSeen();
