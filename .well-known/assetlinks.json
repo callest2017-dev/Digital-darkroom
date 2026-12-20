@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.callest2017dev.digitaldarkroom",
+      "sha256_cert_fingerprints": [
+        "B1:9F:DE:64:98:2E:5D:93:C9:89:73:F2:22:D6:EF:7C:9B:31:67:7F:2D:42:B5:D2:CC:F6:9D:5A:19:9A:40:31"
+      ]
+    }
+  }
+]
