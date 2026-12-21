@@ -1613,6 +1613,12 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .payspecial .psopt.third{border-color:rgba(216,185,138,.55); background:rgba(216,185,138,.08)}
   .payspecial .psopt.third .psopt-go{background:rgba(216,185,138,.85); color:#23170b}
   @media (max-width:340px){ .payspecial .pstaste-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  /* #8 6,900원 아로꼬 6개월 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) */
+  .pay-bundle{display:block; margin:8px 0 2px; padding:9px 10px; border-radius:10px; border:1px dashed rgba(216,185,138,.6);
+    background:rgba(216,185,138,.10); color:#f2e6d1; font-size:10.8px; line-height:1.5; font-weight:700; text-decoration:none; text-align:center; word-break:keep-all}
+  .pay-bundle b{color:#fff; font-weight:800}
+  html.app-mode .pay-bundle{display:none!important}
+  html:not([lang="ko"]) .pay-bundle{display:none}
   html.app-mode #payReassure, html.app-mode #payStamp, html.app-mode #payMailPrev, html.app-mode #payMailto, html.app-mode #payKeepNote,
   html.app-mode #payKeepGum, html.app-mode #payReassureGum, html.app-mode #paySaved, html.app-mode #payPlayBadge,
   html.app-mode #paySampleBtn, html.app-mode #payFilmTease, html.app-mode #payClock, html.app-mode #payLowTop,
@@ -2263,6 +2269,10 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="paylowtop" id="payLowTop" data-i18n-skip hidden></div>
     <!-- 무료 3장을 다 쓴 유저 전용 특가 안내 (한국어 · JS: syncPassOptions) -->
     <div class="payspecial" id="paySpecial" data-i18n-skip hidden></div>
+    <!-- #8 6,900원 아로꼬 6개월 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) -->
+    <a class="pay-bundle" id="payBundle" href="https://litt.ly/callest2017/sale/OFQRZYc" target="_blank" rel="noopener noreferrer" data-i18n-skip>
+      🐾+📷 <b>아로꼬 6개월 + 디지털 암실 24컷 묶음 6,900원</b> — 따로 사면 7,800원 (900원 절약) →
+    </a>
     <!-- 필름 1롤 현상비 절약 환산 (#31) · 야간 발송 안심 배너 (#40) -->
     <div class="paysave" id="paySave" data-i18n-skip hidden></div>
     <div class="paysave" id="payCoffee" data-i18n-skip hidden></div>
@@ -9067,6 +9077,10 @@ function syncPassOptions() {
 function renderPayExtras() {
   const showL = !!PASS.littlyUrl && LANG === 'ko';
   const hasG = !!PASS.gumroadUrl;
+
+  /* #8 6,900원 교차 묶음 1줄 배너 — 클릭 추적 */
+  const pbn = $('#payBundle');
+  if (pbn) pbn.onclick = () => { trackBuyClick('littly', 'paywall_bundle', 'bundle'); try { saveWorkNow(); } catch (e) {} };
 
   /* #6 구독 아님 · 1회 결제 스탬프 */
   const st = $('#payStamp');
