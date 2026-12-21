@@ -69,6 +69,32 @@
 })();
 </script>
 
+<!-- CLS(레이아웃 밀림) 조기 준비 — 첫 페인트 전에 판단할 수 있는 것만 먼저 표시해 둔다.
+     ① 인앱 브라우저(카톡·인스타·스레드 등)면 상단 안내 띠를 처음부터 보이게 해, 뒤늦게 끼어들어 화면을 밀지 않게 한다.
+     ② 한국어가 아니면 본문을 잠시 숨겼다가 applyLang() 이 번역을 끝낸 뒤 보여 준다(한국어 기본 마크업 → 외국어로 바뀌며 생기는 밀림 제거).
+     ③ 연말 복원 이벤트 기간이 지났으면 상단 배지를 처음부터 감춘다. -->
+<script>
+(function(){
+  try{
+    var d = document.documentElement;
+    if (/Instagram|Barcelona|Threads|KAKAOTALK|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent || '')) d.classList.add('inapp-early');
+    if (Date.now() > Date.parse('2026-12-31T23:59:59+09:00')) d.classList.add('restore-off');
+    var alias = {ko:'ko',kr:'ko','ko-kr':'ko',ja:'ja',jp:'ja','ja-jp':'ja',en:'en','en-us':'en','en-gb':'en','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-hant':'zh-TW'};
+    var raw = null, l = null;
+    try { raw = new URLSearchParams(location.search).get('lang'); } catch(e){}
+    if (raw) { var q = String(raw).trim().toLowerCase().replace(/_/g,'-'); l = alias[q] || alias[q.split('-')[0]] || null; }
+    if (!l) { try { var sv = localStorage.getItem('dd-lang'); if (sv === 'ko' || sv === 'ja' || sv === 'en' || sv === 'zh-TW') l = sv; } catch(e){} }
+    if (!l) {
+      var n = (navigator.language || 'en').toLowerCase().replace(/_/g,'-');
+      l = n.indexOf('ko') === 0 ? 'ko' : (n.indexOf('ja') === 0 ? 'ja' : ((n === 'zh-tw' || n === 'zh-hk' || n === 'zh-hant' || n.indexOf('zh-hant') === 0) ? 'zh-TW' : 'en'));
+    }
+    if (l !== 'ko') d.classList.add('i18n-pending');
+    d.setAttribute('lang', l);
+  }catch(e){}
+  setTimeout(function(){ document.documentElement.classList.remove('i18n-pending'); }, 8000);
+})();
+</script>
+
 <title>디지털 암실 (DIGITAL DARKROOM) — 필름 감성 사진 보정 · 옛사진 복원 · 인생네컷 4컷 · 필름 32종 무료 웹앱</title>
 <meta name="description" content="필름 감성 사진 보정·옛사진 복원을 무료로 — 폰 사진 한 장을 Kodak Portra 400·Tri-X 400 등 클래식 필름과 시네마 무드·거장 필터까지 32종 필름 시뮬레이션으로 현상합니다. 인생네컷 4컷·인스타 4:5·폴라로이드·4x6 인화 프레임, 최대 24컷 밀착 인화지, 실제 암실 11단계 애니메이션까지 — 설치·회원가입 없이 브라우저에서 바로, 무료 3장. 사진은 서버로 전송되지 않습니다.">
 <meta name="keywords" content="필름 감성, 필름 감성 사진, 필름 현상, 필름 시뮬레이션, 디지털 암실, 필름 카메라 앱, 인생네컷 프레임, 폴라로이드 프레임, 4x6 인화, Kodak Portra 400, Kodak Tri-X 400, Fuji Velvia 50, Kodachrome 64, CineStill 800T, 35mm 필름 프레임, 밀착 인화지, 컨택트 시트, film simulation, digital darkroom, free online film lab">
@@ -195,8 +221,9 @@
   .brand small{color:var(--muted);font-size:12px;letter-spacing:.08em;font-weight:400}
   .top .state{
     font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;
-    display:flex;align-items:center;gap:8px;
+    display:flex;align-items:center;gap:8px; white-space:nowrap; max-width:100%; min-width:0;
   }
+  .top .state #stateText{min-width:0; overflow:hidden; text-overflow:ellipsis}
   .dot{width:7px;height:7px;border-radius:50%;background:#5ac48a;box-shadow:0 0 10px #5ac48a}
   .dot.idle{background:var(--dim);box-shadow:none}
 
@@ -1227,11 +1254,13 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .restbanner[hidden]{display:none}
 
   /* 인앱 브라우저 안내 — 인스타·쓰레드·카카오톡 등에서 카카오페이·네이버페이 결제가 끊길 때 */
-  .inappbar{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 12px;
+  .inappbar{display:none; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 12px;
     position:relative; padding:10px 40px 10px 12px; border-radius:12px; border:1px solid rgba(226,85,60,.46);
     background:linear-gradient(90deg,rgba(226,85,60,.17),rgba(216,185,138,.05));
     font-size:11.5px; line-height:1.55; color:#f6efe3; word-break:keep-all}
   .inappbar[hidden]{display:none}
+  /* CLS: 인앱 브라우저 UA면 첫 페인트부터 안내 띠 자리를 잡는다(뒤늦게 보이며 화면이 밀리지 않게) */
+  html.inapp-early:not(.app-mode) #inappBar:not([hidden]){display:flex}
   .inappbar .ia-ico{flex:0 0 auto; width:26px; height:26px; display:grid; place-items:center; border-radius:8px;
     background:rgba(226,85,60,.22); color:#ffb09e; font-size:15px; font-weight:700; line-height:1}
   .inappbar .ia-tx{flex:1 1 220px; min-width:0}
@@ -1600,13 +1629,36 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .so-sheet{display:grid; grid-template-columns:repeat(6,1fr); gap:2px; padding:4px; border-radius:8px; background:#111; border:1px solid rgba(216,185,138,.3)}
   .so-sheet img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
   .solnote{margin:8px 0 0; font-size:9.5px; line-height:1.5; color:#b0a798; text-align:center; word-break:keep-all}
-  .moodtease{display:flex; align-items:center; gap:8px; margin-top:8px; padding:6px 8px; border-radius:10px;
-    border:1px solid rgba(216,185,138,.3); background:rgba(8,8,10,.4); text-align:left}
+  /* #39 잠긴(유료) 필름 절반 미리보기 — 내 사진을 Before/After 로 나눠 보여 주는 하단 고정 카드(레이아웃을 밀지 않음) */
+  .moodtease{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(84px + env(safe-area-inset-bottom, 0px));
+    z-index:57; width:min(420px, calc(100vw - 20px)); margin:0; padding:10px 11px 11px; border-radius:13px;
+    border:1px solid rgba(216,185,138,.45); background:rgba(13,13,16,.975); text-align:left;
+    box-shadow:0 20px 50px -20px #000; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
   .moodtease[hidden]{display:none}
-  .moodtease img{flex:0 0 auto; width:52px; height:36px; object-fit:cover; border-radius:6px; border:1px solid rgba(216,185,138,.3);
-    filter:blur(2px) brightness(.8); transform:scale(.98)}
-  .moodtease span{min-width:0; font-size:9.5px; line-height:1.45; color:#ded6c8}
-  .moodtease b{color:#f6efe3}
+  .moodtease .mt-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
+  .moodtease .mt-eyebrow{font-size:9px; font-weight:700; letter-spacing:.12em; color:var(--amber)}
+  .moodtease .mt-x{appearance:none; border:0; background:transparent; color:var(--dim); font-size:18px; line-height:1; padding:0 4px; cursor:pointer}
+  .moodtease .mt-x:hover{color:var(--ink)}
+  .moodtease .mt-shot{position:relative; border-radius:10px; overflow:hidden; border:1px solid rgba(216,185,138,.32); background:#0a0a0b; aspect-ratio:2/1}
+  .moodtease .mt-shot canvas{display:block; width:100%; height:100%}
+  .moodtease .mt-tag{position:absolute; top:6px; z-index:2; font-size:8px; font-weight:700; letter-spacing:.05em;
+    padding:2px 6px; border-radius:999px; background:rgba(10,10,12,.68); border:1px solid rgba(255,255,255,.2);
+    color:#f2ece3; white-space:nowrap; max-width:46%; overflow:hidden; text-overflow:ellipsis}
+  .moodtease .mt-tag.before{left:6px}
+  .moodtease .mt-tag.after{right:6px; color:#ffe9c9; border-color:rgba(216,185,138,.55)}
+  .moodtease .mt-lock{position:absolute; left:75%; top:50%; transform:translate(-50%,-50%); z-index:2;
+    display:grid; place-items:center; width:32px; height:32px; border-radius:50%; font-size:14px;
+    background:rgba(12,12,14,.72); border:1px solid rgba(216,185,138,.62); box-shadow:0 4px 14px rgba(0,0,0,.55)}
+  .moodtease .mt-cap{margin-top:7px; font-size:10px; line-height:1.5; color:#ded6c8; word-break:keep-all}
+  .moodtease .mt-cap b{color:#f6efe3}
+  .moodtease .mt-cta{appearance:none; cursor:pointer; width:100%; margin-top:7px; padding:10px 10px; border-radius:10px;
+    border:1px solid rgba(226,85,60,.62); background:linear-gradient(180deg,#e2553c,#c33c26); color:#fff;
+    font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.005em}
+  .moodtease .mt-cta:active{transform:translateY(1px)}
+  @media (min-width:761px){ .moodtease{bottom:18px} }
+  /* 미리보기 카드가 떠 있으면 토스트는 그 위로 (겹침 방지) */
+  @media (max-width:760px){ body.tease-on .toast{bottom:calc(84px + 312px + env(safe-area-inset-bottom, 0px))} }
+  @media (min-width:761px){ body.tease-on .toast{bottom:336px} }
   .inappbar .ia-tx small, .inappnote .ia-tx small{display:block; margin-top:2px; font-size:9.5px; opacity:.86; font-weight:400; line-height:1.45}
   @media (max-width:700px){
     .modal{padding:10px 10px calc(10px + env(safe-area-inset-bottom, 0px))}
@@ -1629,14 +1681,37 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #paySampleBtn, html.app-mode #payFilmTease, html.app-mode #payClock, html.app-mode #payLowTop,
   html.app-mode #payCoffee, html.app-mode #moodTease, html.app-mode #wmCmpBtn, html.app-mode #wmModal,
   html.app-mode #sampleModal, html.app-mode #resSaved, html.app-mode #lowBalanceNote { display:none !important; }
+  /* CLS 안정화 — (1) 외국어 첫 페인트 전 번역 대기, (2) 연말 이벤트 종료 후 배지 조기 숨김 */
+  html.i18n-pending body{visibility:hidden}
+  html.restore-off #restTopBadge{display:none !important}
+  /* #34 페이월 이탈 사유 — 구매 없이 닫었을 때 세션 1회 보여 주는 가벼운 1줄 칩 (앱 모드 숨김) */
+  .dismisswhy{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(84px + env(safe-area-inset-bottom, 0px));
+    z-index:70; width:min(520px, calc(100vw - 20px)); padding:10px 12px 11px; border-radius:14px;
+    border:1px solid rgba(216,185,138,.42); background:rgba(14,14,17,.97); box-shadow:0 18px 44px -18px #000;
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); text-align:left}
+  .dismisswhy[hidden]{display:none}
+  .dismisswhy .dw-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px}
+  .dismisswhy .dw-title{font-size:11.5px; font-weight:700; color:#f2ece3; letter-spacing:.01em}
+  .dismisswhy .dw-x{appearance:none; border:0; background:transparent; color:var(--dim); font-size:18px; line-height:1; padding:0 4px; cursor:pointer}
+  .dismisswhy .dw-x:hover{color:var(--ink)}
+  .dismisswhy .dw-chips{display:flex; flex-wrap:nowrap; gap:4px; overflow-x:auto; -ms-overflow-style:none; scrollbar-width:none}
+  .dismisswhy .dw-chips::-webkit-scrollbar{display:none}
+  html:not([lang="ko"]) .dismisswhy .dw-chips{flex-wrap:wrap; overflow-x:visible}
+  .dismisswhy .dw-chip{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid rgba(216,185,138,.45); background:rgba(216,185,138,.08);
+    color:#efe6d6; font:inherit; font-size:11px; font-weight:600; padding:6px 8px; border-radius:999px; line-height:1.2; white-space:nowrap; letter-spacing:-.01em}
+  .dismisswhy .dw-chip:hover{background:rgba(216,185,138,.2); border-color:rgba(216,185,138,.75)}
+  @media (max-width:760px){ .dismisswhy{bottom:calc(84px + env(safe-area-inset-bottom, 0px))} }
+  html.app-mode #dismissWhy{display:none !important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="inappbar" id="inappBar" role="note" data-i18n-skip hidden>
+  <!-- CLS: hidden 상태로 두면 뒤늦게 나타나며 화면이 밀린다 — 인앱 UA일 때만 CSS(html.inapp-early)가 첫 페인트부터 보여 준다.
+       한국어 기본 문구를 빈칸 없이 미리 넣어 두고, JS(renderInAppUI)가 현재 언어로 다시 채운다. -->
+  <div class="inappbar" id="inappBar" role="note" data-i18n-skip>
     <span class="ia-ico" aria-hidden="true">⋮</span>
-    <span class="ia-tx" id="inappBarTx"></span>
-    <button class="ia-copy" id="inappCopy" type="button"></button>
+    <span class="ia-tx" id="inappBarTx"><b>크롬·사파리로 열면 카카오페이 결제가 더 빨라요</b><small>⚠ 인앱 브라우저에서는 카카오페이·네이버페이 결제가 막혀요 — 오른쪽 상단(⋮) '다른 브라우저로 열기'로 이동한 뒤 결제해 주세요. 결제 후 받은 코드·?code= 링크를 크롬/사파리에서 열면 1초 만에 자동 충전됩니다. 다른 기기에서는 '코드 입력'에 백업 코드(DD-XXXX-XXXX)를 붙여넣으면 남은 컷이 그대로 이어져요.</small></span>
+    <button class="ia-copy" id="inappCopy" type="button">🔗 링크 복사</button>
     <button class="ia-x" id="inappClose" type="button" aria-label="닫기">×</button>
   </div>
   <header class="top">
@@ -1647,14 +1722,14 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     </div>
     <div class="topright">
       <div class="passnav">
-        <button id="restTopBadge" class="badge11" type="button" hidden>🎁 연말 1+1 복원</button>
+        <button id="restTopBadge" class="badge11" type="button">🎁 연말 1+1 복원</button>
         <button id="navBuy" class="buy">🎟️ 24컷 롤 패스 구매</button>
         <button id="navCode">🔑 코드 입력</button>
       </div>
       <div class="langsel" id="langSel" role="group" aria-label="Language">
         <button data-lang="ko">한국어</button><button data-lang="ja">日本語</button><button data-lang="en">English</button><button data-lang="zh-TW" lang="zh-Hant">繁體中文</button>
       </div>
-      <div class="state"><span class="dot" id="dot"></span><span id="stateText">READY · 35mm</span></div>
+      <div class="state"><span class="dot" id="dot"></span><span id="stateText">READY · PORTRA 400</span></div>
     </div>
   </header>
 
@@ -2553,6 +2628,15 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <button type="button" class="ghost" id="exitNo">오늘은 괜찮아요</button>
     </div>
   </div>
+</div>
+
+<!-- #34 페이월 이탈 사유 — 구매 버튼 없이 닫았을 때(×·배경·ESC) 세션에 1회만 보여 주는 가벼운 1줄 칩 -->
+<div class="dismisswhy" id="dismissWhy" role="region" aria-label="페이월 닫은 이유" data-i18n-skip hidden>
+  <div class="dw-head">
+    <span class="dw-title" id="dwTitle">닫으실 건가요? 한 가지만 알려 주세요</span>
+    <button type="button" class="dw-x" id="dwClose" aria-label="닫기">×</button>
+  </div>
+  <div class="dw-chips" id="dwChips" role="group"></div>
 </div>
 
 <script>
@@ -6135,6 +6219,7 @@ function paintView() {
   updateMeta();
   viewPainted = true;
   try { drawLoupe(); } catch (e) {}
+  try { if (typeof moodTeaseShow === 'function') moodTeaseShow(); } catch (e) {}   /* #39 미리보기 캔버스를 방금 그린 내 사진으로 갱신 */
 }
 
 let rafPending = false;
@@ -6409,15 +6494,79 @@ function renderMood() {
           'スペシャルムードなしで、クラシックフィルム1枚だけで現像します。',
           'No special mood — developed with the classic film alone.', '不使用特別氛圍，只用一層經典底片顯影。');
   }
-  const mtease = document.getElementById('moodTease');
-  if (mtease) {
-    const showTease = !APP_MODE && !!(state.moodId && typeof isMoodLocked === 'function' && isMoodLocked(state.moodId));
-    mtease.hidden = !showTease;
-    if (showTease) mtease.innerHTML = '<img src="assets/paywall-example.jpg" alt=""><span><b>' +
-      L3('🔒 이 필름 적용 시 분위기 미리보기', '🔒 このフィルムを当てた雰囲気のプレビュー', '🔒 Mood preview with this film applied', '🔒 套用這款底片的氛圍預覽') + '</b><br>' +
-      L3('패스로 워터마크 없이 원본 저장', 'パスでウォーターマークなしの原本保存', 'Save without watermark with a pass', '用通行證免浮水印儲存原檔') + '</span>';
-  }
+  try { moodTeaseShow(); } catch (e) {}   /* #39 잠긴 필름 선택 시 내 사진 절반 미리보기(고정 카드) */
   updateCombo();
+}
+
+/* #39 유료(잠긴) 시네마 무드 — 내 사진 절반 미리보기(Before/After) + '이 느낌 그대로 저장하기'
+   · 왼쪽 = 원본, 오른쪽 = 그 필름을 입힌 내 사진(살짝 블러 + 🔒 잠금 표시) 을 한 장에 나눠 그린다.
+   · 패널 안에 끼워 넣지 않고 하단 고정 카드(position:fixed)로 띄워 레이아웃을 밀지 않는다(CLS 0).
+   · ?app=1 앱 모드에서는 CSS(html.app-mode #moodTease)가 숨긴다 — 가격·결제 유도 노출 금지 유지. */
+let moodTeaseKey = '';
+let moodTeaseDismissed = '';
+function moodTeaseShow() {
+  const box = document.getElementById('moodTease');
+  if (!box) return;
+  const mid = state.moodId || null;
+  const ok = !APP_MODE && !!mid && typeof isMoodLocked === 'function' && isMoodLocked(mid) && !!S[mid] && moodTeaseDismissed !== mid;
+  if (!ok) { box.hidden = true; document.body.classList.remove('tease-on'); return; }
+  const key = mid + '|' + LANG;
+  if (box.hidden || moodTeaseKey !== key) {
+    moodTeaseKey = key;
+    const st = S[mid];
+    const nm = moodName(st) || st.short || mid;
+    box.innerHTML =
+      '<div class="mt-head">' +
+        '<span class="mt-eyebrow">' + L3('🔒 패스 전용 필름 · 절반 미리보기', '🔒 パス専用フィルム・半分プレビュー', '🔒 Pass-only film · Half preview', '🔒 通行證專用底片 · 一半預覽') + '</span>' +
+        '<button type="button" class="mt-x" id="mtClose" aria-label="' + L3('닫기', '閉じる', 'Close', '關閉') + '">×</button>' +
+      '</div>' +
+      '<div class="mt-shot">' +
+        '<canvas id="mtCanvas" width="600" height="300" aria-hidden="true"></canvas>' +
+        '<span class="mt-tag before">' + L3('BEFORE · 원본', 'BEFORE · 元の写真', 'BEFORE · Original', 'BEFORE · 原圖') + '</span>' +
+        '<span class="mt-tag after">AFTER · ' + escapeHtml(nm) + '</span>' +
+        '<span class="mt-lock" aria-hidden="true">🔒</span>' +
+      '</div>' +
+      '<div class="mt-cap"><b>' + escapeHtml(nm) + '</b> ' + L3('절반만 보여 드려요 — 저장하면 이 느낌 그대로, 워터마크 없이 선명하게.', '半分だけお見せします — 保存すればこの雰囲気のまま、透かしなして鮮明に。', 'You are seeing half — save it and this exact look comes out sharp, with no watermark.', '只給你看一半 — 儲存後就是這個感覺，無浮水印更清晰。') + '</div>' +
+      '<button type="button" class="mt-cta" id="mtGo">' + L3('이 느낌 그대로 저장하기 →', 'この感じのまま保存する →', 'Save it with this look →', '用這個感覺儲存 →') + '</button>';
+    const x = document.getElementById('mtClose');
+    if (x) x.onclick = () => { moodTeaseDismissed = mid; box.hidden = true; document.body.classList.remove('tease-on'); track('locked_film_preview_close', {mood: mid}); };
+    const go = document.getElementById('mtGo');
+    if (go) go.onclick = () => {
+      track('locked_film_preview_cta', {mood: mid, taste_used: specialTasteUsed() ? 1 : 0});
+      moodTeaseDismissed = mid; box.hidden = true; document.body.classList.remove('tease-on');
+      try { exportSingle('png'); } catch (e) {}   /* 저장 길로 연결 — 첫 맛보기면 무료 저장, 아니면 페이월(special) */
+    };
+    track('locked_film_preview_view', {mood: mid});
+  }
+  box.hidden = false;
+  document.body.classList.add('tease-on');
+  drawMoodTease();
+}
+function drawMoodTease() {
+  const cv = document.getElementById('mtCanvas');
+  if (!cv || !state.img || !glReady()) return;
+  if (!beforeCanvas || beforeCanvas.width < 2 || beforeCanvas.height < 2 || !glCanvas || glCanvas.width < 2 || glCanvas.height < 2) return;
+  try {
+    const W = cv.width, H = cv.height, halfW = W / 2;
+    const g = cv.getContext('2d');
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = '#0d0d0f'; g.fillRect(0, 0, W, H);
+    const crop = (src, dx) => {
+      const sw0 = src.width, sh0 = src.height, aspect = halfW / H;
+      let sw = sw0, sh = sw0 / aspect;
+      if (sh > sh0) { sh = sh0; sw = sh0 * aspect; }
+      const sx = (sw0 - sw) / 2, sy = (sh0 - sh) / 2;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(src, sx, sy, sw, sh, dx, 0, halfW, H);
+    };
+    crop(beforeCanvas, 0);                         /* 왼쪽 = 원본 */
+    g.save();
+    try { if ('filter' in g) g.filter = 'blur(1.4px)'; } catch (e) {}   /* 오른쪽 = 필름 적용, 살짝 블러 */
+    crop(glCanvas, halfW);
+    g.restore();
+    g.fillStyle = 'rgba(8,8,10,.12)'; g.fillRect(halfW, 0, halfW, H);  /* 잠금 오버레이 */
+    g.fillStyle = 'rgba(255,255,255,.86)'; g.fillRect(halfW - 1, 0, 2, H);  /* 분할선 */
+  } catch (e) {}
 }
 
 /* ---------------------------------------------- 거장 필터 줄 좌우 화살표 (◀ / ▶) */
@@ -8490,6 +8639,7 @@ function openCodeEntry(opts) {
 /* 롤 패스 안내 모달 — true 면 이어서 진행 */
 function openPaywall(ctx) {
   payCtxName = ctx || 'paywall';
+  try { hidePayDismissReason(); } catch (e) {}      /* #34 이탈 사유 칩이 떠 있으면 페이월을 다시 여는 순간 거둔다 */
   /* 앱 모드(Google Play): 가격·외부 결제 버튼이 있는 페이월 대신 이용 코드 입력만 연다.
      백업 코드 확인(ctx === 'backup')은 결제 안내가 아니므로 기존 모달을 쓰되
      app-mode CSS가 가격·결제 카드를 감추고 제목·백업 코드만 보이게 한다. */
@@ -8599,8 +8749,13 @@ function openPaywall(ctx) {
     if (bkInput) { bkInput.value = ''; bkInput.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); submitBackupRestore(); } }; }
     if (bkMsg) { bkMsg.textContent = ''; bkMsg.className = 'codemsg'; }
   
-    const close = ok => {
+    let closed = false;
+    const close = (ok, opt) => {
+      if (closed) return;
+      closed = true;
       modal.classList.remove('on');
+      modal.removeEventListener('click', onPayBackdrop);
+      document.removeEventListener('keydown', onPayEsc);
       $('#payBuy').onclick = null; $('#payCode').onclick = null; $('#payClose').onclick = null;
       const gb = $('#payBuyGumroad'); if (gb) gb.onclick = null;
       const bcp = $('#backupCopy'), bap = $('#backupApply'), bin = $('#backupInput');
@@ -8609,11 +8764,23 @@ function openPaywall(ctx) {
       track('paywall_close', {from: ctx || 'paywall', bought: ok ? 1 : 0});
       /* 결제 없이 닫고 나간 유저 — 하단에 5초 얇은 플로팅 배너 + (1회 한정) 1,900원 맛보기 팝업 */
       if (!ok && ctx !== 'backup') {
-        setTimeout(() => { try { showFollowBar(ctx || 'paywall'); } catch (e) {} }, 260);
-        setTimeout(() => { try { maybeShowExitPopup('paywall_close'); } catch (e) {} }, 1300);
+        const after = () => {
+          setTimeout(() => { try { showFollowBar(ctx || 'paywall'); } catch (e) {} }, 260);
+          setTimeout(() => { try { maybeShowExitPopup('paywall_close'); } catch (e) {} }, 1300);
+        };
+        /* #34 구매 버튼 없이 닫음(×·배경·ESC) → 세션 1회, 가벼운 이탈 사유 칩을 먼저 받고 나서 기존 배너·팝업을 진행 */
+        const askReason = !(opt && opt.noReason) && !APP_MODE && !payDismissReasonSeen();
+        if (askReason) {
+          markPayDismissReasonSeen();
+          showPayDismissReason(ctx || 'paywall', after);
+        } else after();
       }
       resolve(ok);
     };
+    const onPayBackdrop = e => { if (e.target === modal) close(false); };
+    const onPayEsc = e => { if ((e.key === 'Escape' || e.key === 'Esc') && modal.classList.contains('on')) close(false); };
+    modal.addEventListener('click', onPayBackdrop);
+    document.addEventListener('keydown', onPayEsc);
     const stb = $('#payStickyBuy');
     if (stb) stb.onclick = () => { trackBuyClick('littly', ctx || 'paywall', 'pass'); try { saveWorkNow(); } catch (e) {} };
     $('#payBuy').onclick = () => {
@@ -8636,7 +8803,7 @@ function openPaywall(ctx) {
     $('#payCode').onclick = async () => {
       modal.classList.remove('on');
       const ok = await openCodeEntry();
-      close(ok);
+      close(ok, {noReason: true});   /* 코드 입력으로 넘어간 건 이탈이 아니므로 사유를 묻지 않는다 */
     };
     $('#payClose').onclick = () => close(false);
     modal.classList.add('on');
@@ -11584,6 +11751,51 @@ function bindExitPopup() {
   m.addEventListener('click', e => { if (e.target === m) closeExitPopup(false); });
 }
 
+/* #34 페이월 이탈 사유 1클릭 수집 — 구매 버튼 없이 닫았을 때(×·배경·ESC) 세션에 딱 1회만.
+   가벼운 1줄 칩 → 누르면 GA4 paywall_dismiss_reason {reason} → 즉시 닫힘. ?app=1 앱 모드에서는 띄우지 않는다. */
+const DISMISS_REASON_KEY = 'dd-paydismiss-v1';
+const DISMISS_REASONS = [
+  ['too_expensive', '비싸요', '高い', 'Too pricey', '太貴了'],
+  ['checkout_hassle', '결제가 번거로워요', '支払いが面倒', 'Checkout is a hassle', '結帳麻煩'],
+  ['no_wanted_film', '원하는 필름 없음', '欲しいフィルムがない', 'No film I wanted', '沒有想要的底片'],
+  ['just_browsing', '그냥 구경', '見ているだけ', 'Just browsing', '只是看看']
+];
+let dismissTimer = null;
+function payDismissReasonSeen() { try { return sessionStorage.getItem(DISMISS_REASON_KEY) === '1'; } catch (e) { return false; } }
+function markPayDismissReasonSeen() { try { sessionStorage.setItem(DISMISS_REASON_KEY, '1'); } catch (e) {} }
+function hidePayDismissReason() {
+  if (dismissTimer) { clearTimeout(dismissTimer); dismissTimer = null; }
+  const box = document.getElementById('dismissWhy');
+  if (box) box.hidden = true;
+}
+function showPayDismissReason(ctx, done) {
+  const box = document.getElementById('dismissWhy');
+  if (!box || APP_MODE) { if (done) done(); return; }
+  const title = document.getElementById('dwTitle');
+  const chips = document.getElementById('dwChips');
+  if (title) title.textContent = L3('닫으실 건가요? 한 가지만 알려 주세요', '閉じますか？1つだけ教えてください', 'Leaving? Tell us one thing', '要關閉了嗎？只問你一件事');
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    hidePayDismissReason();
+    if (done) done();
+  };
+  if (chips) {
+    chips.innerHTML = DISMISS_REASONS.map(r =>
+      `<button type="button" class="dw-chip" data-reason="${r[0]}">${escapeHtml(L3(r[1], r[2], r[3], r[4]))}</button>`).join('');
+    chips.querySelectorAll('.dw-chip').forEach(b => b.onclick = () => {
+      track('paywall_dismiss_reason', {reason: b.dataset.reason, from: ctx || 'paywall'});
+      finish();
+    });
+  }
+  const x = document.getElementById('dwClose');
+  if (x) x.onclick = finish;
+  box.hidden = false;
+  if (dismissTimer) clearTimeout(dismissTimer);
+  dismissTimer = setTimeout(finish, 8000);   /* 방치하면 8초 뒤 조용히 사라짐 */
+}
+
 /* #46 홈 화면에 바로가기(PWA 아이콘) 추가 안내 */
 let pwaPrompt = null;
 try {
@@ -11676,6 +11888,8 @@ funnel(1, 'darkroom_funnel_step1_visit',
    viewport: window.innerWidth < 900 ? 'mobile' : 'desktop',
    width: window.innerWidth, source: document.referrer ? 'referral' : 'direct'});
 i18nObserver.observe(document.body, {childList: true, characterData: true, subtree: true});
+/* CLS: 외국어 번역 대기(i18n-pending) 해제 — 번역·초기 렌더가 모두 끝난 이 시점에 보여 준다 */
+document.documentElement.classList.remove('i18n-pending');
 window.addEventListener('resize', () => {
   if (state.img && state.mode === 'single') render();
   syncPanelSticky();
