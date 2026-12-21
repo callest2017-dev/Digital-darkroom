@@ -499,7 +499,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     padding:1px 6px; border-radius:999px; color:#1a1512;
     background:linear-gradient(180deg,#ecd8ab,#c8a678); box-shadow:0 3px 8px -3px rgba(0,0,0,.75)}
   .favmark.pick{background:linear-gradient(180deg,#ff8a66,#e2553c); color:#fff}
-  .mood .favmark, .qp .favmark{left:auto; right:6px}
+  .qp .favmark{left:auto; right:6px}
+  /* 시네마 무드 카드 — 인기·추천 배지와 무료·패스 잠금 배지를 한 줄 컨테이너에 나란히 둔다(겹침 방지) */
+  .mood .badges{position:absolute; top:-6px; right:6px; z-index:3; pointer-events:none;
+    display:flex; align-items:center; gap:3px; white-space:nowrap}
+  .mood .badges .favmark, .mood .badges .lockmark{position:static; top:auto; right:auto; left:auto; z-index:auto}
 
   .film-info{border-top:1px solid var(--line); padding-top:11px; margin-top:8px; display:flex; flex-direction:column; gap:6px}
   .fi-note{font-size:11.5px; color:#bdb7ae; line-height:1.55}
@@ -6366,8 +6370,10 @@ function renderMood() {
               ? L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')
               : L3('🎁 1장 무료', '🎁 1枚無料', '🎁 1 free', '🎁 免費 1 張')}</span>`)
       : '';
+    const fav = featuredBadge(m.id);
+    const badges = (fav || lock) ? `<span class="badges">${lock}${fav}</span>` : '';
     return `<button type="button" class="mood${on ? ' on' : ''}"${long} data-mood="${m.id || 'none'}" aria-pressed="${on}">` +
-      featuredBadge(m.id) + lock +
+      badges +
       `<span class="em" aria-hidden="true">${m.emoji}</span>` +
       `<span class="nm">${name}<span class="sub">${sub}</span></span></button>`;
   }).join('');
