@@ -79,6 +79,7 @@
     var d = document.documentElement;
     if (/Instagram|Barcelona|Threads|KAKAOTALK|FBAN|FBAV|NAVER|Line\//i.test(navigator.userAgent || '')) d.classList.add('inapp-early');
     if (Date.now() > Date.parse('2026-12-31T23:59:59+09:00')) d.classList.add('restore-off');
+    if (Date.now() > Date.parse('2027-01-01T00:00:00+09:00')) d.classList.add('yearend-off');
     var alias = {ko:'ko',kr:'ko','ko-kr':'ko',ja:'ja',jp:'ja','ja-jp':'ja',en:'en','en-us':'en','en-gb':'en','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-hant':'zh-TW'};
     var raw = null, l = null;
     try { raw = new URLSearchParams(location.search).get('lang'); } catch(e){}
@@ -1537,6 +1538,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #payModal #inappNote,
   html.app-mode #payModal #payCmp,
   html.app-mode #payModal #payFlow,
+  html.app-mode #payModal #payHonest,
   html.app-mode #payModal #passPayOpt,
   html.app-mode #payModal #payTrust,
   html.app-mode #payModal #paySendNote,
@@ -1656,9 +1658,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     font:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.005em}
   .moodtease .mt-cta:active{transform:translateY(1px)}
   @media (min-width:761px){ .moodtease{bottom:18px} }
-  /* 미리보기 카드가 떠 있으면 토스트는 그 위로 (겹침 방지) */
-  @media (max-width:760px){ body.tease-on .toast{bottom:calc(84px + 312px + env(safe-area-inset-bottom, 0px))} }
-  @media (min-width:761px){ body.tease-on .toast{bottom:336px} }
+  /* 미리보기 카드가 떠 있으면 토스트는 상단 헤더 아래 얇은 1줄 배너로 (아래 CSS 블록에서 정리) */
   .inappbar .ia-tx small, .inappnote .ia-tx small{display:block; margin-top:2px; font-size:9.5px; opacity:.86; font-weight:400; line-height:1.45}
   @media (max-width:700px){
     .modal{padding:10px 10px calc(10px + env(safe-area-inset-bottom, 0px))}
@@ -1702,6 +1702,130 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .dismisswhy .dw-chip:hover{background:rgba(216,185,138,.2); border-color:rgba(216,185,138,.75)}
   @media (max-width:760px){ .dismisswhy{bottom:calc(84px + env(safe-area-inset-bottom, 0px))} }
   html.app-mode #dismissWhy{display:none !important}
+
+  /* ========== 50선 기능 (#11·#14·#19·#20·#32·#35·#36·#41·#44·#48·#49) ========== */
+  /* #49 최상단 원본/필름 전후 비교 슬라이더 — 고정 3:2 비율(CLS 0) · 샘플 사진 */
+  .cmphero{margin:12px 0 2px; position:relative; z-index:1}
+  .cmphero .ch-shot{position:relative; width:100%; aspect-ratio:16/10; border-radius:12px; overflow:hidden;
+    border:1px solid rgba(216,185,138,.32); background:#0a0a0b; --ch-sp:50%; touch-action:pan-y}
+  .cmphero img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover;
+    pointer-events:none; user-select:none; -webkit-user-drag:none}
+  .cmphero .ch-after-wrap{position:absolute; inset:0; clip-path:inset(0 0 0 var(--ch-sp))}
+  .cmphero .ch-tag{position:absolute; top:8px; z-index:3; font-size:9px; font-weight:700; letter-spacing:.05em;
+    padding:3px 7px; border-radius:999px; background:rgba(10,10,12,.68); border:1px solid rgba(255,255,255,.2);
+    color:#f2ece3; white-space:nowrap; max-width:46%; overflow:hidden; text-overflow:ellipsis}
+  .cmphero .ch-tag.before{left:8px}
+  .cmphero .ch-tag.after{right:8px; color:#ffe9c9; border-color:rgba(216,185,138,.55)}
+  .cmphero .ch-line{position:absolute; top:0; bottom:0; left:var(--ch-sp); width:2px; margin-left:-1px;
+    background:rgba(255,255,255,.85); z-index:2; pointer-events:none}
+  .cmphero .ch-knob{position:absolute; top:50%; left:var(--ch-sp); transform:translate(-50%,-50%); z-index:3; pointer-events:none;
+    width:36px; height:36px; display:grid; place-items:center; border-radius:50%; font-size:11px; color:#fff; letter-spacing:-.05em;
+    background:rgba(14,14,16,.72); border:1px solid rgba(255,255,255,.85); box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .cmphero .ch-range{position:absolute; inset:0; z-index:4; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize;
+    -webkit-appearance:none; appearance:none; background:transparent; touch-action:pan-y}
+  .cmphero .ch-range::-webkit-slider-thumb{-webkit-appearance:none; width:44px; height:200px; background:transparent}
+  .cmphero .ch-range::-moz-range-thumb{width:44px; height:200px; border:0; background:transparent}
+  .cmphero .ch-range:focus-visible + .ch-knob, .cmphero .ch-shot:has(.ch-range:focus-visible){outline:2px solid rgba(216,185,138,.8); outline-offset:2px}
+  .cmphero .ch-info{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:7px}
+  .cmphero .ch-cap{flex:1 1 150px; min-width:0; font-size:10.5px; line-height:1.5; color:#a89f8f}
+  .cmphero .ch-go{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid rgba(216,185,138,.55);
+    background:rgba(216,185,138,.12); color:#f3e4c6; font:inherit; font-size:10.5px; font-weight:700; padding:7px 11px; border-radius:999px}
+  .cmphero .ch-go:hover{background:rgba(216,185,138,.22)}
+
+  /* #48 경쟁 앱 불만 해결형 카피 1줄 */
+  .trustline{margin:10px 0 0; font-size:11px; line-height:1.55; color:#c8bda9; letter-spacing:.005em;
+    word-break:keep-all; position:relative; z-index:1}
+  .trustline b{color:#f1e3c9; font-weight:600}
+
+  /* #11 내 사진 필름 궁합 카드(9:16) 저장 버튼 */
+  .rescard{display:flex; align-items:center; gap:8px; width:100%; margin-top:7px; padding:11px 12px; border-radius:11px; cursor:pointer;
+    border:1px solid rgba(216,185,138,.5); background:rgba(216,185,138,.10); color:#f6ead4; font:inherit;
+    font-size:12.5px; font-weight:600; text-align:left; letter-spacing:-.005em}
+  .rescard:hover{background:rgba(216,185,138,.18)}
+  .rescard small{margin-left:auto; font-size:9.5px; font-weight:500; opacity:.72; white-space:nowrap}
+  .rescard[hidden]{display:none}
+
+  /* #20 익명 전/후 투표 미니 위젯 */
+  .tonevote{margin-top:12px; padding:10px 11px 11px; border:1px solid var(--line); border-radius:11px; background:#0f0f12; text-align:left}
+  .tonevote .tv-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+  .tonevote .tv-head b{font-size:11.5px; color:var(--ink); font-weight:600}
+  .tonevote .tv-head small{font-size:9px; color:var(--dim)}
+  .tonevote .tv-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .tonevote .tv-opt{appearance:none; cursor:pointer; padding:0; border:1px solid var(--line); border-radius:9px; overflow:hidden;
+    background:#121216; color:var(--muted); text-align:left; position:relative}
+  .tonevote .tv-opt:hover{border-color:#3b3b44}
+  .tonevote .tv-opt.mine{border-color:rgba(226,85,60,.72); box-shadow:0 0 0 1px rgba(226,85,60,.35)}
+  .tonevote .tv-img{display:block; aspect-ratio:3/2; overflow:hidden; background:#0a0a0b}
+  .tonevote .tv-img img{display:block; width:100%; height:100%; object-fit:cover}
+  .tonevote .tv-lb{display:flex; align-items:center; gap:5px; padding:6px 8px; font-size:10.5px; font-weight:600; color:#e8dfd0}
+  .tonevote .tv-lb i{font-style:normal; font-size:9px; font-weight:800; padding:1px 5px; border-radius:4px; background:rgba(216,185,138,.2); color:#ffd9a3}
+  .tonevote .tv-pct{margin-left:auto; font-size:11px; font-weight:800; color:var(--amber); font-variant-numeric:tabular-nums}
+  .tonevote .tv-foot{margin-top:7px; font-size:9.5px; line-height:1.5; color:#8f877a; word-break:keep-all}
+  .tonevote .tv-foot b{color:#e9d9bd}
+
+  /* #32 결제 후 10초 자동 충전 3단계 카드 (payflow 보강) */
+  .payflow .pf-cap{font-size:9px; letter-spacing:.06em}
+  .payflow li .pf-tx{display:block; font-size:8.5px; line-height:1.35; color:#e9d9c6; text-align:center; word-break:keep-all}
+
+  /* #35 허수 없는 정직 문구 (한국어 · ?app=1 숨김) */
+  .payhonest{margin:8px 0 2px; padding:8px 10px; border-radius:9px; border:1px solid rgba(216,185,138,.36);
+    background:rgba(216,185,138,.07); font-size:10.5px; line-height:1.55; color:#e8dcc6; text-align:left; word-break:keep-all}
+  .payhonest b{color:#ffe4b8; font-weight:700}
+  .payhonest[hidden]{display:none}
+  html:not([lang="ko"]) .payhonest{display:none}
+  html.app-mode #payHonest{display:none !important}
+
+  /* #36 카카오페이·네이버페이 컬러 배지 — 리틀리 버튼 안에 선명하게 (두 줄 구성: 배지 줄 + 결제 문구 줄) */
+  .payopt #payBuy{flex-direction:column; gap:4px; padding:11px 10px; white-space:normal; line-height:1.3; min-height:64px}
+  #payBuy .paybadges{display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:nowrap}
+  #payBuy .paybadge{display:inline-flex; align-items:center; gap:3px; padding:2px 8px 2px 4px; margin:0; border-radius:6px;
+    font-size:12px; font-weight:800; letter-spacing:-.03em; line-height:1.5; white-space:nowrap}
+  #payBuy .paybadge i{font-style:normal; font-weight:900; font-size:9.5px; line-height:1; display:grid; place-items:center;
+    width:15px; height:15px; border-radius:4px}
+  #payBuy .paybadge.kakaopay{background:#FEE500; color:#191919}
+  #payBuy .paybadge.kakaopay i{background:#191919; color:#FEE500}
+  #payBuy .paybadge.naverpay{background:#03C75A; color:#fff}
+  #payBuy .paybadge.naverpay i{background:#fff; color:#03C75A}
+  #payBuy .paytxt{display:block; font-size:13.5px; font-weight:700; line-height:1.35}
+  #payBuy .paytxt b{font-size:14.5px}
+  #payBuy .paytxt-old{font-size:11px; font-weight:500; opacity:.9}
+
+  /* #41 2026 연말 결산 스킨 배지 + 연말·크리스마스 4컷 프레임 */
+  .yearendbadge{appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:4px; font:inherit; font-size:10px; font-weight:700;
+    letter-spacing:.02em; color:#1c1512; border-radius:999px; padding:4px 10px; border:0;
+    background:linear-gradient(90deg,#f3d9a5,#f0b27a); box-shadow:0 6px 18px -10px rgba(226,85,60,.9)}
+  .yearendbadge:hover{filter:brightness(1.06)}
+  html.yearend-off #yearendBadge{display:none !important}
+  html.app-mode #yearendBadge{display:none !important}
+  .saveseg button[data-frame="xmas4cut"]{grid-column:1 / -1}
+
+  /* #44 PWA 홈 화면 추가 가벼운 세션 1회 배너 (고정 위치 · CLS 0 · ?app=1 제외) */
+  .pwabanner{position:fixed; left:10px; right:10px; bottom:calc(84px + env(safe-area-inset-bottom, 0px)); z-index:56;
+    display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:11px;
+    border:1px solid rgba(216,185,138,.42); background:rgba(14,14,17,.97); color:#f2ece3; font-size:11px; line-height:1.45;
+    box-shadow:0 16px 40px -18px #000; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+  .pwabanner[hidden]{display:none}
+  .pwabanner .pb-ic{flex:0 0 auto; font-size:14px; line-height:1}
+  .pwabanner .pb-tx{flex:1 1 0; min-width:0; word-break:keep-all; overflow-wrap:anywhere}
+  .pwabanner .pb-tx b{color:#ffe3b6}
+  .pwabanner .pb-go{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid rgba(216,185,138,.6); background:rgba(216,185,138,.16);
+    color:#ffeccd; font-size:10.5px; font-weight:700; padding:6px 9px; border-radius:999px; white-space:nowrap}
+  .pwabanner .pb-x{appearance:none; cursor:pointer; flex:0 0 auto; border:0; background:transparent; color:#8b8781; font-size:17px; line-height:1; padding:0 3px}
+  .pwabanner .pb-x:hover{color:#fff}
+  html.app-mode #pwaBanner{display:none !important}
+
+  /* #19 공유 +1장 보너스 안내 */
+  .sharebonus{font-size:10.5px; color:#cbb68f; letter-spacing:.01em}
+  .sharebonus[hidden]{display:none}
+  /* PWA 배너가 떠 있는 동안 토스트는 그 위로 */
+  body.pwabanner-on .toast{bottom:calc(138px + env(safe-area-inset-bottom, 0px))}
+  body.pwabanner-on.devrun .toast{bottom:calc(214px + env(safe-area-inset-bottom, 0px))}
+
+  /* #39 카드가 뜰 때 토스트는 버튼을 덮지 않게 상단 헤더 아래(또는 화면 상단) 얇은 1줄 배너로 */
+  body.tease-on .toast{top:calc(env(safe-area-inset-top, 0px) + var(--tease-toast-top, 8px)); bottom:auto;
+    transform:translate(-50%,-10px); max-width:calc(100vw - 16px); padding:7px 12px; font-size:11px; line-height:1.4;
+    border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left}
+  body.tease-on .toast.on{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -1733,6 +1857,14 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     </div>
   </header>
 
+  <!-- #44 홈 화면에 추가 안내 — 설치 안 된 모바일 일반 브라우저에 세션 1회만 (고정 위치 · CLS 0) -->
+  <div class="pwabanner" id="pwaBanner" role="note" data-i18n-skip hidden>
+    <span class="pb-ic" aria-hidden="true">📲</span>
+    <span class="pb-tx" id="pwaBannerTx"></span>
+    <button type="button" class="pb-go" id="pwaBannerGo"></button>
+    <button type="button" class="pb-x" id="pwaBannerX" aria-label="닫기">×</button>
+  </div>
+
   <div class="heromini" id="heroMini">
     <span data-i18n-html="heroMini">11단계 암실 · 거장 매칭 · 필름 톤 32종 · 35mm 밀착 인화</span>
     <button id="heroShow">서비스 안내 보기</button>
@@ -1742,6 +1874,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="herotop">
       <div class="eyebrow">Digital Darkroom · 35mm Film Lab</div>
       <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 122건+ 현상 (2026-12-20 기준)</span>
+      <button type="button" class="yearendbadge" id="yearendBadge" data-i18n-skip>✨ 2026 연말 결산</button>
     </div>
     <h2 data-i18n-html="heroTitle">디지털 사진 한 장, <em>11단계 암실</em>을 지나 인화지가 됩니다</h2>
     <p class="lead" data-i18n-html="heroLead">
@@ -1760,11 +1893,29 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       </button>
       <span class="hint" id="heroCtaHint">고르면 바로 스테이지로 넘어가 11단계 현상이 시작됩니다</span>
     </div>
+    <!-- #49 최상단 원본/필름 전후 비교 슬라이더 (샘플 사진 · 고정 3:2 비율로 CLS 0) -->
+    <div class="cmphero" id="cmpHero" data-i18n-skip>
+      <div class="ch-shot" id="chShot">
+        <img class="ch-before" id="chBefore" src="assets/dd-slider-before.jpg" width="900" height="600" alt="샘플 사진 원본" decoding="async">
+        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/dd-slider-after.jpg" width="900" height="600" alt="Y2K 필름 현상 후" decoding="async"></div>
+        <i class="ch-line" aria-hidden="true"></i>
+        <span class="ch-tag before" id="chTagB">BEFORE · 원본</span>
+        <span class="ch-tag after" id="chTagA">AFTER · Y2K DIGICAM 2003</span>
+        <span class="ch-knob" aria-hidden="true">◀▶</span>
+        <input class="ch-range" id="chRange" type="range" min="0" max="100" value="50" step="1" aria-label="원본과 필름 톤 비교 슬라이더">
+      </div>
+      <div class="ch-info">
+        <span class="ch-cap" id="chCap">샘플 사진을 좌우로 밀어 원본과 필름 톤을 비교해 보세요</span>
+        <button type="button" class="ch-go" id="chGo">이 톤 그대로 내 사진 올리기 →</button>
+      </div>
+    </div>
     <div class="privnote" id="privNote" data-i18n-html="privNote" role="note">
       <span class="pn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span>
       <span class="pn-tx"><b>사진은 서버로 절대 전송되지 않고 내 기기 브라우저 안에서만 현상됩니다</b><small>CSP(Content-Security-Policy)로 외부 이미지 업로드를 차단 · 현상·저장 전 과정이 이 브라우저의 WebGL·Canvas 안에서 실행됩니다</small></span>
       <span class="pn-tag mono">CSP · NO UPLOAD</span>
     </div>
+    <!-- #48 경쟁 앱 불만 해결형 카피 1줄 -->
+    <p class="trustline" id="trustLine" data-i18n-skip>🚫 <b>광고 도배 없음</b> · 가입·워터마크 강제 없음 · <b>한국어 완비</b></p>
     <button class="stepsToggle" id="stepsToggle" aria-expanded="false" aria-controls="heroSteps" data-i18n-skip>
       <span id="stepsToggleLabel">기능 4가지 보기</span> <span class="ar" aria-hidden="true">▾</span>
     </button>
@@ -1851,6 +2002,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <!-- #24 후기 1줄 리워드 안내 -->
         <p class="reviewline" id="resReviewLine" data-i18n-skip hidden></p>
       </div>
+      <!-- #11 내 사진 필름 궁합 카드(9:16) 1탭 저장 -->
+      <button type="button" class="rescard" id="resCardBtn" data-i18n-skip hidden>🎴 내 사진 필름 궁합 카드 저장 <small>9:16 · 스토리</small></button>
 
       <!-- 인라인 현상 스트립 — 화면을 가리지 않고 11단계를 보여 준다(축소본 미리보기를 보면서) -->
       <div class="devstrip" id="devStrip" aria-live="polite">
@@ -2121,6 +2274,21 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         </div>
         <input type="file" id="file" accept="image/*" hidden>
         <div class="samples" id="samples" style="margin-top:12px"></div>
+        <!-- #20 익명 전/후 투표 미니 위젯 (기기 안에서만 집계 · 서버 전송 없음) -->
+        <div class="tonevote" id="toneVote" data-i18n-skip>
+          <div class="tv-head"><b id="tvTitle">A vs B · 어떤 톤이 좋아요?</b><small id="tvSub">익명 · 이 기기에만 저장</small></div>
+          <div class="tv-row">
+            <button type="button" class="tv-opt" id="tvA" aria-pressed="false">
+              <span class="tv-img"><img src="assets/dd-slider-before.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span>
+              <span class="tv-lb"><i>A</i><span id="tvALabel">원본 그대로</span><span class="tv-pct" id="tvPctA"></span></span>
+            </button>
+            <button type="button" class="tv-opt" id="tvB" aria-pressed="false">
+              <span class="tv-img"><img src="assets/dd-slider-after.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span>
+              <span class="tv-lb"><i>B</i><span id="tvBLabel">Y2K 필름 현상</span><span class="tv-pct" id="tvPctB"></span></span>
+            </button>
+          </div>
+          <div class="tv-foot" id="tvFoot">한 번 눌러 투표해 보세요 — 결과가 바로 보여요</div>
+        </div>
         <div class="passbar" style="margin-top:12px">
           <span class="pill">PASS</span><span id="passText">무료 체험 <b>3장</b> 남음</span>
           <button type="button" class="baklink" id="passBackupBtn" hidden>백업 코드</button>
@@ -2196,6 +2364,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <button class="btn ghost2" type="button" id="sharePage">이 페이지 공유</button>
     <a class="btn ghost2" id="guideLink" href="film-guide.html">📖 필름 감성 가이드 읽기</a>
     <span class="shareMsg" id="shareMsg" aria-live="polite"></span>
+    <span class="sharebonus" id="shareBonusNote" hidden></span>
   </div>
   <!-- 홈 화면 바로가기(PWA 아이콘) 추가 안내 (#46) -->
   <div class="pwaRow" data-i18n-skip>
@@ -2347,6 +2516,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <span class="pth-cap" id="payThumbCap"></span>
     </div>
     <div class="paylowtop" id="payLowTop" data-i18n-skip hidden></div>
+    <!-- #35 허수 없는 정직 문구 — 얼리버드 초기 구매자 감사 안내 (한국어 · ?app=1 숨김) -->
+    <div class="payhonest" id="payHonest" data-i18n-skip hidden></div>
     <!-- 무료 3장을 다 쓴 유저 전용 특가 안내 (한국어 · JS: syncPassOptions) -->
     <div class="payspecial" id="paySpecial" data-i18n-skip hidden></div>
     <!-- #8 6,900원 아로꼬 6개월 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) -->
@@ -2400,15 +2571,15 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <span class="pct">해외결제 카드(Visa·Master) · <b>$5</b> · 결제 즉시 코드 화면 발급</span>
       </div>
     </div>
-    <!-- 리틀리 결제 3단계 미니 도식 — 카카오페이 결제 → 메일함 코드 → 1초 적용 (한국어 전용 · JS: syncPassOptions) -->
+    <!-- #32 결제 직후 10초 적용 안내 3단계 카드 — 결제 → 메일/링크 → 자동 충전 (한국어 전용 · JS: syncPassOptions) -->
     <div class="payflow" id="payFlow" data-i18n-skip hidden>
-      <span class="pf-cap">앱 설치 0초 · 가입 0초 · 로그인 X · 카카오페이 지문 1번 · 3단계면 끝</span>
+      <span class="pf-cap">결제 직후 10초 적용 · 3단계 자동 충전 (앱 설치 0초 · 가입 0초 · 로그인 X)</span>
       <ol>
-        <li><b>STEP 1</b><span class="pf-em" aria-hidden="true">💳</span>카카오페이·네이버페이 3초 결제</li>
+        <li><b>STEP 1</b><span class="pf-em" aria-hidden="true">💳</span><span class="pf-tx">카카오페이·네이버페이 결제</span></li>
         <li class="pf-ar" aria-hidden="true">→</li>
-        <li><b>STEP 2</b><span class="pf-em" aria-hidden="true">📬</span>메일함으로 5~10분 내 코드 도착</li>
+        <li><b>STEP 2</b><span class="pf-em" aria-hidden="true">📬</span><span class="pf-tx">5~10분 내 메일·링크로 코드 도착</span></li>
         <li class="pf-ar" aria-hidden="true">→</li>
-        <li><b>STEP 3</b><span class="pf-em" aria-hidden="true">🎟️</span>코드 입력 → 1초 만에 24컷 적용</li>
+        <li><b>STEP 3</b><span class="pf-em" aria-hidden="true">⚡</span><span class="pf-tx">링크를 열면 10초 안에 자동 충전</span></li>
       </ol>
     </div>
     <!-- 결제 채널 카드: 리틀리(한국·카카오페이/네이버페이 3초 결제) / 검로드(가입 없이 카드·이메일, 해외 카드) -->
@@ -4265,6 +4436,13 @@ function applyLang() {
   try { renderInAppUI(); } catch (e) {}
   try { if (state.mode === 'contact') { updateRollMeta(); buildSheetPreview(); } } catch (e) {}
   try { if (state.developed) renderCurator(); } catch (e) {}
+  try { renderHeroCompare(); } catch (e) {}
+  try { renderTrustLine(); } catch (e) {}
+  try { renderToneVote(); } catch (e) {}
+  try { renderYearendBadge(); } catch (e) {}
+  try { renderShareBonusNote(); } catch (e) {}
+  try { renderPwaBanner(); } catch (e) {}
+  try { renderAffinityBtn(); } catch (e) {}
 }
 function setLang(l) {
   if (LANGS.indexOf(l) === -1 || l === LANG) return;
@@ -4995,7 +5173,7 @@ function ensureBrushFont() {
 }
 
 const SAVE_FRAME_KEY = 'dd-save-frame';
-const SAVE_FRAMES = ['plain', 'signature', 'uri', 'fourcut', 'pfp', 'wall', 'print46', 'polaroid', 'insta45', 'triptych', 'xmas', 'cinema169', 'viewfinder'];
+const SAVE_FRAMES = ['plain', 'signature', 'uri', 'fourcut', 'xmas4cut', 'pfp', 'wall', 'print46', 'polaroid', 'insta45', 'triptych', 'xmas', 'cinema169', 'viewfinder'];
 function filmDateText(d) {
   const t = d || new Date();
   const p = n => (n < 10 ? '0' : '') + n;
@@ -5004,6 +5182,7 @@ function filmDateText(d) {
 function saveFrameStyle() {
   const v = state.saveFrame;
   if (v === 'xmas' && !xmasFrameLive()) return 'signature';
+  if (v === 'xmas4cut' && !xmasFrameLive()) return 'signature';
   return SAVE_FRAMES.indexOf(v) === -1 ? 'signature' : v;
 }
 /* 미리보기 틀의 비율을 맞추고, 4컷 스트립일 때만 높이를 묶어 가운데에 세운다 */
@@ -5050,21 +5229,26 @@ function renderSaveFrameUI() {
     ['viewfinder', L3('👁️ 빈티지 뷰파인더', '👁️ ビンテージ・ビューファインダー', '👁️ Vintage viewfinder', '👁️ 復古觀景窗'),
       L3('초점 프레임 · 날짜 오버레이', 'フォーカス枠・日付オーバーレイ', 'Focus frame · date overlay', '對焦框 · 日期疊加')]
   ];
-  if (xmasFrameLive()) list.push(['xmas', L3('🎄 연말 한정 프레임', '🎄 年末限定フレーム', '🎄 Holiday limited frame', '🎄 年末限定框'),
-    L3('눈·트리 · 12월 한정', '雪・ツリー・12月限定', 'Snow & tree · December only', '雪・樹・12 月限定')]);
+  if (xmasFrameLive()) {
+    list.splice(4, 0, ['xmas4cut', L3('🎄 연말 4컷 프레임 · 2026', '🎄 年末4コマフレーム・2026', '🎄 Holiday 4-cut strip · 2026', '🎄 年末四格拍貼框 · 2026'),
+      L3('크리스마스 4칸 스트립 · 12월 한정', 'クリスマス4コマ・12月限定', 'Christmas 4-panel strip · December only', '聖誕四格 · 12 月限定')]);
+    list.push(['xmas', L3('🎄 연말 한정 프레임', '🎄 年末限定フレーム', '🎄 Holiday limited frame', '🎄 年末限定框'),
+      L3('눈·트리 · 12월 한정', '雪・ツリー・12月限定', 'Snow & tree · December only', '雪・樹・12 月限定')]);
+  }
   const cellOf = ([id, b, small]) => {
     const lk = paid && isPaidFrame(id) ? `<em class="lockpill">${lockPill}</em>` : '';
     const on = cur === id;
     return `<button type="button" data-frame="${id}" class="${on ? 'on' : ''}" aria-pressed="${on}">` +
       `<b>${b}${lk}</b><small>${small}</small></button>`;
   };
+  const freeN = xmasFrameLive() ? 5 : 4;
   box.innerHTML =
     `<span class="grp">${L3('무료 프레임', '無料フレーム', 'Free frames', '免費框')}</span>` +
-    list.slice(0, 4).map(cellOf).join('') +
+    list.slice(0, freeN).map(cellOf).join('') +
     `<span class="grp">${L3('규격 크롭 프리셋', 'サイズ別クロップ', 'Size crop presets', '尺寸裁切預設')}</span>` +
-    list.slice(4, 6).map(cellOf).join('') +
+    list.slice(freeN, freeN + 2).map(cellOf).join('') +
     `<span class="grp">${L3('패스 전용 프레임', 'パス専用フレーム', 'Pass-only frames', '通行證專用框')}</span>` +
-    list.slice(6).map(cellOf).join('');
+    list.slice(freeN + 2).map(cellOf).join('');
   box.setAttribute('aria-label', L3('저장 프레임 (무료: 기본 / 시그니처 / 순우리말 / 4컷 · 크롭: 카톡 프사 / 배경화면 · 패스 전용: 4x6 인화 / 폴라로이드 / 인스타 4:5 / 3연작 / 연말 / 16:9 영화 자막 / 뷰파인더)',
     '保存フレーム（無料: 基本／シグネチャー／固有語／4コマ・クロップ: アイコン／壁紙・パス専用: 4x6／ポラロイド／インスタ4:5／3連作／年末／16:9 映画字幕／ビューファインダー）',
     'Save frame (free: plain / signature / native Korean / 4-cut · crop: profile / wallpaper · pass-only: 4x6 print / polaroid / Instagram 4:5 / triptych / holiday / 16:9 cinema subtitle / viewfinder)',
@@ -5117,7 +5301,7 @@ function setSaveFrame(kind, from) {
   if (state.saveFrame === 'uri') {
     ensureBrushFont().then(() => { try { render(); paintView(); } catch (e) {} });
   }
-  if (state.saveFrame === 'fourcut' || state.saveFrame === 'xmas' || state.saveFrame === 'polaroid' || state.saveFrame === 'viewfinder') {
+  if (state.saveFrame === 'fourcut' || state.saveFrame === 'xmas4cut' || state.saveFrame === 'xmas' || state.saveFrame === 'polaroid' || state.saveFrame === 'viewfinder') {
     ensureMarkerFont().then(() => { try { render(); paintView(); } catch (e) {} });
   }
   if (!passActive() && isPaidFrame(state.saveFrame)) {
@@ -5506,11 +5690,178 @@ function composeFourCut(ctx, w, h, beforeCanvas, afterCanvas, o) {
     ctx.textAlign = 'right';
     ctx.font = `500 ${wfs}px ${WM_FONT}`;
     ctx.fillStyle = 'rgba(109,99,84,.82)';
-    ctx.fillText('DIGITAL DARKROOM · callest2017-dev.github.io/Digital-darkroom', W - pad, yF + footerH * 0.975);
+    ctx.fillText('DIGITAL DARKROOM · 35MM', W - pad, yF + footerH * 0.975);
     ctx.textAlign = 'left';
   }
 
   return {W, H, band: 0};
+}
+
+/* #15·#41 2026 연말·크리스마스 4컷 프레임 — 기존 4컷 스트립 위에 솔잎 그린·눈·골드 라인.
+   12월 한정(xmasFrameLive) — 1/1 이후엔 saveFrameStyle 이 signature 로 돌려보낸다. */
+function composeXmas4Cut(ctx, w, h, beforeCanvas, afterCanvas, o) {
+  const W = Math.min(w, 1400);               /* 세로 4칸 + 헤더/푸터 — 모바일 캔버스 한계(4096px) 안쪽 */
+  const pad = Math.round(W * 0.040);
+  const gap = Math.round(W * 0.018);
+  const headH = Math.round(W * 0.105);
+  const footH = Math.round(W * 0.17);
+  const innerW = W - pad * 2;
+  const panelH = Math.round(innerW * FOURCUT_PANEL_RATIO);
+  const H = headH + pad + 4 * panelH + 3 * gap + footH + pad;
+  const split = o.split !== undefined ? o.split : (state.view === 'split' ? state.split : (state.view === 'before' ? 1 : 0));
+  ctx.canvas.width = W; ctx.canvas.height = H;
+  ctx.clearRect(0, 0, W, H);
+
+  /* 깊은 솔잎 그린 + 눈 — 고정 씨앗이라 다시 그려도 같은 자리 */
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#123a2c'); bg.addColorStop(0.5, '#0e3126'); bg.addColorStop(1, '#09201a');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  let seed = 20261225;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const snowN = Math.round((W * H) / 4200);
+  for (let i = 0; i < snowN; i++) {
+    const x = rnd() * W, y = rnd() * H, r = (0.6 + rnd() * 1.8) * Math.max(0.6, W / 1400);
+    ctx.fillStyle = `rgba(255,255,255,${(0.08 + rnd() * 0.36).toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  /* 골드 헤어라인 테두리 */
+  ctx.save();
+  ctx.strokeStyle = 'rgba(233,201,142,.5)';
+  ctx.lineWidth = Math.max(1.5, W * 0.0018);
+  roundRect(ctx, pad * 0.45, pad * 0.45, W - pad * 0.9, H - pad * 0.9, W * 0.02); ctx.stroke();
+  ctx.restore();
+
+  /* 헤더 — 2026 연말 결산 · Merry Christmas */
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  const hFs = Math.round(W * 0.020);
+  ctx.font = `600 ${hFs}px ${WM_FONT}`;
+  ctx.fillStyle = 'rgba(233,201,142,.92)';
+  fillTracked(ctx, '2026 연말 결산 · YEAR-END', pad, headH * 0.54, hFs * 0.20, false);
+  const mFs = Math.round(W * 0.054);
+  ctx.font = `700 ${mFs}px "DDMarker", "Segoe Script", "Brush Script MT", cursive`;
+  ctx.fillStyle = '#f6ecd8';
+  ctx.textAlign = 'right';
+  ctx.fillText('Merry Christmas', W - pad, headH * 0.62);
+  ctx.textAlign = 'left';
+
+  /* 4칸 사진 — 지금 현상 결과를 그대로, 네 칸 모두 같은 크롭으로 */
+  const sw = (afterCanvas && afterCanvas.width) || w, sh = (afterCanvas && afterCanvas.height) || h;
+  const bw = (beforeCanvas && beforeCanvas.width) || sw, bh = (beforeCanvas && beforeCanvas.height) || sh;
+  const c0 = fourCutCrop(sw, sh, innerW, panelH);
+  const c1 = fourCutCrop(bw, bh, innerW, panelH);
+  const rad = Math.max(2, Math.round(W * 0.012));
+  for (let i = 0; i < 4; i++) {
+    const x = pad, y = headH + i * (panelH + gap);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+    ctx.shadowBlur = Math.max(2, W * 0.010);
+    ctx.shadowOffsetY = Math.max(1, W * 0.003);
+    ctx.fillStyle = '#0a1512';
+    roundRect(ctx, x, y, innerW, panelH, rad); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    roundRect(ctx, x, y, innerW, panelH, rad); ctx.clip();
+    if (beforeCanvas && split > 0.001) ctx.drawImage(beforeCanvas, c1[0], c1[1], c1[2], c1[3], x, y, innerW, panelH);
+    if (afterCanvas && split < 0.999) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x + Math.round(innerW * split), y, innerW, panelH);
+      ctx.clip();
+      ctx.drawImage(afterCanvas, c0[0], c0[1], c0[2], c0[3], x, y, innerW, panelH);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(246,236,216,.55)';
+    ctx.lineWidth = Math.max(1, W * 0.0016);
+    roundRect(ctx, x + 0.5, y + 0.5, innerW - 1, panelH - 1, rad); ctx.stroke();
+    ctx.restore();
+
+    if (o.divider && split > 0.004 && split < 0.996) {
+      const dx = Math.round(x + innerW * split) + 0.5;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,.82)';
+      ctx.lineWidth = Math.max(1, W / 900);
+      ctx.beginPath(); ctx.moveTo(dx, y); ctx.lineTo(dx, y + panelH); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* 푸터 — 로고 · 조합 · 날짜 · 4-CUT · XMAS 2026 */
+  const yF = headH + 4 * panelH + 3 * gap;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(233,201,142,.36)';
+  ctx.lineWidth = Math.max(1, W * 0.0016);
+  ctx.setLineDash([Math.max(3, W * 0.012), Math.max(3, W * 0.010)]);
+  ctx.beginPath(); ctx.moveTo(pad, yF + footH * 0.12); ctx.lineTo(W - pad, yF + footH * 0.12); ctx.stroke();
+  ctx.restore();
+
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const brandFs = Math.round(W * 0.030);
+  ctx.font = `600 ${brandFs}px ${WM_FONT}`;
+  ctx.fillStyle = '#f6ecd8';
+  fillTracked(ctx, SIGN.latin, pad, yF + footH * 0.48, brandFs * 0.20, false);
+
+  let cFs = Math.round(W * 0.019);
+  const combo = String(comboLabel()).toUpperCase();
+  ctx.font = `500 ${cFs}px ${WM_FONT}`;
+  while (cFs > Math.round(W * 0.011) && ctx.measureText(combo).width > W * 0.56) {
+    cFs -= 1; ctx.font = `500 ${cFs}px ${WM_FONT}`;
+  }
+  ctx.fillStyle = 'rgba(233,201,142,.9)';
+  ctx.fillText(combo, pad, yF + footH * 0.76);
+
+  ctx.textAlign = 'right';
+  const dateTx = filmDateText();
+  let dFs = Math.round(W * 0.052);
+  const dateFont = s => `700 ${s}px "DDMarker", "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive`;
+  ctx.font = dateFont(dFs);
+  while (dFs > Math.round(W * 0.03) && ctx.measureText(dateTx).width > W * 0.34) {
+    dFs -= 1; ctx.font = dateFont(dFs);
+  }
+  ctx.fillStyle = '#f6ecd8';
+  ctx.save();
+  ctx.translate(W - pad, yF + footH * 0.50);
+  ctx.rotate(-7 * Math.PI / 180);
+  ctx.fillText(dateTx, 0, 0);
+  ctx.restore();
+
+  ctx.textAlign = 'right';
+  ctx.font = `600 ${Math.round(W * 0.0165)}px ${WM_FONT}`;
+  ctx.fillStyle = '#e9c98e';
+  ctx.fillText('4-CUT · XMAS 2026', W - pad, yF + footH * 0.80);
+  ctx.textAlign = 'left';
+  return {W, H, band: headH};
+}
+
+/* #14 무료 저장본 하단에만 아주 작게 인화되는 필름 프레임 텍스트 — 패스 유저는 자동으로 사라진다 */
+function drawFreeFilmMark(ctx, W, H, style) {
+  const fs = Math.max(9, Math.round(Math.min(W, H) * 0.013));
+  const sp = fs * 0.26;
+  ctx.save();
+  ctx.font = `600 ${fs}px ${WM_FONT}`;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  const tw = trackWidth(ctx, 'DIGITAL DARKROOM · 35MM', sp);
+  const x0 = Math.round((W - tw) / 2);
+  const y = H - Math.max(6, Math.round(Math.min(W, H) * 0.012));
+  const darkBg = style === 'signature' || style === 'uri' || style === 'xmas4cut' || style === 'xmas' ||
+    style === 'cinema169' || style === 'viewfinder' || style === 'insta45' || style === 'triptych';
+  if (darkBg) {
+    ctx.fillStyle = 'rgba(246,238,222,0.42)';
+    fillTracked(ctx, 'DIGITAL DARKROOM · 35MM', x0, y, sp, false);
+  } else {
+    /* 사진 위·흰 여백 — 아주 얇은 먹 테를 둘러 밝고 어두운 곳 모두에서 읽히게 */
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+    ctx.lineWidth = Math.max(0.7, fs * 0.075);
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = 'rgba(246,238,222,0.62)';
+    fillTracked(ctx, 'DIGITAL DARKROOM · 35MM', x0, y, sp, true);
+  }
+  ctx.restore();
 }
 
 /* ---- 유료 전용 저장 프레임 3종 (2026-12-19) --------------------------------
@@ -6084,6 +6435,7 @@ function composeInto(ctx, w, h, beforeCanvas, afterCanvas, opts) {
   if (style === 'insta45') return composeInsta45(ctx, w, h, beforeCanvas, afterCanvas, o);
   if (style === 'triptych') return composeTriptych(ctx, w, h, beforeCanvas, afterCanvas, o);
   if (style === 'xmas') return composeXmas(ctx, w, h, beforeCanvas, afterCanvas, o);
+  if (style === 'xmas4cut') return composeXmas4Cut(ctx, w, h, beforeCanvas, afterCanvas, o);
   if (style === 'cinema169') return composeCinema169(ctx, w, h, beforeCanvas, afterCanvas, o);
   if (style === 'viewfinder') return composeViewfinder(ctx, w, h, beforeCanvas, afterCanvas, o);
   /* 4컷 프레임은 사진 위에 아무것도 얹지 않고 세로 스트립으로 따로 합성한다 */
@@ -6451,7 +6803,7 @@ function renderMood() {
     const long = name.length > 12 ? ' data-long="1"' : '';
     const lock = (m.id && isCinemaMood(m.id) && !passActive())
       ? (m.id === dailyFreeMood()
-          ? `<span class="lockmark dailyfree">${L3('🎁 오늘 무료', '🎁 本日無料', '🎁 Free today', '🎁 今日免費')}</span>`
+          ? `<span class="lockmark dailyfree">${L3('🎁 오늘의 무료 필름', '🎁 本日の無料フィルム', '🎁 Today’s free film', '🎁 今日免費底片')}</span>`
           : `<span class="lockmark">${specialTasteUsed()
               ? L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')
               : L3('🎁 1장 무료', '🎁 1枚無料', '🎁 1 free', '🎁 免費 1 張')}</span>`)
@@ -7782,7 +8134,18 @@ let passStore = loadPassStore();
 function savePassStore() {
   try { localStorage.setItem(PASS_KEY, JSON.stringify(passStore)); } catch (e) {}
 }
-const freeLeft = () => Math.max(0, PASS.freeLimit - passStore.freeUsed);
+/* #19 공유 클릭 시 +1장 무료 보너스 (기기당 1회 · localStorage · 과도한 조작 방지) */
+const SHARE_BONUS_KEY = 'dd-share-bonus-v1';
+function loadShareBonus() {
+  try {
+    const r = JSON.parse(localStorage.getItem(SHARE_BONUS_KEY) || 'null');
+    if (r && typeof r === 'object') return {claimed: !!r.claimed, left: Math.max(0, Math.min(1, +(r.left || 0)))};
+  } catch (e) {}
+  return {claimed: false, left: 0};
+}
+function saveShareBonus(b) { try { localStorage.setItem(SHARE_BONUS_KEY, JSON.stringify(b)); } catch (e) {} }
+const shareBonusLeft = () => loadShareBonus().left;
+const freeLeft = () => Math.max(0, PASS.freeLimit - passStore.freeUsed) + shareBonusLeft();
 const passActive = () => passStore.cuts > 0;
 const canExport = () => freeLeft() > 0 || passActive();
 
@@ -8048,6 +8411,7 @@ function updateMobileBar() {
    · 앱 모드(?app=1)에서는 가격·결제 문구를 띄우지 않는다(다음 줄 숨김, 코드 입력만). */
 function updateResultCta() {
   const box = $('#resCta');
+  try { renderAffinityBtn(); } catch (e) {}
   if (!box) return;
   const show = !!(state.developed && state.mode === 'single' && state.sampleId == null);
   box.hidden = !show;
@@ -8182,6 +8546,12 @@ function chargeExport() {
     passStore.cuts -= 1;
     savePassStore(); syncPassState();
     track('pass_cut_used', {cuts_left: passStore.cuts});
+    return true;
+  }
+  const sb = loadShareBonus();
+  if (sb.left > 0) {
+    sb.left -= 1; saveShareBonus(sb); syncPassState();
+    track('share_bonus_used', {free_left: freeLeft()});
     return true;
   }
   if (freeLeft() > 0) {
@@ -8991,10 +9361,11 @@ function copyInAppUrl() {
            'Copy is blocked here — long-press the address bar to copy the link',
            '無法複製 · 請長按網址列複製連結'));
   };
+  const done2 = ok => { done(ok); if (ok) { try { grantShareBonus('copy_inapp'); } catch (e) {} } };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => done(true), () => done(legacyCopy(url)));
+    navigator.clipboard.writeText(url).then(() => done2(true), () => done2(legacyCopy(url)));
   } else {
-    done(legacyCopy(url));
+    done2(legacyCopy(url));
   }
 }
 function legacyCopy(text) {
@@ -9023,6 +9394,7 @@ function copyLink() {
            'Copy is blocked here — long-press the address bar to copy the link.',
            'Copy is blocked here — long-press the address bar to copy the link.', '這裡無法複製 — 請長按網址列複製連結。');
     track('share_done', {method: ok ? 'copy' : 'manual', from: 'footer'});
+    if (ok) { try { grantShareBonus('copy'); } catch (e) {} }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(SHARE_URL).then(() => done(true), () => done(legacyCopy(SHARE_URL)));
@@ -9036,7 +9408,7 @@ function sharePage() {
   if (navigator.share) {
     track('share_click', {method: 'native', from: 'footer'});
     navigator.share({title: shareTitle(), text: shareText(), url: SHARE_URL}).then(
-      () => { track('share_done', {method: 'native', from: 'footer'}); },
+      () => { track('share_done', {method: 'native', from: 'footer'}); try { grantShareBonus('native'); } catch (e) {} },
       err => {
         if (err && err.name === 'AbortError') return;
         copyLink();          /* 인앱 브라우저에서 공유 시트가 막히면 링크 복사로 */
@@ -9259,15 +9631,13 @@ function syncPassOptions() {
     '<b>免註冊，支援 Apple Pay、Google Pay 或信用卡 10 秒付款</b>');
   const b = $('#payBuy');
   if (b) {
-    b.textContent = promoSaleLive()
-      ? L3('카카오페이·네이버페이로 3,900원 결제 → 24컷 받기 (정가 5,900원)',
-          'カカオペイ・ネイバーペイで3,900ウォン決済 → 24カット受け取る（定価5,900ウォン）',
-          'Pay ₩3,900 with KakaoPay / NaverPay → get 24 shots (list ₩5,900)',
-          '用 KakaoPay／NaverPay 付 3,900 韓元 → 取得 24 張（原價 5,900 韓元）')
-      : L3('카카오페이·네이버페이 결제 → 24컷 받기 (5,900원)',
-          'カカオペイ・ネイバーペイで決済 → 24カット受け取る（5,900ウォン）',
-          'Pay with KakaoPay / NaverPay → get 24 shots (₩5,900)',
-          '用 KakaoPay／NaverPay 付款 → 取得 24 張（5,900 韓元）');
+    /* #36 카카오페이·네이버페이 색상 배지를 리틀리 버튼 안에 선명하게 (한국어 화면 전용 카드) */
+    const badges = '<span class="paybadges"><span class="paybadge kakaopay"><i aria-hidden="true">K</i>카카오페이</span>' +
+      '<span class="paybadge naverpay"><i aria-hidden="true">N</i>네이버페이</span></span>';
+    const tail = promoSaleLive()
+      ? '로 <b>3,900원</b> 결제 → 24컷 받기 <span class="paytxt-old">(정가 5,900원)</span>'
+      : '로 <b>5,900원</b> 결제 → 24컷 받기';
+    b.innerHTML = badges + '<span class="paytxt">' + tail + '</span>';
     if (PASS.littlyUrl) b.href = PASS.littlyUrl;
   }
   const kf = $('#payLittlyFee');
@@ -9463,6 +9833,14 @@ function renderPayExtras() {
   /* #8 6,900원 교차 묶음 1줄 배너 — 클릭 추적 */
   const pbn = $('#payBundle');
   if (pbn) pbn.onclick = () => { trackBuyClick('littly', 'paywall_bundle', 'bundle'); try { saveWorkNow(); } catch (e) {} };
+
+  /* #35 허수 없는 정직 문구 — 얼리버드 초기 구매자 감사 안내 (한국어 · ?app=1 숨김 유지) */
+  const po = $('#payHonest');
+  if (po) {
+    const showH = showL && !passActive() && promoSaleLive() && payCtxName !== 'backup';
+    po.hidden = !showH;
+    if (showH) po.innerHTML = L3('🙌 <b>얼리버드 초기 구매자 감사 안내 · 3,900원 특가</b> — 거짓 카운트·허수 없이, 실제 선착순 10명 한정입니다. (정가 5,900원 · ~12.31)', '', '', '');
+  }
 
   /* #6 구독 아님 · 1회 결제 스탬프 */
   const st = $('#payStamp');
@@ -9948,7 +10326,7 @@ async function exportSingle(type) {
 
   let [w, h] = exportSize(trial ? PASS.trialSide : 5000);
   /* 4컷 스트립은 세로가 4칸이라 가로를 1500px 로 묶는다 — 세로 4094px 이하, 모바일 캔버스 한계(약 4096px) 안쪽 */
-  if (style === 'fourcut' && w > 1500) { h = Math.round(h * 1500 / w); w = 1500; }
+  if ((style === 'fourcut' || style === 'xmas4cut') && w > 1500) { h = Math.round(h * 1500 / w); w = 1500; }
   /* 연말 프레임은 테두리·아래 여백이 붙어 세로가 길어지므로 가로를 1800px 로 묶는다 */
   if (style === 'xmas' && w > 1800) { h = Math.round(h * 1800 / w); w = 1800; }
   uploadImage(state.img, w, h);
@@ -9960,7 +10338,7 @@ async function exportSingle(type) {
   drawChain(w, h, 1.7);
 
   /* 저장 프레임 — 기본(사진만) / 시그니처(필름 테두리 + 필기체 날짜) / 순우리말 / 4컷 / 유료 전용 3종 */
-  if (style === 'signature' || style === 'fourcut' || style === 'xmas' || style === 'polaroid' || style === 'viewfinder') {
+  if (style === 'signature' || style === 'fourcut' || style === 'xmas4cut' || style === 'xmas' || style === 'polaroid' || style === 'viewfinder') {
     try { await document.fonts.load('700 40px DDMarker'); } catch (e) {}
   } else if (style === 'uri') {
     await ensureBrushFont();   /* 캔버스에 한글 손글씨가 굳기 전에 기다린다 */
@@ -9975,6 +10353,8 @@ async function exportSingle(type) {
   });
   /* 무료 3장 소진 후 체험 저장 — 600px 저해상도 + 우하단 DIGITAL DARKROOM 로고 */
   if (trial) drawTrialBadge(out);
+  /* #14 무료 저장본 하단 여백에만 아주 작은 필름 프레임 텍스트 — 패스 유저는 자동 제거 */
+  if (!trial && !passActive() && style !== 'fourcut') { try { drawFreeFilmMark(octx, out.width, out.height, style); } catch (e) {} }
 
   await playDarkroom(T('인화'), T('노광 · 현상 · 정지 · 정착 · 수세 · 건조'),
     {steps: stepsList().slice(5), offset: 5, per: 340});
@@ -10018,7 +10398,7 @@ function renderExportCanvasFor(img, trial) {
   state.imgW = ow; state.imgH = oh;
   let [w, h] = exportSize(trial ? PASS.trialSide : 5000);
   state.imgW = keepW; state.imgH = keepH;
-  if (style === 'fourcut' && w > 1500) { h = Math.round(h * 1500 / w); w = 1500; }
+  if ((style === 'fourcut' || style === 'xmas4cut') && w > 1500) { h = Math.round(h * 1500 / w); w = 1500; }
   if (style === 'xmas' && w > 1800) { h = Math.round(h * 1800 / w); w = 1800; }
   uploadImage(img, w, h);
   beforeCanvas.width = w; beforeCanvas.height = h;
@@ -10047,7 +10427,7 @@ async function runBatch(files) {
   if (!passActive()) { const ok = await openPaywall('batch'); if (!ok || !passActive()) return; }
   batchBusy = true;
   const style = saveFrameStyle();
-  if (style === 'signature' || style === 'fourcut' || style === 'xmas' || style === 'polaroid' || style === 'viewfinder') { try { await document.fonts.load('700 40px DDMarker'); } catch (e) {} }
+  if (style === 'signature' || style === 'fourcut' || style === 'xmas4cut' || style === 'xmas' || style === 'polaroid' || style === 'viewfinder') { try { await document.fonts.load('700 40px DDMarker'); } catch (e) {} }
   if (style === 'uri') { await ensureBrushFont(); }
   if (!glReady()) { batchBusy = false; return; }
   track('batch_start', {count: list.length, frame: style, film_stock: state.stockId, mood: state.moodId || 'none'});
@@ -10855,6 +11235,15 @@ let toastTimer = null;
 function toast(msg) {
   const el = $('#toast');
   el.textContent = msg;
+  /* #39 미리보기 카드가 떠 있을 때: 버튼을 덮지 않게 헤더가 보이면 그 아래, 아니면 화면 상단에 얇은 1줄 배너로 */
+  try {
+    if (document.body.classList.contains('tease-on')) {
+      let top = 8;
+      const hd = document.querySelector('header.top');
+      if (hd) { const r = hd.getBoundingClientRect(); if (r.bottom > 4 && r.top < 140) top = Math.round(r.bottom + 6); }
+      el.style.setProperty('--tease-toast-top', top + 'px');
+    }
+  } catch (e) {}
   el.classList.add('on');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('on'), 2400);
@@ -10983,6 +11372,10 @@ function buildUI() {
   };
   $('#png').onclick = () => exportSingle('png');
   $('#jpg').onclick = () => exportSingle('jpg');
+  try { bindHeroCompare(); } catch (e) {}
+  try { bindToneVote(); } catch (e) {}
+  const resCardBtn = $('#resCardBtn');
+  if (resCardBtn) resCardBtn.onclick = () => exportAffinityCard();
   /* 무료 3장 소진 후 — 워터마크 제거 + 원본 고화질 저장 버튼은 페이월을 연다 */
   const hdSave = $('#hdSave');
   if (hdSave) hdSave.onclick = () => { track('hd_save_click', {from: 'save_buttons'}); openPaywall('single'); };
@@ -11812,6 +12205,7 @@ function renderPwaUI() {
   const btn = $('#pwaInstall'), hint = $('#pwaHint');
   if (btn) btn.textContent = L3('📲 홈 화면에 바로가기 추가 (앱처럼 열기)', '📲 ホーム画面に追加（アプリのように開く）', '📲 Add to Home Screen (open like an app)', '📲 加到主畫面（像 App 一樣開啟）');
   if (hint && hint.dataset.shown === '1') hint.innerHTML = pwaHintHtml();
+  try { renderPwaBanner(); } catch (e) {}
 }
 function bindPwaUI() {
   const btn = $('#pwaInstall'), hint = $('#pwaHint');
@@ -11822,6 +12216,304 @@ function bindPwaUI() {
     if (pwaPrompt) { try { pwaPrompt.prompt(); await pwaPrompt.userChoice; } catch (e) {} pwaPrompt = null; return; }
     if (hint) { hint.dataset.shown = '1'; hint.innerHTML = pwaHintHtml(); }
   };
+}
+
+
+/* ================================================================
+   50선 기능 (#11 필름 궁합 카드 · #19 공유 보너스 · #20 익명 투표 ·
+   #41 연말 결산 배지 · #44 PWA 배너 · #48 카피 · #49 최상단 비교 슬라이더)
+   ================================================================ */
+
+/* ---------- #49 최상단 원본/필름 전후 비교 슬라이더 (샘플 사진) ---------- */
+function renderHeroCompare() {
+  const tb = $('#chTagB'), ta = $('#chTagA'), cap = $('#chCap'), go = $('#chGo');
+  const bi = $('#chBefore'), ai = $('#chAfter'), rng = $('#chRange');
+  if (tb) tb.textContent = L3('BEFORE · 원본', 'BEFORE・元写真', 'BEFORE · original', 'BEFORE · 原圖');
+  if (ta) ta.textContent = L3('AFTER · Y2K DIGICAM 2003', 'AFTER・Y2K DIGICAM 2003', 'AFTER · Y2K DIGICAM 2003', 'AFTER · Y2K DIGICAM 2003');
+  if (cap) cap.textContent = L3('샘플 사진을 좌우로 밀어 원본과 필름 톤을 비교해 보세요',
+    'サンプル写真を左右にスライドして元写真とフィルムのトーンを比較',
+    'Drag the sample photo to compare the original with the film look',
+    '左右拖曳範例照片，比較原圖與底片色調');
+  if (go) go.textContent = L3('이 톤 그대로 내 사진 올리기 →', 'このトーンのまま自分の写真を選ぶ →', 'Try this look with my photo →', '用這個色調上傳我的照片 →');
+  if (bi) bi.alt = L3('샘플 사진 원본', 'サンプル写真の元画像', 'Sample photo — original', '範例照片原圖');
+  if (ai) ai.alt = L3('Y2K 필름 현상 후', 'Y2Kフィルム現像後', 'After Y2K film look', 'Y2K 底片顯影後');
+  if (rng) rng.setAttribute('aria-label', L3('원본과 필름 톤 비교 슬라이더', '元写真とフィルムの比較スライダー', 'Compare original and film look slider', '原圖與底片色調比較滑桿'));
+}
+function bindHeroCompare() {
+  const range = $('#chRange'), shot = $('#chShot'), go = $('#chGo');
+  if (range && shot) {
+    const apply = () => {
+      const v = Math.max(0, Math.min(100, +range.value || 0));
+      shot.style.setProperty('--ch-sp', v + '%');
+      range.setAttribute('aria-valuetext', L3(`원본 ${v}% · 필름 ${100 - v}%`, `元写真 ${v}%・フィルム ${100 - v}%`, `original ${v}% · film ${100 - v}%`, `原圖 ${v}% · 底片 ${100 - v}%`));
+    };
+    range.addEventListener('input', apply);
+    apply();
+  }
+  if (go) go.onclick = () => {
+    track('hero_compare_cta', {stock: state.stockId});
+    const cta = $('#heroCta');
+    if (cta) cta.click();
+  };
+}
+
+/* ---------- #48 경쟁 앱 불만 해결형 카피 1줄 ---------- */
+function renderTrustLine() {
+  const el = $('#trustLine'); if (!el) return;
+  el.innerHTML = L3('🚫 <b>광고 도배 없음</b> · 가입·워터마크 강제 없음 · <b>한국어 완비</b>',
+    '🚫 <b>広告まみれなし</b>・登録・透かし強制なし・<b>日本語対応</b>',
+    '🚫 <b>No ad clutter</b> · no sign-up or forced watermark · <b>full English</b>',
+    '🚫 <b>沒有廣告洗版</b> · 免註冊、不強制浮水印 · <b>完整繁體中文</b>');
+}
+
+/* ---------- #19 공유 클릭 시 +1장 무료 보너스 (기기당 1회) ---------- */
+function renderShareBonusNote() {
+  const el = $('#shareBonusNote'); if (!el) return;
+  const b = loadShareBonus();
+  const hide = APP_MODE || b.claimed || b.left > 0;
+  el.hidden = hide;
+  if (!hide) el.textContent = L3('🎁 공유하면 무료 1장 보너스', '🎁 共有で無料1枚ボーナス', '🎁 Share for 1 free bonus shot', '🎁 分享送免費 1 張');
+}
+function grantShareBonus(from) {
+  const b = loadShareBonus();
+  if (b.claimed) return;
+  b.claimed = true; b.left = 1; saveShareBonus(b);
+  try { syncPassState(); } catch (e) {}
+  try { renderShareBonusNote(); } catch (e) {}
+  try { updateResultCta(); } catch (e) {}
+  track('share_bonus_granted', {from: from || 'share'});
+  toast(L3('🎁 공유 감사 보너스 · 무료 1장이 추가됐어요!', '🎁 共有ありがとうボーナス・無料1枚を追加しました！', '🎁 Thanks for sharing — 1 free shot added!', '🎁 感謝分享 · 已加送免費 1 張！'));
+}
+
+/* ---------- #20 익명 전/후 투표 미니 위젯 (기기 안에서만 집계) ---------- */
+const TONE_VOTE_KEY = 'dd-tone-vote-v1';
+function loadToneVote() {
+  try {
+    const r = JSON.parse(localStorage.getItem(TONE_VOTE_KEY) || 'null');
+    if (r && typeof r === 'object') {
+      return {a: Math.max(0, +r.a || 0), b: Math.max(0, +r.b || 0), mine: (r.mine === 'a' || r.mine === 'b') ? r.mine : null};
+    }
+  } catch (e) {}
+  return {a: 0, b: 0, mine: null};
+}
+function saveToneVote(v) { try { localStorage.setItem(TONE_VOTE_KEY, JSON.stringify(v)); } catch (e) {} }
+function renderToneVote() {
+  const box = $('#toneVote'); if (!box) return;
+  const title = $('#tvTitle'), sub = $('#tvSub'), aL = $('#tvALabel'), bL = $('#tvBLabel'), foot = $('#tvFoot');
+  if (title) title.textContent = L3('A vs B · 어떤 톤이 좋아요?', 'A vs B・どちらのトーンが好き？', 'A vs B — which tone do you like?', 'A vs B · 你喜歡哪種色調？');
+  if (sub) sub.textContent = L3('익명 · 이 기기에만 저장', '匿名・この端末だけに保存', 'Anonymous · this device only', '匿名 · 只存在本機');
+  if (aL) aL.textContent = L3('원본 그대로', '元の写真', 'Original', '原始照片');
+  if (bL) bL.textContent = L3('Y2K 필름 현상', 'Y2Kフィルム現像', 'Y2K film look', 'Y2K 底片顯影');
+  const v = loadToneVote();
+  const total = v.a + v.b;
+  const pa = total ? Math.round(v.a / total * 100) : 0, pb = total ? 100 - pa : 0;
+  const btnA = $('#tvA'), btnB = $('#tvB');
+  if (btnA) { btnA.classList.toggle('mine', v.mine === 'a'); btnA.setAttribute('aria-pressed', String(v.mine === 'a')); }
+  if (btnB) { btnB.classList.toggle('mine', v.mine === 'b'); btnB.setAttribute('aria-pressed', String(v.mine === 'b')); }
+  const pctA = $('#tvPctA'), pctB = $('#tvPctB');
+  if (pctA) pctA.textContent = total ? pa + '%' : '';
+  if (pctB) pctB.textContent = total ? pb + '%' : '';
+  if (foot) foot.innerHTML = total
+    ? L3(`이 기기에서 <b>${total}표</b> · 다시 누르면 바꿀 수 있어요`, `この端末で<b>${total}票</b>・もう一度押すと変更できます`,
+        `<b>${total}</b> ${total === 1 ? 'vote' : 'votes'} on this device · tap again to change`, `本機共 <b>${total} 票</b> · 再按一次可更改一次`)
+    : L3('한 번 눌러 투표해 보세요 — 결과가 바로 보여요', '一度押して投票してみてください — 結果がすぐ表示されます',
+        'Tap once to vote — the result shows right away', '按一下投票 — 結果立即顯示');
+}
+function bindToneVote() {
+  ['a', 'b'].forEach(k => {
+    const b = document.getElementById(k === 'a' ? 'tvA' : 'tvB'); if (!b) return;
+    b.onclick = () => {
+      const v = loadToneVote();
+      if (v.mine) v[v.mine] = Math.max(0, v[v.mine] - 1);
+      v.mine = k; v[k] = (v[k] || 0) + 1;
+      saveToneVote(v); renderToneVote();
+      track('tone_vote', {pick: k, total: v.a + v.b});
+    };
+  });
+}
+
+/* ---------- #41 2026 연말 결산 스킨 배지 (1/1 이후 자동 비활성 · ?app=1 숨김) ---------- */
+function renderYearendBadge() {
+  const b = $('#yearendBadge'); if (!b) return;
+  const live = xmasFrameLive();
+  b.hidden = APP_MODE || !live;
+  b.textContent = L3('✨ 2026 연말 결산', '✨ 2026 年末総決算', '✨ 2026 Year-End', '✨ 2026 年末結算');
+  b.setAttribute('aria-label', L3('2026 연말 결산 스킨 — 연말 4컷 프레임 적용', '2026年末総決算スキン — 年末4コマフレームを適用', '2026 year-end skin — apply the holiday 4-cut frame', '2026 年末結算主題 — 套用年末四格框'));
+  b.onclick = () => {
+    if (!live) return;
+    setSaveFrame('xmas4cut', 'yearend_badge');
+    track('yearend_badge_click', {frame: 'xmas4cut'});
+    toast(L3('🎄 2026 연말 결산 스킨 · 연말 4컷 프레임을 골랐어요', '🎄 2026年末総決算スキン・年末4コマフレームを選びました', '🎄 2026 year-end skin — holiday 4-cut frame selected', '🎄 2026 年末結算主題 · 已選擇年末四格框'));
+  };
+}
+
+/* ---------- #11 내 사진 필름 궁합 카드 (9:16 PNG 1080×1920) ---------- */
+function renderAffinityBtn() {
+  const btn = $('#resCardBtn'); if (!btn) return;
+  const show = !!(state.developed && state.mode === 'single' && state.img);
+  btn.hidden = !show;
+  btn.innerHTML = L3('🎴 내 사진 필름 궁합 카드 저장 <small>9:16 · 스토리</small>',
+    '🎴 マイ写真フィルム相性カードを保存 <small>9:16・ストーリー</small>',
+    '🎴 Save my photo’s film match card <small>9:16 · story</small>',
+    '🎴 儲存我的照片底片相性卡 <small>9:16 · 限動</small>');
+}
+async function exportAffinityCard() {
+  if (!state.img) return;
+  await ensureDeveloped();
+  if (!glReady()) {
+    toast(L3('그래픽을 복구하는 중이에요 · 잠시 후 다시 시도해 주세요', 'グラフィックを復旧中です・少し後で再度お試しください', 'Recovering graphics — please try again in a moment', '正在修復圖形 · 請稍後再試一次'));
+    return;
+  }
+  const trial = trialWatermarkMode();
+  const W = 1080, H = 1920;
+  try { await document.fonts.load('700 40px DDMarker'); } catch (e) {}
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1a171c'); bg.addColorStop(0.5, '#111113'); bg.addColorStop(1, '#09090b');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  /* 은은한 입자 점 — 고정 씨앗 */
+  let seed = 19950601;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < 700; i++) {
+    g.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,.03)' : 'rgba(0,0,0,.18)';
+    g.fillRect(rnd() * W, rnd() * H, 2, 2);
+  }
+  /* 상단 브랜드 라인 */
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.font = `600 22px ${WM_FONT}`;
+  const topTx = 'DIGITAL DARKROOM · 35MM FILM LAB';
+  g.fillStyle = 'rgba(226,200,158,.86)';
+  fillTracked(g, topTx, Math.round((W - trackWidth(g, topTx, 22 * 0.26)) / 2), 94, 22 * 0.26, false);
+
+  /* 사진(정사각 940) — 현상 결과 그대로. 체험 모드(무료 소진)는 600px 축소본으로 기존 규칙과 맞춘다 */
+  const px = 70, py = 124, pw = 940, ph = 940;
+  let src = glCanvas;
+  if (trial) {
+    const t = document.createElement('canvas');
+    const k = Math.min(1, 600 / Math.max(glCanvas.width, glCanvas.height));
+    t.width = Math.max(1, Math.round(glCanvas.width * k));
+    t.height = Math.max(1, Math.round(glCanvas.height * k));
+    const tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high';
+    tg.drawImage(glCanvas, 0, 0, t.width, t.height);
+    src = t;
+  }
+  g.save(); roundRect(g, px, py, pw, ph, 26); g.clip();
+  g.fillStyle = '#0a0a0c'; g.fillRect(px, py, pw, ph);
+  const sRatio = src.width / src.height, tRatio = pw / ph;
+  let sw, sh, sx, sy;
+  if (sRatio > tRatio) { sh = src.height; sw = sh * tRatio; sx = (src.width - sw) / 2; sy = 0; }
+  else { sw = src.width; sh = sw / tRatio; sx = 0; sy = (src.height - sh) / 2; }
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, sx, sy, sw, sh, px, py, pw, ph);
+  g.restore();
+  g.save();
+  g.strokeStyle = 'rgba(246,238,222,.4)'; g.lineWidth = 3;
+  roundRect(g, px, py, pw, ph, 26); g.stroke();
+  g.restore();
+
+  /* 필름·무드 정보 */
+  const st = S[state.stockId];
+  const ms = moodStock();
+  const solo = !!(ms && moodPct() >= 100);
+  const filmName = shortName(solo ? ms : st);
+  const koFont = '"Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.font = `600 24px ${WM_FONT}`;
+  g.fillStyle = 'rgba(226,200,158,.9)';
+  fillTracked(g, 'MY PHOTO × FILM MATCH', px, 1148, 24 * 0.24, false);
+  let nfs = 92;
+  g.font = `800 ${nfs}px ${WM_FONT}`;
+  while (nfs > 46 && g.measureText(filmName).width > pw - 6) { nfs -= 2; g.font = `800 ${nfs}px ${WM_FONT}`; }
+  g.fillStyle = '#f8f1e5';
+  g.fillText(filmName, px, 1250);
+  const txt = stockText(st);
+  const combo = String(ms ? comboLabel() : ((txt.specs && txt.specs[0]) || st.iso || comboLabel())).toUpperCase();
+  let cfs = 32;
+  g.font = `600 ${cfs}px ${WM_FONT}`;
+  while (cfs > 20 && g.measureText(combo).width > pw - 6) { cfs -= 1; g.font = `600 ${cfs}px ${WM_FONT}`; }
+  g.fillStyle = '#e8bd83';
+  g.fillText(combo, px, 1306);
+  g.strokeStyle = 'rgba(216,185,138,.42)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(px, 1350); g.lineTo(px + 120, 1350); g.stroke();
+  /* 한 줄 코멘트 — 필름의 태그/한 줄 설명 */
+  let comment = (txt.tags && txt.tags[0]) || (txt.note || '').split(' · ')[0] || '';
+  if (ms && !solo) { const mtxt = stockText(ms); if (mtxt.tags && mtxt.tags[0]) comment = mtxt.tags[0] + ' · ' + comment; }
+  g.font = `500 40px ${koFont}`;
+  g.fillStyle = '#e9e0d1';
+  const line1 = L3('이 사진엔 ', 'この写真には ', 'For this photo — ', '這張照片適合 ') + filmName;
+  if (g.measureText(line1).width > pw) {
+    let f1 = 40; while (f1 > 26 && g.measureText(line1).width > pw) { f1 -= 2; g.font = `500 ${f1}px ${koFont}`; }
+  }
+  g.fillText(line1, px, 1424);
+  let f2 = 34;
+  g.font = `400 ${f2}px ${koFont}`;
+  while (f2 > 22 && g.measureText('“' + comment + '”').width > pw) { f2 -= 2; g.font = `400 ${f2}px ${koFont}`; }
+  g.fillStyle = 'rgba(233,224,209,.84)';
+  g.fillText('“' + comment + '”', px, 1488);
+
+  /* 하단 — 날짜 · 작은 '디지털 암실' 표기 */
+  g.font = `700 56px "DDMarker", "Segoe Script", "Brush Script MT", cursive`;
+  g.fillStyle = 'rgba(246,238,222,.92)';
+  g.textAlign = 'left';
+  g.fillText(filmDateText(), px, 1740);
+  g.textAlign = 'right';
+  g.font = `600 30px ${WM_FONT}`;
+  g.fillStyle = '#f6efe3';
+  g.fillText('디지털 암실', W - px, 1734);
+  g.font = `500 18px ${WM_FONT}`;
+  g.fillStyle = 'rgba(226,200,158,.66)';
+  g.fillText('DIGITAL DARKROOM · 35MM', W - px, 1772);
+  g.textAlign = 'center';
+  g.font = `500 18px ${WM_FONT}`;
+  g.fillStyle = 'rgba(226,200,158,.5)';
+  g.fillText('callest2017-dev.github.io/Digital-darkroom', W / 2, 1862);
+  if (trial) {
+    g.textAlign = 'left';
+    g.font = `600 20px ${WM_FONT}`;
+    g.fillStyle = 'rgba(255,255,255,.58)';
+    g.fillText('TRIAL · 600px', px, 1862);
+  }
+
+  downloadCanvas(cv, `digital-darkroom-affinity-${st.id}-${Date.now().toString().slice(-6)}.png`, 'png', 0.95);
+  track('affinity_card_save', {film_stock: state.stockId, mood: state.moodId || 'none', trial: trial ? 1 : 0});
+  toast(L3('🎴 내 사진 필름 궁합 카드(9:16)를 저장했어요', '🎴 マイ写真フィルム相性カード（9:16）を保存しました', '🎴 Saved your 9:16 film match card', '🎴 已儲存 9:16 照片底片相性卡'));
+}
+
+/* ---------- #44 PWA 홈 화면 추가 — 설치 안 된 모바일 일반 브라우저에 세션 1회 가벼운 배너 ---------- */
+const PWA_BANNER_KEY = 'dd-pwa-banner-v1';
+function pwaStandalone() {
+  try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; }
+}
+function renderPwaBanner() {
+  const box = $('#pwaBanner'), tx = $('#pwaBannerTx'), go = $('#pwaBannerGo');
+  if (!box) return;
+  if (tx && tx.dataset.hint !== '1') tx.innerHTML = L3('📲 <b>홈 화면에 추가</b>하면 앱처럼 한 번에 열려요', '📲 <b>ホーム画面に追加</b>するとアプリのようにすぐ開けます', '📲 <b>Add to Home Screen</b> to open it like an app', '📲 <b>加到主畫面</b>就能像 App 一樣一鍵開啟');
+  if (go && tx && tx.dataset.hint !== '1') go.textContent = L3('방법 보기', '方法を見る', 'How to', '看方法');
+  const x = $('#pwaBannerX'); if (x) x.setAttribute('aria-label', L3('닫기', '閉じる', 'Close', '關閉'));
+}
+function maybeShowPwaBanner() {
+  const box = $('#pwaBanner'); if (!box) return;
+  if (APP_MODE || IS_IN_APP || pwaStandalone()) { box.hidden = true; return; }
+  const mobile = (window.innerWidth || 0) <= 760 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  if (!mobile) { box.hidden = true; return; }
+  let seen = false; try { seen = sessionStorage.getItem(PWA_BANNER_KEY) === '1'; } catch (e) {}
+  if (seen) { box.hidden = true; return; }
+  try { sessionStorage.setItem(PWA_BANNER_KEY, '1'); } catch (e) {}
+  renderPwaBanner();
+  const x = $('#pwaBannerX');
+  const closeBanner = () => { box.dataset.closed = '1'; box.hidden = true; document.body.classList.remove('pwabanner-on'); };
+  if (x) x.onclick = () => { closeBanner(); track('pwa_banner_close', {}); };
+  const go = $('#pwaBannerGo'), tx = $('#pwaBannerTx');
+  if (go) go.onclick = async () => {
+    track('pwa_banner_click', {});
+    if (pwaPrompt) { try { pwaPrompt.prompt(); await pwaPrompt.userChoice; } catch (e) {} pwaPrompt = null; closeBanner(); return; }
+    if (tx) { tx.innerHTML = pwaHintHtml(); tx.dataset.hint = '1'; }
+    go.textContent = L3('알겠어요', '了解', 'Got it', '知道了');
+    go.onclick = closeBanner;
+  };
+  setTimeout(() => { if (box && !box.dataset.closed) { box.hidden = false; document.body.classList.add('pwabanner-on'); } }, 900);
+  setTimeout(() => { if (box && !box.hidden) { box.hidden = true; document.body.classList.remove('pwabanner-on'); } }, 11000);
 }
 
 /* ------------------------------------------------------------------ boot */
@@ -11861,6 +12553,7 @@ applyLang();
 if (urlRecipe) setTimeout(() => { try { toast(L3('🔗 공유받은 레시피를 적용했어요', '🔗 共有されたレシピを適用しました', '🔗 Shared recipe applied', '🔗 已套用分享的配方')); } catch (e) {} }, 700);
 else if (restoredWork) setTimeout(() => { try { toast(L3('↩️ 직전 작업을 이어서 불러왔어요', '↩️ 直前の作業を復元しました', '↩️ Restored your last session', '↩️ 已恢復上一次的工作')); } catch (e) {} }, 700);
 initRestoreEvent();
+try { maybeShowPwaBanner(); } catch (e) {}
 bindPassCard();
 bindFollowBar();
 bindExitPopup();
