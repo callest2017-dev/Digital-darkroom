@@ -3977,7 +3977,9 @@ function warmText() { const w = warmNum(); return w > 0 ? '+' + w : String(w); }
 function comboLabel() {
   const ms = moodStock();
   const base = shortName(S[state.stockId]).toUpperCase();
-  return ms ? ms.short + ' + ' + base : base;
+  if (!ms) return base;
+  /* 무드 농도 100%면 클래식 베이스는 실제로 섞이지 않는다 — 이름에도 베이스를 붙이지 않는다 */
+  return moodPct() >= 100 ? ms.short : ms.short + ' + ' + base;
 }
 
 /* ------------------------------------------------------------------ i18n */
@@ -6393,8 +6395,9 @@ function renderMood() {
   if (note) {
     const ms = moodStock();
     note.innerHTML = ms
-      ? `<b>${ms.short}</b> · ${stockText(ms).note} — ` +
-        L3('아래 클래식 필름과 겹쳐 적용됩니다.', '下のクラシックフィルムと重ねて適用されます。', 'blended over the classic film below.', '會與下方的經典底片疊加套用。')
+      ? `<b>${ms.short}</b> · ${stockText(ms).note} — ` + (moodPct() >= 100
+          ? L3('지금은 100% 단독 적용. 무드 농도를 낮추면 아래 클래식 필름과 섞입니다.', '今は100%単独で適用。ムード濃度を下げると下のクラシックフィルムと混ざります。', 'Currently applied alone at 100% — lower the mood strength to blend it over the classic film below.', '目前以 100% 單獨套用 · 調低氛圍濃度就會與下方經典底片混合。')
+          : L3('아래 클래식 필름과 겹쳐 적용됩니다.', '下のクラシックフィルムと重ねて適用されます。', 'blended over the classic film below.', '會與下方的經典底片疊加套用。'))
       : L3('스페셜 무드 없이 클래식 필름 한 겹으로만 현상합니다.',
           'スペシャルムードなしで、クラシックフィルム1枚だけで現像します。',
           'No special mood — developed with the classic film alone.', '不使用特別氛圍，只用一層經典底片顯影。');
@@ -6467,7 +6470,9 @@ function updateCombo() {
   const ms = moodStock();
   const base = shortName(S[state.stockId]);
   box.innerHTML = ms
-    ? `${L3('적용 조합', '適用の組み合わせ', 'Active layers', '套用組合')} · <b>${ms.short} ${moodPct()}%</b> + <b>${base}</b>`
+    ? (moodPct() >= 100
+        ? `${L3('적용 조합', '適用の組み合わせ', 'Active layers', '套用組合')} · <b>${ms.short} ${moodPct()}%</b> ${L3('단독', 'のみ', 'only', '單獨')}`
+        : `${L3('적용 조합', '適用の組み合わせ', 'Active layers', '套用組合')} · <b>${ms.short} ${moodPct()}%</b> + <b>${base}</b>`)
     : `${L3('적용 조합', '適用の組み合わせ', 'Active layers', '套用組合')} · <b>${base}</b> ${L3('단독', 'のみ', 'only', '單獨')}`;
 }
 
@@ -7213,7 +7218,9 @@ function recipeCombo(r) {
   const st = S[(r && r.stockId) || state.stockId] || S[state.stockId];
   const ms = recipeMood(r);
   const base = shortName(st).toUpperCase();
-  return ms ? ms.short + ' + ' + base : base;
+  if (!ms) return base;
+  const pct = Math.round(((r && typeof r.mood === 'number') ? r.mood : state.mood) * 100);
+  return pct >= 100 ? ms.short : ms.short + ' + ' + base;
 }
 function sameRecipe(a, b) { return RECIPE_KEYS.every(k => a[k] === b[k]); }
 /* 롤 전체가 같은 조합인가 — 인화지 머리글·아래줄 문구를 고르는 기준 */
