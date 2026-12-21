@@ -1506,6 +1506,117 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #payModal #payTrust,
   html.app-mode #payModal #paySendNote,
   html.app-mode #payModal #payNote { display:none !important; }
+
+  /* ---------- 결제 전환 30 (2026-12-21) ---------- */
+  .paystamp{display:inline-flex; align-items:center; gap:5px; margin:8px auto 0; padding:3px 10px; border-radius:8px;
+    border:1.5px solid rgba(226,85,60,.7); color:#ffd0c4; background:rgba(226,85,60,.10);
+    font-size:10px; font-weight:800; letter-spacing:.06em; transform:rotate(-2deg)}
+  .paystamp[hidden]{display:none}
+  .mailprev{margin:10px 0 2px; padding:9px 10px; border-radius:11px; border:1px dashed rgba(216,185,138,.4);
+    background:rgba(216,185,138,.05); text-align:left; font-size:10px; line-height:1.5; color:#ded6c8}
+  .mailprev[hidden]{display:none}
+  .mailprev .mp-cap{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:9px;
+    letter-spacing:.05em; color:var(--amber); margin-bottom:6px}
+  .mailprev .mp-ex{font-size:8px; letter-spacing:.04em; border:1px solid rgba(216,185,138,.5); border-radius:999px; padding:1px 6px; color:#f2e2c2; white-space:nowrap}
+  .mailprev .mp-mail{border:1px solid #2c2c33; border-radius:9px; background:#0f0f12; padding:8px 9px}
+  .mailprev .mp-row{display:flex; gap:5px; margin-bottom:3px; color:#8f877b; font-size:9px}
+  .mailprev .mp-row b{color:#cfc4b2; font-weight:600; flex:0 0 40px}
+  .mailprev .mp-sub{color:#f0e6d8; font-weight:600; font-size:10px; margin:4px 0}
+  .mailprev .mp-body{color:#b6ad9f; font-size:9.5px}
+  .mailprev .mp-code{display:inline-block; margin:5px 0 4px; padding:4px 8px; border-radius:6px; background:#1b1b20;
+    border:1px solid rgba(216,185,138,.42); color:#fff; font-family:ui-monospace,Menlo,monospace; font-size:10.5px; letter-spacing:.06em}
+  .mailprev .mp-btn{display:inline-block; margin-top:2px; padding:4px 9px; border-radius:6px; background:#e2553c; color:#fff; font-size:9px; font-weight:700}
+  .paykeep{margin:6px 0 0; padding:5px 7px; border-radius:7px; font-size:9.5px; line-height:1.45; text-align:center;
+    color:#cfe6c8; background:rgba(120,190,130,.08); border:1px solid rgba(120,190,130,.22); word-break:keep-all}
+  .paykeep[hidden]{display:none}
+  .paymailto{display:block; margin:8px 0 0; padding:8px 10px; border-radius:9px; text-align:center; text-decoration:none;
+    border:1px solid rgba(216,185,138,.42); background:rgba(216,185,138,.08); color:#f0e3cd; font-size:10.5px; font-weight:700; line-height:1.45}
+  .paymailto[hidden]{display:none}
+  .payclock{margin:8px 2px 0; padding:7px 9px; border-radius:9px; border:1px solid rgba(120,150,230,.35);
+    background:rgba(80,110,200,.10); color:#dfe6ff; font-size:10px; line-height:1.5; text-align:center; word-break:keep-all}
+  .payclock[hidden]{display:none}
+  .payfilmtease{display:flex; align-items:center; gap:9px; margin:10px 0 2px; padding:7px 9px; border-radius:11px;
+    border:1px solid rgba(216,185,138,.32); background:rgba(8,8,10,.45); text-align:left}
+  .payfilmtease[hidden]{display:none}
+  .payfilmtease .pft-img{position:relative; flex:0 0 auto; width:74px; height:52px; border-radius:8px; overflow:hidden; border:1px solid rgba(216,185,138,.35)}
+  .payfilmtease .pft-img img{width:100%; height:100%; object-fit:cover; filter:blur(3px) saturate(.8) brightness(.78); transform:scale(1.12)}
+  .payfilmtease .pft-img::after{content:"🔒"; position:absolute; inset:0; display:grid; place-items:center; font-size:16px; background:rgba(0,0,0,.18)}
+  .payfilmtease .pft-tx{min-width:0; font-size:10px; line-height:1.5; color:#ded6c8; word-break:keep-all}
+  .payfilmtease .pft-tx b{display:block; color:#f6efe3; font-size:10.5px}
+  .payplaybadge{display:inline-flex; align-items:center; gap:5px; margin-top:7px; padding:3px 8px; border-radius:999px;
+    border:1px solid rgba(120,190,130,.36); background:rgba(120,190,130,.09); color:#cfe6c8; font-size:9px; letter-spacing:.02em}
+  .payplaybadge[hidden]{display:none}
+  .paysaved{margin:10px 0 2px; padding:8px 9px; border-radius:11px; border:1px solid rgba(216,185,138,.34);
+    background:rgba(216,185,138,.06); text-align:left}
+  .paysaved[hidden]{display:none}
+  .paysaved .psv-head{font-size:9.5px; font-weight:700; color:#f0e3cd; display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap}
+  .paysaved .psv-head small{font-weight:400; color:#9b9284; font-size:8.5px}
+  .paysaved .psv-row{display:flex; gap:6px; margin:6px 0}
+  .paysaved .psv-row figure{flex:1 1 0; margin:0; min-width:0}
+  .paysaved .psv-row img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,.12); background:#0b0b0d}
+  .paysaved .psv-row figcaption{font-size:8px; color:#9b9284; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center}
+  .paysaved .psv-go{appearance:none; cursor:pointer; width:100%; margin-top:2px; padding:6px 8px; border-radius:7px;
+    border:1px solid rgba(226,85,60,.5); background:rgba(226,85,60,.16); color:#ffe0d7; font:inherit; font-size:9.5px; font-weight:700}
+  .lowbal{display:block; text-align:center; width:100%; margin:8px 0 0; padding:7px 9px;
+    border-radius:9px; border:1px dashed rgba(226,85,60,.55); background:rgba(226,85,60,.10); color:#ffd0c4;
+    font:inherit; font-size:10px; font-weight:700; cursor:pointer; line-height:1.4}
+  .lowbal[hidden]{display:none}
+  .lowbal b{color:#fff}
+  .paylowtop{margin:8px 0 2px; padding:7px 9px; border-radius:9px; border:1px dashed rgba(226,85,60,.55);
+    background:rgba(226,85,60,.10); color:#ffd0c4; font-size:10px; font-weight:700; text-align:center}
+  .paylowtop[hidden]{display:none}
+  .paytrust .ptr-det{border-top:1px solid rgba(255,255,255,.07); padding-top:6px}
+  .paytrust .ptr-det:first-child{border-top:0; padding-top:0}
+  .paytrust .ptr-det summary{cursor:pointer; list-style:none; font-size:10.5px; line-height:1.55; color:#cfc4b4; word-break:keep-all}
+  .paytrust .ptr-det summary::-webkit-details-marker{display:none}
+  .paytrust .ptr-det summary b{color:var(--amber); font-weight:700; margin-right:1px}
+  .paytrust .ptr-det summary::after{content:"▾"; float:right; color:var(--amber); opacity:.8; font-size:10px}
+  .paytrust .ptr-det[open] summary::after{content:"▴"}
+  .paytrust .ptr-det summary span{color:#efe6d8}
+  .paytrust .ptr-det .ptr-a{margin:4px 0 1px 14px; font-size:10.5px; line-height:1.55; color:#e9e1d3; word-break:keep-all}
+  .wmcmp .sheet{width:min(400px,100%)}
+  .wmc-box{position:relative; margin-top:10px; border-radius:11px; overflow:hidden; border:1px solid rgba(216,185,138,.36); background:#0b0b0d; aspect-ratio:3/2}
+  .wmc-box canvas{display:block; width:100%; height:100%; object-fit:contain}
+  .wmc-tag{position:absolute; top:7px; left:7px; padding:2px 7px; border-radius:999px; background:rgba(10,10,12,.72); border:1px solid rgba(255,255,255,.25); font-size:8.5px; font-weight:700; color:#fff; letter-spacing:.03em}
+  .wmc-seg{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px}
+  .wmc-seg button{appearance:none; cursor:pointer; padding:8px 6px; border-radius:8px; font:inherit; font-size:10px; font-weight:700;
+    border:1px solid var(--line); background:#111114; color:#b6ad9f}
+  .wmc-seg button.on{border-color:rgba(216,185,138,.6); background:rgba(216,185,138,.14); color:#fff}
+  .wmc-note{margin:7px 0 0; font-size:9.5px; line-height:1.5; color:#b0a798; text-align:center; word-break:keep-all}
+  .reswm{appearance:none; cursor:pointer; width:100%; margin:6px 0 0; padding:7px 9px; border-radius:9px; font:inherit;
+    font-size:10px; font-weight:700; border:1px solid rgba(216,185,138,.35); background:rgba(216,185,138,.07); color:#f0e3cd}
+  .reswm[hidden]{display:none}
+  .samplout .sheet{width:min(430px,100%)}
+  .solblk{margin-top:10px; text-align:left}
+  .solblk .so-cap{display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:9px; color:var(--amber); letter-spacing:.05em; margin-bottom:5px}
+  .solblk .so-cap em{font-style:normal; font-size:8px; border:1px solid rgba(216,185,138,.5); border-radius:999px; padding:1px 6px; color:#f2e2c2}
+  .solblk .so-shot img{display:block; width:100%; border-radius:10px; border:1px solid rgba(216,185,138,.35)}
+  .so-sheet{display:grid; grid-template-columns:repeat(6,1fr); gap:2px; padding:4px; border-radius:8px; background:#111; border:1px solid rgba(216,185,138,.3)}
+  .so-sheet img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
+  .solnote{margin:8px 0 0; font-size:9.5px; line-height:1.5; color:#b0a798; text-align:center; word-break:keep-all}
+  .moodtease{display:flex; align-items:center; gap:8px; margin-top:8px; padding:6px 8px; border-radius:10px;
+    border:1px solid rgba(216,185,138,.3); background:rgba(8,8,10,.4); text-align:left}
+  .moodtease[hidden]{display:none}
+  .moodtease img{flex:0 0 auto; width:52px; height:36px; object-fit:cover; border-radius:6px; border:1px solid rgba(216,185,138,.3);
+    filter:blur(2px) brightness(.8); transform:scale(.98)}
+  .moodtease span{min-width:0; font-size:9.5px; line-height:1.45; color:#ded6c8}
+  .moodtease b{color:#f6efe3}
+  .inappbar .ia-tx small, .inappnote .ia-tx small{display:block; margin-top:2px; font-size:9.5px; opacity:.86; font-weight:400; line-height:1.45}
+  @media (max-width:700px){
+    .modal{padding:10px 10px calc(10px + env(safe-area-inset-bottom, 0px))}
+    .sheet{max-height:calc(100dvh - 20px - env(safe-area-inset-bottom, 0px)); padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px))}
+    #payModal .sheet{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
+    #payModal .paysticky{padding-bottom:calc(13px + env(safe-area-inset-bottom, 0px))}
+  }
+  .payspecial .pstaste-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .payspecial .psopt.third{border-color:rgba(216,185,138,.55); background:rgba(216,185,138,.08)}
+  .payspecial .psopt.third .psopt-go{background:rgba(216,185,138,.85); color:#23170b}
+  @media (max-width:340px){ .payspecial .pstaste-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  html.app-mode #payReassure, html.app-mode #payStamp, html.app-mode #payMailPrev, html.app-mode #payMailto, html.app-mode #payKeepNote,
+  html.app-mode #payKeepGum, html.app-mode #payReassureGum, html.app-mode #paySaved, html.app-mode #payPlayBadge,
+  html.app-mode #paySampleBtn, html.app-mode #payFilmTease, html.app-mode #payClock, html.app-mode #payLowTop,
+  html.app-mode #payCoffee, html.app-mode #moodTease, html.app-mode #wmCmpBtn, html.app-mode #wmModal,
+  html.app-mode #sampleModal, html.app-mode #resSaved, html.app-mode #lowBalanceNote { display:none !important; }
 </style>
 </head>
 <body>
@@ -1543,7 +1654,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   <section class="hero" id="hero">
     <div class="herotop">
       <div class="eyebrow">Digital Darkroom · 35mm Film Lab</div>
-      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 현상 100건 돌파 (2026.12 기준)</span>
+      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 122건+ 현상 (2026-12-20 기준)</span>
     </div>
     <h2 data-i18n-html="heroTitle">디지털 사진 한 장, <em>11단계 암실</em>을 지나 인화지가 됩니다</h2>
     <p class="lead" data-i18n-html="heroLead">
@@ -1643,6 +1754,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <span class="rc-ar" aria-hidden="true">›</span>
         </button>
         <button type="button" class="rescta-next" id="resCtaNext" hidden></button>
+        <button type="button" class="reswm" id="wmCmpBtn" data-i18n-skip hidden>🔍 워터마크 비교 (무료 vs 패스)</button>
+        <div class="paysaved" id="resSaved" data-i18n-skip hidden></div>
         <!-- #21 무료 3장 저장 결과 아래 실제 전/후 미니 썸네일 1줄 (JS: syncResultBA) -->
         <div class="resba" id="resBA" data-i18n-skip hidden>
           <figure class="ba-before"><canvas id="resBABefore" width="240" height="135" aria-hidden="true"></canvas><figcaption id="resBACapB">BEFORE · 원본</figcaption></figure>
@@ -1811,6 +1924,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="masterhead" id="masterHead" data-i18n-skip></div>
         <div class="masterrow" id="masterRow" data-i18n-skip></div>
         <div class="moodnote" id="moodNote" data-i18n-skip></div>
+        <div class="moodtease" id="moodTease" data-i18n-skip hidden></div>
         <div class="combo" id="comboBox" data-i18n-skip></div>
       </div>
 
@@ -1925,6 +2039,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <button type="button" class="baklink" id="passBackupBtn" hidden>백업 코드</button>
         </div>
         <div class="cutnote" id="passKeepNote" style="display:none">롤 패스는 유효기간이 없어요 · 남은 컷은 이 브라우저에 저장되고, 백업 코드로 다른 기기에서 이어 쓸 수 있어요</div>
+        <button type="button" class="lowbal" id="lowBalanceNote" data-i18n-skip hidden></button>
         <!-- 누적 현상·저장 횟수 기반 활동 표시 (#17) -->
         <div class="activity" id="activityLine" data-i18n-skip hidden></div>
       </div>
@@ -2138,15 +2253,18 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="stamp">🎞️</div>
     <h2 id="payTitle">무료 체험 완료</h2>
     <div class="bigsub" id="paySub">무료 체험 <b>3장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
+    <div class="paystamp" id="payStamp" data-i18n-skip hidden>구독 아님 · 1회 결제</div>
     <!-- #8 무료 3장 소진 시점 — 방금 현상한 사진 미니 썸네일 (결과 캔버스가 없으면 숨김 · JS: syncPayThumb) -->
     <div class="paythumb" id="payThumb" data-i18n-skip hidden>
       <canvas id="payThumbCanvas" width="224" height="168" aria-hidden="true"></canvas>
       <span class="pth-cap" id="payThumbCap"></span>
     </div>
+    <div class="paylowtop" id="payLowTop" data-i18n-skip hidden></div>
     <!-- 무료 3장을 다 쓴 유저 전용 특가 안내 (한국어 · JS: syncPassOptions) -->
     <div class="payspecial" id="paySpecial" data-i18n-skip hidden></div>
     <!-- 필름 1롤 현상비 절약 환산 (#31) · 야간 발송 안심 배너 (#40) -->
     <div class="paysave" id="paySave" data-i18n-skip hidden></div>
+    <div class="paysave" id="payCoffee" data-i18n-skip hidden></div>
     <div class="paynight" id="payNight" data-i18n-skip hidden></div>
     <!-- 상단 코드·백업 코드 2줄 안내 — 결제 후 ?code= 링크 1초 자동 충전 · 다른 기기 이어쓰기 -->
     <div class="paybackup" id="payBackupGuide" data-i18n-skip></div>
@@ -2160,6 +2278,10 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       </div>
       <div class="ppv-cap" id="payPrevCap"></div>
     </div>
+    <!-- #19 무료 3장 소진 후 — 이 기기에 저장한 최근 3장 미니 스트립 (localStorage 전용) -->
+    <div class="paysaved" id="paySaved" data-i18n-skip hidden></div>
+    <!-- #13 잠긴 인기 필름 — 흐린 1장 미리보기 힌트 -->
+    <div class="payfilmtease" id="payFilmTease" data-i18n-skip hidden></div>
     <div class="passbox">
       <div class="row"><b>🎟️ 24컷 롤 패스</b><span class="pp" id="passPrice">3,900원 (정가 5,900원) / $5</span></div>
       <div class="passunit" id="passUnit" data-i18n-skip><b id="passUnitMain">1장당 약 245원</b><span id="passUnitSub">(24컷 · 유효기간 없음)</span></div>
@@ -2207,6 +2329,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="lowsale" id="littlyLow" data-i18n-skip hidden></div>
         <div class="payreassure" id="payReassure" data-i18n-skip hidden></div>
         <a class="btn primary" id="payBuy" href="https://litt.ly/callest2017/sale/HPLTE83" target="_blank" rel="noopener noreferrer"></a>
+        <div class="paykeep" id="payKeepNote" data-i18n-skip hidden></div>
         <div class="payfee" id="payLittlyFee"></div>
       </div>
       <div class="poc" id="pocGumroadPass">
@@ -2214,8 +2337,10 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <span class="pocnote" id="pocGumroadNote"></span>
         <ul id="pocGumroadPassUl"></ul>
         <div class="payunit ghost" id="gumroadUnit" data-i18n-skip><b>가입 없이 해외결제 카드(Visa·Master)로 10초 결제</b></div>
+        <div class="payreassure" id="payReassureGum" data-i18n-skip hidden></div>
         <div class="coupon" id="payCoupon" data-i18n-skip hidden></div>
         <a class="btn ghost2" id="payBuyGumroad" href="https://callest.gumroad.com/l/digital-darkroom-24-pass" target="_blank" rel="noopener noreferrer"></a>
+        <div class="paykeep" id="payKeepGum" data-i18n-skip hidden></div>
         <div class="payfee" id="payGumroadFee"></div>
       </div>
     </div>
@@ -2225,14 +2350,29 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <svg class="ptr-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6l7-3z"/><path d="M9 12.2l2.1 2.1L15 10.4"/></svg>
         <span id="payTrustLine">비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 원클릭 코드 발송</span>
       </div>
-      <div class="ptr-faq">
-        <p class="ptr-q"><b>Q.</b> <span id="ptrQ1">결제 후 코드는 어떻게 받나요?</span> <span class="ptr-arr" aria-hidden="true">→</span> <span class="ptr-a" id="ptrA1">결제 후 5~10분 내 결제한 이메일로 원클릭 충전 링크와 코드가 발송돼요.</span></p>
-        <p class="ptr-q"><b>Q.</b> <span id="ptrQ2">매달 자동 결제되나요?</span> <span class="ptr-arr" aria-hidden="true">→</span> <span class="ptr-a" id="ptrA2">아니오, 1회 결제로 24컷을 기간 제한 없이 씁니다.</span></p>
+      <div class="ptr-faq" id="payFaq">
+        <details class="ptr-det" open>
+          <summary><b>Q.</b> <span id="ptrQ1">사진 서버 저장되나요?</span></summary>
+          <p class="ptr-a" id="ptrA1">아니요, 내 폰 안에서만 처리돼요.</p>
+        </details>
+        <details class="ptr-det">
+          <summary><b>Q.</b> <span id="ptrQ2">자동결제되나요?</span></summary>
+          <p class="ptr-a" id="ptrA2">아니요, 1회 결제예요.</p>
+        </details>
+        <details class="ptr-det">
+          <summary><b>Q.</b> <span id="ptrQ3">앱 출시되면 또 사야 하나요?</span></summary>
+          <p class="ptr-a" id="ptrA3">추가 결제 없이 연동 예정이에요.</p>
+        </details>
       </div>
-      <div class="ptr-refund" id="payRefund" data-i18n-skip>🛡️ 자동 결제 없음(1회 결제) · 미사용 100% 환불 보장 · 문제가 있으면 결제 취소·환불까지 안내해 드려요</div>
-      <div class="ptr-maker" id="payMaker" data-i18n-skip>📷 사진 전공자가 직접 제작 · 사진은 서버로 전송되지 않고 브라우저 안에서만 처리 · 촬영 위치(GPS) 제거</div>
+      <div class="ptr-refund" id="payRefund" data-i18n-skip>🛡️ 코드 미사용 시 7일 이내 전액 환불<br>오류 시 100% 재발급</div>
+      <div class="ptr-maker" id="payMaker" data-i18n-skip>📷 사진 전공 · 직접 찍고 쓰려고 만든 디지털 암실<br>사진은 서버로 전송되지 않고 브라우저 안에서만 처리</div>
+      <div class="payplaybadge" id="payPlayBadge" data-i18n-skip hidden></div>
     </div>
+    <button type="button" class="btn ghost2" id="paySampleBtn" data-i18n-skip hidden>🖼️ 실제 결과물 미리보기 (고화질 PNG · 24컷 인화지)</button>
+    <div class="mailprev" id="payMailPrev" data-i18n-skip hidden></div>
     <p class="paysend" id="paySendNote" data-i18n-skip></p>
+    <div class="payclock" id="payClock" data-i18n-skip hidden></div>
+    <a class="paymailto" id="payMailto" data-i18n-skip hidden href="#">📮 코드가 5분 지나도 안 오면? 메일 보내기</a>
     <button class="btn ghost2" id="payCode">🔑 인증코드 입력</button>
     <div class="note" id="payNote" data-i18n-html="payNote">이미 구매해 코드를 받으셨다면 <b>인증코드 입력</b>으로 바로 충전하세요.<br>리틀리는 결제 후 이메일로 원클릭 충전 링크·코드를 보내드리고, 검로드는 영수증 메일의 라이선스 키로 코드가 옵니다.</div>
     <!-- 잔여 컷 백업 코드 — 서버 없이 남은 컷을 다른 기기로 옮긴다 -->
@@ -2308,6 +2448,38 @@ input[type=range]:disabled{opacity:.32; cursor:default}
 <div class="mbar" id="mbar" data-i18n-skip>
   <div class="info" id="mbarInfo">무료 3장 중 <b>3장</b> 남음<span class="sub" id="mbarSub">11단계 암실 현상</span></div>
   <button class="go" id="mbarGo" type="button">현상하기</button>
+</div>
+
+<!-- #14 워터마크 비교 — 무료(워터마크) vs 패스(깨끗하게) 1초 토글 -->
+<div class="modal wmcmp" id="wmModal" data-i18n-skip role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="closem" id="wmClose" type="button" aria-label="닫기">×</button>
+    <h2 id="wmTitle">무료 저장 vs 패스 저장</h2>
+    <div class="wmc-box"><canvas id="wmCmpCanvas" width="600" height="400" aria-hidden="true"></canvas><span class="wmc-tag" id="wmTag"></span></div>
+    <div class="wmc-seg">
+      <button type="button" id="wmFree" class="on"></button>
+      <button type="button" id="wmPaid"></button>
+    </div>
+    <p class="wmc-note" id="wmNote"></p>
+    <button type="button" class="btn primary" id="wmGo"></button>
+  </div>
+</div>
+
+<!-- #18 실제 결과물 예시 — 고화질 PNG · 24컷 밀착 인화지 -->
+<div class="modal samplout" id="sampleModal" data-i18n-skip role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="closem" id="soClose" type="button" aria-label="닫기">×</button>
+    <h2 id="soTitle">실제 결과물 예시</h2>
+    <div class="solblk">
+      <div class="so-cap"><span id="soCap1">고화질 PNG 결과</span><em id="soEx1">예시 화면</em></div>
+      <div class="so-shot"><img src="assets/paywall-example.jpg" alt="" width="612" height="300"></div>
+    </div>
+    <div class="solblk">
+      <div class="so-cap"><span id="soCap2">24컷 밀착 인화지</span><em id="soEx2">예시 화면</em></div>
+      <div class="so-sheet" id="soSheet"></div>
+    </div>
+    <p class="solnote" id="soNote"></p>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -2501,7 +2673,7 @@ const I18N = {
     "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        <span class=\"fine-price\">オリジナル画質のまま・無料体験3枚・24カットロールパス ¥700（Gumroad $5）</span>", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        <span class=\"fine-price\">Full original quality · 3 free shots · 24-shot roll pass $5 (Gumroad)</span>", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        <span class=\"fine-price\">保留原始畫質 · 免費體驗 3 張 · 24 張底片通行證 NT$150（Gumroad $5）</span>"],
     "footer": ["デジタル暗室 · DIGITAL DARKROOM v0.3 — 29種（クラシック16＋ムード6＋巨匠6＋宗廟の夜）・チャンネルミックス・35mmフレーム・コンタクトプリント", "Digital Darkroom v0.3 — 29 looks (16 classic + 6 cinema moods + 6 master filters + Jongmyo Night) · channel mix · 35mm frame · contact sheet", "數位暗房 · DIGITAL DARKROOM v0.3 — 29 種（16 經典 + 氛圍 6 + 大師 6 + 宗廟之夜）· 色版混合 · 35mm 片框 · 印樣"],
     "heroMini": ["11工程の暗室・巨匠マッチング・フィルムトーン29種・35mmコンタクトプリント", "11-step darkroom · master match · 29 film looks · 35mm contact sheet", "11 道暗房程序 · 名家配對 · 29 種底片調性 · 35mm 印樣"],
-    "milestone": ["累計現像100件突破（2026年12月時点）", "100+ photos developed (Dec 2026)", "累計沖洗突破 100 張（2026年12月）"],
+    "milestone": ["累計122件以上 現像（2026-12-20時点）", "122+ photos developed (as of Dec 20, 2026)", "累計沖洗 122 張以上（2026-12-20 基準）"],
     "payNote": ["購入済みでコードを受け取った方は<b>コードを入力</b>してすぐチャージできます。<br>Littlyは決済後のメールでワンクリックコード、Gumroadはレシートメールのライセンスキーでコードが届きます。", "Already bought one? <b>Enter your code</b> to load it right away.<br>Littly emails the one-click code after payment; Gumroad puts the license key in your receipt email.", "已經購買、拿到序號的話，用 <b>輸入序號</b> 就能立刻加值。<br>Littly 會把一鍵序號寄到付款用的 Email，Gumroad 則把授權碼寄到收據信裡。"]
   },
   "groups": {
@@ -6019,6 +6191,14 @@ function renderMood() {
           'スペシャルムードなしで、クラシックフィルム1枚だけで現像します。',
           'No special mood — developed with the classic film alone.', '不使用特別氛圍，只用一層經典底片顯影。');
   }
+  const mtease = document.getElementById('moodTease');
+  if (mtease) {
+    const showTease = !APP_MODE && !!(state.moodId && typeof isMoodLocked === 'function' && isMoodLocked(state.moodId));
+    mtease.hidden = !showTease;
+    if (showTease) mtease.innerHTML = '<img src="assets/paywall-example.jpg" alt=""><span><b>' +
+      L3('🔒 이 필름 적용 시 분위기 미리보기', '🔒 このフィルムを当てた雰囲気のプレビュー', '🔒 Mood preview with this film applied', '🔒 套用這款底片的氛圍預覽') + '</b><br>' +
+      L3('패스로 워터마크 없이 원본 저장', 'パスでウォーターマークなしの原本保存', 'Save without watermark with a pass', '用通行證免浮水印儲存原檔') + '</span>';
+  }
   updateCombo();
 }
 
@@ -7199,6 +7379,7 @@ const PASS = {
   trialSide: 600,           /* 무료 3장 소진 후 600px 워터마크 체험 저장의 긴 변 */
   littlyUrl: 'https://litt.ly/callest2017/sale/HPLTE83',   /* 리틀리 · 디지털 암실 24컷 롤 패스 3,900원 타임세일 (2026-12-19 개통) */
   tasteUrl: 'https://litt.ly/callest2017/sale/xC8lqKa',    /* 리틀리 · 디지털 암실 5컷 맛보기 1,900원 전용 상품 (2026-12-19 개통) */
+  unlimitedUrl: 'https://litt.ly/callest2017/sale/6tIvtzT', /* 리틀리 · 디지털 암실 평생 무제한 패스 19,900원 (2026-12-19 개통 · 12-21 200 확인) */
   /* 검로드 24컷 롤 패스 · $5 (2026-12-09 등록·공개) — 해외결제 카드(Visa·Master) 보조 결제
      구매자 영수증·Library에 붙는 라이선스 키(8-8-8-8 대문자)로 24컷을 충전한다. */
   gumroadUrl: 'https://callest.gumroad.com/l/digital-darkroom-24-pass',
@@ -7332,6 +7513,7 @@ function updatePassText() {
   try { updateTrialUI(); } catch (e) {}
   updateHeroCta();
   updateMobileBar();
+  try { updateLowBalance(); } catch (e) {}
 }
 
 /* 무료 체험 마지막 1장 — 저장 버튼 아래 한 줄 리마인드.
@@ -7353,7 +7535,7 @@ function updateLastOneNote() {
   const tx = $('#lastOneTx'), go = $('#lastOneGo');
   if (tx) tx.innerHTML = L3(
     (promoSaleLive()
-      ? '<b>마지막 1장</b> 남았어요 · 선착순 10명 24컷 3,900원 (정가 5,900원 · 1장당 약 163원)'
+      ? '<b>마지막 1장</b> 남았어요 · 선착순 10명 24컷 3,900원 (정가 5,900원 · 1장당 약 162원)'
       : '<b>마지막 1장</b> 남았어요 · 24컷 5,900원(1장당 약 245원)') + tail,
     '<b>残り1枚</b>です・24カットロールパス ¥700（1枚あたり約¥29）' + tail,
     '<b>One free shot</b> left · 24 shots $5 (~$0.21 each)' + tail,
@@ -7452,7 +7634,7 @@ function updateMobileBar() {
     ? L3('<b>마지막 1장</b> 남았어요', '<b>残り1枚</b>です', '<b>One free shot</b> left', '<b>只剩 1 張</b>')
     : L3(
         promoSaleLive()
-          ? '<b>마지막 1장</b> 남았어요<span class="sub remind">선착순 10명 24컷 3,900원(정가 5,900) · 1장당 약 163원</span>'
+          ? '<b>마지막 1장</b> 남았어요<span class="sub remind">선착순 10명 24컷 3,900원(정가 5,900) · 1장당 약 162원</span>'
           : '<b>마지막 1장</b> 남았어요<span class="sub remind">24컷 패스 5,900원 · 1장당 약 245원</span>',
         '<b>残り1枚</b>です<span class="sub remind">24カットロールパス ¥700・1枚あたり約¥29</span>',
         '<b>One free shot</b> left<span class="sub remind">24-shot pass $5 · ~$0.21 per photo</span>',
@@ -7497,6 +7679,8 @@ function updateResultCta() {
   box.classList.toggle('on', show);
   if (!show) return;
   const btn = $('#resCtaSave'), tx = $('#resCtaSaveTx'), ic = $('#resCtaSaveIc'), next = $('#resCtaNext');
+  const wmBtn = $('#wmCmpBtn');
+  if (wmBtn) { wmBtn.hidden = !!APP_MODE; if (!APP_MODE) wmBtn.textContent = L3('🔍 워터마크 비교 (무료 vs 패스)', '🔍 ウォーターマーク比較（無料 vs パス）', '🔍 Watermark compare (free vs pass)', '🔍 浮水印比較（免費 vs 通行證）'); }
   const n = freeLeft();
   if (btn && tx) {
     if (passActive()) {
@@ -7540,6 +7724,7 @@ function updateResultCta() {
   }
   try { syncResultBA(); } catch (e) {}
   try { renderReviewLines(); } catch (e) {}
+  try { renderSavedStrips(); } catch (e) {}
 }
 
 /* #21 실제 전/후 비교 미니 썸네일 1줄 — 방금 현상한 내 사진 결과 아래에서 원본과 결과를 나란히 보여 준다 */
@@ -8204,9 +8389,10 @@ function openPaywall(ctx) {
       resolve(ok);
     };
     const stb = $('#payStickyBuy');
-    if (stb) stb.onclick = () => { trackBuyClick('littly', ctx || 'paywall', 'pass'); };
+    if (stb) stb.onclick = () => { trackBuyClick('littly', ctx || 'paywall', 'pass'); try { saveWorkNow(); } catch (e) {} };
     $('#payBuy').onclick = () => {
       trackBuyClick('littly', ctx || 'paywall', 'pass');
+      try { saveWorkNow(); } catch (e) {}
       toast(L3('리틀리에서 결제한 뒤 이메일로 받은 인증코드를 입력해 주세요',
         'Littlyで決済後、メールで届いたコードを入力してください',
         'After checkout on Littly, enter the code you receive by email', '在 Littly 付款後請輸入 Email 收到的序號'));
@@ -8215,6 +8401,7 @@ function openPaywall(ctx) {
     if (gBuy && PASS.gumroadUrl) {
       gBuy.onclick = () => {
         trackBuyClick('gumroad', ctx || 'paywall', 'pass');
+        try { saveWorkNow(); } catch (e) {}
         toast(L3('검로드에서 결제한 뒤 영수증 메일의 라이선스 키를 입력해 주세요',
           'Gumroadで購入後、レシートメールのライセンスキーを入力してください',
           'After checkout on Gumroad, enter the license key from your receipt', '在 Gumroad 付款後請輸入收據信中的授權碼'));
@@ -8367,6 +8554,12 @@ function shareText() { return L3('가입 없이 무료 3장, 브라우저에서 
    일반 Chrome·Safari UA에서는 숨김 그대로다. */
 const IN_APP_UA = /Instagram|Barcelona|Threads|KAKAOTALK|FBAN|FBAV|NAVER|Line\//i;
 const IS_IN_APP = IN_APP_UA.test(navigator.userAgent || '');
+function inAppShort() {
+  return L3('크롬·사파리로 열면 카카오페이 결제가 더 빨라요',
+    'Chrome・Safariで開くとカカオペイ決済がもっとスムーズです',
+    'Open in Chrome or Safari for faster KakaoPay checkout',
+    '用 Chrome／Safari 開啟，KakaoPay 付款更順暢');
+}
 function inAppMsg() {
   return L3("⚠ 인앱 브라우저에서는 카카오페이·네이버페이 결제가 막혀요 — 오른쪽 상단(⋮) '다른 브라우저로 열기'로 이동한 뒤 결제해 주세요. 결제 후 받은 코드·?code= 링크를 크롬/사파리에서 열면 1초 만에 자동 충전됩니다. 다른 기기에서는 '코드 입력'에 백업 코드(DD-XXXX-XXXX)를 붙여넣으면 남은 컷이 그대로 이어져요.",
     '⚠ アプリ内ブラウザではカカオペイ・ネイバーペイ決済ができません — 右上（⋮）の「別のブラウザで開く」から決済してください。決済後のコード・?code= リンクをChrome・Safariで開くと1秒で自動チャージ。別の端末では「コード入力」にバックアップコード（DD-XXXX-XXXX）を貼れば残りカットが引き継げます。',
@@ -8377,11 +8570,11 @@ function renderInAppUI() {
   const bar = $('#inappBar'), note = $('#inappNote');
   if (!bar && !note) return;
   if (APP_MODE || !IS_IN_APP) { if (bar) bar.hidden = true; if (note) note.hidden = true; return; }
-  const msg = inAppMsg();
-  const btn = L3('주소 복사', 'URLをコピー', 'Copy link', '複製連結');
+  const msg = '<b>' + inAppShort() + '</b><small>' + inAppMsg() + '</small>';
+  const btn = L3('🔗 링크 복사', '🔗 URLをコピー', '🔗 Copy link', '🔗 複製連結');
   const barTx = $('#inappBarTx'), noteTx = $('#inappNoteTx');
-  if (barTx) barTx.textContent = msg;
-  if (noteTx) noteTx.textContent = msg;
+  if (barTx) barTx.innerHTML = msg;
+  if (noteTx) noteTx.innerHTML = msg;
   const bc = $('#inappCopy'), nc = $('#inappNoteCopy'), xc = $('#inappClose');
   if (bc) { bc.textContent = btn; bc.onclick = copyInAppUrl; }
   if (nc) { nc.textContent = btn; nc.onclick = copyInAppUrl; }
@@ -8609,10 +8802,12 @@ function syncPayPreview() {
     '一次付款（無自動訂閱）・Gumroad 即時發放・7 天內退款');
 
   const qa = [
-    ['#ptrQ1', L3('결제 후 코드는 어떻게 받나요?', 'スマホやPCを買い替えても、残りカットは使えますか？', 'Switching phones or PCs — can I keep my remaining cuts?', '換手機或電腦後，剩下的張數還能用嗎？')],
-    ['#ptrA1', L3('결제 후 5~10분 내 결제한 이메일로 원클릭 충전 링크와 코드가 발송돼요.', 'はい、バックアップコードで端末を移し、そのまま使えます。', 'Yes — move them to your new device with your backup code.', '可以，用備份碼把額度移到新裝置，就能照樣使用。')],
-    ['#ptrQ2', L3('매달 자동 결제되나요?', '毎月自動で請求されますか？', 'Am I charged every month?', '會每個月自動扣款嗎？')],
-    ['#ptrA2', L3('아니오, 1회 결제로 24컷을 기간 제한 없이 씁니다.', 'いいえ、1回の購入で24カットを有効期限なしで使えます。', 'No — one payment gives you 24 cuts that never expire.', '不會，一次付款就有 24 張，沒有期限、可用到完。')]
+    ['#ptrQ1', L3('사진 서버 저장되나요?', '写真はサーバーに保存されますか？', 'Are my photos stored on a server?', '照片會存到伺服器嗎？')],
+    ['#ptrA1', L3('아니요, 내 폰 안에서만 처리돼요.', 'いいえ、お使いの端末の中だけで処理されます。', 'No — processed only on your phone.', '不會，只在你手機裡處理。')],
+    ['#ptrQ2', L3('자동결제되나요?', '自動で請求されますか？', 'Am I charged automatically?', '會自動扣款嗎？')],
+    ['#ptrA2', L3('아니요, 1회 결제예요.', 'いいえ、1回払いです。', 'No — one-time payment.', '不會，一次付款。')],
+    ['#ptrQ3', L3('앱 출시되면 또 사야 하나요?', 'アプリが出たらまた買う必要がありますか？', 'Will I have to buy again when the app launches?', 'App 推出後還要再買一次嗎？')],
+    ['#ptrA3', L3('추가 결제 없이 연동 예정이에요.', '追加料金なしで引き継げる予定です。', 'No extra payment — it will link to your pass.', '預計不需額外付款，會直接連動。')]
   ];
   for (const [sel, tx] of qa) { const el = $(sel); if (el) el.textContent = tx; }
 }
@@ -8649,17 +8844,17 @@ function syncPassOptions() {
      그 패스에 기한이 없다는 걸 가격줄과 결제 버튼 양쪽에 같이 붙인다. */
   const pu = $('#passUnitMain'), ps = $('#passUnitSub');
   if (pu) pu.textContent = LANG === 'ko'
-    ? (promoSaleLive() ? '1장당 약 163원' : '1장당 약 245원')
+    ? (promoSaleLive() ? '3,900원 = 1장당 162원' : '5,900원 = 1장당 245원')
     : L3('', '1枚あたり約' + localPerCut(), '~' + localPerCut() + ' per photo', '每張約 ' + localPerCut());
   if (ps) ps.textContent = LANG === 'ko'
     ? (promoSaleLive() ? '(24컷 · 유효기간 없음 · 정가 5,900원)' : '(24컷 · 유효기간 없음)')
     : L3('', '（24枚 · 有効期限なし · Gumroad $5）', '(24 cuts · never expires · Gumroad $5)', '（24 張 · 永久有效 · Gumroad $5）');
   const ku = $('#littlyUnit');
   if (ku) ku.innerHTML = promoSaleLive()
-    ? L3('<b>1장당 약 163원</b> · 24컷 · 유효기간 없음 · 선착순 10명 3,900원(정가 5,900원)',
-        '<b>1枚あたり約163ウォン</b>・24枚・有効期限なし・先着10名3,900ウォン（定価5,900）',
-        '<b>~₩163 per photo</b> · 24 cuts · never expires · first 10: ₩3,900 (list ₩5,900)',
-        '<b>每張約 163 韓元</b> · 24 張 · 永久有效 · 前 10 名 3,900 韓元（原價 5,900）')
+    ? L3('<b>3,900원 = 1장당 162원</b> · 24컷 · 유효기간 없음 · 선착순 10명(정가 5,900원)',
+        '<b>1枚あたり約162ウォン</b>・24枚・有効期限なし・先着10名3,900ウォン（定価5,900）',
+        '<b>~₩162 per photo</b> · 24 cuts · never expires · first 10: ₩3,900 (list ₩5,900)',
+        '<b>每張約 162 韓元</b> · 24 張 · 永久有效 · 前 10 名 3,900 韓元（原價 5,900）')
     : L3('<b>1장당 약 245원</b> · 24컷 · 유효기간 없음',
         '<b>1枚あたり約$0.21</b>（24枚 · 有効期限なし）',
         '<b>~$0.21 per photo</b> ($5 / 24 cuts · Never expires)',
@@ -8704,15 +8899,18 @@ function syncPassOptions() {
     low.hidden = !showL;
     if (showL) {
       low.innerHTML = promoSaleLive()
-        ? L3('🎟️ <b>선착순 10명 한정 3,900원</b> (정가 5,900원 · 34% 할인 · ~12.31) · 리틀리 결제창 금액 그대로', '', '', '')
+        ? L3('🎟️ <b>선착순 10명 특가 3,900원</b> · 현재 잔여 자리는 리틀리에서 확인하실 수 있어요 (정가 5,900원 · ~12.31)', '', '', '')
         : L3('<b>국내 최저가 5,900원</b>', '', '', '');
     }
   }
-  /* #7 결제 버튼 바로 위 안심 한 줄 — 회원가입 없이 카카오페이 3초, 코드 즉시 수령 (한국어 리틀리 카드 전용) */
+  /* #1 결제 버튼 바로 위 1줄 요약 — 회원가입 X · 자동결제 X · 5분 내 메일 발송 (한국어 리틀리 카드) */
   const prs = $('#payReassure');
   if (prs) {
     prs.hidden = !showL;
-    if (showL) prs.textContent = '회원가입 X · 카카오페이 3초 · 코드 즉시 수령';
+    if (showL) prs.textContent = L3('회원가입 X · 자동결제 X · 5분 내 메일 발송',
+      '登録不要・自動更新なし・5分以内にメール送信',
+      'No sign-up · no auto-renewal · email within 5 min',
+      '免註冊 · 不自動扣款 · 5 分鐘內寄出 Email');
   }
   const ps2 = $('#paySpecial');
   if (ps2) {
@@ -8721,6 +8919,7 @@ function syncPassOptions() {
     if (showOffer) {
       const tasteUrl = PASS.tasteUrl || PASS.littlyUrl;
       const sale = promoSaleLive();
+      const unlimUrl = PASS.unlimitedUrl || PASS.littlyUrl;
       const head = freeLeft() <= 0
         ? L3('<b>무료 3장을 모두 쓰셨어요 — 지금이 가장 쌀 때예요.</b>', '', '', '')
         : L3('<b>가볍게 시작하거나, 가장 쌀 때 한 번에 가거나.</b>', '', '', '');
@@ -8731,25 +8930,40 @@ function syncPassOptions() {
         '<span class="psopt-go">1,900원 결제 →</span></a>';
       const optSale = sale
         ? '<a class="psopt best" data-paysale="1" href="' + PASS.littlyUrl + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="psopt-cap">선착순 10명 · BEST</span>' +
+            '<span class="psopt-cap">추천 주력 · 선착순 10명</span>' +
             '<b class="psopt-price">3,900원</b>' +
-            '<span class="psopt-name">24컷 패스 · 1장당 163원 <s>5,900원</s></span>' +
+            '<span class="psopt-name">24컷 패스 · 1장당 162원 <s>5,900원</s></span>' +
             '<span class="psopt-go">3,900원 결제 →</span></a>'
         : '<a class="psopt best" data-paysale="1" href="' + PASS.littlyUrl + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="psopt-cap">24컷 · BEST</span>' +
+            '<span class="psopt-cap">추천 주력 · 24컷</span>' +
             '<b class="psopt-price">5,900원</b>' +
             '<span class="psopt-name">24컷 패스 · 1장당 245원 · 유효기간 없음</span>' +
             '<span class="psopt-go">5,900원 결제 →</span></a>';
+      const optUnl = '<a class="psopt third" data-payunlimited="1" href="' + unlimUrl + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="psopt-cap">평생 무제한</span>' +
+        '<b class="psopt-price">19,900원</b>' +
+        '<span class="psopt-name">평생 무제한 패스 · 1회 결제</span>' +
+        '<span class="psopt-go">19,900원 결제 →</span></a>';
       ps2.innerHTML = head +
-        '<div class="pstaste-grid">' + optTaste + optSale + '</div>' +
+        '<div class="pstaste-grid three">' + optTaste + optSale + optUnl + '</div>' +
         '<small>' + (sale
-          ? '5컷은 왼쪽 버튼, 24컷 타임세일은 오른쪽 버튼이나 아래 3,900원 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.'
-          : '5컷은 왼쪽 버튼, 24컷은 오른쪽 버튼이나 아래 5,900원 버튼으로 리틀리 결제창이 열려요. 결제 후 코드 입력 1초면 적용됩니다.') + '</small>';
+          ? '왼쪽 5컷 맛보기, 가운데 24컷 타임세일(추천), 오른쪽 평생 무제한. 각 버튼이 리틀리 결제창으로 열려요. 결제 후 코드 입력 1초면 적용됩니다.'
+          : '왼쪽 5컷 맛보기, 가운데 24컷 패스(추천), 오른쪽 평생 무제한. 각 버튼이 리틀리 결제창으로 열려요. 결제 후 코드 입력 1초면 적용됩니다.') + '</small>';
       const ptl = ps2.querySelector('[data-paytaste]');
-      if (ptl) ptl.onclick = () => track('taste_buy_click', {from: 'paywall_special'});
+      if (ptl) ptl.onclick = () => { track('taste_buy_click', {from: 'paywall_special'}); try { saveWorkNow(); } catch (e) {} };
       const psl = ps2.querySelector('[data-paysale]');
       if (psl) psl.onclick = () => {
         trackBuyClick('littly', 'paywall_special', 'pass');
+        try { saveWorkNow(); } catch (e) {}
+        toast(L3('리틀리에서 결제한 뒤 이메일로 받은 인증코드를 입력해 주세요',
+          'Littlyで決済後、メールで届いたコードを入力してください',
+          'After checkout on Littly, enter the code you receive by email', '在 Littly 付款後請輸入 Email 收到的序號'));
+      };
+      const pul = ps2.querySelector('[data-payunlimited]');
+      if (pul) pul.onclick = () => {
+        trackBuyClick('littly', 'paywall_special', 'unlimited');
+        track('unlimited_buy_click', {from: 'paywall_special'});
+        try { saveWorkNow(); } catch (e) {}
         toast(L3('리틀리에서 결제한 뒤 이메일로 받은 인증코드를 입력해 주세요',
           'Littlyで決済後、メールで届いたコードを入力してください',
           'After checkout on Littly, enter the code you receive by email', '在 Littly 付款後請輸入 Email 收到的序號'));
@@ -8762,9 +8976,16 @@ function syncPassOptions() {
     psv.hidden = !showL;
     if (showL) {
       psv.innerHTML = promoSaleLive()
-        ? L3('🎞️ <b>필름 1롤 + 현상·스캔 약 <s>30,000원</s> → 선착순 10명 3,900원 (정가 5,900원)</b><br>구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 29종 × 4프레임 = <b>116가지 조합</b>', '', '', '')
-        : L3('🎞️ <b>필름 1롤 + 현상·스캔 약 <s>30,000원</s> → 24컷 5,900원</b><br>구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 29종 × 4프레임 = <b>116가지 조합</b>', '', '', '');
+        ? L3('🎞️ <b>일반 복원 업체 약 <s>3만 원</s> vs 오늘 패스 3,900원(복원 1장 포함)</b><br>필름 1롤 + 현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 29종 × 4프레임 = <b>116가지 조합</b>', '', '', '')
+        : L3('🎞️ <b>일반 복원 업체 약 <s>3만 원</s> vs 24컷 패스 5,900원</b><br>필름 1롤 + 현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 29종 × 4프레임 = <b>116가지 조합</b>', '', '', '');
     }
+  }
+  /* #12 커피 앵커 — 아메리카노 1잔(4,500원)보다 저렴한 3,900원 */
+  const pcf = $('#payCoffee');
+  if (pcf) {
+    const showC = showL && !APP_MODE && promoSaleLive();
+    pcf.hidden = !showC;
+    if (showC) pcf.innerHTML = L3('☕ <b>아메리카노 1잔(4,500원)보다 저렴한 <s>3,900원</s></b><br>커피 한 잔 값으로 24컷 현상 + 복원 1장(리틀리 결제 시)', '', '', '');
   }
   const pnt = $('#payNight');
   if (pnt) {
@@ -8774,9 +8995,20 @@ function syncPassOptions() {
     if (night) pnt.innerHTML = L3('🌙 지금은 야간(00~08시)이에요 — 결제는 바로 되고, 이메일 코드는 오전 8시 이후 순차 발송돼요. 결제만 해 두시면 돼요.', '', '', '');
   }
   const prf = $('#payRefund');
-  if (prf) prf.hidden = !showL;
+  if (prf) {
+    prf.hidden = !showL;
+    if (showL) prf.innerHTML = L3('🛡️ 코드 미사용 시 7일 이내 전액 환불<br>오류 시 100% 재발급',
+      '🛡️ 未使用のコードは7日以内に全額返金<br>不具合時は100%再発行', '🛡️ Unused code: full refund within 7 days<br>Any error: 100% reissued',
+      '🛡️ 序號未使用：7 天內全額退款<br>有誤：100% 重新發放');
+  }
   const pmk = $('#payMaker');
-  if (pmk) pmk.hidden = !showL;
+  if (pmk) {
+    pmk.hidden = !showL;
+    if (showL) pmk.innerHTML = L3('📷 사진 전공 · 직접 찍고 쓰려고 만든 디지털 암실<br>사진은 서버로 전송되지 않고 브라우저 안에서만 처리',
+      '📷 写真専攻・自分で撮って使うために作ったデジタル暗室<br>写真はサーバーに送信されず、ブラウザ内だけで処理',
+      '📷 Made by a photography major — built for our own photos<br>Photos are processed only in your browser, never uploaded',
+      '📷 攝影本科出身 · 為了自己拍照使用而做的數位暗房<br>照片不會上傳伺服器，只在瀏覽器內處理');
+  }
   const pbg = $('#payBackupGuide');
   if (pbg) {
     pbg.hidden = (payCtxName === 'backup');
@@ -8809,10 +9041,7 @@ function syncPassOptions() {
       if (PASS.littlyUrl) stb.href = PASS.littlyUrl;
     }
   }
-  if (sn) sn.textContent = L3('결제 후 5~10분 내 이메일로 원클릭 코드 발송(야간 익일 오전) · 미사용 시 리틀리 환불 규정 적용',
-    '決済後、5〜10分以内にメールでコードを送信（夜間は翌日午前） · 未使用時は購入先の規約により返金',
-    'Code sent by email within 5–10 minutes after payment (next morning for night orders) · Unused passes refundable under the seller’s policy',
-    '付款後 5~10 分鐘內以 Email 發送序號（夜間為翌日上午） · 未使用時依購買通路規定退款');
+  if (sn) { sn.hidden = true; sn.textContent = ''; }
   const gf = $('#payGumroadFee');
   if (gf) gf.innerHTML = L3('한국 기준 VAT 포함 약 <b>7,450원</b>',
     '参考価格 <b>¥700</b>（Gumroad決済は <b>$5</b>・地域VAT別）',
@@ -8830,6 +9059,253 @@ function syncPassOptions() {
       '至 12.31 在 Littly 付款：<b>老照片 1:1 修復 1 張免費</b> <span>（Gumroad 不適用）</span><span class="pbnote">若照片受損嚴重無法修復，會先通知您且不扣除通行證次數。</span>');
   }
   try { syncPayPreview(); } catch (e) {}
+  try { renderPayExtras(); } catch (e) {}
+}
+
+/* ================= 결제 전환 30 (2026-12-21) — 페이월 보강 · 비교 토글 · 저장 기록 ================= */
+function renderPayExtras() {
+  const showL = !!PASS.littlyUrl && LANG === 'ko';
+  const hasG = !!PASS.gumroadUrl;
+
+  /* #6 구독 아님 · 1회 결제 스탬프 */
+  const st = $('#payStamp');
+  if (st) {
+    st.hidden = !!APP_MODE;
+    st.textContent = L3('구독 아님 · 1회 결제', 'サブスクなし・1回払い', 'Not a subscription · one-time payment', '非訂閱 · 一次付款');
+  }
+  /* #1·#11 검로드 카드 1줄 요약 — Apple Pay · Google Pay · 카드 10초 결제 */
+  const prsg = $('#payReassureGum');
+  if (prsg) {
+    prsg.hidden = !hasG;
+    if (hasG) prsg.textContent = L3('회원가입 X · 자동결제 X · 즉시 코드', '登録不要・自動更新なし・即時発行', 'No sign-up · no auto-renewal · instant code', '免註冊 · 不自動扣款 · 立即發放');
+  }
+  const gu = $('#gumroadUnit');
+  if (gu) gu.innerHTML = L3('<b>가입 없이 Apple Pay · Google Pay · 카드 10초 결제</b>', '<b>Apple Pay・Google Pay・カードで10秒決済</b>', '<b>Apple Pay · Google Pay · card in 10 seconds</b>', '<b>Apple Pay、Google Pay、信用卡 10 秒付款</b>');
+
+  /* #30 결제 다녀와도 그대로 */
+  const keepTx = L3('결제 다녀와도 지금 고른 사진·설정은 그대로 유지돼요', '決済から戻っても、選んだ写真と設定はそのまま残っています', 'Your photo and settings stay exactly as you left them when you come back', '付款回來後，選好的照片與設定依然保留');
+  const kp1 = $('#payKeepNote'), kp2 = $('#payKeepGum');
+  if (kp1) { kp1.hidden = !showL; if (showL) kp1.textContent = keepTx; }
+  if (kp2) { kp2.hidden = !hasG; if (hasG) kp2.textContent = keepTx; }
+
+  /* #2 받게 되는 코드 메일 예시 화면 (가짜 고객 정보 없음 · 예시 화면 라벨) */
+  const mm = $('#payMailPrev');
+  if (mm) {
+    mm.hidden = !!APP_MODE;
+    const txt = L3(
+      ['📬 받게 되는 코드 메일', '예시 화면', '디지털 암실 · callest2017@gmail.com', '🎞️ [디지털 암실] 24컷 롤 패스 이용 코드가 도착했어요', '안녕하세요, 디지털 암실입니다.', '결제해 주셔서 감사합니다. 아래 코드를 디지털 암실의 <b>코드 입력</b>에 붙여넣으면 24컷이 바로 충전됩니다.', '코드 적용하기', '※ 실제 코드는 결제 후 5~10분 내 결제한 이메일로 발송됩니다. 야간(00~08시)은 다음 날 오전 8시까지.'],
+      ['📬 届くコードメール', 'イメージ', 'デジタル暗室 · callest2017@gmail.com', '🎞️ [デジタル暗室] 24カット利用コードが届きました', 'こんにちは、デジタル暗室です。', 'お支払いありがとうございます。下のコードを<b>コード入力</b>に貼ると24カットがすぐチャージされます。', 'コードを適用', '※ 実際のコードは決済後5〜10分以内に購入メールへ届きます（深夜は翌朝8時まで）。'],
+      ['📬 The code email you receive', 'Sample', 'Digital Darkroom · callest2017@gmail.com', '🎞️ [Digital Darkroom] Your 24-shot pass code is here', 'Hello from Digital Darkroom.', 'Thank you for your order. Paste the code below into <b>Enter code</b> and your 24 shots load instantly.', 'Apply code', '※ The real code arrives by email within 5–10 min (night orders by 8am next day).'],
+      ['📬 你會收到的序號 Email', '示意畫面', '數位暗房 · callest2017@gmail.com', '🎞️ [數位暗房] 24 張通行證序號已送達', '您好，這裡是數位暗房。', '感謝購買。把下方序號貼進<b>輸入序號</b>，24 張立即加值。', '套用序號', '※ 實際序號會在付款後 5~10 分鐘內寄到購買信箱（深夜為次日上午 8 時前）。']);
+    mm.innerHTML =
+      '<div class="mp-cap"><span>' + txt[0] + '</span><span class="mp-ex">' + txt[1] + '</span></div>' +
+      '<div class="mp-mail">' +
+        '<div class="mp-row"><b>' + L3('보낸 사람', '差出人', 'From', '寄件者') + '</b><span>' + txt[2] + '</span></div>' +
+        '<div class="mp-row"><b>' + L3('제목', '件名', 'Subject', '主旨') + '</b><span>' + txt[3] + '</span></div>' +
+        '<div class="mp-sub">' + txt[4] + '</div>' +
+        '<div class="mp-body">' + txt[5] + '</div>' +
+        '<div class="mp-code">DARKROOM-2026-XXXXXX</div><br>' +
+        '<span class="mp-btn">' + txt[6] + '</span>' +
+        '<div class="mp-body" style="margin-top:5px;font-size:8.5px;opacity:.82">' + txt[7] + '</div>' +
+      '</div>';
+  }
+
+  /* #17 배송 시계 안내 (발송 시간대) */
+  const clk = $('#payClock');
+  if (clk) {
+    clk.hidden = !!APP_MODE;
+    clk.textContent = L3('⏰ 오전 8시~자정 결제 시 5~10분 내 발송 (심야는 다음 날 오전 8시까지)',
+      '⏰ 午前8時〜深夜0時の決済は5〜10分以内に送信（深夜は翌朝8時まで）',
+      '⏰ Paid 8am–midnight: code within 5–10 min (late-night orders by 8am next day)',
+      '⏰ 上午 8 時至午夜付款：5~10 分鐘內寄出（深夜則於次日上午 8 時前）');
+  }
+  /* #4 코드가 5분 지나도 안 오면? 1탭 mailto */
+  const mt = $('#payMailto');
+  if (mt) {
+    mt.hidden = !!APP_MODE;
+    const subj = L3('[디지털 암실] 코드가 5분 지나도 안 와요', '[デジタル暗室] コードが5分経っても届きません', '[Digital Darkroom] My code has not arrived after 5 minutes', '[數位暗房] 過了 5 分鐘還沒收到序號');
+    const body = L3('결제 수단(리틀리/검로드)과 결제 시간, 결제한 이메일 주소를 적어 주세요:\n', '決済方法（Littly／Gumroad）・決済時刻・決済メールアドレスをご記入ください:\n', 'Please write your payment method (Littly/Gumroad), payment time and the email you paid with:\n', '請寫下付款方式（Littly／Gumroad）、付款時間與付款 Email：\n');
+    mt.href = 'mailto:callest2017@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    mt.textContent = L3('📮 코드가 5분 지나도 안 오면? 메일 보내기', '📮 コードが5分経っても届かない？メールで問い合わせ', '📮 Code not here after 5 minutes? Email us', '📮 過了 5 分鐘還沒收到？寄 Email 詢問');
+  }
+  /* #26 Google Play 비공개 테스트(1.0.0) 출시됨 (솔직 배지) */
+  const pb = $('#payPlayBadge');
+  if (pb) {
+    pb.hidden = !!APP_MODE;
+    pb.textContent = L3('✅ Google Play 비공개 테스트(1.0.0) 출시됨', '✅ Google Play クローズドテスト(1.0.0) 公開中', '✅ Google Play closed test (1.0.0) released', '✅ Google Play 封閉測試（1.0.0）已推出');
+  }
+  /* #13 잠긴 인기 필름 — 흐린 1장 미리보기 힌트 */
+  const ft = $('#payFilmTease');
+  if (ft) {
+    const show = !APP_MODE && !passActive();
+    ft.hidden = !show;
+    if (show) ft.innerHTML = '<div class="pft-img"><img src="assets/paywall-example.jpg" alt=""></div>' +
+      '<div class="pft-tx"><b>' + L3('🔒 이 필름 적용 시 분위기 미리보기', '🔒 このフィルムを当てた雰囲気のプレビュー', '🔒 Mood preview with this film applied', '🔒 套用這款底片的氛圍預覽') + '</b>' +
+      L3('패스로 워터마크 없이 원본 저장', 'パスでウォーターマークなしの原本保存', 'Save without watermark with a pass', '用通行證免浮水印儲存原檔') + '</div>';
+  }
+  /* #18 실제 결과물 미리보기 버튼 */
+  const sb = $('#paySampleBtn');
+  if (sb) {
+    sb.hidden = !!APP_MODE;
+    sb.textContent = L3('🖼️ 실제 결과물 미리보기 (고화질 PNG · 24컷 인화지)', '🖼️ 実際の仕上がりプレビュー（高画質PNG・24カット印画紙）', '🖼️ Preview the real output (full-quality PNG · 24-cut contact sheet)', '🖼️ 實際成品預覽（高畫質 PNG · 24 張印樣）');
+    sb.onclick = () => { track('sample_output_view', {from: payCtxName || 'paywall'}); openSampleOutModal(); };
+  }
+  /* #23 잔여 3컷 이하 재충전 안내 (페이월 상단) */
+  const lt = $('#payLowTop');
+  if (lt) {
+    const show = !APP_MODE && passActive() && passStore.cuts <= 3;
+    lt.hidden = !show;
+    if (show) lt.innerHTML = L3('💳 잔여 <b>' + passStore.cuts + '컷</b> · 재충전 특가 <b>' + (saleLive() ? '3,900원' : '5,900원') + '</b> →',
+      '💳 残り<b>' + passStore.cuts + 'カット</b>・追加購入 <b>' + (saleLive() ? '3,900ウォン' : '5,900ウォン') + '</b> →',
+      '💳 <b>' + passStore.cuts + ' shots left</b> · top-up deal <b>' + (saleLive() ? '₩3,900' : '₩5,900') + '</b> →',
+      '💳 剩 <b>' + passStore.cuts + ' 張</b> · 加購優惠 <b>' + (saleLive() ? '3,900 韓元' : '5,900 韓元') + '</b> →');
+  }
+  try { renderSavedStrips(); } catch (e) {}
+}
+
+/* ---- #19 내가 저장한 최근 3장 기록 (localStorage 전용 · 서버 전송 없음) ---- */
+const RECENT_SAVED_KEY = 'dd-recent-saved-v1';
+function loadRecentSaved() {
+  try {
+    const a = JSON.parse(localStorage.getItem(RECENT_SAVED_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(x => x && x.u).slice(0, 3) : [];
+  } catch (e) { return []; }
+}
+function rememberSavedOut(cv, label) {
+  try {
+    if (!cv || !cv.width) return;
+    const sw = 160, sh = Math.max(1, Math.round(sw * cv.height / cv.width));
+    const c = document.createElement('canvas'); c.width = sw; c.height = Math.min(120, sh);
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(cv, 0, 0, cv.width, cv.height, 0, 0, c.width, c.height);
+    const u = c.toDataURL('image/jpeg', 0.7);
+    const list = loadRecentSaved();
+    list.unshift({u: u, t: Date.now(), f: String(label || '').slice(0, 24)});
+    localStorage.setItem(RECENT_SAVED_KEY, JSON.stringify(list.slice(0, 3)));
+  } catch (e) {}
+  try { renderSavedStrips(); } catch (e) {}
+}
+function renderSavedStrips() {
+  const items = loadRecentSaved();
+  const show = !APP_MODE && !passActive() && freeLeft() <= 0 && items.length > 0;
+  ['paySaved', 'resSaved'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    el.hidden = !show;
+    if (!show) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="psv-head"><span>' +
+      L3('내가 저장한 최근 ' + items.length + '장', '最近保存した' + items.length + '枚', 'Your last ' + items.length + ' saved', '你最近儲存的 ' + items.length + ' 張') +
+      '</span><small>' + L3('이 기기에만 저장 · 서버 전송 없음', 'この端末だけに保存・サーバー送信なし', 'This device only · no upload', '只存在本機 · 不上傳伺服器') + '</small></div>' +
+      '<div class="psv-row">' + items.map(it => '<figure><img src="' + it.u + '" alt=""><figcaption>' + escapeHtml(it.f || '') + '</figcaption></figure>').join('') + '</div>' +
+      '<button type="button" class="psv-go">' + L3('워터마크 없이 고화질로 더 저장하기 →', 'ウォーターマークなしで高画質保存をもっと →', 'Save more in full quality without a watermark →', '免浮水印高畫質再儲存 →') + '</button>';
+    const go = el.querySelector('.psv-go');
+    if (go) go.onclick = () => { track('saved_strip_click', {from: id}); openPaywall(id === 'resSaved' ? 'result_cta' : 'saved_strip'); };
+  });
+}
+
+/* ---- #23 잔여 3컷 이하 — 조용한 '잔여 N컷 · 재충전 특가' 프롬프트 ---- */
+function updateLowBalance() {
+  const el = $('#lowBalanceNote'); if (!el) return;
+  const show = !APP_MODE && passActive() && passStore.cuts <= 3;
+  el.hidden = !show;
+  if (!show) return;
+  const sale = saleLive();
+  el.innerHTML = L3('💳 잔여 <b>' + passStore.cuts + '컷</b> · 재충전 특가 <b>' + (sale ? '3,900원' : '5,900원') + '</b> →',
+    '💳 残り<b>' + passStore.cuts + 'カット</b>・追加購入 <b>' + (sale ? '3,900ウォン' : '5,900ウォン') + '</b> →',
+    '💳 <b>' + passStore.cuts + ' shots left</b> · top-up deal <b>' + (sale ? '₩3,900' : '₩5,900') + '</b> →',
+    '💳 剩 <b>' + passStore.cuts + ' 張</b> · 加購優惠 <b>' + (sale ? '3,900 韓元' : '5,900 韓元') + '</b> →');
+  el.onclick = () => { track('low_balance_click', {cuts: passStore.cuts}); openPaywall('recharge'); };
+}
+
+/* ---- #14 저장 전 무료(워터마크) vs 패스(깨끗) 1초 토글 비교 ---- */
+let wmTimer = null, wmMode = 'free', wmShot = null;
+function stopWmTimer() { if (wmTimer) { clearInterval(wmTimer); wmTimer = null; } }
+function openWmCompare() {
+  if (APP_MODE) return;
+  const src = state.hiCanvas || (viewCanvas && viewCanvas.width ? viewCanvas : null);
+  if (!src) return;
+  const modal = $('#wmModal'), cv = $('#wmCmpCanvas');
+  if (!modal || !cv) return;
+  const W = 600, H = Math.max(1, Math.round(W * src.height / src.width));
+  cv.width = W; cv.height = H;
+  wmShot = src; wmMode = 'free';
+  const t = $('#wmTitle'); if (t) t.textContent = L3('무료 저장 vs 패스 저장', '無料保存 vs パス保存', 'Free save vs pass save', '免費儲存 vs 通行證儲存');
+  drawWmCompare();
+  modal.classList.add('on');
+  track('wm_compare_view', {stock: state.stockId, frame: saveFrameStyle()});
+  stopWmTimer(); let n = 0;
+  wmTimer = setInterval(() => { n++; wmMode = wmMode === 'free' ? 'paid' : 'free'; drawWmCompare(); if (n >= 4) stopWmTimer(); }, 1000);
+}
+function closeWmCompare() { stopWmTimer(); const m = $('#wmModal'); if (m) m.classList.remove('on'); }
+function drawWmCompare() {
+  const cv = $('#wmCmpCanvas'); if (!cv || !wmShot) return;
+  const g = cv.getContext('2d'); if (!g) return;
+  g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingQuality = 'high';
+  g.drawImage(wmShot, 0, 0, cv.width, cv.height);
+  const free = wmMode === 'free';
+  if (free) {
+    try { drawTrialBadge(cv); } catch (e) {}
+    g.save();
+    g.fillStyle = 'rgba(255,255,255,.55)';
+    g.font = '700 ' + Math.max(11, Math.round(cv.width * 0.036)) + 'px sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('DIGITAL DARKROOM', cv.width / 2, cv.height / 2);
+    g.restore();
+  }
+  const tag = $('#wmTag');
+  if (tag) tag.textContent = free ? L3('무료 저장 · 워터마크 있음', '無料保存・ウォーターマークあり', 'Free save · watermarked', '免費儲存 · 有浮水印') : L3('패스 저장 · 워터마크 없음', 'パス保存・ウォーターマークなし', 'Pass save · no watermark', '通行證儲存 · 無浮水印');
+  const wf = $('#wmFree'), wp = $('#wmPaid');
+  if (wf) { wf.classList.toggle('on', free); wf.textContent = L3('무료 저장 · 워터마크', '無料保存・ウォーターマーク', 'Free · watermarked', '免費 · 浮水印'); }
+  if (wp) { wp.classList.toggle('on', !free); wp.textContent = L3('패스 저장 · 깨끗하게', 'パス保存・クリーン', 'Pass · clean', '通行證 · 無浮水印'); }
+  const note = $('#wmNote');
+  if (note) note.textContent = free
+    ? (freeLeft() > 0
+        ? L3('지금은 무료 ' + freeLeft() + '장이 남아 있어 워터마크 없이 저장돼요. 3장을 다 쓰면 무료 저장은 600px + 워터마크가 돼요.', '今は無料' + freeLeft() + '枚が残っているのでウォーターマークなしで保存できます。3枚を使い切ると600px＋ウォーターマークになります。', 'You still have ' + freeLeft() + ' free shots — they save clean. After 3 shots, free saves are 600px with a watermark.', '目前還有免費 ' + freeLeft() + ' 張，可免浮水印儲存。3 張用完後，免費儲存會變成 600px＋浮水印。')
+        : L3('무료 체험 3장을 다 써서 무료 저장은 600px + 워터마크로만 가능해요.', '無料3枚を使い切ったので、無料保存は600px＋ウォーターマークのみです。', 'All 3 free shots are used — free saves are 600px with a watermark.', '免費 3 張已用完 — 免費儲存只提供 600px＋浮水印。'))
+    : L3('24컷 패스로 저장하면 워터마크 없는 고화질 PNG 원본으로 저장돼요.', '24カットロールパスならウォーターマークなしの高画質PNG原本で保存されます。', 'With the 24-shot pass you save a full-quality PNG original without a watermark.', '用 24 張通行證可存成免浮水印的高畫質 PNG 原檔。');
+  const go = $('#wmGo');
+  if (go) go.textContent = passActive()
+    ? L3('패스로 지금 저장하기', 'パスで今すぐ保存', 'Save now with my pass', '用通行證立即儲存')
+    : L3(promoSaleLive() ? '패스로 워터마크 없이 저장 · 3,900원' : '패스로 워터마크 없이 저장 · 5,900원', 'パスでウォーターマークなし保存・' + (promoSaleLive() ? '3,900ウォン' : '5,900ウォン'), 'Save clean with a pass · ' + (promoSaleLive() ? '₩3,900' : '₩5,900'), '用通行證免浮水印儲存 · ' + (promoSaleLive() ? '3,900 韓元' : '5,900 韓元'));
+}
+
+/* ---- #18 실제 결과물 예시 모달 ---- */
+let soBuilt = false;
+function buildSampleSheet() {
+  const box = $('#soSheet'); if (!box || soBuilt) return;
+  soBuilt = true;
+  const filters = ['none', 'contrast(1.12) saturate(.82) sepia(.28)', 'grayscale(1)', 'hue-rotate(-18deg) saturate(1.25)', 'sepia(.55) contrast(1.05)', 'grayscale(1) contrast(1.3)'];
+  let html = '';
+  for (let i = 0; i < 24; i++) html += '<img src="assets/paywall-example.jpg" alt="" loading="lazy" style="filter:' + filters[i % filters.length] + '">';
+  box.innerHTML = html;
+}
+function openSampleOutModal() {
+  if (APP_MODE) return;
+  buildSampleSheet();
+  const m = $('#sampleModal'); if (!m) return;
+  const t = $('#soTitle'); if (t) t.textContent = L3('실제 결과물 예시', '実際の仕上がり例', 'What you get — sample', '實際成品示意');
+  const c1 = $('#soCap1'); if (c1) c1.textContent = L3('고화질 PNG 결과 (워터마크 없음)', '高画質PNGの仕上がり（ウォーターマークなし）', 'Full-quality PNG result (no watermark)', '高畫質 PNG 成品（無浮水印）');
+  const c2 = $('#soCap2'); if (c2) c2.textContent = L3('24컷 밀착 인화지', '24カットコンタクトプリント', '24-cut contact sheet', '24 張印樣');
+  const e1 = $('#soEx1'), e2 = $('#soEx2');
+  if (e1) e1.textContent = L3('예시 화면', 'イメージ', 'Sample', '示意畫面');
+  if (e2) e2.textContent = L3('예시 화면', 'イメージ', 'Sample', '示意畫面');
+  const n = $('#soNote'); if (n) n.textContent = L3('※ 예시 화면이에요 — 실제 내 사진은 브라우저에서 최대 2400px 고화질로 현상되고, 밀착 인화지에는 최대 24컷을 담을 수 있어요.', '※ イメージです — 実際の写真はブラウザ内で最大2400pxの高画質に現像され、コンタクトプリントには最大24カットまで入ります。', '※ Sample only — your photo develops up to 2400px in your browser, and the contact sheet holds up to 24 cuts.', '※ 僅為示意 — 實際照片會在你的瀏覽器內以最高 2400px 高畫質顯影，印樣最多可容納 24 張。');
+  m.classList.add('on');
+}
+function bindConversion30() {
+  const wmCmp = $('#wmCmpBtn'); if (wmCmp) wmCmp.onclick = () => openWmCompare();
+  const wmClose = $('#wmClose'); if (wmClose) wmClose.onclick = closeWmCompare;
+  const wmModal = $('#wmModal'); if (wmModal) wmModal.addEventListener('click', e => { if (e.target === wmModal) closeWmCompare(); });
+  const wf = $('#wmFree'), wp = $('#wmPaid'), wg = $('#wmGo');
+  if (wf) wf.onclick = () => { stopWmTimer(); wmMode = 'free'; drawWmCompare(); };
+  if (wp) wp.onclick = () => { stopWmTimer(); wmMode = 'paid'; drawWmCompare(); };
+  if (wg) wg.onclick = () => {
+    track('wm_compare_go', {paid: passActive() ? 1 : 0});
+    closeWmCompare();
+    if (passActive()) exportSingle('png'); else openPaywall(payCtxName || 'wm_compare');
+  };
+  const soClose = $('#soClose'), soModal = $('#sampleModal');
+  if (soClose) soClose.onclick = () => { if (soModal) soModal.classList.remove('on'); };
+  if (soModal) soModal.addEventListener('click', e => { if (e.target === soModal) soModal.classList.remove('on'); });
 }
 
 /* ---------------------------------------------- 0.3초 축소본 선프리뷰 + 인라인 11단계
@@ -9109,6 +9585,7 @@ async function exportSingle(type) {
   if (tasteMark) { markSpecialTasteUsed(); try { renderMood(); } catch (e) {} }
 
   downloadCanvas(out, `digital-darkroom-${S[state.stockId].id}-${Date.now().toString().slice(-6)}.${type}`, type, trial ? 0.82 : 0.95);
+  rememberSavedOut(out, comboLabel());
   bumpStat('saved');
   track('download_photo', { film_stock: state.stockId, file_type: type, width: out.width, height: out.height,
     mood: state.moodId || 'none', mood_amount: moodPct(), frame: style, trial: trial ? 1 : 0 });
@@ -10822,7 +11299,7 @@ function renderExitPopup() {
     : L3('잠깐! 1,900원 5컷 맛보기로 먼저 시작해 볼까요?', 'ちょっと待って！まず1,900ウォンの5カットお試しから始めませんか？', 'Wait — start with the 5-shot taste pass for ₩1,900?', '等等！先用 1,900 韓元 5 張嚐鮮開始好嗎？');
   if (l) l.innerHTML = trialDone
     ? (live
-      ? L3('무료 3장을 다 쓰셨어요. <b>1,900원(5컷)</b> 또는 <b>선착순 10명 3,900원(24컷 · 정가 5,900원 · 1장당 163원)</b> — 필름 1롤 + 현상·스캔 30,000원이면 살 것도, 현상할 곳도 필요한데 여기선 1분이면 끝나요.',
+      ? L3('무료 3장을 다 쓰셨어요. <b>1,900원(5컷)</b> 또는 <b>선착순 10명 3,900원(24컷 · 정가 5,900원 · 1장당 162원)</b> — 필름 1롤 + 현상·스캔 30,000원이면 살 것도, 현상할 곳도 필요한데 여기선 1분이면 끝나요.',
           '無料3枚を使い切りました。<b>5カットお試し1,900ウォン</b>でウォーターマークなしの原本保存を続けませんか。<br>初回なら<b>先着10名限定 24カット3,900ウォン</b>のタイムセールも。',
           'You have used all 3 free shots. Keep saving originals without a watermark with the <b>5-shot taste pass, ₩1,900</b>.<br>First purchase? <b>First 10 only: 24 shots for ₩3,900</b> time sale.',
           '免費 3 張已用完。用 <b>5 張嚐鮮 1,900 韓元</b> 繼續免浮水印儲存原檔。<br>首次購買還有 <b>前 10 名限定 24 張 3,900 韓元</b> 限時特價。')
@@ -10945,6 +11422,7 @@ initRestoreEvent();
 bindPassCard();
 bindFollowBar();
 bindExitPopup();
+bindConversion30();
 renderDailyPick();
 renderStampStyleUI();
 renderRecipeUI();
