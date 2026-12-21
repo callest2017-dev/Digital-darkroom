@@ -1,6 +1,6 @@
 # 디지털 암실 (Digital Darkroom)
 
-> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종·시네마 무드 6종·거장 필터 6종·한국 전통 '종묘의 밤'까지 29종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
+> 사진 한 장을 올리면 실제 암실 11단계를 거쳐 클래식 필름 16종·시네마 무드 9종·거장 필터 6종·한국 전통 '종묘의 밤'까지 32종의 감광 특성으로 현상하는 브라우저 웹 앱입니다. 설치·회원가입·로그인 없이 무료로 쓰고, 사진은 서버로 전송되지 않습니다.
 
 - 공식 URL: https://callest2017-dev.github.io/Digital-darkroom/
 - 제작·운영: 개인 제작·운영 (사진 전공, 아날로그·디지털 암실 경험 기반)
@@ -16,12 +16,12 @@
 
 ## 주요 기능
 
-- **필름 현상** — 클래식 필름 16종 + 시네마 무드 6종 + 거장 필터 6종 + 한국 전통 '종묘의 밤' 1종, 모두 29종을 실제 감광 특성으로 적용. 무드·거장 필터를 클래식 필름 위에 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
+- **필름 현상** — 클래식 필름 16종 + 시네마 무드 9종 + 거장 필터 6종 + 한국 전통 '종묘의 밤' 1종, 모두 32종을 실제 감광 특성으로 적용. 무드·거장 필터를 클래식 필름 위에 겹쳐 적용하고, 무드 농도·그레인·할레이션·색온도 슬라이더로 나만의 레시피를 만든다
 - **거장 필터 6종** — 안셀 애덤스·카르티에-브레송·모리야마 다이도·세바스찬 살가도·솔 라이더·윌리엄 에글스턴의 필름과 프린트 공정을 옮긴 스페셜 필터. 시네마 무드 아래 가로 스크롤 한 줄에서 고르고, 베이스 필름과 겹쳐 쓴다
 - **분할 비교** — BEFORE(원본) / AFTER(현상 결과)를 캔버스 위 세로 비교선으로 한 화면에서 비교 (보기: 원본 / 분할 비교 / 결과)
 - **35mm 필름 프레임** — 시그니처 프레임은 상하 퍼포레이션 테두리와 하단 블랙 마진에 필름명·EXP 24, 15도 기운 필기체 날짜를 인화합니다. 사진 안에는 주황 날짜 스탬프도 워터마크도 넣지 않습니다
 - **저장 프레임 선택** — 무료: ① 기본(사진만 꽉 찬 원본, 원하면 빈티지 주황 데이트백) ② 시그니처(필름 테두리 + 필기체 날짜) ③ 순우리말(한글 손글씨 날짜) ④ 4컷(인생네컷, 무료 3장 내 저장 시 하단 서비스명 워터마크) · 패스 전용: ⑤ 4x6 인화 여백 프레임 ⑥ 스토리 폴라로이드(9:16) ⑦ 인스타 4:5(1080×1350) ⑧ 3연작 필름 시트(트립티크) ⑨ 12월 한정 연말 프레임(눈·트리)
-- **전환 기능** — 무료 3장 소진 후에도 600px 저해상도 + 우하단 DIGITAL DARKROOM 워터마크 체험 저장은 계속 무료(워터마크 제거 + 원본 고화질 저장은 페이월). 스페셜 시네마 무드 6종은 미리보기 무료·저장은 패스(첫 1장 맛보기 + 매일 1종 '오늘의 무료 스페셜 필름'은 무료). 여러 장 일괄(배치) 보정(패스 전용, 1장=1컷), 레시피 이름 붙여 저장(패스 전용), 감성 필기체 날짜 스탬프 2종(패스 전용) 제공. 내 사진 29종 한눈 비교, 입자 200% 돋보기, 오늘의 추천 필름 1클릭 체험
+- **전환 기능** — 무료 3장 소진 후에도 600px 저해상도 + 우하단 DIGITAL DARKROOM 워터마크 체험 저장은 계속 무료(워터마크 제거 + 원본 고화질 저장은 페이월). 스페셜 시네마 무드 9종은 미리보기 무료·저장은 패스(첫 1장 맛보기 + 매일 1종 '오늘의 무료 스페셜 필름'은 무료). 여러 장 일괄(배치) 보정(패스 전용, 1장=1컷), 레시피 이름 붙여 저장(패스 전용), 감성 필기체 날짜 스탬프 2종(패스 전용) 제공. 내 사진 32종 한눈 비교, 입자 200% 돋보기, 오늘의 추천 필름 1클릭 체험
 - **밀착 인화지(컨택트 시트)** — 최대 24컷을 35mm 프레임으로 한 장의 인화지에 묶어 저장
 - **거장 작가 매칭** — 결과와 닮은 거장 사진작가 16명의 연혁·대표작·빛과 톤 큐레이터 노트
 - **첫 화면 '예시로 보기'** — 사진을 고르지 않아도 내장 샘플로 11단계 현상을 바로 체험
@@ -29,12 +29,12 @@
 - **프라이버시 첫 화면 문구 · CSP** — 첫 화면에 "사진은 서버로 절대 전송되지 않고 내 기기 브라우저 안에서만 현상됩니다"를 띄우고, Content-Security-Policy 메타 태그로 외부 임의 서버로의 이미지 업로드를 차단한다(connect-src는 Google Analytics 4 도메인만 허용)
 - **다국어** — 한국어 / 日本語 / English / 繁體中文(대만·홍콩 번체)
 
-## 지원 필름 29종 (클래식 16종 + 시네마 무드 6종 + 거장 필터 6종 + 한국 전통 '종묘의 밤' 1종)
+## 지원 필름 32종 (클래식 16종 + 시네마 무드 9종 + 거장 필터 6종 + 한국 전통 '종묘의 밤' 1종)
 
 - 컬러 네거티브(6): Kodak Portra 400 · Kodak Gold 200 · Fuji Superia 400 · Kodak Ektar 100 · Fujifilm Pro 400H · CineStill 800T
 - 슬라이드/리버설(3): Kodak Kodachrome 64 · Fuji Velvia 50 · Kodak Ektachrome E100
 - 흑백(7): Ilford HP5 Plus 400 · Kodak Tri-X 400 · Kodak T-Max 400 · Kodak T-Max 100 · Ilford FP4 Plus 125 · Fuji Neopan 100 Acros II · Ilford Delta 3200
-- 시네마 무드(5): **Chungking 1994** — 1994년 영화 《중경삼림》 무드. 형광등 아래 얕은 그린·시안 틴트, 네온 오렌지·레드 포인트, 거친 야간 그레인, 은은한 할레이션 / **Hong Kong 2000** — 2000년대 홍콩 영화(화양연화) 무드. 짙은 녹청 그림자, 호박빛 골든 하이라이트, 묵직한 블랙 / **Aug Christmas** — 1998년 영화 《8월의 크리스마스》 무드. 부드러운 자연광, 매트하게 들린 암부, 따뜻한 올리브·아이보리 톤 / **Love Letter 1995** — 1995년 영화 《러브레터》 무드. 겨울 자연광 하이키, 크림빛 하이라이트, 부드러운 할레이션 / **Montmartre 2001** — 2001년 영화 《아멜리에》 무드. 은은하게 따뜻한 노란 햇살, 골드그린 중간톤, 레드 한 점, 열린 그림자, 약한 그레인 / **Y2K Digicam 2003** — 2000년대 초 디지털카메라(CCD) 무드. 차가운 시안·블루 그림자, 살짝 뜬 플래시 하이라이트, 미세한 디지털 노이즈와 샤픈
+- 시네마 무드(9): **Chungking 1994** — 1994년 영화 《중경삼림》 무드. 형광등 아래 얕은 그린·시안 틴트, 네온 오렌지·레드 포인트, 거친 야간 그레인, 은은한 할레이션 / **Hong Kong 2000** — 2000년대 홍콩 영화(화양연화) 무드. 짙은 녹청 그림자, 호박빛 골든 하이라이트, 묵직한 블랙 / **Aug Christmas** — 1998년 영화 《8월의 크리스마스》 무드. 부드러운 자연광, 매트하게 들린 암부, 따뜻한 올리브·아이보리 톤 / **Love Letter 1995** — 1995년 영화 《러브레터》 무드. 겨울 자연광 하이키, 크림빛 하이라이트, 부드러운 할레이션 / **Montmartre 2001** — 2001년 영화 《아멜리에》 무드. 은은하게 따뜻한 노란 햇살, 골드그린 중간톤, 레드 한 점, 열린 그림자, 약한 그레인 / **Y2K Digicam 2003** — 2000년대 초 디지털카메라(CCD) 무드. 차가운 시안·블루 그림자, 살짝 뜬 플래시 하이라이트, 미세한 디지털 노이즈와 샤픈 / **SEOUL RAIN 2003** — 서울 밤비 네온. 젖은 골목의 에메랄드·청록 그림자, 따뜻한 적황색 가로등 할레이션, 고운 입자 / **SUN-FADED SX** — 폴라로이드 햇빛 바램. 크림빛으로 뜬 검정, 복숭아·노랑 페이드, 대각선 오렌지 빛샘 / **SUPER 16 SOFT** — 16mm 홈비디오 스틸. 부드러운 확산과 골든 블룸, 따뜻한 노란 입자
 - 거장 필터(6): **ADAMS 1941** — 존 시스템 은염, 눌러 번인한 하늘과 종이 같은 흰색, 아주 고운 입자 / **BRESSON 1932** — 낮은 대비로 그림자·하이라이트 디테일을 끝까지 남기는 회색 / **MORIYAMA 1971** — 푸시 트라이액스, 굵은 입자와 타 버린 흰색 / **SALGADO 1993** — 과노광·저현상의 회색 네거티브를 하드 프린트, 두꺼운 중간톤과 열린 그림자 / **LEITER 1957** — 유효기간 지난 코닥크롬과 일포크롬, 회색 안개와 장미빛 하이라이트 / **EGGLESTON 76** — 다이 트랜스퍼의 쨍한 원색과 크림빛 흰색
 - 한국 전통(1): **종묘의 밤** (JONGMYO NIGHT) — 고궁의 밤. 푸른 암부와 촛불빛 하이라이트, 눌린 채도, 깊은 콘트라스트. 클래식 필름 위에 얹어 쓰는 한국 전통 톤
 
@@ -58,7 +58,7 @@
 
 # Digital Darkroom (English)
 
-> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 29 looks — 16 classic film stocks, six cinema moods, six master filters and one Korean traditional tone (Jongmyo Night). No install, no sign-up; photos never leave the browser.
+> A free browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 32 looks — 16 classic film stocks, nine cinema moods, six master filters and one Korean traditional tone (Jongmyo Night). No install, no sign-up; photos never leave the browser.
 
 - URL: https://callest2017-dev.github.io/Digital-darkroom/
 - Languages: Korean / Japanese / English / Traditional Chinese (zh-TW)
@@ -71,7 +71,7 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 
 ## Main features
 
-- **Film rendering** — 16 classic stocks, 6 cinema moods, 6 master filters and 1 Korean traditional tone (Jongmyo Night) with true sensitometry; stack a mood or a master filter over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
+- **Film rendering** — 16 classic stocks, 9 cinema moods, 6 master filters and 1 Korean traditional tone (Jongmyo Night) with true sensitometry; stack a mood or a master filter over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
 - **Master filters (6)** — Ansel Adams, Cartier-Bresson, Daido Moriyama, Sebastião Salgado, Saul Leiter and William Eggleston, built from their films and print processes; picked from a single horizontal row under the cinema moods and blended over the base stock
 - **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
 - **35mm film frame** — the signature frame prints sprocket borders and a bottom black margin with the film name · EXP 24 and a 15° handwritten date. No orange date stamp or watermark inside the photo
@@ -82,12 +82,12 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 - **Nothing uploaded** — all processing happens client-side; no install, no account. A first-screen note states that photos are developed only in your browser, backed by a Content-Security-Policy meta tag that blocks uploads to any other server (connect-src allows only Google Analytics 4 domains)
 - **Multilingual** — Korean, Japanese, English, Traditional Chinese
 
-## 29 film stocks (16 classic + 6 cinema moods + 6 master filters + 1 Korean traditional tone)
+## 32 film stocks (16 classic + 9 cinema moods + 6 master filters + 1 Korean traditional tone)
 
 - Colour negative (6): Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T
 - Slide / reversal (3): Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100
 - Black & white (7): Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200
-- Cinema mood (6): **Chungking 1994** — 1994 film *Chungking Express*: fluorescent green-cyan tint, neon orange and red points, coarse night grain, soft halation / **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks / **Aug Christmas** — 1998 film *Christmas in August*: soft natural light, matte lifted shadows, warm olive and ivory tones / **Love Letter 1995** — 1995 film *Love Letter*: winter daylight high key, cream highlights, soft halation / **Montmartre 2001** — the 2001 film *Amélie*: softly warm sunlight with a golden-green cast, a single point of red, lifted shadows and fine grain / **Y2K Digicam 2003** — early-2000s CCD digicam mood: cool cyan-blue shadows, slightly lifted flash-lit highlights, fine digital noise
+- Cinema mood (9): **Chungking 1994** — 1994 film *Chungking Express*: fluorescent green-cyan tint, neon orange and red points, coarse night grain, soft halation / **Hong Kong 2000** — early-2000s Hong Kong cinema (In the Mood for Love): deep teal-green shadows, amber golden highlights, heavy blacks / **Aug Christmas** — 1998 film *Christmas in August*: soft natural light, matte lifted shadows, warm olive and ivory tones / **Love Letter 1995** — 1995 film *Love Letter*: winter daylight high key, cream highlights, soft halation / **Montmartre 2001** — the 2001 film *Amélie*: softly warm sunlight with a golden-green cast, a single point of red, lifted shadows and fine grain / **Y2K Digicam 2003** — early-2000s CCD digicam mood: cool cyan-blue shadows, slightly lifted flash-lit highlights, fine digital noise / **Seoul Rain 2003** — rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain / **Sun-Faded SX** — sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak / **Super 16 Soft** — 16mm home-video still: soft diffusion, golden bloom, warm yellow grain
 - Korean traditional (1): **Jongmyo Night** (JONGMYO NIGHT) — the old palace at night: blue shadows, candlelight highlights, muted colour, deep contrast
 - Master filters (6): **ADAMS 1941** — Zone System gelatin silver, skies burned in, paper-white highlights, very fine grain / **BRESSON 1932** — low-contrast grey that keeps shadow and highlight detail to the end / **MORIYAMA 1971** — pushed Tri-X, coarse grain, burned whites / **SALGADO 1993** — overexposed, underdeveloped grey negative printed hard: thick midtones, open shadows / **LEITER 1957** — expired Kodachrome and Ilfochrome: grey mist and rose highlights / **EGGLESTON 76** — dye transfer: hot pure colour and cream whites
 
