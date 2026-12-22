@@ -778,14 +778,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .reviewline{margin:8px 0 0; font-size:10.5px; line-height:1.55; color:var(--dim); text-align:center; word-break:keep-all; overflow-wrap:anywhere}
   .reviewline b{color:var(--amber); font-weight:700}
   .reviewline a{color:#ffd9a8; text-decoration:underline; text-underline-offset:2px}
-  /* #26 아로꼬 ↔ 디지털 암실 상호 추천 1줄 배너 */
-  .crossbanner{display:flex; align-items:center; gap:8px; margin:16px auto 0; padding:9px 12px; max-width:640px;
-    border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.03); text-decoration:none;
-    color:#e9e2d8; font-size:11.5px; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere}
-  .crossbanner .cb-ic{flex:0 0 auto; font-size:14px}
-  .crossbanner .cb-tx{flex:1 1 auto; min-width:0}
-  .crossbanner .cb-ar{flex:0 0 auto; color:var(--amber); font-size:14px}
-  .crossbanner:active{background:rgba(255,255,255,.07)}
 
   /* ---------- modals ---------- */
   .modal{position:fixed; inset:0; z-index:60; display:none; place-items:center; padding:18px;
@@ -1525,7 +1517,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #trialNoteGo,
   html.app-mode #inappBar,
   html.app-mode .reviewline,
-  html.app-mode #crossArokko,
   html.app-mode #contest,
   html.app-mode .fine-price { display:none !important; }
   /* 페이월 안에서도 결제 카드·가격·외부 링크는 감추고 코드 입력(백업 코드)만 남긴다 */
@@ -1670,12 +1661,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .payspecial .psopt.third{border-color:rgba(216,185,138,.55); background:rgba(216,185,138,.08)}
   .payspecial .psopt.third .psopt-go{background:rgba(216,185,138,.85); color:#23170b}
   @media (max-width:340px){ .payspecial .pstaste-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  /* #8 6,900원 아로꼬 6개월 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) */
-  .pay-bundle{display:block; margin:8px 0 2px; padding:9px 10px; border-radius:10px; border:1px dashed rgba(216,185,138,.6);
-    background:rgba(216,185,138,.10); color:#f2e6d1; font-size:10.8px; line-height:1.5; font-weight:700; text-decoration:none; text-align:center; word-break:keep-all}
-  .pay-bundle b{color:#fff; font-weight:800}
-  html.app-mode .pay-bundle{display:none!important}
-  html:not([lang="ko"]) .pay-bundle{display:none}
   html.app-mode #payReassure, html.app-mode #payStamp, html.app-mode #payMailPrev, html.app-mode #payMailto, html.app-mode #payKeepNote,
   html.app-mode #payKeepGum, html.app-mode #payReassureGum, html.app-mode #paySaved, html.app-mode #payPlayBadge,
   html.app-mode #paySampleBtn, html.app-mode #payFilmTease, html.app-mode #payClock, html.app-mode #payLowTop,
@@ -1826,7 +1811,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     transform:translate(-50%,-10px); max-width:calc(100vw - 16px); padding:7px 12px; font-size:11px; line-height:1.4;
     border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left}
   body.tease-on .toast.on{transform:translate(-50%,0)}
-  /* ========== 30선 (2026-12-22): 결제 직전 안심·야간 특가·미니 워터마크·2번째 저장·공유 +1·크몽 크로스셀 ========== */
+  /* ========== 30선 (2026-12-22): 결제 직전 안심·야간 특가·미니 워터마크·2번째 저장·공유 +1 ========== */
   /* #1 실패 시 100% 환불·재발급 + #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 */
   .payabove{display:flex; flex-direction:column; gap:4px; margin:6px 0 4px}
   .payfail,.payfast{display:block; padding:5px 8px; border-radius:8px; font-size:10px; line-height:1.45; font-weight:700; text-align:center; word-break:keep-all}
@@ -2428,12 +2413,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <span class="report"><a id="reportLink" href="mailto:callest2017@gmail.com?subject=%5B%EB%94%94%EC%A7%80%ED%84%B8%20%EC%95%94%EC%8B%A4%5D%20%EB%B6%88%ED%8E%B8%ED%95%9C%20%EC%A0%90%201%EC%B4%88%20%EC%A0%9C%EB%B3%B4&amp;body=%EB%B6%88%ED%8E%B8%ED%96%88%EB%8D%98%20%EC%A0%90%EC%9D%84%20%EC%A0%81%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%3A%20">🕵️ 불편한 점 1초 제보 (callest2017@gmail.com)</a></span>
   </div>
 
-  <!-- #26 아로꼬 ↔ 디지털 암실 상호 추천 1줄 배너 (?app=1 숨김) -->
-  <a class="crossbanner" id="crossArokko" href="https://callest2017-dev.github.io/arokko/" target="_blank" rel="noopener noreferrer" data-i18n-skip>
-    <span class="cb-ic" aria-hidden="true">🐾</span>
-    <span class="cb-tx" id="crossArokkoTx">강아지 간식 성분표, 포장지 사진 한 장으로 무료 판독 → 아로꼬</span>
-    <span class="cb-ar" aria-hidden="true">→</span>
-  </a>
   <footer class="foot" data-i18n-html="footer"><span class="mono">디지털 암실 · DIGITAL DARKROOM v0.3</span> — 32종 (클래식 16 + 무드 9 + 거장 6 + 종묘의 밤) · 채널 믹스 · 35mm 프레임 · 밀착 인화</footer>
   <p class="gsCredit" data-i18n-skip><a href="https://greateststartups.com/products/digital-darkroom" target="_blank" rel="noopener">Launched on GreatestStartups</a></p>
   <p class="gsCredit" data-i18n-skip><a href="privacy.html">개인정보처리방침</a></p>
@@ -2575,10 +2554,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="payhonest" id="payHonest" data-i18n-skip hidden></div>
     <!-- 무료 3장을 다 쓴 유저 전용 특가 안내 (한국어 · JS: syncPassOptions) -->
     <div class="payspecial" id="paySpecial" data-i18n-skip hidden></div>
-    <!-- #8 6,900원 아로꼬 6개월 + 디지털 암실 24컷 교차 묶음 1줄 배너 (한국어 · ?app=1 숨김) -->
-    <a class="pay-bundle" id="payBundle" href="https://litt.ly/callest2017/sale/OFQRZYc" target="_blank" rel="noopener noreferrer" data-i18n-skip>
-      🐾+📷 <b>아로꼬 6개월 + 디지털 암실 24컷 묶음 6,900원</b> — 따로 사면 7,800원 (900원 절약) →
-    </a>
     <!-- 필름 1롤 현상비 절약 환산 (#31) · 야간 발송 안심 배너 (#40) -->
     <div class="paysave" id="paySave" data-i18n-skip hidden></div>
     <div class="paysave" id="payCoffee" data-i18n-skip hidden></div>
@@ -4488,7 +4463,6 @@ function applyLang() {
   try { renderExitPopup(); } catch (e) {}
   try { renderPwaUI(); } catch (e) {}
   try { renderReviewLines(); } catch (e) {}
-  try { renderCrossBanner(); } catch (e) {}
   try { syncResultBA(); } catch (e) {}
   try {
     const sb = $('#sharePage');
@@ -8659,15 +8633,6 @@ function renderReviewLines() {
     el.innerHTML = html; el.hidden = !html;
   });
 }
-/* #26 아로꼬 ↔ 디지털 암실 상호 추천 1줄 배너 (?app=1 숨김) */
-function renderCrossBanner() {
-  const tx = $('#crossArokkoTx'); if (!tx) return;
-  tx.textContent = L3('강아지 간식 성분표, 포장지 사진 한 장으로 무료 판독 → 아로꼬',
-    '愛犬のおやつ成分表を写真1枚で無料判定 → アロッコ',
-    'Dog treat ingredient list — free check from one label photo → AROKKO',
-    '狗狗零食成分表，一張包裝照免費判讀 → AROKKO');
-}
-
 /* '예시로 보기' 샘플을 현상한 결과 바로 아래의 직결 버튼.
    실제 내 사진을 현상한 결과(state.sampleId 없음)에서는 보이지 않는다. */
 function sampleCtaLabel() {
@@ -10002,10 +9967,6 @@ function syncPassOptions() {
 function renderPayExtras() {
   const showL = !!PASS.littlyUrl && LANG === 'ko';
   const hasG = !!PASS.gumroadUrl;
-
-  /* #8 6,900원 교차 묶음 1줄 배너 — 클릭 추적 */
-  const pbn = $('#payBundle');
-  if (pbn) pbn.onclick = () => { trackBuyClick('littly', 'paywall_bundle', 'bundle'); try { saveWorkNow(); } catch (e) {} };
 
   /* #35 허수 없는 정직 문구 — 얼리버드 초기 구매자 감사 안내 (한국어 · ?app=1 숨김 유지) */
   const po = $('#payHonest');
