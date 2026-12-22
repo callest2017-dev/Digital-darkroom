@@ -845,6 +845,9 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     box-shadow:0 0 30px -6px rgba(226,85,60,.7)}
   .sheet .bigsub{font-size:15px; line-height:1.6; color:#efe6d8; margin:10px 0 2px; letter-spacing:-.01em}
   .sheet .bigsub b{color:var(--amber); font-weight:600}
+  /* 2026-12-22 QA — 페이월 헤딩·부제가 390px에서 '타이/밍', '저장하세/요'처럼 단어 중간에서 끊기지 않도록 어절 단위 줄바꿈 */
+  #payModal h2, #payModal .bigsub{word-break:keep-all; overflow-wrap:anywhere}
+  #payModal h2, #payModal .bigsub{text-wrap:balance}
   .passbox{border:1px solid rgba(216,185,138,.34); border-radius:12px; padding:13px 14px;
     margin:16px 0 6px; text-align:left;
     background:linear-gradient(180deg,rgba(216,185,138,.10),rgba(216,185,138,.02))}
@@ -12700,7 +12703,7 @@ function pwaStandalone() {
 function renderPwaBanner() {
   const box = $('#pwaBanner'), tx = $('#pwaBannerTx'), go = $('#pwaBannerGo');
   if (!box) return;
-  if (tx && tx.dataset.hint !== '1') tx.innerHTML = L3('📲 <b>홈 화면에 추가</b>하면 앱처럼 한 번에 열려요', '📲 <b>ホーム画面に追加</b>するとアプリのようにすぐ開けます', '📲 <b>Add to Home Screen</b> to open it like an app', '📲 <b>加到主畫面</b>就能像 App 一樣一鍵開啟');
+  if (tx && tx.dataset.hint !== '1') tx.innerHTML = L3('<b>홈 화면에 추가</b>하면 앱처럼 한 번에 열려요', '<b>ホーム画面に追加</b>するとアプリのようにすぐ開けます', '<b>Add to Home Screen</b> to open it like an app', '<b>加到主畫面</b>就能像 App 一樣一鍵開啟');
   if (go && tx && tx.dataset.hint !== '1') go.textContent = L3('방법 보기', '方法を見る', 'How to', '看方法');
   const x = $('#pwaBannerX'); if (x) x.setAttribute('aria-label', L3('닫기', '閉じる', 'Close', '關閉'));
 }
