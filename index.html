@@ -1826,6 +1826,46 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     transform:translate(-50%,-10px); max-width:calc(100vw - 16px); padding:7px 12px; font-size:11px; line-height:1.4;
     border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left}
   body.tease-on .toast.on{transform:translate(-50%,0)}
+  /* ========== 30선 (2026-12-22): 결제 직전 안심·야간 특가·미니 워터마크·2번째 저장·공유 +1·크몽 크로스셀 ========== */
+  /* #1 실패 시 100% 환불·재발급 + #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 */
+  .payabove{display:flex; flex-direction:column; gap:4px; margin:6px 0 4px}
+  .payfail,.payfast{display:block; padding:5px 8px; border-radius:8px; font-size:10px; line-height:1.45; font-weight:700; text-align:center; word-break:keep-all}
+  .payfail{border:1px solid rgba(120,190,130,.45); background:rgba(120,190,130,.10); color:#d9efd4}
+  .payfail b{color:#fff}
+  .payfast{border:1px solid rgba(216,185,138,.5); background:rgba(216,185,138,.12); color:#ffe6b8}
+  .payfast b{color:#fff}
+  .payfail[hidden],.payfast[hidden]{display:none}
+  html.app-mode .payfail, html.app-mode .payfast{display:none !important}
+  /* #8 야간(21~24시 KST) 선착순 특가 — 실제 기준만(허수 카운터 없음) */
+  .paynightdeal{margin:8px 0 2px; padding:8px 10px; border-radius:9px; border:1px solid rgba(226,85,60,.55);
+    background:linear-gradient(180deg,rgba(226,85,60,.20),rgba(226,85,60,.05)); color:#ffe0d7; font-size:10.5px; line-height:1.55; text-align:left; word-break:keep-all}
+  .paynightdeal[hidden]{display:none}
+  .paynightdeal b{color:#fff}
+  .paynightdeal small{display:block; margin-top:2px; font-size:9.5px; color:#f0cdc3}
+  html.app-mode .paynightdeal{display:none !important}
+  /* #2 누르고 있으면 원본 — 미리보기 홀드 비교(기존 분할 슬라이더 보조) */
+  .stageTools .holdcmp{grid-column:1 / -1; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  .stageTools .holdcmp.on{border-color:rgba(226,85,60,.78); background:rgba(226,85,60,.24); color:#fff}
+  /* #21 선택형 미니 워터마크 */
+  .opt .mkchk{width:22px; height:22px; flex:0 0 auto; accent-color:var(--amber); cursor:pointer}
+  #optMadeWith[hidden]{display:none}
+  /* #3 두 번째 저장 직후 1회 특가 배너 */
+  .secondoffer{position:relative; display:flex; align-items:center; gap:8px; padding:10px 26px 10px 11px; border-radius:11px;
+    border:1px solid rgba(226,85,60,.62); background:linear-gradient(160deg, rgba(226,85,60,.26), rgba(226,85,60,.08));
+    color:#ffe3da; font-size:11px; line-height:1.5; word-break:keep-all; text-align:left}
+  .secondoffer[hidden]{display:none}
+  .secondoffer b{color:#fff}
+  .secondoffer .so-tx{flex:1 1 0; min-width:0}
+  .secondoffer .so-go{appearance:none; cursor:pointer; flex:0 0 auto; padding:7px 9px; border-radius:8px; border:0;
+    background:#e2553c; color:#fff; font:inherit; font-size:10.5px; font-weight:800; white-space:nowrap}
+  .secondoffer .so-x{position:absolute; top:2px; right:4px; appearance:none; border:0; background:transparent; color:#caa69e; font-size:15px; line-height:1; padding:0 3px; cursor:pointer}
+  html.app-mode #secondOffer{display:none !important}
+  /* #23 무료 3장 소진 후 공유 +1장 */
+  .sharefree{appearance:none; cursor:pointer; width:100%; padding:10px 10px; border-radius:10px; display:block;
+    border:1px solid rgba(216,185,138,.6); background:rgba(216,185,138,.12); color:#ffebc9; font:inherit; font-size:11.5px; font-weight:800; line-height:1.4}
+  .sharefree:hover{background:rgba(216,185,138,.2)}
+  .sharefree[hidden]{display:none}
+  html.app-mode #shareFreeBtn{display:none !important}
 </style>
 </head>
 <body>
@@ -1896,8 +1936,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <!-- #49 최상단 원본/필름 전후 비교 슬라이더 (샘플 사진 · 고정 3:2 비율로 CLS 0) -->
     <div class="cmphero" id="cmpHero" data-i18n-skip>
       <div class="ch-shot" id="chShot">
-        <img class="ch-before" id="chBefore" src="assets/dd-slider-before.jpg" width="900" height="600" alt="샘플 사진 원본" decoding="async">
-        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/dd-slider-after.jpg" width="900" height="600" alt="Y2K 필름 현상 후" decoding="async"></div>
+        <img class="ch-before" id="chBefore" src="assets/film-simulation-before-original-example.jpg" width="900" height="600" alt="샘플 사진 원본" decoding="async">
+        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/film-simulation-after-y2k-2003-example.jpg" width="900" height="600" alt="Y2K 필름 현상 후" decoding="async"></div>
         <i class="ch-line" aria-hidden="true"></i>
         <span class="ch-tag before" id="chTagB">BEFORE · 원본</span>
         <span class="ch-tag after" id="chTagA">AFTER · Y2K DIGICAM 2003</span>
@@ -2002,6 +2042,14 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <!-- #24 후기 1줄 리워드 안내 -->
         <p class="reviewline" id="resReviewLine" data-i18n-skip hidden></p>
       </div>
+        <!-- #3 두 번째 저장 직후 1회 특가 배너 (JS: showSecondSaveOffer) -->
+        <div class="secondoffer" id="secondOffer" data-i18n-skip hidden>
+          <span class="so-tx" id="secondOfferTx"></span>
+          <button type="button" class="so-go" id="secondOfferGo"></button>
+          <button type="button" class="so-x" id="secondOfferX" aria-label="닫기">×</button>
+        </div>
+        <!-- #23 무료 3장 소진 후 공유 +1장 무료 (기기당 1회 · JS: updateResultCta) -->
+        <button type="button" class="sharefree" id="shareFreeBtn" data-i18n-skip hidden>🎁 공유 링크로 +1장 무료 받기 (기기당 1회)</button>
       <!-- #11 내 사진 필름 궁합 카드(9:16) 1탭 저장 -->
       <button type="button" class="rescard" id="resCardBtn" data-i18n-skip hidden>🎴 내 사진 필름 궁합 카드 저장 <small>9:16 · 스토리</small></button>
 
@@ -2033,6 +2081,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <div class="stageTools" data-i18n-skip>
         <button class="btn ghost2" id="compareBtn" type="button">🎞️ 내 사진 32종 한눈 비교</button>
         <button class="btn ghost2" id="loupeBtn" type="button">🔍 입자 200% 돋보기</button>
+        <!-- #2 누르고 있으면 원본/보정 교차 — 기존 분할 슬라이더 보조 -->
+        <button class="btn ghost2 holdcmp" id="holdCmpBtn" type="button">👆 누르고 있으면 원본</button>
       </div>
       <div class="loupe" id="loupePanel" data-i18n-skip>
         <div class="lp-head"><span id="loupeTitle">필름 입자 200% 돋보기</span><span class="mono" id="loupeMeta">×2</span></div>
@@ -2221,6 +2271,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <span class="sw on" id="swExif" role="switch" aria-checked="true"></span>
         </div>
         <div class="sighint" id="exifInfo" hidden></div>
+        <!-- #21 선택형 미니 워터마크 — 무료 저장 시에만(패스 사용자는 항상 깔끔한 원본) -->
+        <div class="opt" id="optMadeWith" data-i18n-skip>
+          <span class="lb" id="mkLb">미니 워터마크 (선택)<small>저장본 하단에 'made with 디지털 암실' 작게 넣기 · 기본 OFF</small></span>
+          <input class="mkchk" type="checkbox" id="mkOpt" aria-label="미니 워터마크 넣기">
+        </div>
         <!-- #52 16:9 영화 자막 프레임 전용 옵션 (두 번째 가로 사진 · 자막 한 줄) -->
         <div class="cinemarow" id="cinemaRow" hidden data-i18n-skip>
           <div class="opt">
@@ -2279,11 +2334,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <div class="tv-head"><b id="tvTitle">A vs B · 어떤 톤이 좋아요?</b><small id="tvSub">익명 · 이 기기에만 저장</small></div>
           <div class="tv-row">
             <button type="button" class="tv-opt" id="tvA" aria-pressed="false">
-              <span class="tv-img"><img src="assets/dd-slider-before.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span>
+              <span class="tv-img"><img src="assets/film-simulation-before-original-example.jpg" alt="샘플 사진 원본 — 필름 현상 전" width="900" height="600" loading="lazy" decoding="async"></span>
               <span class="tv-lb"><i>A</i><span id="tvALabel">원본 그대로</span><span class="tv-pct" id="tvPctA"></span></span>
             </button>
             <button type="button" class="tv-opt" id="tvB" aria-pressed="false">
-              <span class="tv-img"><img src="assets/dd-slider-after.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></span>
+              <span class="tv-img"><img src="assets/film-simulation-after-y2k-2003-example.jpg" alt="Y2K 디카 필름 현상 후 샘플 사진" width="900" height="600" loading="lazy" decoding="async"></span>
               <span class="tv-lb"><i>B</i><span id="tvBLabel">Y2K 필름 현상</span><span class="tv-pct" id="tvPctB"></span></span>
             </button>
           </div>
@@ -2528,13 +2583,15 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="paysave" id="paySave" data-i18n-skip hidden></div>
     <div class="paysave" id="payCoffee" data-i18n-skip hidden></div>
     <div class="paynight" id="payNight" data-i18n-skip hidden></div>
+    <!-- #8 야간(21~24시 KST) 선착순 10명 특가 — 실제 기준만 -->
+    <div class="paynightdeal" id="payNightDeal" data-i18n-skip hidden></div>
     <!-- 상단 코드·백업 코드 2줄 안내 — 결제 후 ?code= 링크 1초 자동 충전 · 다른 기기 이어쓰기 -->
     <div class="paybackup" id="payBackupGuide" data-i18n-skip></div>
     <!-- 페이월 상단 — 방금 만든 내 사진(또는 대표 예시) 비포/애프터 미니 프리뷰 + 레시피 저장 안내 -->
     <div class="payprev" id="payPrev" data-i18n-skip hidden>
       <div class="ppv-box">
         <canvas id="payPrevCanvas" width="612" height="300" aria-hidden="true"></canvas>
-        <img id="payPrevImg" src="assets/paywall-example.jpg" alt="" width="612" height="300" decoding="async" hidden>
+        <img id="payPrevImg" src="assets/digital-darkroom-film-look-example.jpg" alt="디지털 암실 페이월 미리보기 — 원본 사진과 필름 현상 비교" width="612" height="300" decoding="async" hidden>
         <span class="ppv-tag before">BEFORE</span>
         <span class="ppv-tag after" id="payPrevAfter">HONG KONG 2000 + PORTRA 400</span>
       </div>
@@ -2590,6 +2647,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="payunit" id="littlyUnit" data-i18n-skip><b>1장당 약 245원</b> · 24컷 · 유효기간 없음</div>
         <div class="lowsale" id="littlyLow" data-i18n-skip hidden></div>
         <div class="payreassure" id="payReassure" data-i18n-skip hidden></div>
+        <!-- #1 실패 시 100% 환불·재발급 · #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 -->
+        <div class="payabove" id="payAbove" data-i18n-skip>
+          <div class="payfail" id="payFailBadge" hidden></div>
+          <div class="payfast" id="payFastBadge" hidden></div>
+        </div>
         <a class="btn primary" id="payBuy" href="https://litt.ly/callest2017/sale/HPLTE83" target="_blank" rel="noopener noreferrer"></a>
         <div class="paykeep" id="payKeepNote" data-i18n-skip hidden></div>
         <div class="payfee" id="payLittlyFee"></div>
@@ -2683,8 +2745,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <h2 class="resttitle" id="restTitle"></h2>
     <figure class="restcmp">
       <picture>
-        <source srcset="assets/restore-compare.webp" type="image/webp">
-        <img id="restImg" src="assets/restore-compare.jpg" alt="" width="1200" height="467" decoding="async">
+        <source srcset="assets/old-photo-restoration-before-after.webp" type="image/webp">
+        <img id="restImg" src="assets/old-photo-restoration-before-after.jpg" alt="옛날 가족사진 복원 전후 비교 — 왼쪽은 찢기고 빛바랜 원본, 오른쪽은 복원·컬러화한 결과" width="1200" height="467" decoding="async">
       </picture>
     </figure>
     <p class="restlead"><b id="restLeadFirst"></b><span id="restLeadBody"></span></p>
@@ -2734,7 +2796,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <h2 id="soTitle">실제 결과물 예시</h2>
     <div class="solblk">
       <div class="so-cap"><span id="soCap1">고화질 PNG 결과</span><em id="soEx1">예시 화면</em></div>
-      <div class="so-shot"><img src="assets/paywall-example.jpg" alt="" width="612" height="300"></div>
+      <div class="so-shot"><img src="assets/digital-darkroom-film-look-example.jpg" alt="디지털 암실 고화질 PNG 결과 예시 — 겨울 전구빛 실내 사진" width="612" height="300"></div>
     </div>
     <div class="solblk">
       <div class="so-cap"><span id="soCap2">24컷 밀착 인화지</span><em id="soEx2">예시 화면</em></div>
@@ -4157,7 +4219,8 @@ const state = {
   passOwned: false, freeExports: 3,
   /* 2차 틈새 기능 — 피부톤 보정(#51) · 흑백 콘트라스트(#54) · 배경(#58) · EXIF 각인(#59) · 16:9 영화 자막(#52) */
   skinTone: true, bwContrast: 'std', bgMode: 'dark',
-  exif: null, exifOn: true, cinemaSub: '', cinemaImg: null, photoData: null
+  exif: null, exifOn: true, cinemaSub: '', cinemaImg: null, photoData: null,
+  mkOn: false   /* #21 선택형 미니 워터마크(기본 OFF · 무료 저장에서만) */
 };
 const S = Object.fromEntries(FILM_DATA.stocks.map(s => [s.id, s]));
 const $ = s => document.querySelector(s);
@@ -4443,6 +4506,10 @@ function applyLang() {
   try { renderShareBonusNote(); } catch (e) {}
   try { renderPwaBanner(); } catch (e) {}
   try { renderAffinityBtn(); } catch (e) {}
+  try { renderHoldCompare(); } catch (e) {}
+  try { renderSecondOffer(); } catch (e) {}
+  try { renderMkOption(); } catch (e) {}
+  try { syncImageAlts(); } catch (e) {}
 }
 function setLang(l) {
   if (LANGS.indexOf(l) === -1 || l === LANG) return;
@@ -5864,6 +5931,25 @@ function drawFreeFilmMark(ctx, W, H, style) {
   ctx.restore();
 }
 
+/* #21 선택형 미니 워터마크 — 무료 사용자가 체크했을 때만 저장본 하단에 'made with 디지털 암실'을 아주 작게 */
+function drawMadeWithMark(ctx, W, H) {
+  const txt = L3('made with 디지털 암실', 'made with デジタル暗室', 'made with Digital Darkroom', 'made with 數位暗房');
+  const fs = Math.max(10, Math.round(Math.min(W, H) * 0.018));
+  const sp = Math.max(0.4, fs * 0.03);
+  ctx.save();
+  ctx.font = `600 ${fs}px ${WM_FONT}`;
+  ctx.textBaseline = 'alphabetic';
+  const tw = trackWidth(ctx, txt, sp);
+  const x = Math.round((W - tw) / 2);
+  const y = H - Math.max(Math.round(fs * 2.6), Math.round(Math.min(W, H) * 0.046));
+  ctx.strokeStyle = 'rgba(0,0,0,0.42)';
+  ctx.lineWidth = Math.max(1, fs * 0.14);
+  ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(250,246,238,0.80)';
+  fillTracked(ctx, txt, x, y, sp, true);
+  ctx.restore();
+}
+
 /* ---- 유료 전용 저장 프레임 3종 (2026-12-19) --------------------------------
    ① 인스타 4:5 — 피드 세로형 1080×1350 크롭 + 하단 슬림 캡션
    ② 3연작 필름 시트 — 35mm 베이스 위 세 칸(트립티크) 필름 스트립
@@ -6592,6 +6678,54 @@ function setView(v) {
   state.view = v;
   document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === v));
   render();
+}
+
+/* #2 누르고 있으면 원본 — 미리보기 손가락/포인터 홀드로 원본↔보정을 번갈아 본다(분할 슬라이더 보조) */
+let holdPrevView = null;
+function renderHoldCompare() {
+  const b = $('#holdCmpBtn'); if (!b) return;
+  b.textContent = L3('👆 누르고 있으면 원본', '👆 押している間 元写真', '👆 Hold to see original', '👆 按住看原圖');
+  b.setAttribute('aria-label', L3('누르고 있는 동안 원본 사진 보기 — 떼면 보정 결과로 돌아와요',
+    '押している間は元写真を表示・離すと現像結果に戻ります', 'Hold to view the original photo — release to return to the film look',
+    '按住時顯示原圖 — 放開回到底片顯影結果'));
+}
+function setHoldCompare(on) {
+  const b = $('#holdCmpBtn'); if (!b) return;
+  if (on) {
+    if (holdPrevView !== null) return;
+    holdPrevView = state.view;
+    b.classList.add('on');
+    setView('before');
+    try { track('hold_compare', {action: 'down', stock: state.stockId}); } catch (e) {}
+  } else {
+    if (holdPrevView === null) return;
+    const prev = holdPrevView; holdPrevView = null;
+    b.classList.remove('on');
+    setView(prev);
+  }
+}
+function bindHoldCompare() {
+  const b = $('#holdCmpBtn'); if (!b) return;
+  const down = e => { if (e && e.cancelable) e.preventDefault(); setHoldCompare(true); };
+  const up = () => setHoldCompare(false);
+  if (window.PointerEvent) {
+    b.addEventListener('pointerdown', down);
+    b.addEventListener('pointerup', up);
+    b.addEventListener('pointercancel', up);
+    b.addEventListener('pointerleave', up);
+  } else {
+    b.addEventListener('touchstart', down, {passive: false});
+    b.addEventListener('touchend', up);
+    b.addEventListener('touchcancel', up);
+    b.addEventListener('mousedown', down);
+    b.addEventListener('mouseup', up);
+    b.addEventListener('mouseleave', up);
+  }
+  b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); setHoldCompare(true); } });
+  b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setHoldCompare(false); } });
+  b.addEventListener('blur', up);
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  renderHoldCompare();
 }
 
 (function drag() {
@@ -7828,7 +7962,7 @@ function rollGrid() {
   $('#rollGrid').innerHTML = state.roll.map((it, i) => `
     <div class="rollcell${state.cutSel === i ? ' sel' : ''}" data-cut="${i}"
          role="button" tabindex="0" aria-label="${L3(`컷 ${i + 1} 선택`, `カット${i + 1}を選択`, `Select cut ${i + 1}`, `選擇第 ${i + 1} 張`)}">
-      <img src="${it.thumb}" alt="">
+      <img src="${it.thumb}" alt="${L3(`롤 ${i + 1}번째 사진 미리보기`, `ロール${i + 1}枚目のプレビュー`, `Roll photo ${i + 1} preview`, `膠卷第 ${i + 1} 張預覽`)}">
       <b>${String(i + 1).padStart(2, '0')}</b>
       <i data-del="${i}">×</i>
       <span class="rcf">${cutFilmLabel(it)}</span>
@@ -8214,6 +8348,7 @@ function escapeHtml(s2) { return String(s2).replace(/[&<>"']/g, c => ({'&': '&am
 function syncPassState() {
   state.passOwned = passActive();
   state.freeExports = freeLeft();
+  try { renderMkOption(); } catch (e) {}
   updatePassText();
   try { renderMood(); } catch (e) {}
   try { renderSaveFrameUI(); } catch (e) {}
@@ -8399,6 +8534,7 @@ function updateMobileBar() {
   }
   else { go.textContent = L3('현상하기', '現像する', 'Develop', '開始顯影'); go.classList.remove('save'); }
   go.disabled = !state.img;
+  try { renderHoldCompare(); } catch (e) {}
   try { updateSampleCta(); } catch (e) {}
   try { updateResultCta(); } catch (e) {}
 }
@@ -8416,6 +8552,22 @@ function updateResultCta() {
   const show = !!(state.developed && state.mode === 'single' && state.sampleId == null);
   box.hidden = !show;
   box.classList.toggle('on', show);
+  /* #23 무료 3장 소진 후 — 공유 링크로 +1장 무료(기기당 1회 · localStorage 토큰). 예시 사진 저장 포함 단일 모드 결과에서 노출 */
+  const sfb = $('#shareFreeBtn');
+  if (sfb) {
+    let claimed = true;
+    try { claimed = loadShareBonus().claimed; } catch (e) {}
+    const showSf = state.developed && state.mode === 'single' && state.sampleId == null && !APP_MODE && !passActive() && freeLeft() <= 0 && !claimed;
+    sfb.hidden = !showSf;
+    if (showSf) {
+      sfb.textContent = L3('🎁 공유 링크로 +1장 무료 받기 (기기당 1회)', '🎁 共有リンクで無料+1枚（端末ごとに1回）', '🎁 Share the link for +1 free shot (once per device)', '🎁 分享連結再送免費 1 張（每台裝置 1 次）');
+      sfb.onclick = () => { track('share_free_click', {from: 'result_cta'}); try { sharePage(); } catch (e) {} };
+    }
+  }
+  /* #3 두 번째 저장 특가 배너 — 패스 보유/단일 모드 밖이면 내린다 (보여 준 뒤에는 사용자가 닫을 때까지 유지) */
+  const so = $('#secondOffer');
+  if (so && (passActive() || state.mode !== 'single')) so.hidden = true;
+  try { renderHoldCompare(); } catch (e) {}
   if (!show) return;
   const btn = $('#resCtaSave'), tx = $('#resCtaSaveTx'), ic = $('#resCtaSaveIc'), next = $('#resCtaNext');
   const wmBtn = $('#wmCmpBtn');
@@ -9738,9 +9890,10 @@ function syncPassOptions() {
   if (psv) {
     psv.hidden = !showL;
     if (showL) {
+      /* #6 실패 비용 대비 — 국내 사진관·복원 업체 공개 가격(파일 복원 3.5만 원, 컬러화 +2만 원) 기준 */
       psv.innerHTML = promoSaleLive()
-        ? L3('🎞️ <b>일반 복원 업체 약 <span class="ps-old">3만 원</span> vs 오늘 패스 3,900원(복원 1장 포함)</b><br>필름 1롤 + 현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 32종 × 4프레임 = <b>128가지 조합</b>', '', '', '')
-        : L3('🎞️ <b>일반 복원 업체 약 <span class="ps-old">3만 원</span> vs 24컷 패스 5,900원</b><br>필름 1롤 + 현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 32종 × 4프레임 = <b>128가지 조합</b>', '', '', '');
+        ? L3('🎞️ <b>실패 비용 비교 — 사진관·복원 업체 1장 <span class="ps-old">3만~4만 원대</span> vs 오늘 패스 3,900원(복원 1장 포함)</b><br>국내 업체 공개 가격: 파일 복원 3.5만 원 · 흑백 컬러화 +2만 원 · 필름 1롤+현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 32종 × 4프레임 = <b>128가지 조합</b>', '', '', '')
+        : L3('🎞️ <b>실패 비용 비교 — 사진관·복원 업체 1장 <span class="ps-old">3만~4만 원대</span> vs 24컷 패스 5,900원</b><br>국내 업체 공개 가격: 파일 복원 3.5만 원 · 흑백 컬러화 +2만 원 · 필름 1롤+현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 32종 × 4프레임 = <b>128가지 조합</b>', '', '', '');
     }
   }
   /* #12 커피 앵커 — 아메리카노 1잔(4,500원)보다 저렴한 3,900원 */
@@ -9750,12 +9903,32 @@ function syncPassOptions() {
     pcf.hidden = !showC;
     if (showC) pcf.innerHTML = L3('☕ <b>아메리카노 1잔(4,500원)보다 저렴한 3,900원</b><br>커피 한 잔 값으로 24컷 현상 + 복원 1장(리틀리 결제 시)', '', '', '');
   }
+  /* #1 실패 시 100% 환불·재발급 — 리틀리 버튼 바로 위 (과장 없이 코드 미작동·오류 기준) */
+  const pfb = $('#payFailBadge');
+  if (pfb) {
+    pfb.hidden = !showL;
+    if (showL) pfb.innerHTML = L3('🛡️ <b>실패 시 100% 환불·재발급</b> — 코드가 작동하지 않거나 오류가 나면 전액 환불 또는 재발급', '', '', '');
+  }
+  /* #7 비회원 · 카카오·네이버페이 3초 결제 강조 배지 — 버튼 바로 위 */
+  const pfast = $('#payFastBadge');
+  if (pfast) {
+    pfast.hidden = !showL;
+    if (showL) pfast.innerHTML = L3('⚡ <b>비회원 OK · 카카오페이·네이버페이 3초 결제</b>', '', '', '');
+  }
   const pnt = $('#payNight');
   if (pnt) {
     const hh = new Date().getHours();
     const night = showL && hh >= 0 && hh < 8;
     pnt.hidden = !night;
     if (night) pnt.innerHTML = L3('🌙 지금은 야간(00~08시)이에요 — 결제는 바로 되고, 이메일 코드는 오전 8시 이후 순차 발송돼요. 결제만 해 두시면 돼요.', '', '', '');
+  }
+  /* #8 야간(21~24시 KST) '선착순 10명 특가 진행 중' — 실제 기준(선착순 10명 · ~12.31)만, 허수 카운터 절대 없음 */
+  const pnd = $('#payNightDeal');
+  if (pnd) {
+    const kh = new Date(Date.now() + 9 * 3600 * 1000).getUTCHours();
+    const showNightDeal = showL && kh >= 21 && kh < 24 && promoSaleLive();
+    pnd.hidden = !showNightDeal;
+    if (showNightDeal) pnd.innerHTML = L3('🌙 <b>야간(21~24시) 한정 — 선착순 10명 특가 진행 중</b> · 24컷 3,900원(정가 5,900원) · 2026.12.31까지<small>남은 자리 숫자는 리틀리 결제 화면에서 그대로 확인하실 수 있어요 — 허수 카운터는 쓰지 않습니다.</small>', '', '', '');
   }
   const prf = $('#payRefund');
   if (prf) {
@@ -9914,7 +10087,7 @@ function renderPayExtras() {
   if (ft) {
     const show = !APP_MODE && !passActive();
     ft.hidden = !show;
-    if (show) ft.innerHTML = '<div class="pft-img"><img src="assets/paywall-example.jpg" alt=""></div>' +
+    if (show) ft.innerHTML = '<div class="pft-img"><img id="pftImg" src="assets/digital-darkroom-film-look-example.jpg" alt="' + L3('잠긴 필름을 적용했을 때의 분위기 미리보기 예시', 'ロックされたフィルムを当てた雰囲気のプレビュー例', 'Mood preview sample with a locked film applied', '套用鎖定底片時的氛圍預覽範例') + '"></div>' +
       '<div class="pft-tx"><b>' + L3('🔒 이 필름 적용 시 분위기 미리보기', '🔒 このフィルムを当てた雰囲気のプレビュー', '🔒 Mood preview with this film applied', '🔒 套用這款底片的氛圍預覽') + '</b>' +
       L3('패스로 워터마크 없이 원본 저장', 'パスでウォーターマークなしの原本保存', 'Save without watermark with a pass', '用通行證免浮水印儲存原檔') + '</div>';
   }
@@ -9935,6 +10108,7 @@ function renderPayExtras() {
       '💳 <b>' + passStore.cuts + ' shots left</b> · top-up deal <b>' + (saleLive() ? '₩3,900' : '₩5,900') + '</b> →',
       '💳 剩 <b>' + passStore.cuts + ' 張</b> · 加購優惠 <b>' + (saleLive() ? '3,900 韓元' : '5,900 韓元') + '</b> →');
   }
+  try { syncImageAlts(); } catch (e) {}
   try { renderSavedStrips(); } catch (e) {}
 }
 
@@ -9970,7 +10144,7 @@ function renderSavedStrips() {
     el.innerHTML = '<div class="psv-head"><span>' +
       L3('내가 저장한 최근 ' + items.length + '장', '最近保存した' + items.length + '枚', 'Your last ' + items.length + ' saved', '你最近儲存的 ' + items.length + ' 張') +
       '</span><small>' + L3('이 기기에만 저장 · 서버 전송 없음', 'この端末だけに保存・サーバー送信なし', 'This device only · no upload', '只存在本機 · 不上傳伺服器') + '</small></div>' +
-      '<div class="psv-row">' + items.map(it => '<figure><img src="' + it.u + '" alt=""><figcaption>' + escapeHtml(it.f || '') + '</figcaption></figure>').join('') + '</div>' +
+      '<div class="psv-row">' + items.map(it => '<figure><img src="' + it.u + '" alt="' + escapeHtml(L3('내가 저장한 최근 사진 미리보기', '最近保存した写真のプレビュー', 'Preview of my recently saved photo', '我最近儲存照片的預覽')) + '"><figcaption>' + escapeHtml(it.f || '') + '</figcaption></figure>').join('') + '</div>' +
       '<button type="button" class="psv-go">' + L3('워터마크 없이 고화질로 더 저장하기 →', 'ウォーターマークなしで高画質保存をもっと →', 'Save more in full quality without a watermark →', '免浮水印高畫質再儲存 →') + '</button>';
     const go = el.querySelector('.psv-go');
     if (go) go.onclick = () => { track('saved_strip_click', {from: id}); openPaywall(id === 'resSaved' ? 'result_cta' : 'saved_strip'); };
@@ -10050,7 +10224,8 @@ function buildSampleSheet() {
   soBuilt = true;
   const filters = ['none', 'contrast(1.12) saturate(.82) sepia(.28)', 'grayscale(1)', 'hue-rotate(-18deg) saturate(1.25)', 'sepia(.55) contrast(1.05)', 'grayscale(1) contrast(1.3)'];
   let html = '';
-  for (let i = 0; i < 24; i++) html += '<img src="assets/paywall-example.jpg" alt="" loading="lazy" style="filter:' + filters[i % filters.length] + '">';
+  const cellAlt = L3('24컷 밀착 인화지 예시 컷', '24カットコンタクトプリント例', '24-cut contact sheet sample frame', '24 張印樣範例格');
+  for (let i = 0; i < 24; i++) html += '<img src="assets/digital-darkroom-film-look-example.jpg" alt="' + cellAlt + ' ' + (i + 1) + '" loading="lazy" style="filter:' + filters[i % filters.length] + '">';
   box.innerHTML = html;
 }
 function openSampleOutModal() {
@@ -10355,6 +10530,8 @@ async function exportSingle(type) {
   if (trial) drawTrialBadge(out);
   /* #14 무료 저장본 하단 여백에만 아주 작은 필름 프레임 텍스트 — 패스 유저는 자동 제거 */
   if (!trial && !passActive() && style !== 'fourcut') { try { drawFreeFilmMark(octx, out.width, out.height, style); } catch (e) {} }
+  /* #21 선택형 미니 워터마크 — 무료 사용자가 체크한 경우에만. 패스 사용자는 항상 깔끔한 원본 */
+  if (!passActive() && state.mkOn) { try { drawMadeWithMark(octx, out.width, out.height); } catch (e) {} }
 
   await playDarkroom(T('인화'), T('노광 · 현상 · 정지 · 정착 · 수세 · 건조'),
     {steps: stepsList().slice(5), offset: 5, per: 340});
@@ -10365,7 +10542,8 @@ async function exportSingle(type) {
   rememberSavedOut(out, comboLabel());
   bumpStat('saved');
   track('download_photo', { film_stock: state.stockId, file_type: type, width: out.width, height: out.height,
-    mood: state.moodId || 'none', mood_amount: moodPct(), frame: style, trial: trial ? 1 : 0 });
+    mood: state.moodId || 'none', mood_amount: moodPct(), frame: style, trial: trial ? 1 : 0,
+    made_with: (!passActive() && state.mkOn) ? 1 : 0 });
   if (trial) {
     track('trial_watermark_save', {film_stock: state.stockId, type: type, frame: style});
     toast(L3('600px 체험 JPG 저장 · 무손실 PNG 원본은 패스 전용 · 닫으면 슬라이더 수치가 초기화돼요',
@@ -10375,7 +10553,8 @@ async function exportSingle(type) {
   } else {
     toast(T('현상 완료 · 파일을 저장했어요'));
   }
-  maybeShowPassCard();          /* 첫 저장 직후 · 1회만 (이미 봤거나 패스 보유 시 없음) */
+  /* #3 두 번째 저장 직후 1회 — 3,900원 특가 배너 (그 저장에서는 패스 카드 대신 1회만) */
+  if (!showSecondSaveOffer()) maybeShowPassCard();   /* 첫 저장 직후 · 1회만 (이미 봤거나 패스 보유 시 없음) */
   render();
 }
 
@@ -11729,6 +11908,63 @@ function maybeShowPassCard() {
   clearTimeout(passCardTimer);
   passCardTimer = setTimeout(showPassCard, PASS_CARD.delay);
 }
+
+/* #3 두 번째 저장 직후 1회 — 3,900원 특가 안내 배너 (localStorage 1회 · ?app=1 숨김) */
+const SECOND_OFFER_KEY = 'dd-second-save-offer-v1';
+function secondOfferSeen() { try { return localStorage.getItem(SECOND_OFFER_KEY) === '1'; } catch (e) { return false; } }
+function markSecondOfferSeen() { try { localStorage.setItem(SECOND_OFFER_KEY, '1'); } catch (e) {} }
+function renderSecondOffer() {
+  const box = $('#secondOffer'); if (!box) return;
+  const tx = $('#secondOfferTx'), go = $('#secondOfferGo'), x = $('#secondOfferX');
+  const sale = promoSaleLive();
+  if (tx) tx.innerHTML = sale
+    ? L3('🎉 <b>2장 저장 완료!</b> 지금이 가장 쌀 때 — 선착순 10명 <b>24컷 3,900원</b> (정가 5,900원 · ~12.31)', '', '', '')
+    : L3('🎉 <b>2장 저장 완료!</b> 24컷 패스 <b>5,900원</b> — 기간 제한 없이 나눠서 저장하세요', '🎉 <b>2枚保存完了！</b>24カットロールパス ¥700', '🎉 <b>2 saved!</b> 24-shot pass $5 — no expiry', '🎉 <b>已儲存 2 張！</b>24 張底片通行證 NT$150');
+  if (go) go.textContent = sale ? L3('3,900원 특가 보기 →', '', '', '') : L3('24컷 패스 보기 →', 'パスを見る →', 'See the pass →', '查看通行證 →');
+  if (x) x.setAttribute('aria-label', L3('닫기', '閉じる', 'Close', '關閉'));
+}
+function showSecondSaveOffer() {
+  if (APP_MODE || passActive() || secondOfferSeen()) return false;
+  if (passStore.freeUsed !== 2) return false;      /* 기본 무료 3장 중 2장을 쓴 직후 */
+  markSecondOfferSeen();
+  renderSecondOffer();
+  const box = $('#secondOffer'); if (!box) return false;
+  box.hidden = false;
+  track('second_save_offer_view', {price: promoSaleLive() ? 3900 : 5900, lang: LANG});
+  return true;
+}
+function bindSecondOffer() {
+  const box = $('#secondOffer'); if (!box) return;
+  const go = $('#secondOfferGo'), x = $('#secondOfferX');
+  if (go) go.onclick = () => { track('second_save_offer_click', {price: promoSaleLive() ? 3900 : 5900}); box.hidden = true; openPaywall('second_save'); };
+  if (x) x.onclick = () => { box.hidden = true; track('second_save_offer_close', {}); };
+  renderSecondOffer();
+}
+
+/* #21 선택형 미니 워터마크 — 무료 저장에서만(패스 사용자는 항상 깔끔한 원본) */
+function renderMkOption() {
+  const row = $('#optMadeWith'), cb = $('#mkOpt'), lb = $('#mkLb');
+  if (!row || !cb) return;
+  const pass = passActive();
+  row.hidden = pass;
+  cb.disabled = pass;
+  cb.checked = !pass && !!state.mkOn;
+  if (lb) lb.innerHTML = L3("미니 워터마크 (선택)<small>저장본 하단에 'made with 디지털 암실' 작게 넣기 · 기본 OFF · 무료 저장 전용</small>",
+    'ミニ透かし（任意）<small>保存画像の下に「made with デジタル暗室」を小さく入れる・既定OFF・無料保存のみ</small>',
+    "Mini credit (optional)<small>Adds a small 'made with Digital Darkroom' line on free saves · off by default</small>",
+    '迷你浮水印（選填）<small>在免費儲存影像下方加上小小的「made with 數位暗房」· 預設關閉</small>');
+}
+function bindMkOption() {
+  const cb = $('#mkOpt'); if (!cb) return;
+  cb.onchange = () => {
+    state.mkOn = !!cb.checked && !passActive();
+    track('made_with_toggle', {on: state.mkOn ? 1 : 0});
+    toast(state.mkOn
+      ? L3('미니 워터마크 켜짐 · 무료 저장본 하단에 작게 들어가요', 'ミニ透かしON・無料保存の下に小さく入ります', 'Mini credit on · added small on free saves', '迷你浮水印開啟 · 會加在免費儲存下方')
+      : L3('미니 워터마크 꺼짐', 'ミニ透かしOFF', 'Mini credit off', '迷你浮水印關閉'));
+  };
+  renderMkOption();
+}
 function bindPassCard() {
   const c = document.getElementById('passCard');
   if (!c) return;
@@ -11907,7 +12143,7 @@ async function openCompareModal() {
     const tag = isSpecial ? L3('스페셜', 'スペシャル', 'Special', '特別') : L3('클래식', 'クラシック', 'Classic', '經典');
     cell.innerHTML = `<span class="ccg">${tag}</span>` +
       (locked ? `<span class="ccl">🔒</span>` : daily ? `<span class="ccl" style="background:rgba(216,185,138,.9);color:#1b1510">${L3('오늘 무료', '本日無料', 'Free today', '今日免費')}</span>` : '') +
-      `<img alt="" src="${url}"><span class="ccn">${st.short}</span>`;
+      `<img alt="${escapeHtml(st.short)} ${L3('필름 현상 미리보기', 'フィルム現像プレビュー', 'film look preview', '底片顯影預覽')}" src="${url}"><span class="ccn">${st.short}</span>`;
     cell.onclick = () => {
       if (isSpecial) {
         if (locked) {
@@ -12258,6 +12494,18 @@ function bindHeroCompare() {
 }
 
 /* ---------- #48 경쟁 앱 불만 해결형 카피 1줄 ---------- */
+/* #20 주요 이미지 alt 정비 — 지금 언어(한국어/日本語/English/繁體中文)로 */
+function syncImageAlts() {
+  const set = (sel, tx) => document.querySelectorAll(sel).forEach(el => { el.alt = tx; });
+  set('#payPrevImg', L3('디지털 암실 페이월 미리보기 — 원본 사진과 필름 현상 비교', 'デジタル暗室ペイウォールのプレビュー — 元写真とフィルム現像の比較', 'Digital Darkroom paywall preview — original photo vs film look', '數位暗房付費牆預覽 — 原圖與底片顯影比較'));
+  set('.so-shot img', L3('디지털 암실 고화질 PNG 결과 예시 — 겨울 전구빛 실내 사진', 'デジタル暗室の高画質PNG仕上がり例 — 冬の電球の室内写真', 'Digital Darkroom full-quality PNG result sample — warm indoor winter scene', '數位暗房高畫質 PNG 成品範例 — 冬季暖光室內照片'));
+  set('#pftImg', L3('잠긴 필름을 적용했을 때의 분위기 미리보기 예시', 'ロックされたフィルムを当てた雰囲気のプレビュー例', 'Mood preview sample with a locked film applied', '套用鎖定底片時的氛圍預覽範例'));
+  set('.psv-row img', L3('내가 저장한 최근 사진 미리보기', '最近保存した写真のプレビュー', 'Preview of my recently saved photo', '我最近儲存照片的預覽'));
+  set('#restImg', L3('옛날 가족사진 복원 전후 비교 — 왼쪽은 찢기고 빛바랜 원본(BEFORE), 오른쪽은 복원·컬러화한 결과(AFTER)', '昔の家族写真の復元ビフォーアフター — 左が破れ色あせた原本（BEFORE）、右が復元・カラー化した仕上がり（AFTER）', 'Before and after of a restored family photo — left is the torn, faded original (BEFORE), right is the restored and colourised result (AFTER)', '老家庭照修復前後對比 — 左邊是破損褪色的原檔（BEFORE），右邊是修復上色後的成果（AFTER）'));
+  document.querySelectorAll('#soSheet img').forEach((el, i) => {
+    el.alt = L3('24컷 밀착 인화지 예시 ' + (i + 1) + '컷', '24カットコンタクトプリント例 ' + (i + 1) + 'コマ', '24-cut contact sheet sample frame ' + (i + 1), '24 張印樣範例第 ' + (i + 1) + ' 格');
+  });
+}
 function renderTrustLine() {
   const el = $('#trustLine'); if (!el) return;
   el.innerHTML = L3('🚫 <b>광고 도배 없음</b> · 가입·워터마크 강제 없음 · <b>한국어 완비</b>',
@@ -12304,6 +12552,9 @@ function renderToneVote() {
   if (sub) sub.textContent = L3('익명 · 이 기기에만 저장', '匿名・この端末だけに保存', 'Anonymous · this device only', '匿名 · 只存在本機');
   if (aL) aL.textContent = L3('원본 그대로', '元の写真', 'Original', '原始照片');
   if (bL) bL.textContent = L3('Y2K 필름 현상', 'Y2Kフィルム現像', 'Y2K film look', 'Y2K 底片顯影');
+  const ia = document.querySelector('#tvA img'), ib = document.querySelector('#tvB img');
+  if (ia) ia.alt = L3('샘플 사진 원본 — 필름 현상 전', 'サンプル写真の元画像・フィルム現像前', 'Sample photo original — before film develop', '範例照片原圖 — 底片顯影前');
+  if (ib) ib.alt = L3('Y2K 디카 필름 현상 후 샘플 사진', 'Y2Kデジカメフィルム現像後のサンプル写真', 'Sample photo after Y2K digicam film develop', 'Y2K 數位相機底片顯影後範例照片');
   const v = loadToneVote();
   const total = v.a + v.b;
   const pa = total ? Math.round(v.a / total * 100) : 0, pb = total ? 100 - pa : 0;
@@ -12558,6 +12809,9 @@ bindPassCard();
 bindFollowBar();
 bindExitPopup();
 bindConversion30();
+bindSecondOffer();
+bindHoldCompare();
+bindMkOption();
 renderDailyPick();
 renderStampStyleUI();
 renderRecipeUI();
