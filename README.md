@@ -6,7 +6,7 @@ T-Max 400·100, FP4 Plus, Acros II, Delta 3200)으로 현상하는 브라우저 
 시네마 무드 9종(Chungking 1994 · Hong Kong 2000 · Aug Christmas · Love Letter 1995 · Montmartre 2001 · Y2K Digicam 2003)과 거장 스페셜 필터 6종(ADAMS 1941 · BRESSON 1932 ·
 MORIYAMA 1971 · SALGADO 1993 · LEITER 1957 · EGGLESTON 76), 한국 전통 '종묘의 밤' 1종까지 총 32종을 베이스 필름 위에 겹쳐 쓸 수 있습니다.
 실제 암실 11단계 애니메이션, 35mm 필름 프레임·시그니처·순우리말·세로 4컷(인생네컷) 스트립 프레임, 최대 24컷 밀착 인화지, 닮은 거장 사진작가 매칭을 제공합니다.
-설치 없이 무료로 3장까지 쓸 수 있고, 사진은 서버로 전송되지 않으며(모두 브라우저 안에서 처리, Content-Security-Policy 메타 태그로 외부 업로드를 차단하고 connect-src는 GA4 도메인만 허용), 저장 파일에는 원본 EXIF·촬영 위치(GPS)가 남지 않습니다.
+설치 없이 무료로 1장까지 쓸 수 있고, 사진은 서버로 전송되지 않으며(모두 브라우저 안에서 처리, Content-Security-Policy 메타 태그로 외부 업로드를 차단하고 connect-src는 GA4 도메인만 허용), 저장 파일에는 원본 EXIF·촬영 위치(GPS)가 남지 않습니다.
 
 - 배포 주소: https://callest2017-dev.github.io/Digital-darkroom/
 - ⚠️ GitHub Pages 소스 브랜치는 **`gh-pages`** — `main`에만 푸시하면 라이브가 바뀌지 않는다. 커밋 후 `git push origin main` 과 `git push origin main:gh-pages` 를 함께 한다.
