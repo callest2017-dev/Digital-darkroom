@@ -2599,7 +2599,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <span class="pccap">결제 수단 한눈에</span>
       <div class="pcrow">
         <span class="pcn">리틀리</span>
-        <span class="pct">비회원 카카오페이·네이버페이 <b>3초 결제</b> · 선착순 10명 <b>3,900원</b>(정가 5,900원) · 결제 후 5~10분 내 이메일로 원클릭 코드 발송</span>
+        <span class="pct" id="payCmpLittlyTx">비회원 카카오페이·네이버페이 <b>3초 결제</b> · 선착순 10명 <b>3,900원</b>(정가 5,900원) · 결제 후 5~10분 내 이메일로 원클릭 코드 발송</span>
       </div>
       <div class="pcrow">
         <span class="pcn gum">검로드</span>
@@ -9204,9 +9204,16 @@ function openPaywall(ctx) {
         'Want to keep saving after your 3 free shots? A 24-shot roll pass saves <b>full-quality PNG originals, no expiry</b>.',
         '免費 3 張用完後想繼續儲存 — 用 24 張底片通行證<b>無使用期限</b>儲存高畫質 PNG 原檔。');
     } else if (ctx === 'offer') {
-      $('#payTitle').textContent = L3('무료 3장 사용 완료 · 지금이 특가 타이밍', '無料3枚使い切り・いまが特価タイミング', '3 free shots used · time for the deal', '免費 3 張已用完 · 現在最划算');
+      /* 상단 제목·부제는 가격 카드와 같은 조건(promoSaleLive: ~12.31 · 패스 없음 · 무료 1장 이하)으로 분기 —
+         특가가 꺼져 있을 때 3,900원 타임세일 문구가 5,900원 카드와 어긋나지 않게 한다. */
+      const saleOffer = promoSaleLive();
+      $('#payTitle').textContent = saleOffer
+        ? L3('무료 3장 사용 완료 · 지금이 특가 타이밍', '無料3枚使い切り・いまが特価タイミング', '3 free shots used · time for the deal', '免費 3 張已用完 · 現在最划算')
+        : L3('무료 3장 사용 완료', '無料3枚使い切り', '3 free shots used', '免費 3 張已用完');
       sub.innerHTML = L3(
-        '600px 체험 저장은 계속 무료예요.<br><b>5컷 맛보기 1,900원</b> 또는 선착순 10명 한정 <b>24컷 3,900원</b> 타임세일로 워터마크 없이 원본 저장하세요.',
+        saleOffer
+          ? '600px 체험 저장은 계속 무료예요.<br><b>5컷 맛보기 1,900원</b> 또는 선착순 10명 한정 <b>24컷 3,900원</b> 타임세일로 워터마크 없이 원본 저장하세요.'
+          : '600px 체험 저장은 계속 무료예요.<br><b>5컷 맛보기 1,900원</b> 또는 <b>24컷 패스 5,900원</b>으로 워터마크 없이 원본 저장하세요.',
         '600pxの体験保存は引き続き無料です。<br><b>24カットロールパス ¥700</b>（Gumroad $5）でウォーターマークなしの原本保存を。',
         'The 600px watermarked trial stays free.<br>Go watermark-free at full quality with the <b>24-shot roll pass ($5)</b>.',
         '600px 體驗儲存持續免費。<br>用 <b>24 張底片通行證 NT$150（Gumroad $5）</b> 免浮水印儲存原檔。');
@@ -9718,6 +9725,11 @@ function syncPassOptions() {
   /* 결제 수단 한눈 비교 블록은 한국어 화면 전용 — 비한국어(EN·JA·zh-TW)는 기존 검로드 흐름을 그대로 둔다 */
   const pc = $('#payCmp');
   if (pc) pc.hidden = !(both && LANG === 'ko');
+  /* 결제 수단 한눈에 — 리틀리 행 가격도 카드와 같은 조건으로 분기(특가 OFF면 5,900원) */
+  const pcl = $('#payCmpLittlyTx');
+  if (pcl) pcl.innerHTML = promoSaleLive()
+    ? '비회원 카카오페이·네이버페이 <b>3초 결제</b> · 선착순 10명 <b>3,900원</b>(정가 5,900원) · 결제 후 5~10분 내 이메일로 원클릭 코드 발송'
+    : '비회원 카카오페이·네이버페이 <b>3초 결제</b> · <b>5,900원</b> · 결제 후 5~10분 내 이메일로 원클릭 코드 발송';
   const gn = $('#pocGumroadNote');
   if (gn) gn.textContent = L3('해외결제 카드 전용',
     '海外カード決済専用', 'International cards only', '僅限海外信用卡');
