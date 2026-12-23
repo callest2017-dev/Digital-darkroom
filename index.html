@@ -11904,7 +11904,7 @@ function renderSecondOffer() {
 }
 function showSecondSaveOffer() {
   if (APP_MODE || passActive() || secondOfferSeen()) return false;
-  if (passStore.freeUsed !== 2) return false;      /* 무료 3장 시절 '2장 저장 직후' 조건 — 무료 1장 체제에서는 freeUsed가 2가 될 수 없어 자동으로 노출되지 않는다 */
+  if (passStore.freeUsed !== 2) return false;      /* 옛 '2장 저장 직후 특가' 조건 — 무료 1장 체제에서는 freeUsed가 2가 될 수 없어 자동으로 노출되지 않는다 */
   markSecondOfferSeen();
   renderSecondOffer();
   const box = $('#secondOffer'); if (!box) return false;
