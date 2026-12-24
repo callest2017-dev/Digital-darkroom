@@ -205,8 +205,11 @@
   .mono{font-family:"SF Mono", ui-monospace, "Noto Sans Mono CJK KR", Menlo, Consolas, monospace;}
   button{font-family:inherit}
 
-  /* ---------- shell ---------- */
-  .wrap{max-width:1280px; margin:0 auto; padding:18px 18px 40px;}
+  /* ---------- shell ----------
+     상단 안전영역: 안드로이드 앱(WebView · targetSdk 36 edge-to-edge · WebView 140+ 는 viewport-fit=cover 페이지에
+     status bar 인셋을 env(safe-area-inset-top)으로 넘긴다)과 iOS 홈화면 설치(PWA)에서 헤더가 상태바·노치에
+     겹치지 않게 한다. 일반 브라우저에서는 env()=0 이라 기존 여백(18px/14px)과 완전히 같다. */
+  .wrap{max-width:1280px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top, 0px)) 18px 40px;}
   header.top{
     display:flex; align-items:center; justify-content:space-between; gap:14px;
     padding:6px 2px 14px; flex-wrap:wrap;
@@ -1092,7 +1095,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   }
 
   @media (max-width:420px){
-    .wrap{padding:14px 12px 32px}
+    .wrap{padding:calc(14px + env(safe-area-inset-top, 0px)) 12px 32px}
     .panel{padding:13px; border-radius:12px}
     .chip{font-size:10px; padding:3px 6px}
     .stock{grid-template-columns:36px 1fr auto; padding:8px 9px}
