@@ -50,7 +50,7 @@
   section + section{border-top:1px solid var(--line)}
 
   /* top bar */
-  .topbar{position:sticky;top:0;z-index:30;background:rgba(251,247,241,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(251,247,241,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top, 0px)}
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
   .brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
   .brand b{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;letter-spacing:-.01em}
