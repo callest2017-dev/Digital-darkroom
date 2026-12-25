@@ -1857,6 +1857,110 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .sharefree:hover{background:rgba(216,185,138,.2)}
   .sharefree[hidden]{display:none}
   html.app-mode #shareFreeBtn{display:none !important}
+
+  /* ========== PC(≥941px) 전용 보강 (2026-12-25) ==========
+     ① 미리보기(stage) sticky — 오른쪽 패널·세부 조절을 만지는 동안 사진이 화면에 계속 보인다.
+     ② 옛사진 1:1 복원 전/후 비교(실물 복원 샘플 크롭 assets/restoration-before·after.jpg) — ~12.31 이벤트 기간에만.
+     ③ 무료 1장 vs 24컷 롤 패스 한눈 비교 — 한국어 리틀리 / 그 외 검로드 $5.
+     모바일(≤940px)과 앱 모드(html.app-mode)는 기존 화면 그대로 — .pcCard 는 기본 display:none 이고 아래 media 안에서만 보인다. */
+  .pcCard{display:none}
+  html.app-mode #pcRestoreCard, html.app-mode #pcPassCard{display:none !important}
+  @media (min-width:941px){
+    /* 왼쪽 열(.stagecol)의 자식들을 하나의 flex 흐름으로 두고(기존 gap 22 는 각 카드 margin-top 으로 대체),
+       사진 스테이지(.stageStick)만 뷰포트 상단에 붙박이로 둔다. */
+    #stageSingle:not(.off){display:contents}
+    .stagecol{gap:0}
+    #secDetail{margin-top:22px}
+    .stageStick{position:sticky; top:12px; z-index:6; background:var(--bg)}
+    /* 미리보기는 뷰포트 높이의 50% 안에 들어오게 맞춘다 — sticky 상태에서 아래 슬라이더·카드를 조절할 공간을 남긴다(945 화면에서 아래 창 461px).
+       --fc-w(사진 틀 가로/세로 비율)는 syncFrameBox() 가 #frame 과 .stageStick 에 함께 넣는다. */
+    .stageStick .filmstrip{width:min(100%, calc((50vh - 20px) * var(--fc-w, 0.6667) + 20px)); margin-inline:auto}
+    #frame:not(.fourcut){width:min(100%, calc((50vh - 20px) * var(--fc-w, 0.6667))); margin-inline:auto}
+    .stageStick #frame.fourcut{width:calc((50vh - 20px) * var(--fc-w, 0.369))}
+
+    /* 공통 카드 */
+    .pcCard:not([hidden]){display:block; margin-top:22px; padding:18px 18px 16px; border:1px solid var(--line);
+      border-radius:var(--radius); background:var(--panel); box-shadow:0 30px 70px -50px #000}
+    .pcCard [hidden]{display:none !important}
+    .pcCard .pcc-eyebrow{display:inline-block; font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--amber); padding:3px 9px; border-radius:999px; border:1px solid rgba(216,185,138,.34); background:rgba(216,185,138,.08)}
+    .pcCard h3{margin:9px 0 0; font-size:17px; line-height:1.38; font-weight:600; color:#f6efe4; letter-spacing:-.01em; word-break:keep-all}
+    .pcCard .pcc-sub{margin:6px 0 0; font-size:12px; line-height:1.65; color:#9a9388; word-break:keep-all}
+
+    /* ① 옛사진 복원 전/후 비교 슬라이더 */
+    .pcr-body{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:12px; align-items:start}
+    @media (min-width:1180px){ .pcr-body{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px} }
+    .pcr-shot{position:relative; width:100%; aspect-ratio:571/381; border-radius:12px; overflow:hidden;
+      border:1px solid rgba(216,185,138,.34); background:#0a0a0b; --pcr-sp:50%; touch-action:pan-y; cursor:ew-resize}
+    .pcr-shot img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover;
+      pointer-events:none; user-select:none; -webkit-user-drag:none}
+    .pcr-shot .pcr-after-wrap{position:absolute; inset:0; clip-path:inset(0 0 0 var(--pcr-sp))}
+    .pcr-shot .pcr-tag{position:absolute; top:10px; z-index:3; font-size:9.5px; font-weight:700; letter-spacing:.05em;
+      padding:4px 9px; border-radius:999px; background:rgba(10,10,12,.68); border:1px solid rgba(255,255,255,.2);
+      color:#f2ece3; white-space:nowrap; max-width:46%; overflow:hidden; text-overflow:ellipsis}
+    .pcr-shot .pcr-tag.before{left:10px}
+    .pcr-shot .pcr-tag.after{right:10px; color:#ffe9c9; border-color:rgba(216,185,138,.55)}
+    .pcr-shot .pcr-line{position:absolute; top:0; bottom:0; left:var(--pcr-sp); width:2px; margin-left:-1px;
+      background:rgba(255,255,255,.85); z-index:2; pointer-events:none}
+    .pcr-shot .pcr-knob{position:absolute; top:50%; left:var(--pcr-sp); transform:translate(-50%,-50%); z-index:3; pointer-events:none;
+      width:38px; height:38px; display:grid; place-items:center; border-radius:50%; font-size:11px; color:#fff; letter-spacing:-.05em;
+      background:rgba(14,14,16,.72); border:1px solid rgba(255,255,255,.85); box-shadow:0 4px 14px rgba(0,0,0,.5)}
+    .pcr-shot .pcr-range{position:absolute; inset:0; z-index:4; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize;
+      -webkit-appearance:none; appearance:none; background:transparent; touch-action:pan-y}
+    .pcr-shot .pcr-range::-webkit-slider-thumb{-webkit-appearance:none; width:48px; height:300px; background:transparent}
+    .pcr-shot .pcr-range::-moz-range-thumb{width:48px; height:300px; border:0; background:transparent}
+    .pcr-shot .pcr-range:focus-visible ~ .pcr-knob, .pcr-shot:has(.pcr-range:focus-visible){outline:2px solid rgba(216,185,138,.8); outline-offset:2px}
+    .pcr-info{min-width:0}
+    .pcr-cap{margin:0; font-size:11px; line-height:1.6; color:#8f877a; word-break:keep-all}
+    .pcr-pts{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+    .pcr-pts li{font-size:11px; line-height:1.5; color:#cdc4b6; padding:5px 10px 5px 9px; border-radius:999px;
+      border:1px solid var(--line); background:#101013; word-break:keep-all}
+    .pcr-pts li::before{content:"✓ "; color:var(--amber); font-size:10px}
+    .pcr-actions{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:12px}
+    .pcr-more{appearance:none; cursor:pointer; border:1px solid rgba(216,185,138,.55); background:rgba(216,185,138,.12);
+      color:#f3e4c6; font:inherit; font-size:12px; font-weight:700; padding:10px 14px; border-radius:999px}
+    .pcr-more:hover{background:rgba(216,185,138,.22)}
+    .pcr-deal{flex:1 1 220px; min-width:0; font-size:11.5px; line-height:1.55; color:#d8cfc0; word-break:keep-all}
+    .pcr-deal b{color:var(--amber); font-weight:700}
+
+    /* ② 무료 1장 vs 24컷 롤 패스 한눈 비교 */
+    .pcv-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+    .pcv-col{padding:12px 13px 10px; border-radius:12px; border:1px solid var(--line); background:#101013}
+    .pcv-col.pass{border-color:rgba(216,185,138,.46);
+      background:linear-gradient(180deg, rgba(216,185,138,.14), rgba(216,185,138,.03)), #121215}
+    .pcv-name{display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:#ece4d6}
+    .pcv-name em{font-style:normal; font-size:9px; font-weight:800; letter-spacing:.04em; padding:2px 7px; border-radius:999px;
+      color:#1b1510; background:linear-gradient(90deg,#e9cda2,#d3b183)}
+    .pcv-price{margin-top:5px; font-size:22px; font-weight:800; letter-spacing:-.01em; color:#f7f1e7; font-variant-numeric:tabular-nums}
+    .pcv-price s{font-size:12px; font-weight:500; color:var(--dim); margin-left:6px}
+    .pcv-col.pass .pcv-price{color:#ffd9a3}
+    .pcv-col ul{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
+    .pcv-col li{position:relative; padding-left:16px; font-size:11.5px; line-height:1.5; color:#c9c1b4; word-break:keep-all}
+    .pcv-col li::before{content:"✓"; position:absolute; left:0; top:0; font-size:10px; color:var(--amber); font-weight:700}
+    .pcv-col.free li::before{content:"·"; font-size:14px; top:-2px; color:var(--muted)}
+    .pcv-trust{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+    .pcv-trust li{display:flex; align-items:center; gap:5px; font-size:11px; line-height:1.4; color:#b8b0a3;
+      padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:#0f0f12; word-break:keep-all}
+    .pcv-trust li::before{content:"✓"; font-size:10px; color:#7fbf96; font-weight:800}
+    .pcv-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .pcv-cta{flex:1 1 320px; display:flex; align-items:center; justify-content:center; gap:8px; text-align:center;
+      padding:13px 16px; border-radius:11px; text-decoration:none; font-size:13.5px; font-weight:800; line-height:1.3;
+      color:#fff; border:1px solid #e8694f; background:linear-gradient(180deg,#e2553c,#c33c26);
+      box-shadow:0 12px 30px -16px rgba(226,85,60,.85)}
+    .pcv-cta:hover{filter:brightness(1.06)}
+    .pcv-cta small{font-size:11px; font-weight:600; opacity:.8}
+    .pcv-more{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid var(--line); background:transparent;
+      color:var(--muted); font:inherit; font-size:11.5px; padding:11px 13px; border-radius:10px}
+    .pcv-more:hover{color:var(--ink); border-color:#3a3a42}
+    .pcv-note{margin:8px 0 0; font-size:11px; line-height:1.6; color:#8f877a; word-break:keep-all}
+    .pcv-event{margin:10px 0 0; padding:9px 11px; border-radius:9px; border:1px solid rgba(226,85,60,.42);
+      background:linear-gradient(180deg, rgba(226,85,60,.16), rgba(226,85,60,.04)); font-size:11.5px; line-height:1.55;
+      color:#f4e9dc; word-break:keep-all}
+    .pcv-event b{color:#ffb9a6; font-weight:700}
+    .pcv-owned{margin:10px 0 0; padding:9px 11px; border-radius:9px; border:1px solid rgba(216,185,138,.34);
+      background:rgba(216,185,138,.07); font-size:11.5px; line-height:1.55; color:#e8dcc6}
+    .pcv-owned b{color:#ffd9a3}
+  }
 </style>
 </head>
 <body>
@@ -2006,6 +2110,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   <main>
     <div class="stagecol">
     <section id="stageSingle">
+      <!-- PC(≥941px)에서만 position:sticky — 사진 미리보기만 뷰포트에 붙박이로 남는다(모바일은 일반 블록 그대로) -->
+      <div class="stageStick">
       <div class="filmstrip">
         <div class="frame" id="frame">
           <canvas id="view"></canvas>
@@ -2014,6 +2120,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <div class="tag after" id="tagAfter">PORTRA 400</div>
         </div>
       </div>
+      </div><!-- /.stageStick -->
       <!-- 현상 완료 직후 결과 화면의 저장 CTA — 결과 바로 아래 1탭 저장 + 다음 장(24컷 패스) 안내.
            실제 내 사진 결과에서만 보인다(JS: updateResultCta). 예시 샘플은 기존 '내 사진으로 해 보기' CTA 그대로. -->
       <div class="rescta" id="resCta" data-i18n-skip hidden>
@@ -2191,6 +2298,60 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <button class="ghost" id="resetDetail" style="margin-top:10px">초기화 (기본값)</button>
       </div>
 
+      <!-- ===== PC(≥941px) 전용 보강 카드 ①: ~12.31 옛사진 1:1 복원 전/후 비교 (실물 복원 샘플) =====
+           이미지 출처: assets/old-photo-restoration-before-after.jpg(라이브 복원 팝업과 같은 실물 샘플)의
+           왼쪽 BEFORE 패널(22,46,571×381)과 오른쪽 AFTER 패널(607,46,571×381)을 그대로 잘라 쓴 것.
+           이벤트 기간(restoreEventLive())이 지나면 JS가 hidden 처리 · 모바일·앱 모드는 CSS로 숨김. -->
+      <section class="pcCard pcRestore" id="pcRestoreCard" data-i18n-skip hidden aria-labelledby="pcRestTitle">
+        <span class="pcc-eyebrow" id="pcRestEyebrow">🎞️ 연말 한정 1+1 · ~2026.12.31</span>
+        <h3 id="pcRestTitle">옛사진 1:1 복원 — 좌우로 밀어 전/후를 비교해 보세요</h3>
+        <div class="pcr-body">
+          <div class="pcr-shot" id="pcRestShot">
+            <img class="pcr-before" id="pcRestBefore" src="assets/restoration-before.jpg" width="571" height="381" alt="복원 전 — 찢기고 빛바랜 옛날 가족사진" decoding="async">
+            <div class="pcr-after-wrap" id="pcRestAfterWrap"><img class="pcr-after" id="pcRestAfter" src="assets/restoration-after.jpg" width="571" height="381" alt="복원 후 — 컬러로 복원한 옛날 가족사진" decoding="async"></div>
+            <i class="pcr-line" aria-hidden="true"></i>
+            <span class="pcr-tag before" id="pcRestTagB">BEFORE · 복원 전</span>
+            <span class="pcr-tag after" id="pcRestTagA">AFTER · 복원 후</span>
+            <span class="pcr-knob" aria-hidden="true">◀▶</span>
+            <input class="pcr-range" id="pcRestRange" type="range" min="0" max="100" value="50" step="1" aria-label="옛사진 복원 전/후 비교 슬라이더">
+          </div>
+          <div class="pcr-info">
+            <p class="pcr-cap" id="pcRestCap"></p>
+            <ul class="pcr-pts" id="pcRestPts"></ul>
+            <div class="pcr-actions">
+              <button type="button" class="pcr-more" id="pcRestMore"></button>
+              <span class="pcr-deal" id="pcRestDeal"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PC(≥941px) 전용 보강 카드 ②: 무료 1장 vs 24컷 롤 패스 (한국어 리틀리 · 그 외 검로드 $5 · 앱 모드 숨김) ===== -->
+      <section class="pcCard pcPass" id="pcPassCard" data-i18n-skip hidden aria-labelledby="pcPassTitle">
+        <span class="pcc-eyebrow" id="pcPassEyebrow">FREE vs PASS</span>
+        <h3 id="pcPassTitle">무료 1장 vs 24컷 롤 패스</h3>
+        <p class="pcc-sub" id="pcPassSub"></p>
+        <div class="pcv-grid">
+          <div class="pcv-col free">
+            <div class="pcv-name" id="pcvFreeName">무료 체험</div>
+            <div class="pcv-price" id="pcvFreePrice">0원</div>
+            <ul id="pcvFreeList"></ul>
+          </div>
+          <div class="pcv-col pass">
+            <div class="pcv-name"><span id="pcvPassName">24컷 롤 패스</span><em id="pcvPassBadge">추천</em></div>
+            <div class="pcv-price" id="pcvPassPrice"></div>
+            <ul id="pcvPassList"></ul>
+          </div>
+        </div>
+        <ul class="pcv-trust" id="pcvTrust"></ul>
+        <div class="pcv-actions" id="pcvActions">
+          <a class="pcv-cta" id="pcPassBuy" href="https://litt.ly/callest2017/sale/HPLTE83" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" class="pcv-more" id="pcPassMore"></button>
+        </div>
+        <p class="pcv-note" id="pcPassNote"></p>
+        <p class="pcv-event" id="pcPassEvent" hidden></p>
+        <p class="pcv-owned" id="pcPassOwned" hidden></p>
+      </section>
 
     </div>
 
@@ -4458,6 +4619,7 @@ function applyLang() {
   } catch (e) {}
   try { updatePassText(); } catch (e) {}
   try { renderRestoreEvent(); } catch (e) {}
+  try { renderPcExtras(); } catch (e) {}
   try { renderPassCard(); } catch (e) {}
   try { renderCodeEntryUI(); } catch (e) {}
   try { renderFollowBar(); } catch (e) {}
@@ -5240,6 +5402,9 @@ function syncFrameBox(W, H) {
   el.style.aspectRatio = `${W} / ${H}`;
   el.classList.toggle('fourcut', saveFrameStyle() === 'fourcut');
   el.style.setProperty('--fc-w', (W / H).toFixed(4));
+  /* PC sticky 미리보기: .stageStick(과 .filmstrip)도 같은 비율을 알아야 뷰포트 50% 안으로 크기를 맞춘다 */
+  const st = el.closest('.stageStick');
+  if (st) st.style.setProperty('--fc-w', (W / H).toFixed(4));
 }
 function ensureMarkerFont() {
   if (!document.fonts || !document.fonts.load) return Promise.resolve();
@@ -8335,6 +8500,7 @@ function syncPassState() {
   updatePassText();
   try { renderMood(); } catch (e) {}
   try { renderSaveFrameUI(); } catch (e) {}
+  try { renderPcExtras(); } catch (e) {}
 }
 
 function updatePassText() {
@@ -12749,6 +12915,158 @@ function maybeShowPwaBanner() {
   setTimeout(() => { if (box && !box.hidden) { box.hidden = true; document.body.classList.remove('pwabanner-on'); } }, 11000);
 }
 
+/* ================================================================
+   PC(≥941px) 전용 보강 (2026-12-25)
+   ① 옛사진 1:1 복원 전/후 비교(실물 복원 샘플 · ~12.31 이벤트 기간에만)
+   ② 무료 1장 vs 24컷 롤 패스 한눈 비교 (ko=리틀리 / 그 외=검로드 $5)
+   모바일(≤940px)·앱 모드에서는 CSS로 항상 숨김(.pcCard{display:none}).
+   ①은 restoreEventLive(), ②는 promoSaleLive()·passActive()에 맞춰 렌더한다. */
+function renderPcExtras() {
+  const q = id => document.getElementById(id);
+  const setTxt = (id, tx) => { const e = q(id); if (e) e.textContent = tx; };
+  const setHtml = (id, tx) => { const e = q(id); if (e) e.innerHTML = tx; };
+  const fillList = (id, arr) => { const e = q(id); if (!e) return; e.textContent = ''; arr.forEach(t => { const li = document.createElement('li'); li.textContent = t; e.appendChild(li); }); };
+
+  /* ① 복원 전/후 비교 카드 */
+  const restCard = q('pcRestoreCard');
+  if (restCard) {
+    const live = restoreEventLive() && !APP_MODE;
+    restCard.hidden = !live;
+    if (live) {
+      setTxt('pcRestEyebrow', L3('🎞️ 연말 한정 1+1 · ~2026.12.31', '🎞️ 年末限定1+1・2026.12.31まで', '🎞️ Year-end 1+1 · until 2026.12.31', '🎞️ 年末限定 1+1 · 至 2026.12.31'));
+      setTxt('pcRestTitle', L3('옛사진 1:1 복원 — 좌우로 밀어 전/후를 비교해 보세요',
+        '昔の写真1:1復元 — 左右にスライドしてビフォーアフターを比較',
+        'Old-photo 1:1 restoration — drag to compare before & after',
+        '老照片 1:1 修復 — 左右拖曳比較修復前後'));
+      const rb = q('pcRestBefore'), ra = q('pcRestAfter');
+      if (rb) rb.alt = L3('복원 전 — 찢기고 빛바랜 옛날 가족사진', '復元前 — 破れ色あせた昔の家族写真', 'Before restoration — a torn, faded old family photo', '修復前 — 破損褪色的老家庭照');
+      if (ra) ra.alt = L3('복원 후 — 컬러로 복원한 옛날 가족사진', '復元後 — カラー化して復元した昔の家族写真', 'After restoration — the restored and colourised family photo', '修復後 — 修復並上色的老家庭照');
+      setTxt('pcRestTagB', L3('BEFORE · 복원 전', 'BEFORE・復元前', 'BEFORE · original', 'BEFORE · 修復前'));
+      setTxt('pcRestTagA', L3('AFTER · 복원 후', 'AFTER・復元後', 'AFTER · restored', 'AFTER · 修復後'));
+      setTxt('pcRestCap', L3('실제 복원 샘플 — 왼쪽은 찢기고 빛바랜 원본, 오른쪽은 복원·컬러화한 결과예요. 가운데 손잡이를 좌우로 밀어 보세요',
+        '実際の復元サンプル — 左が破れ色あせた原本、右が復元・カラー化した仕上がり。中央のつまみを左右にスライド',
+        'Real restoration sample — left is the torn, faded original, right is the restored, colourised result. Drag the handle left and right.',
+        '實際修復範例 — 左邊是破損褪色的原檔，右邊是修復上色後的成果。左右拖曳中間把手。'));
+      fillList('pcRestPts', [
+        L3('찢김·구김·저화질 노이즈 정밀 제거', '破れ・折れ・低画質ノイズを精密に除去', 'Torn edges, creases & low-res noise removed', '精準去除破損、摺痕與低解析雜訊'),
+        L3('인위적이지 않은 자연스러운 필름 톤 컬러화', '不自然さのない自然なフィルム調のカラー化', 'Natural film-tone colourisation that never looks artificial', '自然不造作的底片調性上色')
+      ]);
+      setHtml('pcRestDeal', LANG === 'ko'
+        ? (promoSaleLive()
+            ? L3('24컷 패스 <b>선착순 10명 3,900원(정가 5,900원)</b> 결제 시 옛사진 1:1 복원 <b>1장 무료</b> · ~12.31', '', '', '')
+            : L3('24컷 패스 <b>5,900원</b> 결제 시 옛사진 1:1 복원 <b>1장 무료</b> · ~12.31', '', '', ''))
+        : L3('', '24カットパス <b>¥700（$5・Gumroad）</b>＋昔の写真1:1復元<b>1枚無料</b>・12.31まで',
+            '24-shot pass <b>($5 · Gumroad)</b> + one <b>free 1:1 old-photo restoration</b> · until 12.31',
+            '24 張底片通行證 <b>（NT$150・Gumroad）</b>＋老照片 1:1 修復 <b>1 張免費</b>・至 12.31'));
+      setTxt('pcRestMore', L3('복원 이벤트 자세히 보기 →', '復元イベントの詳細を見る →', 'See the restoration offer →', '查看修復活動詳情 →'));
+      const rr = q('pcRestRange');
+      if (rr) rr.setAttribute('aria-label', L3('옛사진 복원 전/후 비교 슬라이더', '昔の写真の復元ビフォーアフター比較スライダー', 'Old-photo restoration before/after slider', '老照片修復前後比較滑桿'));
+    }
+  }
+
+  /* ② 무료 1장 vs 24컷 롤 패스 비교 카드 */
+  const passCard = q('pcPassCard');
+  if (passCard) {
+    const live = !APP_MODE;
+    passCard.hidden = !live;
+    if (live) {
+      const sale = promoSaleLive();
+      const owned = passActive();
+      setTxt('pcPassEyebrow', 'FREE vs PASS');
+      setTxt('pcPassTitle', L3('무료 1장 vs 24컷 롤 패스', '無料1枚 vs 24カットロールパス', 'Free shot vs 24-shot roll pass', '免費 1 張 vs 24 張底片通行證'));
+      setTxt('pcPassSub', L3('한눈에 비교하고, 필요할 때만 1회 결제하세요. 구독·자동결제 없음',
+        'ひと目で比較して、必要なときだけ1回払い。サブスク・自動更新なし',
+        'Compare at a glance — one-time payment only, no subscription',
+        '一眼比較，需要時再單次付款 · 無訂閱、不自動扣款'));
+      setTxt('pcvFreeName', L3('무료 체험', '無料体験', 'Free', '免費體驗'));
+      setTxt('pcvFreePrice', L3('0원', '¥0', '$0', 'NT$0'));
+      fillList('pcvFreeList', [
+        L3('원본 저장 1장', '原本保存 1枚', '1 full-quality save', '原檔儲存 1 張'),
+        L3('미리보기 무제한', 'プレビュー無制限', 'Unlimited previews', '預覽無次數限制'),
+        L3('필름 32종', 'フィルム32種', '32 film looks', '32 種底片'),
+        L3('이후 600px 체험 저장 계속 무료', 'その後も600px体験保存はずっと無料', 'Then 600px trial saves stay free', '之後 600px 體驗儲存持續免費')
+      ]);
+      setTxt('pcvPassName', L3('24컷 롤 패스', '24カット・ロールパス', '24-shot roll pass', '24 張底片通行證'));
+      setTxt('pcvPassBadge', L3('추천', 'おすすめ', 'Best value', '推薦'));
+      setHtml('pcvPassPrice', LANG === 'ko'
+        ? (sale ? '3,900원<s>5,900원</s>' : '5,900원')
+        : (LANG === 'en' ? '$5' : localPrice() + '<s>$5</s>'));
+      fillList('pcvPassList', [
+        L3('무손실 PNG 원본', 'ロスレス PNG 原本', 'Lossless PNG originals', '無損 PNG 原檔'),
+        L3('워터마크 제거', 'ウォーターマーク除去', 'No watermark', '去除浮水印'),
+        L3('32종 + 유료 프레임 7종', '32種＋有料フレーム7種', '32 looks + 7 paid frames', '32 種＋7 款付費邊框'),
+        L3('유효기간 없음', '有効期限なし', 'Never expires', '無有效期限')
+      ]);
+      fillList('pcvTrust', [
+        L3('구독 없음 · 1회 결제', '1回払い（サブスクなし）', 'No subscription · one-time payment', '無訂閱 · 一次付款'),
+        L3('사진 서버 미전송 · 브라우저 내 처리', '写真はサーバーに送信しない（ブラウザ内処理）', 'Photos never sent to a server — processed in your browser', '照片不上傳伺服器 · 瀏覽器內處理'),
+        L3('결제 후 5~10분 내 코드 발급', 'Gumroadで即時コード発行', 'Instant code via Gumroad', 'Gumroad 即時發放代碼')
+      ]);
+      /* CTA: 한국어는 리틀리(HPLTE83), 그 외 언어는 검로드 $5 전용 — 기존 글로벌 규칙 그대로 */
+      const buy = q('pcPassBuy');
+      if (buy) {
+        if (LANG === 'ko') {
+          buy.href = PASS.littlyUrl;
+          buy.innerHTML = sale
+            ? L3('리틀리로 <b>3,900원</b> 결제 → 24컷 받기 <small>(정가 5,900원)</small>', '', '', '')
+            : L3('리틀리로 <b>5,900원</b> 결제 → 24컷 받기', '', '', '');
+        } else {
+          buy.href = PASS.gumroadUrl;
+          buy.innerHTML = L3('',
+            'Gumroadで 24カットパス <b>¥700</b>（$5）購入 →',
+            'Get the 24-shot pass — <b>$5</b> on Gumroad →',
+            'Gumroad 購買 24 張底片通行證 <b>NT$150</b>（$5）→');
+        }
+      }
+      setTxt('pcPassMore', L3('결제 수단·코드 입력 보기', '支払い方法・コード入力', 'Payment details · enter code', '付款方式 · 輸入序號'));
+      setTxt('pcPassNote', LANG === 'ko'
+        ? '리틀리: 비회원 카카오페이·네이버페이 3초 결제 · 결제 후 5~10분 내 이메일로 원클릭 코드 발송 · 해외결제 카드는 검로드 $5'
+        : L3('', 'Gumroad：Apple Pay／Google Pay／カード決済・即時発行・$5＋地域VAT',
+            'Gumroad: Apple Pay / Google Pay / card · code issued instantly · $5 plus local VAT',
+            'Gumroad：Apple Pay／Google Pay／信用卡 · 即時發放 · $5 另加各地加值稅'));
+      const ev = q('pcPassEvent');
+      if (ev) {
+        ev.hidden = !(restoreEventLive() && !owned);
+        ev.innerHTML = L3('🎁 ~12.31까지 — 24컷 패스 결제 시 옛사진 1:1 복원 <b>1장 무료</b>',
+          '🎁 12.31まで — 24カットパス購入で昔の写真1:1復元<b>1枚無料</b>',
+          '🎁 Until 12.31 — buy the 24-shot pass and get one <b>free 1:1 old-photo restoration</b>',
+          '🎁 至 12.31 — 購買 24 張底片通行證送老照片 1:1 修復 <b>1 張</b>');
+      }
+      const ow = q('pcPassOwned');
+      if (ow) {
+        ow.hidden = !owned;
+        ow.innerHTML = L3(`🎟️ 24컷 롤 패스 이용 중 · 남은 <b>${passStore.cuts}컷</b>`,
+          `🎟️ 24カットロールパス利用中・残り<b>${passStore.cuts}カット</b>`,
+          `🎟️ 24-shot roll pass active · <b>${passStore.cuts}</b> shots left`,
+          `🎟️ 24 張底片通行證使用中 · 剩 <b>${passStore.cuts} 張</b>`);
+      }
+      const act = q('pcvActions');
+      if (act) act.hidden = owned;
+    }
+  }
+}
+function bindPcExtras() {
+  const range = document.getElementById('pcRestRange'), shot = document.getElementById('pcRestShot');
+  if (range && shot) {
+    const apply = () => {
+      const v = Math.max(0, Math.min(100, +range.value || 0));
+      shot.style.setProperty('--pcr-sp', v + '%');
+      range.setAttribute('aria-valuetext', L3(`복원 전 ${v}% · 복원 후 ${100 - v}%`, `復元前 ${v}%・復元後 ${100 - v}%`, `before ${v}% · restored ${100 - v}%`, `修復前 ${v}% · 修復後 ${100 - v}%`));
+    };
+    range.addEventListener('input', apply);
+    apply();
+  }
+  const more = document.getElementById('pcRestMore');
+  if (more) more.onclick = () => { track('pc_restore_card_open', {lang: LANG}); openRestoreEvent('pc_card'); };
+  const buy = document.getElementById('pcPassBuy');
+  if (buy) buy.onclick = () => {
+    track('pc_pass_cta_click', {channel: LANG === 'ko' ? 'littly' : 'gumroad', lang: LANG,
+      price: LANG === 'ko' ? (promoSaleLive() ? 3900 : 5900) : 5});
+  };
+  const pm = document.getElementById('pcPassMore');
+  if (pm) pm.onclick = () => { track('pc_pass_details_click', {lang: LANG}); openPaywall('pc_pass'); };
+}
+
 /* ------------------------------------------------------------------ boot */
 loadSaveFrame();
 loadBgMode();
@@ -12786,6 +13104,7 @@ applyLang();
 if (urlRecipe) setTimeout(() => { try { toast(L3('🔗 공유받은 레시피를 적용했어요', '🔗 共有されたレシピを適用しました', '🔗 Shared recipe applied', '🔗 已套用分享的配方')); } catch (e) {} }, 700);
 else if (restoredWork) setTimeout(() => { try { toast(L3('↩️ 직전 작업을 이어서 불러왔어요', '↩️ 直前の作業を復元しました', '↩️ Restored your last session', '↩️ 已恢復上一次的工作')); } catch (e) {} }, 700);
 initRestoreEvent();
+bindPcExtras();
 try { maybeShowPwaBanner(); } catch (e) {}
 bindPassCard();
 bindFollowBar();
