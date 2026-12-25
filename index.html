@@ -377,7 +377,7 @@
 .moodrow{display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:1px 1px 5px}
 .mood{position:relative; min-width:0; text-align:left; padding:9px 10px; border-radius:10px;
   border:1px solid var(--line); background:var(--panel-2); color:inherit; cursor:pointer; transition:.16s;
-  display:grid; grid-template-columns:22px 1fr; gap:8px; align-items:center}
+  display:grid; grid-template-columns:22px minmax(0,1fr); gap:8px; align-items:center}
 .mood:hover{border-color:#3a3a42}
 .mood.on{border-color:rgba(226,85,60,.75); background:linear-gradient(180deg,#1d1615,#171517);
   box-shadow:0 0 0 1px rgba(226,85,60,.18), 0 10px 26px -22px var(--accent)}
