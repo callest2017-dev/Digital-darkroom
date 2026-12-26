@@ -2064,7 +2064,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .payspecial .psfeat{display:flex; flex-direction:column; gap:2px; margin:7px 1px 1px; font-size:9.5px; line-height:1.5; color:#c9bfb0; word-break:keep-all}
   .payspecial .psfeat span::before{content:"✓ "; color:var(--amber); font-weight:700}
   .payspecial .psopt-chip{display:inline-block; margin-left:4px; padding:0 5px; border-radius:999px;
-    border:1px solid rgba(216,185,138,.5); color:#f6e2bd; font-size:8.5px; font-weight:700; vertical-align:1px; white-space:nowrap}
+    border:1px solid rgba(216,185,138,.5); color:#f6e2bd; font-size:8.5px; font-weight:700; vertical-align:1px; white-space:nowrap; text-decoration:none}
   .payspecial .psopt.best{border-color:rgba(216,185,138,.78); background:linear-gradient(160deg, rgba(216,185,138,.22), rgba(216,185,138,.05))}
   .payspecial .psopt.best .psopt-cap{color:#ffe9c9}
   .payspecial .psopt-go, .payspecial .psopt.best .psopt-go{background:linear-gradient(180deg,#f3d9a6,#d2a868); color:#1b140c}
@@ -8797,8 +8797,8 @@ function updateLastOneNote() {
     : '';
   const tx = $('#lastOneTx'), go = $('#lastOneGo');
   if (tx) tx.innerHTML = L3(
-    (promoSaleLive()
-      ? '<b>마지막 1장</b> 남았어요 · 선착순 10명 24컷 3,900원 (정가 5,900원 · 1컷 약 163원)'
+    (saleLive()
+      ? '<b>마지막 1장</b> 남았어요 · 첫 10명 3,900원 · 1컷 약 163원'
       : '<b>마지막 1장</b> 남았어요 · 24컷 5,900원(1컷 약 246원)') + tail,
     '<b>残り1枚</b>です・24カットロールパス $3.99（先着10名・通常$5）' + tail,
     '<b>One free shot</b> left · 24 shots $3.99 (first 10 · list $5)' + tail,
@@ -8896,8 +8896,8 @@ function updateMobileBar() {
   else if (freeLeft() === 1) info.innerHTML = APP_MODE
     ? L3('<b>마지막 1장</b> 남았어요', '<b>残り1枚</b>です', '<b>One free shot</b> left', '<b>只剩 1 張</b>')
     : L3(
-        promoSaleLive()
-          ? '<b>마지막 1장</b> 남았어요<span class="sub remind">선착순 10명 24컷 3,900원(정가 5,900) · 1컷 약 163원</span>'
+        saleLive()
+          ? '<b>마지막 1장</b> 남았어요<span class="sub remind">첫 10명 3,900원 · 1컷 약 163원</span>'
           : '<b>마지막 1장</b> 남았어요<span class="sub remind">24컷 패스 5,900원 · 1컷 약 246원</span>',
         '<b>残り1枚</b>です<span class="sub remind">24カットロールパス $3.99（先着10名・通常$5）</span>',
         '<b>One free shot</b> left<span class="sub remind">24-shot pass $3.99 (first 10 · list $5)</span>',
@@ -10435,7 +10435,7 @@ function syncPassOptions() {
           '<span>밀착 인화지 1장 · 35mm 프레임 · 날짜 스탬프</span>' +
           '<span>1회 결제 · 유효기간 없음 · 기기 변경 시 백업 코드</span></div>' +
         '<details class="ps-more"><summary>다른 플랜 보기 · 평생 무제한 19,900원</summary>' + optUnl + '</details>' +
-        '<small>가운데 24컷 패스가 기본 선택이에요. 각 버튼이 리틀리 결제창으로 열리고, 결제 후 코드 입력 1초면 적용됩니다.</small>';
+        '<small>24컷 패스가 기본 선택이에요. 각 버튼이 리틀리 결제창으로 열리고, 결제 후 코드 입력 1초면 적용됩니다.</small>';
       const ptl = ps2.querySelector('[data-paytaste]');
       if (ptl) ptl.onclick = () => { track('taste_buy_click', {from: 'paywall_special'}); try { saveWorkNow(); } catch (e) {} };
       const psl = ps2.querySelector('[data-paysale]');
@@ -13374,6 +13374,8 @@ function renderPcExtras() {
   const fillList = (id, arr) => { const e = q(id); if (!e) return; e.textContent = ''; arr.forEach(t => { const li = document.createElement('li'); li.textContent = t; e.appendChild(li); }); };
 
   /* ① 복원 전/후 비교 카드 */
+  /* PC 카드 가격은 이벤트 기간(restoreEventLive) 동안 특가 3,900원으로 통일 — 무료 1장을 쓰기 전에도 같은 특가 표기 */
+  let pcSaleLive = false; try { pcSaleLive = restoreEventLive(); } catch (e) { pcSaleLive = false; }
   const restCard = q('pcRestoreCard');
   if (restCard) {
     const live = restoreEventLive() && !APP_MODE;
@@ -13398,7 +13400,7 @@ function renderPcExtras() {
         L3('인위적이지 않은 자연스러운 필름 톤 컬러화', '不自然さのない自然なフィルム調のカラー化', 'Natural film-tone colourisation that never looks artificial', '自然不造作的底片調性上色')
       ]);
       setHtml('pcRestDeal', LANG === 'ko'
-        ? (promoSaleLive()
+        ? (pcSaleLive
             ? L3('24컷 패스 <b>선착순 10명 3,900원(정가 5,900원)</b> 결제 시 옛사진 1:1 복원 <b>1장 무료</b> · ~12.31', '', '', '')
             : L3('24컷 패스 <b>5,900원</b> 결제 시 옛사진 1:1 복원 <b>1장 무료</b> · ~12.31', '', '', ''))
         : L3('', '24カットパス <b>¥700（$5・Gumroad）</b>＋昔の写真1:1復元<b>1枚無料</b>・12.31まで',
@@ -13416,7 +13418,7 @@ function renderPcExtras() {
     const live = !APP_MODE;
     passCard.hidden = !live;
     if (live) {
-      const sale = promoSaleLive();
+      const sale = pcSaleLive;
       const owned = passActive();
       setTxt('pcPassEyebrow', 'FREE vs PASS');
       setTxt('pcPassTitle', L3('무료 1장 vs 24컷 롤 패스', '無料1枚 vs 24カットロールパス', 'Free shot vs 24-shot roll pass', '免費 1 張 vs 24 張底片通行證'));
