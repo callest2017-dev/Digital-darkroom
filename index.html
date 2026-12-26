@@ -11096,8 +11096,8 @@ function markDeveloped() {
   renderCurator();
   updateMobileBar();
   try { updateSampleCta(); } catch (e) {}
-  /* 첫 화면 진입 때는 띄우지 않던 연말 1+1 복원 팝업 — 현상을 마친 뒤에 한 번만 연다 */
-  setTimeout(() => { try { maybeOpenRestoreAfterDevelop(0); } catch (e) {} }, 900);
+  /* 첫 화면 진입 때는 띄우지 않던 연말 1+1 복원 팝업 — 내 사진 현상을 마친 뒤에 한 번만 연다 (샘플 체험은 제외) */
+  if (state.sampleId == null) setTimeout(() => { try { maybeOpenRestoreAfterDevelop(0); } catch (e) {} }, 900);
   /* 무료 1장을 다 쓴 유저 — 전/후 비교를 보는 정점에서 저장 직전 페이월 (세션 1회) */
   try { maybeShowPeakPaywall(); } catch (e) {}
 }
@@ -12483,6 +12483,8 @@ function openRestoreEvent(from) {
 /* 사진 현상(또는 예시로 보기)을 마친 뒤 한 번만 — 다른 모달이 떠 있으면 비켜서 기다렸다 연다 */
 function maybeOpenRestoreAfterDevelop(tryNo) {
   if (APP_MODE) return;
+  /* 샘플 사진 체험(state.sampleId) 중에는 결제 팝업을 자동으로 띄우지 않는다 — 내 사진 현상에서만 */
+  if (state.sampleId != null || !state.developed) return;
   const n = tryNo || 0;
   if (!restoreEventLive() || restoreSeenToday() || document.hidden) return;
   let busy = false;
