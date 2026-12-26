@@ -1866,13 +1866,13 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .pcCard{display:none}
   html.app-mode #pcRestoreCard, html.app-mode #pcPassCard, html.app-mode #pcPicksCard{display:none !important}
   @media (min-width:941px){
-    /* 왼쪽 열(.stagecol)의 자식들을 하나의 flex 흐름으로 두고(기존 gap 22 는 각 카드 margin-top 으로 대체),
-       사진 스테이지(.stageStick)만 뷰포트 상단에 붙박이로 둔다. */
+    /* 왼쪽 열(.stagecol)의 자식들을 하나의 flex 흐름으로 둔다(기존 gap 22 는 각 카드 margin-top 으로 대체).
+       2026-12-26 사용자 요청으로 PC 미리보기 sticky 해제 — .stageStick 은 일반 흐름(static)으로 스크롤 따라 올라간다. */
     #stageSingle:not(.off){display:contents}
     .stagecol{gap:0}
     #secDetail{margin-top:22px}
-    .stageStick{position:sticky; top:12px; z-index:6; background:var(--bg)}
-    /* 미리보기는 뷰포트 높이의 50% 안에 들어오게 맞춘다 — sticky 상태에서 아래 슬라이더·카드를 조절할 공간을 남긴다(945 화면에서 아래 창 461px).
+    .stageStick{position:static}
+    /* 미리보기 크기는 sticky 때와 동일(뷰포트 높이의 50% 캡) — 고정만 풀고 크기는 유지한다.
        --fc-w(사진 틀 가로/세로 비율)는 syncFrameBox() 가 #frame 과 .stageStick 에 함께 넣는다. */
     .stageStick .filmstrip{width:min(100%, calc((50vh - 20px) * var(--fc-w, 0.6667) + 20px)); margin-inline:auto}
     #frame:not(.fourcut){width:min(100%, calc((50vh - 20px) * var(--fc-w, 0.6667))); margin-inline:auto}
@@ -2250,7 +2250,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   <main>
     <div class="stagecol">
     <section id="stageSingle">
-      <!-- PC(≥941px)에서만 position:sticky — 사진 미리보기만 뷰포트에 붙박이로 남는다(모바일은 일반 블록 그대로) -->
+      <!-- 2026-12-26 사용자 요청으로 PC 미리보기 sticky 해제 — .stageStick 은 보통 흐름(스크롤 따라 올라감) -->
       <div class="stageStick">
       <div class="filmstrip">
         <div class="frame" id="frame">
