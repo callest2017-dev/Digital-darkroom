@@ -1068,7 +1068,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .no-webgl{display:none; padding:26px; text-align:center; color:var(--amber); font-size:13px}
   /* ---------- 서비스 요약 (사람·검색·AI 크롤러가 함께 읽는 하단 설명) ---------- */
   .about{margin-top:26px; padding-top:18px; border-top:1px solid #1d1d20;
-    font-size:11.5px; line-height:1.85; color:#8b8781; word-break:keep-all}
+    font-size:11.5px; line-height:1.85; color:#a39c91; word-break:keep-all}
   .about h2{font-size:12.5px; margin:0 0 9px; font-weight:600; letter-spacing:.01em; color:#d3cab9}
   .about h3{font-size:11.5px; margin:14px 0 6px; font-weight:600; color:#c3bba9}
   .about p{margin:0 0 8px; max-width:940px}
@@ -1076,11 +1076,13 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .about li{margin:0 0 3px}
   .about a{color:var(--amber); text-decoration:none; border-bottom:1px solid rgba(216,185,138,.3)}
   .about a:hover{color:#f0d9b6}
-  .about .en{color:#6d6963; font-size:11px; line-height:1.8}
-  .about .tagline{color:#a89f90}
+  /* 2026-12-26 PC 하단 소개: 영문 소개를 3문단으로 나누고, 본문·보조 텍스트를 WCAG AA 이상으로 밝게(배경 #0b0b0c 대비 약 7:1) */
+  .about .en{color:#a29b90; font-size:11.5px; line-height:1.85; margin-bottom:9px}
+  .about .en:last-child{margin-bottom:8px}
+  .about .tagline{color:#b5ac9d}
   @media (max-width:760px){ .about{font-size:11px; line-height:1.8} }
-  footer.foot{margin-top:22px; text-align:center; font-size:11px; color:var(--dim); letter-spacing:.06em}
-  footer.foot .mono{color:#6c6862}
+  footer.foot{margin-top:22px; text-align:center; font-size:11px; color:#8b8781; letter-spacing:.06em}
+  footer.foot .mono{color:#a29b90}
   /* 런치 디렉토리 크레딧 — 푸터 아래 작은 글씨 한 줄, 화면을 해치지 않게 */
   .gsCredit{margin:8px 0 0; text-align:center; font-size:10px; letter-spacing:.07em; color:#55524e}
   .gsCredit a{color:inherit; text-decoration:none; border-bottom:1px solid rgba(216,185,138,.28); padding-bottom:1px}
@@ -1790,11 +1792,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #yearendBadge{display:none !important}
   .saveseg button[data-frame="xmas4cut"]{grid-column:1 / -1}
 
-  /* #44 PWA 홈 화면 추가 가벼운 세션 1회 배너 (고정 위치 · CLS 0 · ?app=1 제외) */
-  .pwabanner{position:fixed; left:10px; right:10px; bottom:calc(84px + env(safe-area-inset-bottom, 0px)); z-index:56;
-    display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:11px;
+  /* #44 PWA 홈 화면 추가 배너 — 2026-12-26 모바일 첫 화면 2중 겹침 해소:
+     하단 고정(position:fixed)을 버리고 푸터 바로 위 일반 흐름 블록으로 둔다 → 샘플 버튼(#chGo)·하단 고정 바(#mbar)를 가리지 않음(겹침 0 · ?app=1 제외) */
+  .pwabanner{display:flex; align-items:center; gap:8px; margin:14px 0 2px; padding:9px 10px; border-radius:11px;
     border:1px solid rgba(216,185,138,.42); background:rgba(14,14,17,.97); color:#f2ece3; font-size:11px; line-height:1.45;
-    box-shadow:0 16px 40px -18px #000; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
+    box-shadow:0 16px 40px -18px #000}
   .pwabanner[hidden]{display:none}
   .pwabanner .pb-ic{flex:0 0 auto; font-size:14px; line-height:1}
   .pwabanner .pb-tx{flex:1 1 0; min-width:0; word-break:keep-all; overflow-wrap:anywhere}
@@ -1808,9 +1810,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   /* #19 공유 +1장 보너스 안내 */
   .sharebonus{font-size:10.5px; color:#cbb68f; letter-spacing:.01em}
   .sharebonus[hidden]{display:none}
-  /* PWA 배너가 떠 있는 동안 토스트는 그 위로 */
-  body.pwabanner-on .toast{bottom:calc(138px + env(safe-area-inset-bottom, 0px))}
-  body.pwabanner-on.devrun .toast{bottom:calc(214px + env(safe-area-inset-bottom, 0px))}
 
   /* #39 카드가 뜰 때 토스트는 버튼을 덮지 않게 상단 헤더 아래(또는 화면 상단) 얇은 1줄 배너로 */
   body.tease-on .toast{top:calc(env(safe-area-inset-top, 0px) + var(--tease-toast-top, 8px)); bottom:auto;
@@ -2131,14 +2130,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <div class="state"><span class="dot" id="dot"></span><span id="stateText">READY · PORTRA 400</span></div>
     </div>
   </header>
-
-  <!-- #44 홈 화면에 추가 안내 — 설치 안 된 모바일 일반 브라우저에 세션 1회만 (고정 위치 · CLS 0) -->
-  <div class="pwabanner" id="pwaBanner" role="note" data-i18n-skip hidden>
-    <span class="pb-ic" aria-hidden="true">📲</span>
-    <span class="pb-tx" id="pwaBannerTx"></span>
-    <button type="button" class="pb-go" id="pwaBannerGo"></button>
-    <button type="button" class="pb-x" id="pwaBannerX" aria-label="닫기">×</button>
-  </div>
 
   <div class="heromini" id="heroMini">
     <span data-i18n-html="heroMini">11단계 암실 · 거장 매칭 · 필름 톤 35종 · 35mm 밀착 인화</span>
@@ -2716,7 +2707,9 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <p>무료 체험 1장은 가입 없이 바로 쓸 수 있습니다. 1장을 다 쓰면 600px 압축 JPG 워터마크 체험 저장이 계속 무료이고, 24컷 롤 패스(리틀리 선착순 10명 한정 3,900원 · 정가 5,900원, ~12.31 · 카카오페이·네이버페이, 검로드 $5) 또는 5컷 맛보기 1,900원을 구매하거나 인증 코드 · 라이선스 키를 넣어 이 브라우저에 24컷을 충전합니다. 밀착 인화지 저장도 1컷으로 계산합니다.</p>
     <p>공식 주소 <a href="https://callest2017-dev.github.io/Digital-darkroom/">callest2017-dev.github.io/Digital-darkroom</a> · 24컷 롤 패스 <a href="https://litt.ly/callest2017/sale/HPLTE83" target="_blank" rel="noopener noreferrer">리틀리</a> · <a href="https://callest.gumroad.com/l/digital-darkroom-24-pass/FIRST10?wanted=true" target="_blank" rel="noopener noreferrer">검로드</a> · <a href="https://dreamboat.kr/discover/digital-darkroom-film-develop">드림보트 소개</a> · <a href="https://callest2017-dev.github.io/Digital-darkroom/llms.txt">llms.txt</a></p>
     <h3>English</h3>
-    <p class="en">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Twelve special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie) Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak) Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette) — and six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) can be stacked over any of them, and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), brings the set to 35 looks. Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,900 on Littly (KakaoPay / NaverPay, Korea) or $5 on Gumroad.</p>
+    <p class="en">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles.</p>
+    <p class="en">Twelve special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie), Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak), Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette) — can be layered over any stock, along with six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), for 35 looks in total.</p>
+    <p class="en">Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,900 on Littly (KakaoPay / NaverPay, Korea) or $5 on Gumroad.</p>
   </section>
 
   <div class="shareRow" data-i18n-skip>
@@ -2730,6 +2723,13 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <button class="btn ghost2" type="button" id="pwaInstall">📲 홈 화면에 바로가기 추가 (앱처럼 열기)</button>
     <span class="pwaHint" id="pwaHint"></span>
     <span class="report"><a id="reportLink" href="mailto:callest2017@gmail.com?subject=%5B%EB%94%94%EC%A7%80%ED%84%B8%20%EC%95%94%EC%8B%A4%5D%20%EB%B6%88%ED%8E%B8%ED%95%9C%20%EC%A0%90%201%EC%B4%88%20%EC%A0%9C%EB%B3%B4&amp;body=%EB%B6%88%ED%8E%B8%ED%96%88%EB%8D%98%20%EC%A0%90%EC%9D%84%20%EC%A0%81%EC%96%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%3A%20">🕵️ 불편한 점 1초 제보 (callest2017@gmail.com)</a></span>
+  </div>
+  <!-- #44 홈 화면에 추가 안내 — 설치 안 된 모바일 일반 브라우저에 세션 1회만 · 푸터 위 일반 흐름 블록(겹침 0) -->
+  <div class="pwabanner" id="pwaBanner" role="note" data-i18n-skip hidden>
+    <span class="pb-ic" aria-hidden="true">📲</span>
+    <span class="pb-tx" id="pwaBannerTx"></span>
+    <button type="button" class="pb-go" id="pwaBannerGo"></button>
+    <button type="button" class="pb-x" id="pwaBannerX" aria-label="닫기">×</button>
   </div>
 
   <footer class="foot" data-i18n-html="footer"><span class="mono">디지털 암실 · DIGITAL DARKROOM v0.3</span> — 35종 (클래식 16 + 무드 12 + 거장 6 + 종묘의 밤) · 채널 믹스 · 35mm 프레임 · 밀착 인화</footer>
@@ -3157,7 +3157,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <button class="closem" id="cmpClose" type="button" aria-label="닫기">×</button>
     <span class="stamp">🎞️</span>
     <h2 id="cmpTitle">내 사진 35종 한눈 비교</h2>
-    <div class="bigsub" id="cmpSub">같은 사진을 32가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.</div>
+    <div class="bigsub" id="cmpSub">같은 사진을 35가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.</div>
     <div class="cmpgrid" id="cmpGrid"></div>
     <div class="cmpmsg" id="cmpMsg"></div>
   </div>
@@ -3314,7 +3314,7 @@ const I18N = {
   },
   "html": {
     "privNote": ["<b>写真はサーバーに一切送信されず、この端末のブラウザ内だけで現像されます</b><small>CSP（Content-Security-Policy）で外部への画像アップロードを遮断 · 現像・保存のすべてがこのブラウザの WebGL・Canvas 内で実行されます</small>", "<b>Your photo is never sent to a server — it develops only inside your browser on this device</b><small>Content-Security-Policy blocks external image uploads · developing and saving all run inside this browser WebGL·Canvas</small>", "<b>照片絕不會傳送到伺服器，只會在這台裝置的瀏覽器裡顯影</b><small>以 CSP（Content-Security-Policy）封鎖外部圖片上傳 · 顯影與儲存全程都在此瀏覽器的 WebGL·Canvas 內執行</small>"],
-    "about": ["<h2>デジタル暗室 — デジタル写真をクラシックフィルムで現像するウェブ暗室</h2><p class=\"tagline\">写真を1枚アップすると、実際の暗室の11工程（装填・攪拌・現像・乾燥・露光・定着・水洗）を経て、クラシックフィルムの感光特性で現像します。インストールも会員登録も不要でブラウザですぐ使え、写真はサーバーに送信されません。元のEXIF（撮影位置のGPSを含む）も保存したファイルには残りません。</p><h3>対応35種 — クラシックフィルム16種＋シネマムード12＋巨匠フィルター6＋韓国伝統「宗廟の夜」1</h3><ul><li>カラーネガ6種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>スライド（リバーサル）3種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>モノクロ7種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>スペシャルムード12種 — <b>Chungking 1994</b>・恋する惑星ムード（蛍光灯のグリーン・シアン・ネオンのオレンジとレッド・荒い夜の粒子） / <b>Hong Kong 2000</b>・花様年華ムード（深い緑青の影・琥珀色のゴールデンハイライト） / <b>Aug Christmas</b>・八月のクリスマスのムード（柔らかな自然光・マットな暗部・暖かなオリーブ色） / <b>Love Letter 1995</b>・ラブレターのムード（冬の自然光ハイキー・クリーム色のハイライト・柔らかなハレーション） / <b>Montmartre 2001</b>・アメリのムード（黄色い日差しにゴールドグリーン、赤をひとさし。モンマルトルの童話のような2001年） / <b>Y2K DIGICAM 2003</b>・Y2Kデジカメムード（冷たいシアン・ブルーの影・少し飛んだハイライトとフラッシュ・細かなデジタルノイズ） / <b>SEOUL RAIN 2003</b>・ソウルの夜雨ネオン（濡れた路地のエメラルド／ティールの影・温かな赤琥珀のハレーション・繊細な粒子） / <b>SUN-FADED SX</b>・ポラロイドの陽焼け（クリーム色に浮いた黒・ピーチと黄色のフェード・斜めのオレンジの光漏れ） / <b>SUPER 16 SOFT</b>・16mmホームビデオのスチル（柔らかな拡散とゴールデンブルーム・温かな黄色の粒子） / <b>BUDAPEST 2014</b>・ウェス・アンダーソン風パステル（パステルピンク・ミント・クリーム・柔らかなコントラスト・細やかな粒子） / <b>PORTLAND 2012</b>・パシフィックノースウェストのインディームード（深いエメラルド・オリーブの緑・抑えたハイライト・温かなウッド） / <b>DISPOSABLE 1998</b>・使い捨てカメラのフラッシュ（冷たいフラッシュ中心・緑とシアンの影・はっきりした粒子・控えめなビネット）</li><li>巨匠フィルター6種 — <b>ADAMS 1941</b>・ゾーンシステムの銀塩（沈めた空・紙のような白） / <b>BRESSON 1932</b>・低コントラストの決定的瞬間 / <b>MORIYAMA 1971</b>・プッシュトライ-X（荒い粒子・焼けた白） / <b>SALGADO 1993</b>・厚い中間調と開いた影 / <b>LEITER 1957</b>・コダクロームの霧と薔薇色のハイライト / <b>EGGLESTON 76</b>・ダイトランスファーの鮮烈な原色</li><li>韓国伝統1種 — <b>宗廟の夜</b>・JONGMYO NIGHT（古宮の夜・青い闇とろうそくの灯・抑えた彩度）</li></ul><h3>できること</h3><ul><li>35種（クラシック16＋シネマムード12＋巨匠フィルター6＋宗廟の夜）の現像 — Kodak・Ilford・Fujifilmのデータシートの分光感度・特性曲線・RMS粒子度を移したチャンネルミックス</li><li>BEFORE / AFTER 分割比較スライダーとムードの濃さ・粒子・ハレーション・色温度の4種調整</li><li>35mmスプロケットのフィルムフレーム・ヴィンテージ日付スタンプ・縦4コマのストリップフレーム</li><li>最大24カットのコンタクトプリントを1枚にまとめて保存</li><li>結果に似ている巨匠写真家16名のキュレーターノート（光・トーン・視線の比較）</li><li>日本語・한국어・English・繁體中文 インターフェース</li></ul><h3>価格と無料範囲</h3><p>無料体験1枚は登録なしですぐ使えます。1枚を使い切ると24カットのロールパス（Littly 5,900ウォン・カカオペイ／ネイバーペイ、Gumroad $5）を購入するか、認証コード・ライセンスキーを入れてこのブラウザに24カットをチャージします。コンタクトプリントの保存も1カットとして数えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24カットロールパス <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Twelve special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie) Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak) Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette) — and six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) can be stacked over any of them, and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), brings the set to 35 looks. Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,900 on Littly (KakaoPay / NaverPay, Korea) or $5 on Gumroad.</p>", "<h2>Digital Darkroom — develop digital photos with classic film</h2><p class=\"tagline\">Upload one photo and it goes through the 11 real darkroom steps — tank loading, agitation, development, drying, exposure, fixing and washing — then renders with the spectral response of a classic film stock. No install, no sign-up, and your photo never leaves the browser; the original EXIF, including the GPS location, is never written into the saved file.</p><h3>35 looks — 16 classic stocks + 12 cinema moods + 6 master filters + Jongmyo Night</h3><ul><li>Colour negative (6) — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li><li>Slide / reversal (3) — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li><li>Black &amp; white (7) — Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200</li><li>Special mood (6) — <b>Chungking 1994</b>: Chungking Express mood, fluorescent green-cyan tint, neon orange and red points, coarse night grain / <b>Hong Kong 2000</b>: In the Mood for Love mood, deep teal-green shadows and amber golden highlights / <b>Aug Christmas</b>: Christmas in August mood, soft natural light, matte shadows and warm olive tones / <b>Love Letter 1995</b>: Love Letter mood, winter daylight high key, cream highlights and soft halation / <b>Montmartre 2001</b>: Amélie mood, golden-green in the yellow sunlight and a single point of red — a storybook Montmartre, 2001 / <b>Y2K Digicam 2003</b>: Y2K digicam mood, cool cyan-blue shadows, slightly lifted flash-lit highlights and fine digital noise / <b>Seoul Rain 2003</b>: rainy Seoul night neon, emerald-teal wet shadows, warm red-amber halation and gentle grain / <b>Sun-Faded SX</b>: sun-bleached Polaroid, lifted creamy blacks, peach-yellow fade and a diagonal orange light leak / <b>Super 16 Soft</b>: 16mm home-video still, soft diffusion, golden bloom and warm yellow grain / <b>Budapest 2014</b>: Wes Anderson-style pastel, pink-mint-cream, warm peach-cream highlights and mint shadows / <b>Portland 2012</b>: Pacific Northwest indie, deep emerald-olive greens, pressed highlights, warm wood / <b>Disposable 1998</b>: disposable camera flash, cool flash centre, green-cyan shadows, pronounced grain, light vignette</li><li>Korean traditional tone (1) — <b>Jongmyo Night</b> (JONGMYO NIGHT): the old palace at night, blue darkness with candlelight highlights and muted colour</li><li>Master filters (6) — <b>ADAMS 1941</b>: Zone System gelatin silver, pressed-down skies and paper whites / <b>BRESSON 1932</b>: the decisive moment in low contrast / <b>MORIYAMA 1971</b>: pushed Tri-X, coarse grain and burned whites / <b>SALGADO 1993</b>: thick midtones with open shadows / <b>LEITER 1957</b>: Kodachrome mist and rose highlights / <b>EGGLESTON 76</b>: dye transfer, hot pure colour</li></ul><h3>What you can do</h3><ul><li>35 looks (16 classic + 12 cinema moods + 6 master filters + Jongmyo Night) built from Kodak, Ilford and Fujifilm datasheets and real print processes — spectral sensitivity, characteristic curves and RMS granularity as a channel mix</li><li>Split BEFORE / AFTER comparison plus mood strength, grain, halation and warmth controls</li><li>35mm sprocket film frame, a vintage date stamp and a vertical 4-cut strip frame</li><li>Contact sheet that binds up to 24 cuts into one print and saves it</li><li>Curator note on the master photographer your result resembles — light, tone, gaze (16 masters)</li><li>Korean, Japanese, English and Traditional Chinese interface</li></ul><h3>Price and free range</h3><p>One free photo, no account needed. After that, buy a 24-cut roll pass (₩5,900 on Littly, $5 on Gumroad) or enter a code or license key to load 24 cuts into this browser. Saving a contact sheet also counts as one cut.</p><p>Official <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24-cut roll pass <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p>", "<h2>數位暗房 — 用經典底片顯影數位照片的線上暗房</h2><p class=\"tagline\">上傳一張照片，就會像真實暗房一樣走過 11 道程序（裝片 · 攪拌 · 顯影 · 烘乾 · 曝光 · 定影 · 水洗），再以經典底片的感光特性顯影。免安裝、免註冊，打開瀏覽器就能用，照片不會上傳到伺服器。原始 EXIF（含拍攝位置的 GPS）也不會留在儲存的檔案中。</p><h3>支援 35 種 — 16 種經典底片 + 12 款電影氛圍 + 6 款大師濾鏡 + 1 款韓國傳統「宗廟之夜」</h3><ul><li>彩色負片 6 種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>正片（反轉片）3 種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>黑白 7 種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>特別氛圍 12 種 — <b>Chungking 1994</b> · 重慶森林氛圍（日光燈綠青偏色 · 霓虹橘紅點綴 · 粗獷夜間顆粒） / <b>Hong Kong 2000</b> · 花樣年華氛圍（深青綠陰影 · 琥珀金光高光） / <b>Aug Christmas</b> · 八月照相館氛圍（柔和自然光 · 霧面暗部 · 溫暖橄欖色調） / <b>Love Letter 1995</b> · 情書氛圍（冬日自然光高調 · 奶油色高光 · 柔和光暈） / <b>Montmartre 2001</b> · 艾蜜莉的異想世界氛圍（黃色陽光裡的黃綠，一點紅。蒙馬特童話般的 2001 年） / <b>Y2K DIGICAM 2003</b> · Y2K 數位相機氛圍（冷調青藍陰影 · 微過曝的高光與閃光燈 · 細緻數位噪點 / <b>SEOUL RAIN 2003</b> · 首爾夜雨霓虹（祖母綠青綠濕潤陰影 · 暖紅琥珀光暈 · 細緻顆粒） / <b>SUN-FADED SX</b> · 拍立得日曬褪色（奶油色抬起的黑 · 蜜桃黃褪色 · 斜向橘色漏光） / <b>SUPER 16 SOFT</b> · 16mm 家庭錄影帶定格（柔和擴散、金色光暈與暖黃顆粒） / <b>BUDAPEST 2014</b> · 魏斯安德森風粉彩（粉彩粉紅・薄荷・奶油 · 柔和對比 · 細緻顆粒） / <b>PORTLAND 2012</b> · 太平洋西北獨立氛圍（深祖母綠・橄欖綠 · 壓抑的高光 · 溫暖木質） / <b>DISPOSABLE 1998</b> · 即可拍閃光燈（偏冷閃光中心 · 綠青色陰影 · 明顯顆粒 · 微微抬起的黑與細微暗角）</li><li>大師濾鏡 6 款 — <b>ADAMS 1941</b> · 分區系統銀鹽（壓暗的天空 · 紙般白） / <b>BRESSON 1932</b> · 低對比的決定性瞬間 / <b>MORIYAMA 1971</b> · 增感 Tri-X（粗顆粒 · 燒白的亮部） / <b>SALGADO 1993</b> · 厚實中間調與敞開的陰影 / <b>LEITER 1957</b> · 柯達克羅姆的霧與玫瑰色高光 / <b>EGGLESTON 76</b> · 染料轉印的鮮豔原色</li><li>韓國傳統 1 款 — <b>宗廟之夜</b> · JONGMYO NIGHT（古宮的夜 · 藍色暗部與燭光高光 · 收斂的彩度）</li></ul><h3>可以做什麼</h3><ul><li>35 種（16 經典 + 電影氛圍 12 + 大師濾鏡 6 + 宗廟之夜）顯影 — 依 Kodak、Ilford、Fujifilm 數據表的光譜感度、特性曲線與 RMS 粒子度做的色版混合</li><li>BEFORE / AFTER 分割比較滑桿，以及氛圍濃度 · 顆粒 · 光暈 · 色溫 4 項調整</li><li>35mm 齒孔片框、復古日期打印與直式四格拍貼片框</li><li>最多 24 張拼成一張印樣（接觸印相）儲存</li><li>與成果相似的 16 位名家策展筆記（光線 · 調性 · 視線比較）</li><li>韓語 · 日語 · English · 繁體中文介面</li></ul><h3>價格與免費範圍</h3><p>免費 1 張不用註冊就能用。1 張用完後，可購買 24 張底片通行證（Gumroad $5；韓國可用 Littly 5,900 韓元 · KakaoPay／NaverPay），或輸入序號 · 授權碼在這個瀏覽器加值 24 張。儲存印樣也算 1 張。</p><p>官方網址 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24 張底片通行證 <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad（$5 · 海外信用卡）</a> / <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly（韓文 · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles. Twelve special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie) Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak) Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette) — and six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) can be stacked over any of them, and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), brings the set to 35 looks. Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is $5 on Gumroad, or ₩5,900 on Littly (KakaoPay / NaverPay) for Korean payment methods.</p>"],
+    "about": ["<h2>デジタル暗室 — デジタル写真をクラシックフィルムで現像するウェブ暗室</h2><p class=\"tagline\">写真を1枚アップすると、実際の暗室の11工程（装填・攪拌・現像・乾燥・露光・定着・水洗）を経て、クラシックフィルムの感光特性で現像します。インストールも会員登録も不要でブラウザですぐ使え、写真はサーバーに送信されません。元のEXIF（撮影位置のGPSを含む）も保存したファイルには残りません。</p><h3>対応35種 — クラシックフィルム16種＋シネマムード12＋巨匠フィルター6＋韓国伝統「宗廟の夜」1</h3><ul><li>カラーネガ6種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>スライド（リバーサル）3種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>モノクロ7種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>スペシャルムード12種 — <b>Chungking 1994</b>・恋する惑星ムード（蛍光灯のグリーン・シアン・ネオンのオレンジとレッド・荒い夜の粒子） / <b>Hong Kong 2000</b>・花様年華ムード（深い緑青の影・琥珀色のゴールデンハイライト） / <b>Aug Christmas</b>・八月のクリスマスのムード（柔らかな自然光・マットな暗部・暖かなオリーブ色） / <b>Love Letter 1995</b>・ラブレターのムード（冬の自然光ハイキー・クリーム色のハイライト・柔らかなハレーション） / <b>Montmartre 2001</b>・アメリのムード（黄色い日差しにゴールドグリーン、赤をひとさし。モンマルトルの童話のような2001年） / <b>Y2K DIGICAM 2003</b>・Y2Kデジカメムード（冷たいシアン・ブルーの影・少し飛んだハイライトとフラッシュ・細かなデジタルノイズ） / <b>SEOUL RAIN 2003</b>・ソウルの夜雨ネオン（濡れた路地のエメラルド／ティールの影・温かな赤琥珀のハレーション・繊細な粒子） / <b>SUN-FADED SX</b>・ポラロイドの陽焼け（クリーム色に浮いた黒・ピーチと黄色のフェード・斜めのオレンジの光漏れ） / <b>SUPER 16 SOFT</b>・16mmホームビデオのスチル（柔らかな拡散とゴールデンブルーム・温かな黄色の粒子） / <b>BUDAPEST 2014</b>・ウェス・アンダーソン風パステル（パステルピンク・ミント・クリーム・柔らかなコントラスト・細やかな粒子） / <b>PORTLAND 2012</b>・パシフィックノースウェストのインディームード（深いエメラルド・オリーブの緑・抑えたハイライト・温かなウッド） / <b>DISPOSABLE 1998</b>・使い捨てカメラのフラッシュ（冷たいフラッシュ中心・緑とシアンの影・はっきりした粒子・控えめなビネット）</li><li>巨匠フィルター6種 — <b>ADAMS 1941</b>・ゾーンシステムの銀塩（沈めた空・紙のような白） / <b>BRESSON 1932</b>・低コントラストの決定的瞬間 / <b>MORIYAMA 1971</b>・プッシュトライ-X（荒い粒子・焼けた白） / <b>SALGADO 1993</b>・厚い中間調と開いた影 / <b>LEITER 1957</b>・コダクロームの霧と薔薇色のハイライト / <b>EGGLESTON 76</b>・ダイトランスファーの鮮烈な原色</li><li>韓国伝統1種 — <b>宗廟の夜</b>・JONGMYO NIGHT（古宮の夜・青い闇とろうそくの灯・抑えた彩度）</li></ul><h3>できること</h3><ul><li>35種（クラシック16＋シネマムード12＋巨匠フィルター6＋宗廟の夜）の現像 — Kodak・Ilford・Fujifilmのデータシートの分光感度・特性曲線・RMS粒子度を移したチャンネルミックス</li><li>BEFORE / AFTER 分割比較スライダーとムードの濃さ・粒子・ハレーション・色温度の4種調整</li><li>35mmスプロケットのフィルムフレーム・ヴィンテージ日付スタンプ・縦4コマのストリップフレーム</li><li>最大24カットのコンタクトプリントを1枚にまとめて保存</li><li>結果に似ている巨匠写真家16名のキュレーターノート（光・トーン・視線の比較）</li><li>日本語・한국어・English・繁體中文 インターフェース</li></ul><h3>価格と無料範囲</h3><p>無料体験1枚は登録なしですぐ使えます。1枚を使い切ると24カットのロールパス（Littly 5,900ウォン・カカオペイ／ネイバーペイ、Gumroad $5）を購入するか、認証コード・ライセンスキーを入れてこのブラウザに24カットをチャージします。コンタクトプリントの保存も1カットとして数えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24カットロールパス <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles.</p><p class=\"en\">Twelve special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie), Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak), Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette) — can be layered over any stock, along with six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), for 35 looks in total.</p><p class=\"en\">Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,900 on Littly (KakaoPay / NaverPay, Korea) or $5 on Gumroad.</p>", "<h2>Digital Darkroom — develop digital photos with classic film</h2><p class=\"tagline\">Upload one photo and it goes through the 11 real darkroom steps — tank loading, agitation, development, drying, exposure, fixing and washing — then renders with the spectral response of a classic film stock. No install, no sign-up, and your photo never leaves the browser; the original EXIF, including the GPS location, is never written into the saved file.</p><h3>35 looks — 16 classic stocks + 12 cinema moods + 6 master filters + Jongmyo Night</h3><ul><li>Colour negative (6) — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li><li>Slide / reversal (3) — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li><li>Black &amp; white (7) — Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200</li><li>Special mood (6) — <b>Chungking 1994</b>: Chungking Express mood, fluorescent green-cyan tint, neon orange and red points, coarse night grain / <b>Hong Kong 2000</b>: In the Mood for Love mood, deep teal-green shadows and amber golden highlights / <b>Aug Christmas</b>: Christmas in August mood, soft natural light, matte shadows and warm olive tones / <b>Love Letter 1995</b>: Love Letter mood, winter daylight high key, cream highlights and soft halation / <b>Montmartre 2001</b>: Amélie mood, golden-green in the yellow sunlight and a single point of red — a storybook Montmartre, 2001 / <b>Y2K Digicam 2003</b>: Y2K digicam mood, cool cyan-blue shadows, slightly lifted flash-lit highlights and fine digital noise / <b>Seoul Rain 2003</b>: rainy Seoul night neon, emerald-teal wet shadows, warm red-amber halation and gentle grain / <b>Sun-Faded SX</b>: sun-bleached Polaroid, lifted creamy blacks, peach-yellow fade and a diagonal orange light leak / <b>Super 16 Soft</b>: 16mm home-video still, soft diffusion, golden bloom and warm yellow grain / <b>Budapest 2014</b>: Wes Anderson-style pastel, pink-mint-cream, warm peach-cream highlights and mint shadows / <b>Portland 2012</b>: Pacific Northwest indie, deep emerald-olive greens, pressed highlights, warm wood / <b>Disposable 1998</b>: disposable camera flash, cool flash centre, green-cyan shadows, pronounced grain, light vignette</li><li>Korean traditional tone (1) — <b>Jongmyo Night</b> (JONGMYO NIGHT): the old palace at night, blue darkness with candlelight highlights and muted colour</li><li>Master filters (6) — <b>ADAMS 1941</b>: Zone System gelatin silver, pressed-down skies and paper whites / <b>BRESSON 1932</b>: the decisive moment in low contrast / <b>MORIYAMA 1971</b>: pushed Tri-X, coarse grain and burned whites / <b>SALGADO 1993</b>: thick midtones with open shadows / <b>LEITER 1957</b>: Kodachrome mist and rose highlights / <b>EGGLESTON 76</b>: dye transfer, hot pure colour</li></ul><h3>What you can do</h3><ul><li>35 looks (16 classic + 12 cinema moods + 6 master filters + Jongmyo Night) built from Kodak, Ilford and Fujifilm datasheets and real print processes — spectral sensitivity, characteristic curves and RMS granularity as a channel mix</li><li>Split BEFORE / AFTER comparison plus mood strength, grain, halation and warmth controls</li><li>35mm sprocket film frame, a vintage date stamp and a vertical 4-cut strip frame</li><li>Contact sheet that binds up to 24 cuts into one print and saves it</li><li>Curator note on the master photographer your result resembles — light, tone, gaze (16 masters)</li><li>Korean, Japanese, English and Traditional Chinese interface</li></ul><h3>Price and free range</h3><p>One free photo, no account needed. After that, buy a 24-cut roll pass (₩5,900 on Littly, $5 on Gumroad) or enter a code or license key to load 24 cuts into this browser. Saving a contact sheet also counts as one cut.</p><p>Official <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24-cut roll pass <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p>", "<h2>數位暗房 — 用經典底片顯影數位照片的線上暗房</h2><p class=\"tagline\">上傳一張照片，就會像真實暗房一樣走過 11 道程序（裝片 · 攪拌 · 顯影 · 烘乾 · 曝光 · 定影 · 水洗），再以經典底片的感光特性顯影。免安裝、免註冊，打開瀏覽器就能用，照片不會上傳到伺服器。原始 EXIF（含拍攝位置的 GPS）也不會留在儲存的檔案中。</p><h3>支援 35 種 — 16 種經典底片 + 12 款電影氛圍 + 6 款大師濾鏡 + 1 款韓國傳統「宗廟之夜」</h3><ul><li>彩色負片 6 種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>正片（反轉片）3 種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>黑白 7 種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>特別氛圍 12 種 — <b>Chungking 1994</b> · 重慶森林氛圍（日光燈綠青偏色 · 霓虹橘紅點綴 · 粗獷夜間顆粒） / <b>Hong Kong 2000</b> · 花樣年華氛圍（深青綠陰影 · 琥珀金光高光） / <b>Aug Christmas</b> · 八月照相館氛圍（柔和自然光 · 霧面暗部 · 溫暖橄欖色調） / <b>Love Letter 1995</b> · 情書氛圍（冬日自然光高調 · 奶油色高光 · 柔和光暈） / <b>Montmartre 2001</b> · 艾蜜莉的異想世界氛圍（黃色陽光裡的黃綠，一點紅。蒙馬特童話般的 2001 年） / <b>Y2K DIGICAM 2003</b> · Y2K 數位相機氛圍（冷調青藍陰影 · 微過曝的高光與閃光燈 · 細緻數位噪點 / <b>SEOUL RAIN 2003</b> · 首爾夜雨霓虹（祖母綠青綠濕潤陰影 · 暖紅琥珀光暈 · 細緻顆粒） / <b>SUN-FADED SX</b> · 拍立得日曬褪色（奶油色抬起的黑 · 蜜桃黃褪色 · 斜向橘色漏光） / <b>SUPER 16 SOFT</b> · 16mm 家庭錄影帶定格（柔和擴散、金色光暈與暖黃顆粒） / <b>BUDAPEST 2014</b> · 魏斯安德森風粉彩（粉彩粉紅・薄荷・奶油 · 柔和對比 · 細緻顆粒） / <b>PORTLAND 2012</b> · 太平洋西北獨立氛圍（深祖母綠・橄欖綠 · 壓抑的高光 · 溫暖木質） / <b>DISPOSABLE 1998</b> · 即可拍閃光燈（偏冷閃光中心 · 綠青色陰影 · 明顯顆粒 · 微微抬起的黑與細微暗角）</li><li>大師濾鏡 6 款 — <b>ADAMS 1941</b> · 分區系統銀鹽（壓暗的天空 · 紙般白） / <b>BRESSON 1932</b> · 低對比的決定性瞬間 / <b>MORIYAMA 1971</b> · 增感 Tri-X（粗顆粒 · 燒白的亮部） / <b>SALGADO 1993</b> · 厚實中間調與敞開的陰影 / <b>LEITER 1957</b> · 柯達克羅姆的霧與玫瑰色高光 / <b>EGGLESTON 76</b> · 染料轉印的鮮豔原色</li><li>韓國傳統 1 款 — <b>宗廟之夜</b> · JONGMYO NIGHT（古宮的夜 · 藍色暗部與燭光高光 · 收斂的彩度）</li></ul><h3>可以做什麼</h3><ul><li>35 種（16 經典 + 電影氛圍 12 + 大師濾鏡 6 + 宗廟之夜）顯影 — 依 Kodak、Ilford、Fujifilm 數據表的光譜感度、特性曲線與 RMS 粒子度做的色版混合</li><li>BEFORE / AFTER 分割比較滑桿，以及氛圍濃度 · 顆粒 · 光暈 · 色溫 4 項調整</li><li>35mm 齒孔片框、復古日期打印與直式四格拍貼片框</li><li>最多 24 張拼成一張印樣（接觸印相）儲存</li><li>與成果相似的 16 位名家策展筆記（光線 · 調性 · 視線比較）</li><li>韓語 · 日語 · English · 繁體中文介面</li></ul><h3>價格與免費範圍</h3><p>免費 1 張不用註冊就能用。1 張用完後，可購買 24 張底片通行證（Gumroad $5；韓國可用 Littly 5,900 韓元 · KakaoPay／NaverPay），或輸入序號 · 授權碼在這個瀏覽器加值 24 張。儲存印樣也算 1 張。</p><p>官方網址 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24 張底片通行證 <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad（$5 · 海外信用卡）</a> / <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly（韓文 · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles.</p><p class=\"en\">Twelve special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie), Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak), Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette) — can be layered over any stock, along with six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), for 35 looks in total.</p><p class=\"en\">Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is $5 on Gumroad, or ₩5,900 on Littly (KakaoPay / NaverPay) for Korean payment methods.</p>"],
     "heroTitle": ["デジタル写真が1枚、<em>11工程の暗室</em>を通って印画紙になります", "One digital photo, through an <em>11-step darkroom</em>, becomes a print", "一張數位照片，走過 <em>11 道暗房程序</em>，成為一張相紙"],
     "heroLead": ["写真をアップロードすると、実際の暗室のように現像タンクへの装填から水洗・乾燥まで工程を踏みます。結果はクラシックフィルム16種・シネマムード12種・巨匠フィルター6種・韓国伝統「宗廟の夜」まで35種の実際の感光特性で現像され、似ている巨匠写真家の光・トーン・視線と並べて見せます。", "Upload a photo and it goes through a real darkroom process — loading the tank, developing, washing, drying. The result is developed with the true sensitometry of 35 looks — 16 classic films, twelve cinema moods, six master filters and one Korean traditional tone, Jongmyo Night — then set beside the light, tone and gaze of the master photographer it resembles.", "\n      上傳照片後，就像真實暗房一樣，從裝進顯影罐一路走到水洗 · 烘乾。\n      成果會以 35 種（16 種經典底片、12 款電影氛圍、6 款大師濾鏡與韓國傳統「宗廟之夜」）的真實感光特性顯影，\n      再和相似名家的光線 · 調性 · 視線並排呈現。\n    "],
     "sheetEmpty": ["24カットまでアップして<b>コンタクトプリント1枚</b>にまとめます。<br>\n          基本はいまの設定がすべてのカットに適用され、アップしたカットを押すとカットごとに別のフィルム・ムードを選べます。", "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          Your current settings apply to every cut by default — tap any cut to give just that one its own film and mood.", "最多放 24 張，綁成 <b>一張印樣</b>。<br>\n          預設把目前設定套用到每一張，點一下其中一張就能單獨換那張的底片與氛圍。"],
@@ -8686,9 +8686,10 @@ const isPaidFrame = f => PAID_FRAMES.indexOf(f) !== -1;
 const xmasFrameLive = () => { const d = new Date(); return d.getFullYear() === 2026 && d.getMonth() === 11; };
 /* 5컷 맛보기 1,900원 · 선착순 10명 24컷 3,900원 타임세일 문구는 연말 이벤트 기간(~12.31) 동안만 붙는다 */
 const saleLive = () => { try { return restoreEventLive(); } catch (e) { return false; } };
-/* #22 선착순 3,900원 타임세일 배너·문구는 무료 체험을 다 쓴 뒤(freeLeft() <= 0)에만 노출 — 조기 광고 피로 제거.
-   무료 저장이 1장 체제가 되어도 '처음부터 항상 특가'가 아니라 '무료 1장을 쓰고 난 뒤에만 3,900원 특가'가 되도록 <= 0 기준.
-   (무료 1장이 남아 있을 때는 카드·상단 부제·하단 바 모두 정가 5,900원으로 일치) */
+/* #22 선착순 3,900원 타임세일 가격 표기는 이벤트 기간(restoreEventLive) 기준 saleLive()로 통일 — 무료 1장이 남아 있어도
+   페이월 옵션 카드·하단 바·결과 CTA·복원 카드 모두 3,900원(정가 5,900원·1컷 약 163원)으로 같게 보여 주고,
+   이벤트가 끝나면 saleLive()가 자동으로 false가 되어 5,900원으로 돌아간다.
+   promoSaleLive()는 무료 체험을 다 쓴 뒤(freeLeft() <= 0)에만 붙는 전환 안내 문구에 남겨 둔다. */
 const promoSaleLive = () => { try { return restoreEventLive() && !passActive() && freeLeft() <= 0; } catch (e) { return false; } };
 
 /* ---------------------------------------------------- steering ideas (2026-12-19) */
@@ -8885,12 +8886,29 @@ function updateHeroCta() {
   if (ds) ds.textContent = L3('샘플 사진으로 바로 체험', 'サンプル写真ですぐ体験', 'Instant sample photo', '用範例照片馬上試');
 }
 
+/* 2026-12-26 모바일 첫 화면 겹침 해소 — 샘플 버튼(#chGo)이 하단 고정 바 자리까지 내려와 있으면 바를 띄우지 않는다(겹침 0).
+   이미 현상했거나(state.developed) 샘플 버튼이 바 위로 완전히 올라오면 표시한다. */
+function mbarMayShow() {
+  if (state.mode !== 'single') return false;
+  if (state.developed) return true;
+  const hero = $('#hero'), goBtn = $('#chGo'), bar = $('#mbar');
+  if (!bar) return false;
+  if (!hero || hero.classList.contains('gone') || getComputedStyle(hero).display === 'none') return true;
+  if (!goBtn) return true;
+  const gr = goBtn.getBoundingClientRect();
+  const reserve = (bar.offsetHeight || 63) + 6;
+  return gr.bottom <= ((window.innerHeight || 0) - reserve);
+}
+function syncMbarVisibility() {
+  const bar = $('#mbar'); if (!bar) return;
+  bar.classList.toggle('on', mbarMayShow());
+}
+
 /* 모바일 하단 고정 버(B) — 어느 위치에서든 현상/저장과 남은 컷 */
 function updateMobileBar() {
   const bar = $('#mbar'), info = $('#mbarInfo'), sub = $('#mbarSub'), go = $('#mbarGo');
   if (!bar || !info || !go) return;
   if (state.mode !== 'single') { bar.classList.remove('on'); return; }
-  bar.classList.add('on');
   if (passActive()) info.innerHTML = L3(`롤 패스 <b>${passStore.cuts}컷</b> 남음`,
     `ロールパス <b>残り${passStore.cuts}カット</b>`, `<b>${passStore.cuts}</b> shots left on your pass`, `底片通行證剩 <b>${passStore.cuts} 張</b>`);
   else if (freeLeft() === 1) info.innerHTML = APP_MODE
@@ -8924,6 +8942,7 @@ function updateMobileBar() {
   }
   else { go.textContent = L3('현상하기', '現像する', 'Develop', '開始顯影'); go.classList.remove('save'); }
   go.disabled = !state.img;
+  bar.classList.toggle('on', mbarMayShow());
   try { renderHoldCompare(); } catch (e) {}
   try { updateSampleCta(); } catch (e) {}
   try { updateResultCta(); } catch (e) {}
@@ -8990,7 +9009,7 @@ function updateResultCta() {
     else if (n > 0) {
       next.hidden = false;
       next.textContent = L3(
-        promoSaleLive() ? '더 저장하려면 · 24컷 패스 선착순 3,900원 (정가 5,900원) →' : '더 저장하려면 · 24컷 패스 5,900원 →',
+        saleLive() ? '더 저장하려면 · 24컷 패스 선착순 3,900원 (정가 5,900원) →' : '더 저장하려면 · 24컷 패스 5,900원 →',
         'もっと保存するなら・24カットロールパス ¥700 →',
         'Save more · 24-shot pass $5 →',
         '要存更多 · 24 張底片通行證 NT$150 →');
@@ -9619,7 +9638,7 @@ function openPaywall(ctx) {
     } else if (ctx === 'offer') {
       /* 상단 제목·부제는 가격 카드와 같은 조건(promoSaleLive: ~12.31 · 패스 없음 · 무료 1장 이하)으로 분기 —
          특가가 꺼져 있을 때 3,900원 타임세일 문구가 5,900원 카드와 어긋나지 않게 한다. */
-      const saleOffer = promoSaleLive();
+      const saleOffer = saleLive();
       $('#payTitle').textContent = saleOffer
         ? L3('무료 1장 사용 완료 · 지금이 특가 타이밍', '無料1枚使い切り・いまが特価タイミング', 'Free shot used · time for the deal', '免費 1 張已用完 · 現在最划算')
         : L3('무료 1장 사용 완료', '無料1枚使い切り', 'Free shot used', '免費 1 張已用完');
@@ -10220,7 +10239,7 @@ function renderPayUiExtras() {
   if (chips) {
     const arr = [];
     if (LANG === 'ko') {
-      if (promoSaleLive()) arr.push('<span class="pwchip cream">🎟️ 선착순 10명 특가 3,900원</span>');
+      if (saleLive()) arr.push('<span class="pwchip cream">🎟️ 선착순 10명 특가 3,900원</span>');
     } else {
       /* 검로드 FIRST10 자동 할인($3.99 · 선착순 10회) — 해외 CTA 와 같은 가격 */
       arr.push('<span class="pwchip cream">' + L3('', '🎟️ 先着10名: $3.99', '🎟️ First 10: $3.99', '🎟️ 前 10 名: $3.99') + '</span>');
@@ -10254,7 +10273,7 @@ function renderPayUiExtras() {
   if (sec) sec.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6l7-3z"/><path d="M9 12.2l2.1 2.1L15 10.4"/></svg><span>' + L3('사진 서버 업로드 0 · 브라우저 100% 로컬 처리', '写真のサーバー送信 0・ブラウザ内 100% 処理', '0 photos uploaded · 100% processed in your browser', '照片上傳伺服器 0 · 100% 在瀏覽器內處理') + '</span>';
   /* #12 Lightroom 대비 1줄 */
   const lr = $('#payLightroom');
-  if (lr) lr.innerHTML = L3('📊 <b>Lightroom ~$9.99/월 구독</b> vs 디지털 암실 <b>3,900원 1회 결제</b>', '📊 <b>Lightroom 約$9.99/月</b> vs デジタル暗室 <b>$3.99 1回払い</b>', '📊 <b>Lightroom ~$9.99/mo</b> vs Digital Darkroom <b>$3.99 one-time</b>', '📊 <b>Lightroom 約 $9.99/月</b> vs 數位暗房 <b>$3.99 一次付款</b>');
+  if (lr) lr.innerHTML = L3('📊 <b>Lightroom ~$9.99/월 구독</b> vs 디지털 암실 <b>' + (saleLive() ? '3,900원' : '5,900원') + ' 1회 결제</b>', '📊 <b>Lightroom 約$9.99/月</b> vs デジタル暗室 <b>$3.99 1回払い</b>', '📊 <b>Lightroom ~$9.99/mo</b> vs Digital Darkroom <b>$3.99 one-time</b>', '📊 <b>Lightroom 約 $9.99/月</b> vs 數位暗房 <b>$3.99 一次付款</b>');
   /* #20 이미 코드가 있어요 · #4 추가 안내 */
   const cs = $('#payCodeSummary');
   if (cs) cs.textContent = L3('🔑 이미 코드가 있어요', '🔑 コードをお持ちの方はこちら', '🔑 Already have a code?', '🔑 已經有授權碼？');
@@ -10317,7 +10336,7 @@ function syncPassOptions() {
   if (pc) pc.hidden = !(both && LANG === 'ko');
   /* 결제 수단 한눈에 — 리틀리 행 가격도 카드와 같은 조건으로 분기(특가 OFF면 5,900원) */
   const pcl = $('#payCmpLittlyTx');
-  if (pcl) pcl.innerHTML = promoSaleLive()
+  if (pcl) pcl.innerHTML = saleLive()
     ? '비회원 카카오페이·네이버페이 <b>3초 결제</b> · 선착순 10명 <b>3,900원</b>(정가 5,900원) · 결제 후 5~10분 내 이메일로 원클릭 코드 발송'
     : '비회원 카카오페이·네이버페이 <b>3초 결제</b> · <b>5,900원</b> · 결제 후 5~10분 내 이메일로 원클릭 코드 발송';
   const gn = $('#pocGumroadNote');
@@ -10325,20 +10344,20 @@ function syncPassOptions() {
     '海外カード決済専用', 'International cards only', '僅限海外信用卡');
   const pp = $('#passPrice');
   if (pp) pp.textContent = LANG === 'ko'
-    ? (promoSaleLive() ? '3,900원 (정가 5,900원)' : '5,900원')
+    ? (saleLive() ? '3,900원 (정가 5,900원)' : '5,900원')
     : L3('', '$3.99（Gumroad・先着10名・通常$5）', '$3.99 (first 10 · list $5)', '$3.99（Gumroad・前 10 名・原價 $5）');
   /* 단가 강조 — 24컷 롤 패스가 한 장당 얼마인지(리틀리 5,900원 → 약 245원, 검로드 $5 → 약 $0.21),
      그 패스에 기한이 없다는 걸 가격줄과 결제 버튼 양쪽에 같이 붙인다. */
   /* #3 1컷 단가 — 실제 나눗셈 그대로: 3,900 ÷ 24 = 1컷 약 163원 · $5 ÷ 24 = ~$0.21/cut */
   const pu = $('#passUnitMain'), ps = $('#passUnitSub');
   if (pu) pu.textContent = LANG === 'ko'
-    ? (promoSaleLive() ? '3,900 ÷ 24 = 1컷 약 163원' : '5,900 ÷ 24 = 1컷 약 246원')
+    ? (saleLive() ? '3,900 ÷ 24 = 1컷 약 163원' : '5,900 ÷ 24 = 1컷 약 246원')
     : L3('', '$3.99 ÷ 24 = 1枚 約$0.17', '$3.99 ÷ 24 = ~$0.17/cut', '$3.99 ÷ 24 = 每張約 $0.17');
   if (ps) ps.textContent = LANG === 'ko'
-    ? (promoSaleLive() ? '(24컷 · 유효기간 없음 · 정가 5,900원)' : '(24컷 · 유효기간 없음)')
+    ? (saleLive() ? '(24컷 · 유효기간 없음 · 정가 5,900원)' : '(24컷 · 유효기간 없음)')
     : L3('', '（24枚 · 有効期限なし · 先着10名 $3.99）', '(24 cuts · never expires · first 10: $3.99)', '（24 張 · 永久有效 · 前 10 名 $3.99）');
   const ku = $('#littlyUnit');
-  if (ku) ku.innerHTML = promoSaleLive()
+  if (ku) ku.innerHTML = saleLive()
     ? L3('<b>3,900 ÷ 24 = 1컷 약 163원</b> · 24컷 · 유효기간 없음',
         '<b>1枚あたり約163ウォン</b>・24枚・有効期限なし',
         '<b>~₩163 per cut</b> · 24 cuts · never expires',
@@ -10358,13 +10377,13 @@ function syncPassOptions() {
     const badges = '<span class="paybadges"><span class="paybadge kakaopay"><i aria-hidden="true">K</i>카카오페이</span>' +
       '<span class="paybadge naverpay"><i aria-hidden="true">N</i>네이버페이</span></span>';
     /* #8 혜택형 CTA — '내 사진 24컷 풀기' (가격은 그대로 표기) */
-    const priceTx = promoSaleLive() ? L3('3,900원', '3,900ウォン', '₩3,900', '3,900 韓元') : L3('5,900원', '5,900ウォン', '₩5,900', '5,900 韓元');
+    const priceTx = saleLive() ? L3('3,900원', '3,900ウォン', '₩3,900', '3,900 韓元') : L3('5,900원', '5,900ウォン', '₩5,900', '5,900 韓元');
     const tail = L3('내 사진 24컷 풀기 · <b>' + priceTx + '</b>', '24カットを解放 · <b>' + priceTx + '</b>', 'Unlock 24 Cuts · <b>' + priceTx + '</b>', '解鎖 24 張底片 · <b>' + priceTx + '</b>');
     b.innerHTML = badges + '<span class="paytxt">' + tail + '</span>';
     if (PASS.littlyUrl) b.href = PASS.littlyUrl;
   }
   const kf = $('#payLittlyFee');
-  if (kf) kf.innerHTML = promoSaleLive()
+  if (kf) kf.innerHTML = saleLive()
     ? L3('결제 금액 <b>3,900원</b> (정가 5,900원 · 34% 할인 · 선착순 10명) · 추가 수수료 없음',
         '決済金額 <b>3,900ウォン</b>（定価5,900・34%OFF・先着10名）・追加手数料なし',
         '<b>₩3,900</b> total (list ₩5,900 · 34% off · first 10) · no extra fee',
@@ -10382,7 +10401,7 @@ function syncPassOptions() {
   if (low) {
     low.hidden = !showL;
     if (showL) {
-      low.innerHTML = promoSaleLive()
+      low.innerHTML = saleLive()
         ? L3('🎟️ <b>선착순 10명 특가 3,900원</b> · 현재 잔여 자리는 리틀리에서 확인하실 수 있어요 (정가 5,900원 · ~12.31)', '', '', '')
         : L3('<b>국내 최저가 5,900원</b>', '', '', '');
     }
@@ -10402,7 +10421,7 @@ function syncPassOptions() {
     ps2.hidden = !showOffer;
     if (showOffer) {
       const tasteUrl = PASS.tasteUrl || PASS.littlyUrl;
-      const sale = promoSaleLive();
+      const sale = saleLive();
       const unlimUrl = PASS.unlimitedUrl || PASS.littlyUrl;
       const head = freeLeft() <= 0
         ? L3('<b>무료 1장을 모두 쓰셨어요 — 지금이 가장 쌀 때예요.</b>', '', '', '')
@@ -10463,7 +10482,7 @@ function syncPassOptions() {
     psv.hidden = !showL;
     if (showL) {
       /* #6 실패 비용 대비 — 국내 사진관·복원 업체 공개 가격(파일 복원 3.5만 원, 컬러화 +2만 원) 기준 */
-      psv.innerHTML = promoSaleLive()
+      psv.innerHTML = saleLive()
         ? L3('🎞️ <b>실패 비용 비교 — 사진관·복원 업체 1장 <span class="ps-old">3만~4만 원대</span> vs 오늘 패스 3,900원(복원 1장 포함)</b><br>국내 업체 공개 가격: 파일 복원 3.5만 원 · 흑백 컬러화 +2만 원 · 필름 1롤+현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 35종 × 4프레임 = <b>140가지 조합</b>', '', '', '')
         : L3('🎞️ <b>실패 비용 비교 — 사진관·복원 업체 1장 <span class="ps-old">3만~4만 원대</span> vs 24컷 패스 5,900원</b><br>국내 업체 공개 가격: 파일 복원 3.5만 원 · 흑백 컬러화 +2만 원 · 필름 1롤+현상·스캔 약 30,000원 · 구독 앱 연 40,000원 vs <b>1회 결제 평생 소장</b>(유효기간 없음) · 35종 × 4프레임 = <b>140가지 조합</b>', '', '', '');
     }
@@ -10471,7 +10490,7 @@ function syncPassOptions() {
   /* #12 커피 앵커 — 아메리카노 1잔(4,500원)보다 저렴한 3,900원 */
   const pcf = $('#payCoffee');
   if (pcf) {
-    const showC = showL && !APP_MODE && promoSaleLive();
+    const showC = showL && !APP_MODE && saleLive();
     pcf.hidden = !showC;
     if (showC) pcf.innerHTML = L3('☕ <b>아메리카노 1잔(4,500원)보다 저렴한 3,900원</b><br>커피 한 잔 값으로 24컷 현상 + 복원 1장(리틀리 결제 시)', '', '', '');
   }
@@ -10498,7 +10517,7 @@ function syncPassOptions() {
   const pnd = $('#payNightDeal');
   if (pnd) {
     const kh = new Date(Date.now() + 9 * 3600 * 1000).getUTCHours();
-    const showNightDeal = showL && kh >= 21 && kh < 24 && promoSaleLive();
+    const showNightDeal = showL && kh >= 21 && kh < 24 && saleLive();
     pnd.hidden = !showNightDeal;
     if (showNightDeal) pnd.innerHTML = L3('🌙 <b>야간(21~24시) 한정 — 선착순 10명 특가 진행 중</b> · 24컷 3,900원(정가 5,900원) · 2026.12.31까지<small>남은 자리 숫자는 리틀리 결제 화면에서 그대로 확인하실 수 있어요 — 허수 카운터는 쓰지 않습니다.</small>', '', '', '');
   }
@@ -10545,7 +10564,7 @@ function syncPassOptions() {
     stb.dataset.enabled = canSticky ? '1' : '0';
     stb.hidden = true;
     stb.textContent = LANG === 'ko'
-      ? (promoSaleLive() ? '내 사진 24컷 풀기 · 3,900원' : '내 사진 24컷 풀기 · 5,900원')
+      ? (saleLive() ? '내 사진 24컷 풀기 · 3,900원' : '내 사진 24컷 풀기 · 5,900원')
       : L3('', '24カットを解放 · $3.99（先着10名）', 'Unlock 24 Cuts · $3.99', '解鎖 24 張 · $3.99');
     const sut = LANG === 'ko' ? PASS.littlyUrl : PASS.gumroadUrl;
     if (sut) stb.href = sut;
@@ -10581,7 +10600,7 @@ function renderPayExtras() {
   /* #35 허수 없는 정직 문구 — 얼리버드 초기 구매자 감사 안내 (한국어 · ?app=1 숨김 유지) */
   const po = $('#payHonest');
   if (po) {
-    const showH = showL && !passActive() && promoSaleLive() && payCtxName !== 'backup';
+    const showH = showL && !passActive() && saleLive() && payCtxName !== 'backup';
     po.hidden = !showH;
     if (showH) po.innerHTML = L3('🙌 <b>얼리버드 초기 구매자 감사 안내 · 3,900원 특가</b> — 거짓 카운트·허수 없이, 실제 선착순 10명 한정입니다. (정가 5,900원 · ~12.31)', '', '', '');
   }
@@ -10785,7 +10804,7 @@ function drawWmCompare() {
   const go = $('#wmGo');
   if (go) go.textContent = passActive()
     ? L3('패스로 지금 저장하기', 'パスで今すぐ保存', 'Save now with my pass', '用通行證立即儲存')
-    : L3(promoSaleLive() ? '패스로 워터마크 없이 저장 · 3,900원' : '패스로 워터마크 없이 저장 · 5,900원', 'パスでウォーターマークなし保存・' + (promoSaleLive() ? '3,900ウォン' : '5,900ウォン'), 'Save clean with a pass · ' + (promoSaleLive() ? '₩3,900' : '₩5,900'), '用通行證免浮水印儲存 · ' + (promoSaleLive() ? '3,900 韓元' : '5,900 韓元'));
+    : L3(saleLive() ? '패스로 워터마크 없이 저장 · 3,900원' : '패스로 워터마크 없이 저장 · 5,900원', 'パスでウォーターマークなし保存・' + (saleLive() ? '3,900ウォン' : '5,900ウォン'), 'Save clean with a pass · ' + (saleLive() ? '₩3,900' : '₩5,900'), '用通行證免浮水印儲存 · ' + (saleLive() ? '3,900 韓元' : '5,900 韓元'));
 }
 
 /* ---- #18 실제 결과물 예시 모달 ---- */
@@ -12297,7 +12316,7 @@ function renderRestoreEvent() {
     '最新AIによる超高画質のディテール復元技術と、写真専攻者のアナログな色味補正ノウハウを組み合わせ、破れや色あせた昔の家族写真を、あの頃の温もりそのままに鮮明によみがえらせます。',
     'We combine the latest AI detail-restoration upscaling with a photography major’s analogue colour-grading know-how, bringing torn and faded family photographs back sharp, with the warmth of that era intact.', '結合最新 AI 超高畫質細節修復技術與攝影科系出身的類比色調調整經驗，讓破損、褪色的老家庭照，以當年的溫度重新清晰回來。');
   const rp = el('restParent');
-  if (rp) rp.innerHTML = promoSaleLive()
+  if (rp) rp.innerHTML = saleLive()
     ? L3('☕ <b>부모님 사진 1장, 커피 1잔 값으로 살려 드리기</b> — 24컷 패스(선착순 10명 3,900원 · 정가 5,900원) 결제 시 옛사진 1:1 복원 1장 무료', '', '', '')
     : L3('☕ <b>부모님 사진 1장, 커피 1잔 값으로 살려 드리기</b> — 24컷 패스(5,900원) 결제 시 옛사진 1:1 복원 1장 무료',
     '☕ <b>ご両親の写真1枚を、コーヒー1杯の値段でよみがえらせる</b> — 24カットロールパス（¥700）決済で昔の写真1:1復元1枚無料',
@@ -12329,7 +12348,7 @@ function renderRestoreEvent() {
     '24カットパス決済後、確認メールに返信、または callest2017@gmail.com（件名に「復元」）',
     'Reply to your order confirmation email after buying the 24-shot pass, or email callest2017@gmail.com (subject: Restoration)',
     '購買 24 張通行證後回覆訂單確認信，或寄至 callest2017@gmail.com（主旨註明「修復」）');
-  el('restDeal').innerHTML = promoSaleLive()
+  el('restDeal').innerHTML = saleLive()
     ? L3('디지털 암실 24컷 패스 <b>(선착순 10명 3,900원 · 정가 5,900원 · 카카오페이·네이버페이 3초 결제)</b> + 전공자 1:1 사진 복원 <b>1장 무료</b>', '', '', '')
     : L3('디지털 암실 24컷 패스 <b>(5,900원 · 카카오페이·네이버페이 3초 결제)</b> + 전공자 1:1 사진 복원 <b>1장 무료</b>',
       'デジタル暗室 24カットロールパス<b>（¥700・Gumroad決済）</b>＋専攻者による1:1写真復元<b>1枚無料</b>',
@@ -12339,7 +12358,7 @@ function renderRestoreEvent() {
     '復元が難しいお写真は、<b>パスを消費せず</b>事前にご案内します。',
     'If a photo is too damaged to restore, we’ll let you know first <b>without deducting a pass</b>.',
     '若照片受損嚴重無法修復，會先通知您且<b>不扣除通行證次數</b>。');
-  el('restCta').textContent = promoSaleLive()
+  el('restCta').textContent = saleLive()
     ? L3('3,900원에 24컷 패스 + 무료 복원 받기 (정가 5,900원) →', '', '', '')
     : L3('5,900원에 24컷 패스 + 무료 복원 받기 →',
       '24カットロールパス ¥700 ＋ 無料復元を受け取る →',
@@ -12439,7 +12458,7 @@ function renderPassCard() {
     '保存完了！ご購入後は<b>有効期限なしで24カット</b>を分けて使えます。',
     'Saved! <b>24 cuts, no expiry</b> — use them across as many visits as you like.',
     '已儲存！購買後<b>無使用期限，24 張</b>可隨時分次使用。');
-  el('passCardLittly').textContent = promoSaleLive()
+  el('passCardLittly').textContent = saleLive()
     ? '리틀리 3,900원 (정가 5,900원)'
     : '리틀리 5,900원';
   el('passCardGum').textContent = L3('검로드 $3.99 (선착순 10명)', 'Gumroad $3.99（先着10名）', 'Gumroad $3.99 (first 10)', 'Gumroad $3.99（前 10 名）');
@@ -12450,7 +12469,7 @@ function renderPassCard() {
   if (cta) cta.classList.toggle('one', !(showL && !!PASS.gumroadUrl));
   if (PASS.gumroadUrl) el('passCardGum').href = PASS.gumroadUrl;
   el('passCardFee').textContent = L3(
-    promoSaleLive()
+    saleLive()
       ? '리틀리 선착순 10명 3,900원 (정가 5,900원 · 카카오페이·네이버페이) · 검로드 선착순 10명 $3.99(정가 $5)에 지역별 부가세 별도'
       : '리틀리 5,900원(카카오페이·네이버페이) · 검로드 선착순 10명 $3.99(정가 $5)에 지역별 부가세 별도',
     'Gumroad決済 $3.99（先着10名・通常$5）・地域VAT別',
@@ -12487,7 +12506,7 @@ function markSecondOfferSeen() { try { localStorage.setItem(SECOND_OFFER_KEY, '1
 function renderSecondOffer() {
   const box = $('#secondOffer'); if (!box) return;
   const tx = $('#secondOfferTx'), go = $('#secondOfferGo'), x = $('#secondOfferX');
-  const sale = promoSaleLive();
+  const sale = saleLive();
   if (tx) tx.innerHTML = sale
     ? L3('🎉 <b>2장 저장 완료!</b> 지금이 가장 쌀 때 — 선착순 10명 <b>24컷 3,900원</b> (정가 5,900원 · ~12.31)', '', '', '')
     : L3('🎉 <b>2장 저장 완료!</b> 24컷 패스 <b>5,900원</b> — 기간 제한 없이 나눠서 저장하세요', '🎉 <b>2枚保存完了！</b>24カットロールパス ¥700', '🎉 <b>2 saved!</b> 24-shot pass $5 — no expiry', '🎉 <b>已儲存 2 張！</b>24 張底片通行證 NT$150');
@@ -12501,13 +12520,13 @@ function showSecondSaveOffer() {
   renderSecondOffer();
   const box = $('#secondOffer'); if (!box) return false;
   box.hidden = false;
-  track('second_save_offer_view', {price: promoSaleLive() ? 3900 : 5900, lang: LANG});
+  track('second_save_offer_view', {price: saleLive() ? 3900 : 5900, lang: LANG});
   return true;
 }
 function bindSecondOffer() {
   const box = $('#secondOffer'); if (!box) return;
   const go = $('#secondOfferGo'), x = $('#secondOfferX');
-  if (go) go.onclick = () => { track('second_save_offer_click', {price: promoSaleLive() ? 3900 : 5900}); box.hidden = true; openPaywall('second_save'); };
+  if (go) go.onclick = () => { track('second_save_offer_click', {price: saleLive() ? 3900 : 5900}); box.hidden = true; openPaywall('second_save'); };
   if (x) x.onclick = () => { box.hidden = true; track('second_save_offer_close', {}); };
   renderSecondOffer();
 }
@@ -12669,7 +12688,7 @@ let cmpBusy = false;
 function renderCompareHead() {
   const t = $('#cmpTitle'), s2 = $('#cmpSub'), c = $('#cmpClose');
   if (t) t.textContent = L3('내 사진 35종 한눈 비교', '35種を一目で比較', 'Compare all 35 looks', '35 種濾鏡一眼比較');
-  if (s2) s2.textContent = L3('같은 사진을 32가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.',
+  if (s2) s2.textContent = L3('같은 사진을 35가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.',
     '同じ写真を35種のフィルム・ムード・巨匠フィルターで一目比較。サムネイルを押すとすぐ適用されます。',
     'See your photo in all 35 looks at once — tap a thumbnail to apply it.',
     '用 35 種底片・氛圍・大師濾鏡同時比較同一張照片，點縮圖即可套用。');
@@ -12889,7 +12908,7 @@ function exitPopupSeen() { try { return localStorage.getItem(EXIT_KEY) === '1'; 
 function markExitPopupSeen() { try { localStorage.setItem(EXIT_KEY, '1'); } catch (e) {} }
 function renderExitPopup() {
   const t = $('#exitTitle'), l = document.querySelector('#exitModal .ex-lead'), e1 = $('#exitTaste'), e2 = $('#exitSale'), e3 = $('#exitNo'), x = $('#exitX');
-  const live = promoSaleLive();
+  const live = saleLive();
   const trialDone = freeLeft() <= 0;
   if (t) t.textContent = trialDone
     ? L3('1,900원 맛보기부터 시작해 볼까요?', '1,900ウォンのお試しから始めてみませんか？', 'Start with the ₩1,900 taste pass?', '要從 1,900 韓元嚐鮮開始嗎？')
@@ -13338,7 +13357,7 @@ function maybeShowPwaBanner() {
   try { sessionStorage.setItem(PWA_BANNER_KEY, '1'); } catch (e) {}
   renderPwaBanner();
   const x = $('#pwaBannerX');
-  const closeBanner = () => { box.dataset.closed = '1'; box.hidden = true; document.body.classList.remove('pwabanner-on'); };
+  const closeBanner = () => { box.dataset.closed = '1'; box.hidden = true; };
   if (x) x.onclick = () => { closeBanner(); track('pwa_banner_close', {}); };
   const go = $('#pwaBannerGo'), tx = $('#pwaBannerTx');
   if (go) go.onclick = async () => {
@@ -13348,8 +13367,8 @@ function maybeShowPwaBanner() {
     go.textContent = L3('알겠어요', '了解', 'Got it', '知道了');
     go.onclick = closeBanner;
   };
-  setTimeout(() => { if (box && !box.dataset.closed) { box.hidden = false; document.body.classList.add('pwabanner-on'); } }, 900);
-  setTimeout(() => { if (box && !box.hidden) { box.hidden = true; document.body.classList.remove('pwabanner-on'); } }, 11000);
+  /* 푸터 위 일반 흐름 블록이라 첫 화면·샘플 버튼·하단 바를 가리지 않는다 — 닫기 전까지 푸터 위에 그대로 둔다(자동 숨김 없음) */
+  setTimeout(() => { if (box && !box.dataset.closed) box.hidden = false; }, 900);
 }
 
 /* ================================================================
@@ -13357,7 +13376,7 @@ function maybeShowPwaBanner() {
    ① 옛사진 1:1 복원 전/후 비교(실물 복원 샘플 · ~12.31 이벤트 기간에만)
    ② 무료 1장 vs 24컷 롤 패스 한눈 비교 (ko=리틀리 / 그 외=검로드 $5)
    모바일(≤940px)·앱 모드에서는 CSS로 항상 숨김(.pcCard{display:none}).
-   ①은 restoreEventLive(), ②는 promoSaleLive()·passActive()에 맞춰 렌더한다. */
+   ①·② 모두 이벤트 기간(restoreEventLive = saleLive) 기준 3,900원, ②는 passActive()에 맞춰 렌더한다. */
 /* PC 인기 필름 4종 2×2 격자 — 대표 샘플 '노을 골목'을 실제 WebGL로 현상한 정적 썸네일(assets/pc-pick-*.jpg).
    조합은 샘플에서 픽셀 색차가 가장 뚜렷한 4종(실측 평균색 거리 최대): GOLD 200 · TRI-X 400(흑백) · BUDAPEST 2014 · DISPOSABLE 1998.
    누르면 그 필름이 바로 적용된다 — 클래식은 무드를 끄고 단독, 신상 무드는 100% 단독. */
@@ -13558,7 +13577,7 @@ function bindPcExtras() {
   const buy = document.getElementById('pcPassBuy');
   if (buy) buy.onclick = () => {
     track('pc_pass_cta_click', {channel: LANG === 'ko' ? 'littly' : 'gumroad', lang: LANG,
-      price: LANG === 'ko' ? (promoSaleLive() ? 3900 : 5900) : 5});
+      price: LANG === 'ko' ? (saleLive() ? 3900 : 5900) : 5});
   };
   const pm = document.getElementById('pcPassMore');
   if (pm) pm.onclick = () => { track('pc_pass_details_click', {lang: LANG}); openPaywall('pc_pass'); };
@@ -13639,7 +13658,10 @@ document.documentElement.classList.remove('i18n-pending');
 window.addEventListener('resize', () => {
   if (state.img && state.mode === 'single') render();
   syncPanelSticky();
+  try { syncMbarVisibility(); } catch (e) {}
 });
+/* 스크롤하면 샘플 버튼이 하단 바 자리 위로 올라온 순간부터 하단 고정 바 표시(첫 화면에서는 숨김) */
+window.addEventListener('scroll', () => { try { syncMbarVisibility(); } catch (e) {} }, {passive: true});
 </script>
 </body>
 </html>
