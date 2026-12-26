@@ -4559,6 +4559,40 @@ const PASS_CODE_HASHES_5 = [
 "dca67fed5b1f9f47"
 ];
 
+/* 7일 체험 코드(DR7-2026-XXXXXX) 30개의 SHA-256 앞 16자리 해시 — 평문은 저장소 밖 work/promo-7day-codes-20261226/darkroom-dr7-30.txt 에만 있다 (2026-12-26) */
+const PASS_CODE_HASHES_7D = [
+"73aaa5b4869ccfdc",
+"fae91798d5617b7f",
+"fc3b722d8799ad05",
+"e24f9d7bc7f9f219",
+"5cac0368f3a15d44",
+"066337e1078f0d9c",
+"176185621a298113",
+"e008772d77c878da",
+"7948f6e74f0dd787",
+"b1308a1bd44ff440",
+"530da63d0a4bd9df",
+"6af90a9735c5ba4a",
+"8e09dd9dabc00caf",
+"6ca6115f692f86a7",
+"31936e8b57744d9f",
+"37ce0cd7b9e7a591",
+"20f0bbdfbce6ceaf",
+"0a6aaf2aee9ff7be",
+"144b21925725fba8",
+"055d515f6cf2cd0b",
+"3c1fdb75670fef15",
+"a6312a6a26819390",
+"56353e0c1babeee6",
+"a29361efe2c4fb4c",
+"d35f34a8e95a09a5",
+"6d7de93dcc367102",
+"80eed0ed38e41e1a",
+"2836b498a4bfd2a1",
+"8a7d02a1e5b85c52",
+"95e10c8164ec0231"
+];
+
 /* ------------------------------------------------------------------ state */
 const state = {
   /* 2단 레이어 — 위: 스페셜 시네마 무드(고를 때만 얹힌다), 아래: 클래식 베이스 필름(Portra 400).
@@ -8632,7 +8666,10 @@ const PASS = {
      구매자 영수증·Library에 붙는 라이선스 키(8-8-8-8 대문자)로 24컷을 충전한다. */
   gumroadUrl: GUMROAD_PASS_URL,
   codeHashes: PASS_CODE_HASHES,
-  codeHashes5: PASS_CODE_HASHES_5
+  codeHashes5: PASS_CODE_HASHES_5,
+  codeHashes7d: PASS_CODE_HASHES_7D,
+  trial7Days: 7,            /* 7일 체험 코드(DR7-2026-XXXXXX): 입력 시각부터 7일 (2026-12-26) */
+  trial7Cuts: 10            /* 7일 체험 코드 충전 컷 — 최대 10컷 */
 };
 
 const PASS_KEY = 'dd-rollpass-v1';
@@ -8641,14 +8678,17 @@ function loadPassStore() {
   try {
     const raw = JSON.parse(localStorage.getItem(PASS_KEY) || 'null');
     if (raw && typeof raw === 'object') {
+      const t7 = (raw.trial7 && typeof raw.trial7 === 'object' && +raw.trial7.exp)
+        ? {left: Math.max(0, Math.min(PASS.trial7Cuts, +raw.trial7.left || 0)), exp: +raw.trial7.exp} : null;
       return {
         freeUsed: Math.max(0, Math.min(PASS.freeLimit, +raw.freeUsed || 0)),
         cuts: Math.max(0, +raw.cuts || 0),
-        used: Array.isArray(raw.used) ? raw.used.filter(x => typeof x === 'string') : []
+        used: Array.isArray(raw.used) ? raw.used.filter(x => typeof x === 'string') : [],
+        trial7: t7
       };
     }
   } catch (e) {}
-  return {freeUsed: 0, cuts: 0, used: []};
+  return {freeUsed: 0, cuts: 0, used: [], trial7: null};
 }
 let passStore = loadPassStore();
 
@@ -8667,7 +8707,12 @@ function loadShareBonus() {
 function saveShareBonus(b) { try { localStorage.setItem(SHARE_BONUS_KEY, JSON.stringify(b)); } catch (e) {} }
 const shareBonusLeft = () => loadShareBonus().left;
 const freeLeft = () => Math.max(0, PASS.freeLimit - passStore.freeUsed) + shareBonusLeft();
-const passActive = () => passStore.cuts > 0;
+/* 7일 체험(DR7) 잔여 컷·만료 — 만료 시각이 지나면 남은 체험 컷은 자동 0이 되고, 기존 유료 컷(passStore.cuts)은 그대로 보존된다. */
+const trial7Left = () => (passStore.trial7 && passStore.trial7.exp > Date.now())
+  ? Math.max(0, Math.min(PASS.trial7Cuts, +passStore.trial7.left || 0)) : 0;
+const cutBalance = () => Math.max(0, +passStore.cuts || 0) + trial7Left();
+function fmtYmd(ms) { const d = new Date(ms), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+const passActive = () => cutBalance() > 0;
 const canExport = () => freeLeft() > 0 || passActive();
 
 /* --- 전환 업그레이드 (2026-12-19): 무료 1장 소진 후 600px 워터마크 체험 · 유료 전용 잠금 --- */
@@ -8736,6 +8781,7 @@ const RECIPES_KEY = 'dd-recipes-v1';
 function escapeHtml(s2) { return String(s2).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
 
 function syncPassState() {
+  if (passStore.trial7 && passStore.trial7.left > 0 && passStore.trial7.exp <= Date.now()) { passStore.trial7.left = 0; savePassStore(); }
   state.passOwned = passActive();
   state.freeExports = freeLeft();
   try { renderMkOption(); } catch (e) {}
@@ -8746,10 +8792,18 @@ function syncPassState() {
 }
 
 function updatePassText() {
-  const cuts = passStore.cuts;
+  const cuts = cutBalance();
+  const t7 = trial7Left();
   const el = $('#passText');
   if (el) {
-    if (passActive()) el.innerHTML = L3(`롤 패스 <b>${cuts}컷</b> 남음 · 고화질 저장 가능`,
+    if (t7 > 0) {
+      const d7 = fmtYmd(passStore.trial7.exp);
+      const plus7 = passStore.cuts > 0 ? L3(` · 롤 패스 ${passStore.cuts}컷`, `・ロールパス${passStore.cuts}カット`, ` · roll pass ${passStore.cuts}`, ` · 通行證 ${passStore.cuts} 張`) : '';
+      el.innerHTML = L3(`7일 체험 <b>${t7}컷</b> 남음${plus7} · ${d7}까지 · 고화질 저장 가능`,
+        `7日間トライアル <b>残り${t7}カット</b>${plus7}・${d7}まで・高画質保存OK`,
+        `<b>${t7}</b> trial shots left${plus7} · until ${d7} · full-quality save`,
+        `7 天體驗剩 <b>${t7} 張</b>${plus7} · 至 ${d7} · 可高畫質儲存`);
+    } else if (passActive()) el.innerHTML = L3(`롤 패스 <b>${cuts}컷</b> 남음 · 고화질 저장 가능`,
       `ロールパス <b>残り${cuts}カット</b>・高画質保存OK`, `<b>${cuts}</b> shots left on your roll pass · full-quality save`, `底片通行證剩 <b>${cuts} 張</b> · 可高畫質儲存`);
     else if (freeLeft() > 0) el.innerHTML = L3(`무료 체험 <b>${freeLeft()}장</b> 남음`,
       `無料体験 <b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> free ${freeLeft() === 1 ? 'shot' : 'shots'} left`, `免費體驗剩 <b>${freeLeft()} 張</b>`);
@@ -8762,7 +8816,9 @@ function updatePassText() {
   }
   const rt = $('#rollPassText');
   if (rt) {
-    if (passActive()) rt.innerHTML = L3(`롤 패스 <b>활성</b> · ${cuts}컷 남음`,
+    if (t7 > 0) rt.innerHTML = L3(`7일 체험 <b>활성</b> · ${t7}컷 남음`,
+      `7日間トライアル <b>有効</b>・残り${t7}カット`, `7-day trial <b>active</b> · ${t7} shots left`, `7 天體驗<b>啟用中</b> · 剩 ${t7} 張`);
+    else if (passActive()) rt.innerHTML = L3(`롤 패스 <b>활성</b> · ${cuts}컷 남음`,
       `ロールパス <b>有効</b>・残り${cuts}カット`, `Roll pass <b>active</b> · ${cuts} shots left`, `底片通行證<b>啟用中</b> · 剩 ${cuts} 張`);
     else if (freeLeft() > 0) rt.innerHTML = L3(`24컷 묶음 현상 · 무료 체험 ${freeLeft()}장 남음`,
       `24カット一括現像・無料体験残り${freeLeft()}枚`, `24-shot sheet · ${enShots(freeLeft())} left`, `24 張批次顯影 · 免費體驗剩 ${freeLeft()} 張`);
@@ -8770,8 +8826,8 @@ function updatePassText() {
       `24カット一括現像・<b>ロールパス</b>が必要`, `24-shot sheet · <b>roll pass</b> required`, '24 張批次顯影 · 需要<b>底片通行證</b>');
   }
   /* 롤 패스는 유효기간이 없다는 안내와 백업 코드 입구는 남은 컷이 있을 때만 보인다 */
-  const kb = $('#passBackupBtn'); if (kb) kb.hidden = !passActive();
-  const kn = $('#passKeepNote'); if (kn) kn.style.display = passActive() ? 'flex' : 'none';
+  const kb = $('#passBackupBtn'); if (kb) kb.hidden = !(passStore.cuts > 0);
+  const kn = $('#passKeepNote'); if (kn) kn.style.display = passStore.cuts > 0 ? 'flex' : 'none';
   try { syncBackupUI(); } catch (e) {}
   try { updateLastOneNote(); } catch (e) {}
   try { updateTrialUI(); } catch (e) {}
@@ -8865,8 +8921,10 @@ function updateHeroCta() {
   const l = $('#heroCtaLabel'), s = $('#heroCtaSub'), h = $('#heroCtaHint'), st = $('#stepsToggleLabel');
   if (l) l.textContent = L3('내 사진 올리기', '写真を選ぶ', 'Upload a photo', '上傳我的照片');
   if (s) {
-    if (passActive()) s.textContent = L3(`롤 패스 ${passStore.cuts}컷 남음 · 고화질 저장`,
-      `ロールパス残り${passStore.cuts}カット・高画質保存`, `${passStore.cuts} shots left · full quality`, `底片通行證剩 ${passStore.cuts} 張 · 高畫質儲存`);
+    if (trial7Left() > 0) { const t7n = trial7Left(); s.textContent = L3(`7일 체험 ${t7n}컷 남음 · 고화질 저장`,
+      `7日間トライアル残り${t7n}カット・高画質保存`, `${t7n} trial shots left · full quality`, `7 天體驗剩 ${t7n} 張 · 高畫質儲存`); }
+    else if (passActive()) s.textContent = L3(`롤 패스 ${cutBalance()}컷 남음 · 고화질 저장`,
+      `ロールパス残り${cutBalance()}カット・高画質保存`, `${cutBalance()} shots left · full quality`, `底片通行證剩 ${cutBalance()} 張 · 高畫質儲存`);
     else if (freeLeft() > 0) s.textContent = L3(`무료 ${freeLeft()}장 · 서버 전송 없음`,
       `無料${freeLeft()}枚・サーバー送信なし`, `${enShots(freeLeft())} · no upload`, `免費 ${freeLeft()} 張 · 不上傳伺服器`);
     else if (APP_MODE) s.textContent = L3('무료 체험 완료', '無料体験終了', 'Free trial finished', '免費體驗已用完');
@@ -8909,8 +8967,10 @@ function updateMobileBar() {
   const bar = $('#mbar'), info = $('#mbarInfo'), sub = $('#mbarSub'), go = $('#mbarGo');
   if (!bar || !info || !go) return;
   if (state.mode !== 'single') { bar.classList.remove('on'); return; }
-  if (passActive()) info.innerHTML = L3(`롤 패스 <b>${passStore.cuts}컷</b> 남음`,
-    `ロールパス <b>残り${passStore.cuts}カット</b>`, `<b>${passStore.cuts}</b> shots left on your pass`, `底片通行證剩 <b>${passStore.cuts} 張</b>`);
+  if (trial7Left() > 0) info.innerHTML = L3(`7일 체험 <b>${trial7Left()}컷</b> 남음`,
+    `7日間トライアル <b>残り${trial7Left()}カット</b>`, `<b>${trial7Left()}</b> trial shots left`, `7 天體驗剩 <b>${trial7Left()} 張</b>`);
+  else if (passActive()) info.innerHTML = L3(`롤 패스 <b>${cutBalance()}컷</b> 남음`,
+    `ロールパス <b>残り${cutBalance()}カット</b>`, `<b>${cutBalance()}</b> shots left on your pass`, `底片通行證剩 <b>${cutBalance()} 張</b>`);
   else if (freeLeft() === 1) info.innerHTML = APP_MODE
     ? L3('<b>마지막 1장</b> 남았어요', '<b>残り1枚</b>です', '<b>One free shot</b> left', '<b>只剩 1 張</b>')
     : L3(
@@ -8985,9 +9045,9 @@ function updateResultCta() {
   if (btn && tx) {
     if (passActive()) {
       if (ic) ic.textContent = '⬇';
-      tx.textContent = L3(`PNG 원본 저장 (${passStore.cuts}컷 남음)`, `PNG原本を保存（残り${passStore.cuts}カット）`,
-        `Save PNG original (${passStore.cuts} left)`, `儲存 PNG 原檔（剩 ${passStore.cuts} 張）`);
-      btn.onclick = () => { track('result_cta_save_click', {state: 'pass', cuts_left: passStore.cuts}); exportSingle('png'); };
+      tx.textContent = L3(`PNG 원본 저장 (${cutBalance()}컷 남음)`, `PNG原本を保存（残り${cutBalance()}カット）`,
+        `Save PNG original (${cutBalance()} left)`, `儲存 PNG 原檔（剩 ${cutBalance()} 張）`);
+      btn.onclick = () => { track('result_cta_save_click', {state: 'pass', cuts_left: cutBalance()}); exportSingle('png'); };
     } else if (n > 0) {
       if (ic) ic.textContent = '⬇';
       tx.textContent = L3(`무료 1장 저장 · PNG 원본 (${n}장 남음)`, `無料1枚を保存 · PNG原本（残り${n}枚）`,
@@ -9094,10 +9154,17 @@ function updateSampleCta() {
 
 /* 내보내기 1회 = 1컷. 롤 패스가 있으면 컷에서, 없으면 무료 체험 1장에서 차감. */
 function chargeExport() {
+  const t7 = trial7Left();
+  if (t7 > 0) {                      /* 7일 체험 컷을 먼저 쓰고, 유료 컷(passStore.cuts)은 보존한다 */
+    passStore.trial7.left = Math.max(0, t7 - 1);
+    savePassStore(); syncPassState();
+    track('pass_cut_used', {cuts_left: cutBalance(), trial7: 1});
+    return true;
+  }
   if (passActive()) {
     passStore.cuts -= 1;
     savePassStore(); syncPassState();
-    track('pass_cut_used', {cuts_left: passStore.cuts});
+    track('pass_cut_used', {cuts_left: cutBalance()});
     return true;
   }
   const sb = loadShareBonus();
@@ -9349,6 +9416,17 @@ async function redeemPassCode(raw, from) {
     track('pass_code_fail', {reason: 'used', from: from || 'code_modal'});
     return {ok: false, kind: 'pass', reason: 'used'};
   }
+  /* 7일 체험 코드(DR7-2026-XXXXXX): 입력 시각부터 7일 · 최대 10컷. 유료 컷(passStore.cuts)은 건드리지 않고 따로 보관한다 */
+  const is7d = (PASS.codeHashes7d || []).indexOf(h) !== -1;
+  if (is7d) {
+    const exp7 = Date.now() + PASS.trial7Days * 864e5;
+    passStore.trial7 = {left: PASS.trial7Cuts, exp: exp7};
+    passStore.used.push(h);
+    lastRedeemAdded = PASS.trial7Cuts; lastRedeemIs5 = false;
+    savePassStore(); syncPassState();
+    track('pass_code_redeemed', {cuts: PASS.trial7Cuts, product: 'trial7', from: from || 'code_modal'});
+    return {ok: true, kind: 'pass', cuts: cutBalance(), added: PASS.trial7Cuts, product: 'trial7', exp: exp7};
+  }
   /* 5컷 맛보기 코드(DR5-2026-XXXXXX)는 5컷, 24컷 코드·검로드 키는 24컷 충전 */
   const is5Cut = (PASS.codeHashes5 || []).indexOf(h) !== -1;
   if (isGumroadKey || PASS.codeHashes.indexOf(h) !== -1 || is5Cut) {
@@ -9401,6 +9479,14 @@ async function redeemCodeFromUrl() {
   urlCodeBusy = false;
   stripUrlCodeParam();
   if (r.ok && r.kind === 'pass') {
+    if (r.product === 'trial7') {
+      const d7 = fmtYmd(r.exp);
+      toast(L3(`🎟️ 7일 체험 10컷 충전 완료 · ${d7}까지`,
+        `🎟️ 7日間トライアル 10カットをチャージ完了・${d7}まで`,
+        `🎟️ 7-day trial loaded · 10 shots until ${d7}`,
+        `🎟️ 7 天體驗已加值 10 張 · 至 ${d7}`));
+      return r;
+    }
     const n = r.added || PASS.cutsPerPass;
     toast(L3(`🔑 1초 만에 자동 충전 완료 · ${n}컷이 바로 적용됐어요`,
       `🔑 1秒で自動チャージ完了・${n}カットをすぐ適用しました`,
@@ -9522,7 +9608,16 @@ function openCodeEntry(opts) {
         }
         return;
       }
-      if (r.ok) {
+      if (r.ok && r.product === 'trial7') {
+        const d7 = fmtYmd(r.exp);
+        msg.className = 'codemsg ok';
+        msg.textContent = L3(`7일 체험 10컷이 충전되었습니다! ${d7}까지 사용할 수 있어요.`,
+          `7日間トライアル10カットをチャージしました！${d7}まで使えます。`,
+          `7-day trial loaded — 10 shots usable until ${d7}.`,
+          `7 天體驗已加值 10 張！可使用至 ${d7}。`);
+        toast(L3(`🎟️ 7일 체험 10컷 충전 · ${d7}까지`, `🎟️ 7日間トライアル10カット・${d7}まで`, `🎟️ 7-day trial · 10 shots until ${d7}`, `🎟️ 7 天體驗 10 張 · 至 ${d7}`));
+        setTimeout(() => close(true), 900);
+      } else if (r.ok) {
         const n = r.added || PASS.cutsPerPass;
         const is5 = r.product === 'pass5';
         msg.className = 'codemsg ok';
@@ -10691,7 +10786,7 @@ function renderPayExtras() {
   /* #23 잔여 3컷 이하 재충전 안내 (페이월 상단) */
   const lt = $('#payLowTop');
   if (lt) {
-    const show = !APP_MODE && passActive() && passStore.cuts <= 3;
+    const show = !APP_MODE && passStore.cuts > 0 && passStore.cuts <= 3;
     lt.hidden = !show;
     if (show) lt.innerHTML = L3('💳 잔여 <b>' + passStore.cuts + '컷</b> · 재충전 특가 <b>' + (saleLive() ? '3,900원' : '5,900원') + '</b> →',
       '💳 残り<b>' + passStore.cuts + 'カット</b>・追加購入 <b>' + (saleLive() ? '3,900ウォン' : '5,900ウォン') + '</b> →',
@@ -10744,7 +10839,7 @@ function renderSavedStrips() {
 /* ---- #23 잔여 3컷 이하 — 조용한 '잔여 N컷 · 재충전 특가' 프롬프트 ---- */
 function updateLowBalance() {
   const el = $('#lowBalanceNote'); if (!el) return;
-  const show = !APP_MODE && passActive() && passStore.cuts <= 3;
+  const show = !APP_MODE && passStore.cuts > 0 && passStore.cuts <= 3;
   el.hidden = !show;
   if (!show) return;
   const sale = saleLive();
@@ -13502,10 +13597,14 @@ function renderPcExtras() {
       const ow = q('pcPassOwned');
       if (ow) {
         ow.hidden = !owned;
-        ow.innerHTML = L3(`🎟️ 24컷 롤 패스 이용 중 · 남은 <b>${passStore.cuts}컷</b>`,
-          `🎟️ 24カットロールパス利用中・残り<b>${passStore.cuts}カット</b>`,
-          `🎟️ 24-shot roll pass active · <b>${passStore.cuts}</b> shots left`,
-          `🎟️ 24 張底片通行證使用中 · 剩 <b>${passStore.cuts} 張</b>`);
+        if (trial7Left() > 0 && passStore.cuts === 0) ow.innerHTML = L3(`🎟️ 7일 체험 이용 중 · 남은 <b>${trial7Left()}컷</b>`,
+          `🎟️ 7日間トライアル利用中・残り<b>${trial7Left()}カット</b>`,
+          `🎟️ 7-day trial active · <b>${trial7Left()}</b> shots left`,
+          `🎟️ 7 天體驗使用中 · 剩 <b>${trial7Left()} 張</b>`);
+        else ow.innerHTML = L3(`🎟️ 24컷 롤 패스 이용 중 · 남은 <b>${cutBalance()}컷</b>`,
+          `🎟️ 24カットロールパス利用中・残り<b>${cutBalance()}カット</b>`,
+          `🎟️ 24-shot roll pass active · <b>${cutBalance()}</b> shots left`,
+          `🎟️ 24 張底片通行證使用中 · 剩 <b>${cutBalance()}</b> 張`);
       }
       const act = q('pcvActions');
       if (act) act.hidden = owned;
