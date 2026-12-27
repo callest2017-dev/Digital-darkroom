@@ -342,10 +342,18 @@
     position:absolute; top:12px; z-index:3; font-size:10px; letter-spacing:.16em;
     padding:5px 9px; border-radius:4px; background:rgba(10,10,12,.62);
     border:1px solid rgba(255,255,255,.14); color:#e9e3da; backdrop-filter:blur(4px);
-    pointer-events:none;
+    pointer-events:auto; cursor:pointer; appearance:none; font-family:inherit; line-height:1.2;
+    touch-action:manipulation; transition:background .15s, border-color .15s, color .15s, opacity .15s;
   }
+  .tag:hover, .tag:focus-visible{background:rgba(10,10,12,.84); border-color:rgba(255,255,255,.36)}
+  .tag:focus-visible{outline:1px solid var(--amber); outline-offset:2px}
   .tag.before{left:12px}
   .tag.after{right:12px; color:var(--amber); border-color:rgba(216,185,138,.4)}
+  /* 2026-12-27 BEFORE · 필름 라벨을 실제 뷰 토글 버튼으로 — 누르면 그 뷰(원본/결과), 다시 누르면 분할 비교. 켜진 쪽은 반전 강조, 반대쪽은 흐리게(dim)만 두고 계속 누를 수 있다 */
+  .tag.on{background:#e9e3da; color:#151517; border-color:#e9e3da}
+  .tag.after.on{background:var(--amber); color:#1a1512; border-color:var(--amber)}
+  .tag.dim{opacity:.42}
+  @media (pointer:coarse){ .tag{padding:8px 12px; font-size:10.5px} }
 
   .stagebar{display:flex; align-items:center; justify-content:space-between; gap:12px;
     padding:12px 4px 0; flex-wrap:wrap}
@@ -747,6 +755,27 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#ffdcd2; transition:.15s}
   .lastone .lo-go:hover{background:rgba(226,85,60,.32); border-color:rgba(226,85,60,.8)}
   @media (max-width:420px){ .lastone{padding:8px 9px 8px 10px; gap:6px} .lastone .lo-tx{font-size:10px} }
+  /* 샘플 사진 저장 안내 — 저장 버튼 아래 얇은 한 줄 (샘플 + 남은 무료 1장 + 패스 없음일 때만) */
+  .samplenote{display:flex; align-items:center; gap:6px; margin-top:9px; padding:7px 10px; border-radius:9px;
+    border:1px dashed rgba(216,185,138,.34); background:rgba(216,185,138,.05);
+    font-size:10.5px; line-height:1.5; color:#c9bda9; letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere}
+  .samplenote[hidden]{display:none}
+  .samplenote .sn-ic{flex:0 0 auto; font-size:11px; opacity:.85}
+  .samplenote .sn-tx{flex:1; min-width:0}
+  .samplenote .sn-tx b{color:#f0d9b4; font-weight:600}
+  @media (max-width:420px){ .samplenote{font-size:10px; padding:6px 9px} }
+
+  /* 샘플 저장 확인 모달 — 샘플을 저장하면 남은 무료 1장이 차감된다는 안내 (JS: openSampleSaveConfirm) */
+  .samplecfm .sheet{width:min(400px,100%)}
+  .samplecfm .ssm-badge{display:inline-flex; align-items:center; gap:6px; margin:0 auto 10px; padding:4px 11px;
+    border-radius:999px; border:1px solid rgba(216,185,138,.45); background:rgba(216,185,138,.10);
+    color:var(--amber); font-size:10px; letter-spacing:.12em; font-weight:600}
+  .samplecfm h2{letter-spacing:.04em; line-height:1.45}
+  .samplecfm .ssm-lead{margin:12px 0 0; font-size:12.5px; line-height:1.7; color:#d9d1c4; word-break:keep-all; overflow-wrap:anywhere; text-align:left}
+  .samplecfm .ssm-lead b{color:#ffd9a8; font-weight:600}
+  .samplecfm .ssm-actions{display:flex; flex-direction:column; gap:8px; margin-top:16px}
+  .samplecfm .ssm-actions .btn{width:100%; margin:0; justify-content:center}
+  .samplecfm .ssm-note{margin:12px 0 0; font-size:10px; line-height:1.55; color:var(--dim)}
 
   /* 현상 완료 직후 결과 화면의 저장 CTA — 결과 바로 아래에서 '무료 1장 저장'을 한 번에 누르고,
      다음 단계(24컷 패스 페이월)로 자연스럽게 잇는 한 줄 안내 (내 사진 결과에서만 표시) */
@@ -1494,6 +1523,9 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   body.lightStage .stagebar .meta b{color:#3a3226}
   body.lightStage .frame .tag{background:rgba(255,252,244,.78); color:#2b241b; border-color:rgba(50,38,20,.22)}
   body.lightStage .frame .tag.after{color:#8a5a1c; border-color:rgba(180,130,50,.5)}
+  body.lightStage .frame .tag:hover, body.lightStage .frame .tag:focus-visible{background:rgba(255,252,244,.96); border-color:rgba(50,38,20,.45); color:#2b241b}
+  body.lightStage .frame .tag.on{background:#2b241b; color:#fff8ea; border-color:#2b241b}
+  body.lightStage .frame .tag.after.on{background:#8a5a1c; color:#fff8ea; border-color:#8a5a1c}
   body.lightStage .bgBtn{background:#f3ecdf; border-color:#d3c6ae; color:#5d5342}
   body.lightStage .stageTools .btn{background:#f3ecdf; border-color:#d3c6ae; color:#4a4133}
   /* #51·#54·#59 새 옵션 · #52 16:9 영화 자막 프레임 옵션 */
@@ -2247,8 +2279,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="frame" id="frame">
           <canvas id="view"></canvas>
           <canvas id="viewFast" aria-hidden="true"></canvas>
-          <div class="tag before" id="tagBefore">BEFORE</div>
-          <div class="tag after" id="tagAfter">PORTRA 400</div>
+          <button type="button" class="tag before" id="tagBefore" aria-label="원본 보기" aria-pressed="false">BEFORE</button>
+          <button type="button" class="tag after" id="tagAfter" aria-label="필름 결과 보기" aria-pressed="false">PORTRA 400</button>
         </div>
       </div>
       </div><!-- /.stageStick -->
@@ -2614,6 +2646,10 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="lastone" id="lastOne" data-i18n-skip hidden>
           <span class="lo-tx" id="lastOneTx"></span>
           <button class="lo-go" id="lastOneGo" type="button"></button>
+        </div>
+        <!-- 샘플 사진을 보고 있을 때만 — 저장하면 남은 무료 1장을 쓴다는 얇은 한 줄 안내 (JS: updateSampleSaveNote) -->
+        <div class="samplenote" id="sampleSaveNote" data-i18n-skip hidden>
+          <span class="sn-ic" aria-hidden="true">🖼️</span><span class="sn-tx" id="sampleSaveNoteTx"></span>
         </div>
         <div class="contest" id="contest" data-i18n-skip>
           <div class="eyebrow">RECIPE CONTEST · ~2026.12.31</div>
@@ -3049,6 +3085,21 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="codemsg" id="codeMsg"></div>
     <button class="btn primary" id="codeApply" data-i18n-skip>코드 충전하기</button>
     <div class="note" id="codeNote" data-i18n-skip>코드는 1회용입니다 · 리틀리 코드(24컷 / 5컷 맛보기)와 검로드 라이선스 키를 모두 쓸 수 있고, 충전한 컷은 이 브라우저에 저장됩니다</div>
+  </div>
+</div>
+
+<!-- 샘플 저장 확인 — 지금 보는 사진이 예시 샘플이면 남은 무료 1장이 차감된다는 것을 저장 전에 알린다 (JS: openSampleSaveConfirm) -->
+<div class="modal samplecfm" id="sampleSaveModal" role="dialog" aria-modal="true" aria-labelledby="ssmTitle" data-i18n-skip>
+  <div class="sheet">
+    <button class="closem" id="ssmClose" type="button" aria-label="닫기">×</button>
+    <span class="ssm-badge" id="ssmBadge"></span>
+    <h2 id="ssmTitle"></h2>
+    <p class="ssm-lead" id="ssmLead"></p>
+    <div class="ssm-actions">
+      <button class="btn primary" id="ssmMine" type="button"></button>
+      <button class="btn ghost2" id="ssmProceed" type="button"></button>
+    </div>
+    <p class="ssm-note" id="ssmNote"></p>
   </div>
 </div>
 
@@ -7090,7 +7141,37 @@ function setSplit(x) {
 function setView(v) {
   state.view = v;
   document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === v));
+  syncViewTags();
   render();
+}
+/* 2026-12-27 BEFORE · 필름 라벨(#tagBefore/#tagAfter)을 #seg 와 같은 뷰 토글 버튼으로 동기화한다.
+   지금 뷰(on): 원본 보기 → BEFORE, 결과 보기 → 필름 라벨. 반대쪽은 흐리게(dim)만 두고 계속 누를 수 있다. */
+function syncViewTags() {
+  const tb = $('#tagBefore'), ta = $('#tagAfter');
+  if (tb) {
+    tb.classList.toggle('on', state.view === 'before');
+    tb.classList.toggle('dim', state.view === 'after');
+    tb.setAttribute('aria-pressed', state.view === 'before' ? 'true' : 'false');
+  }
+  if (ta) {
+    ta.classList.toggle('on', state.view === 'after');
+    ta.classList.toggle('dim', state.view === 'before');
+    ta.setAttribute('aria-pressed', state.view === 'after' ? 'true' : 'false');
+  }
+}
+/* 라벨 탭 = 뷰 토글 — 지금 그 뷰면 분할 비교로 되돌리고, 아니면 그 뷰로 전환.
+   pointerdown 은 #frame 분할선 드래그로 번지지 않게 stopPropagation (state.split 값은 그대로). */
+function bindViewTags() {
+  const tb = $('#tagBefore'), ta = $('#tagAfter');
+  if (tb) tb.setAttribute('aria-label', L3('원본 보기', '元写真を見る', 'Show original', '看原圖'));
+  if (ta) ta.setAttribute('aria-label', L3('필름 결과 보기', '仕上がりを見る', 'Show the film result', '看底片成品'));
+  [[tb, 'before'], [ta, 'after']].forEach(([el, v]) => {
+    if (!el) return;
+    const toggle = () => setView(state.view === v ? 'split' : v);
+    el.addEventListener('pointerdown', e => e.stopPropagation());
+    el.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+  });
+  syncViewTags();
 }
 
 /* #2 누르고 있으면 원본 — 미리보기 손가락/포인터 홀드로 원본↔보정을 번갈아 본다(분할 슬라이더 보조) */
@@ -8869,6 +8950,22 @@ function updateLastOneNote() {
   if (!lastOneTracked) { lastOneTracked = true; track('last_one_view', {free_left: 1}); }
 }
 
+/* 샘플 사진을 보고 있을 때만 — 저장 버튼 아래 얇은 한 줄: 저장하면 남은 무료 1장을 쓴다는 안내.
+   내 사진·패스 보유·무료 소진 후에는 숨긴다(내 사진 저장은 기존 화면 그대로). */
+function updateSampleSaveNote() {
+  const box = $('#sampleSaveNote');
+  if (!box) return;
+  const show = state.mode === 'single' && sampleSaveUsesFree();
+  box.hidden = !show;
+  if (!show) return;
+  const tx = $('#sampleSaveNoteTx');
+  if (tx) tx.innerHTML = L3(
+    '지금 보는 사진은 <b>예시 샘플</b>이에요 · 저장하면 <b>무료 1장</b>을 사용해요',
+    '今見ているのは<b>サンプル写真</b>・保存すると<b>無料1枚</b>を使います',
+    'This is a <b>sample photo</b> · saving it uses your <b>1 free shot</b>',
+    '目前是<b>範例照片</b> · 儲存會使用<b>免費 1 張</b>');
+}
+
 /* 무료 1장 소진 + 패스 없음 — 600px 워터마크 체험 저장 안내와 '워터마크 제거 + 원본 고화질 저장' 버튼,
    무료 소진 유저 특가 문구(5컷 맛보기 1,900원 · 선착순 10명 24컷 3,900원), 일괄 보정 버튼 문구를 맞춘다. */
 function offerLine() {
@@ -8965,6 +9062,7 @@ function syncMbarVisibility() {
 /* 모바일 하단 고정 버(B) — 어느 위치에서든 현상/저장과 남은 컷 */
 function updateMobileBar() {
   const bar = $('#mbar'), info = $('#mbarInfo'), sub = $('#mbarSub'), go = $('#mbarGo');
+  try { updateSampleSaveNote(); } catch (e) {}
   if (!bar || !info || !go) return;
   if (state.mode !== 'single') { bar.classList.remove('on'); return; }
   if (trial7Left() > 0) info.innerHTML = L3(`7일 체험 <b>${trial7Left()}컷</b> 남음`,
@@ -8989,9 +9087,25 @@ function updateMobileBar() {
         '無料体験<b>終了</b>・24カットロールパス ¥700',
         'Free trial <b>finished</b> · 24-shot pass $5',
         '免費體驗<b>已用完</b> · 24 張底片通行證 NT$150');
-  if (sub) sub.textContent = state.developed
-    ? L3('필름을 바꿔도 여기서 바로 저장', 'フィルムを変えてもここから保存', 'Save anytime, whatever film you pick', '換底片也能在這裡直接存')
-    : L3('11단계 암실 현상 · 약 5초', '11工程の暗室現像・約5秒', '11-step darkroom · about 5s', '11 道暗房程序 · 約 5 秒');
+  /* 샘플을 보고 무료 1장이 남아 있으면 하단 바 보조줄에 '샘플 저장 시 무료 1장 사용'을 먼저 보여 준다.
+     info.innerHTML 를 다시 쓰면 기존 #mbarSub 가 DOM 에서 빠지므로, 실제 DOM 의 .sub 를 찾아 덮어쓰거나 새로 넣는다 */
+  const ssf = sampleSaveUsesFree();
+  const ssfNote = L3('샘플 저장 시 무료 1장 사용', 'サンプル保存で無料1枚を使用', 'Sample save uses your 1 free shot', '儲存範例會用掉免費 1 張');
+  if (sub) sub.textContent = ssf
+    ? ssfNote
+    : (state.developed
+      ? L3('필름을 바꿔도 여기서 바로 저장', 'フィルムを変えてもここから保存', 'Save anytime, whatever film you pick', '換底片也能在這裡直接存')
+      : L3('11단계 암실 현상 · 약 5초', '11工程の暗室現像・約5秒', '11-step darkroom · about 5s', '11 道暗房程序 · 約 5 秒'));
+  if (ssf) {
+    let subEl = info.querySelector('.sub');
+    if (!subEl) {
+      subEl = document.createElement('span'); subEl.className = 'sub';
+      info.appendChild(subEl);
+    }
+    if (!subEl.id) subEl.id = 'mbarSub';
+    subEl.classList.remove('remind');
+    subEl.textContent = ssfNote;
+  }
   if (state.developed) {
     go.textContent = trialWatermarkMode()
       ? L3('600px JPG 저장', '600px JPG保存', 'Save 600px JPG', '儲存 600px JPG')
@@ -9150,6 +9264,70 @@ function updateSampleCta() {
   btn.classList.toggle('on', show);
   const tx = $('#sampleToMineTx');
   if (tx) tx.textContent = sampleCtaLabel();
+}
+
+/* 샘플(state.sampleId) 저장이 지금 '무료 체험 1장'을 소비하는지 — chargeExport 의 차감 순서
+   (7일 체험 컷 → 롤 패스 컷 → 공유 보너스 → 무료 체험)에서 마지막 무료 체험 차감에 닿을 때만 true.
+   내 사진 저장(sampleId 없음)·패스 보유·7일 체험 컷 보유·무료 소진 후 600px 체험 저장은 false. */
+function sampleSaveUsesFree() {
+  if (state.sampleId == null || !state.img) return false;
+  if (trial7Left() > 0) return false;
+  if (passActive()) return false;
+  return freeLeft() > 0;
+}
+
+/* 샘플 저장 확인 모달 — 샘플 저장으로 무료 1장이 차감되기 직전(exportSingle)에만 열린다.
+   true = 샘플 그대로 저장 진행, false = 취소(×·배경·ESC) 또는 '내 사진으로 저장하기'.
+   이 함수 안에서는 무료 1장을 건드리지 않는다. */
+let sampleSaveCfmResolve = null;
+function openSampleSaveConfirm() {
+  return new Promise(resolve => {
+    const modal = $('#sampleSaveModal');
+    if (!modal) { resolve(false); return; }
+    if (sampleSaveCfmResolve) { try { sampleSaveCfmResolve(false); } catch (e) {} sampleSaveCfmResolve = null; }
+    const tx = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    tx('ssmBadge', L3('무료 1장 안내', '無料1枚のご案内', 'FREE SHOT', '免費 1 張提醒'));
+    tx('ssmTitle', L3('샘플 저장에 무료 1장을 써요', 'サンプル保存で無料1枚を使います', 'Saving the sample uses your 1 free shot', '儲存範例會用掉免費 1 張'));
+    tx('ssmLead', L3(
+      '지금 보는 사진은 <b>예시 샘플</b>이에요. 이대로 저장하면 남은 <b>무료 1장</b>이 차감돼요. 내 사진을 올리면 무료 1장으로 <b>내 사진</b>을 원본 화질로 저장할 수 있어요.',
+      '今見ているのは<b>サンプル写真</b>です。そのまま保存すると残りの<b>無料1枚</b>が消費されます。自分の写真を選べば、無料1枚で<b>自分の写真</b>を高画質のまま保存できます。',
+      'You’re viewing a <b>sample photo</b>. Saving it as is spends your remaining <b>1 free shot</b>. Upload your own photo to use the free shot on <b>your picture</b> at full quality.',
+      '目前顯示的是<b>範例照片</b>。直接儲存會消耗剩下的<b>免費 1 張</b>。改選自己的照片，就能用免費 1 張把<b>自己的照片</b>存成原檔畫質。'));
+    tx('ssmMine', L3('내 사진으로 저장하기', '自分の写真で試す', 'Use my own photo', '改用我的照片'));
+    tx('ssmProceed', L3('샘플 그대로 저장 (무료 1장 사용)', 'サンプルのまま保存（無料1枚を使用）', 'Save the sample anyway (uses 1 free shot)', '仍要儲存範例（使用免費 1 張）'));
+    tx('ssmNote', L3('저장하지 않고 닫으면 무료 1장은 그대로 남아요.', '保存せずに閉じれば、無料1枚はそのまま残ります。', 'Close without saving and your free shot stays.', '不儲存直接關閉，免費 1 張會保留。'));
+    const closeBtn = $('#ssmClose');
+    if (closeBtn) closeBtn.setAttribute('aria-label', L3('닫기', '閉じる', 'Close', '關閉'));
+    let done = false;
+    const finish = proceed => {
+      if (done) return;
+      done = true;
+      modal.classList.remove('on');
+      modal.removeEventListener('click', onBackdrop);
+      document.removeEventListener('keydown', onEsc);
+      const bm = $('#ssmMine'), bp = $('#ssmProceed'), bx = $('#ssmClose');
+      if (bm) bm.onclick = null;
+      if (bp) bp.onclick = null;
+      if (bx) bx.onclick = null;
+      if (sampleSaveCfmResolve === finish) sampleSaveCfmResolve = null;
+      resolve(!!proceed);
+    };
+    const onBackdrop = e => { if (e.target === modal) { track('sample_save_confirm_choice', {choice: 'cancel'}); finish(false); } };
+    const onEsc = e => { if ((e.key === 'Escape' || e.key === 'Esc') && modal.classList.contains('on')) { track('sample_save_confirm_choice', {choice: 'cancel'}); finish(false); } };
+    modal.addEventListener('click', onBackdrop);
+    document.addEventListener('keydown', onEsc);
+    const bm = $('#ssmMine'), bp = $('#ssmProceed'), bx = $('#ssmClose');
+    if (bm) bm.onclick = () => {
+      track('sample_save_confirm_choice', {choice: 'mine'});
+      finish(false);
+      const pick = $('#pick'); if (pick) pick.click();   /* 내 사진 선택 창 — 기존 '사진 선택' 버튼과 같은 경로(무료 1장 차감 없음) */
+    };
+    if (bp) bp.onclick = () => { track('sample_save_confirm_choice', {choice: 'proceed'}); finish(true); };
+    if (bx) bx.onclick = () => { track('sample_save_confirm_choice', {choice: 'cancel'}); finish(false); };
+    sampleSaveCfmResolve = finish;
+    modal.classList.add('on');
+    track('sample_save_confirm_view', {free_left: freeLeft()});
+  });
 }
 
 /* 내보내기 1회 = 1컷. 롤 패스가 있으면 컷에서, 없으면 무료 체험 1장에서 차감. */
@@ -11180,6 +11358,12 @@ async function exportSingle(type) {
     }
   }
 
+  /* 샘플(예시) 사진 저장 — 남은 무료 1장을 쓰게 되므로 차감 직전에 한 번 확인한다.
+     내 사진 저장·패스 보유·무료 소진 후 600px 체험 저장은 이 확인 없이 기존 그대로 진행한다. */
+  if (sampleSaveUsesFree()) {
+    const proceed = await openSampleSaveConfirm();
+    if (!proceed) return;                      /* 취소·내 사진 선택 — 무료 1장은 그대로 */
+  }
   if (passActive() || !trial) {
     if (!chargeExport()) return;               /* 24컷 패스 1컷 또는 무료 체험 1장 차감 · 600px 체험 저장은 차감 없음 */
   }
@@ -12141,6 +12325,7 @@ function buildUI() {
   renderContest();
   bindContest();
   document.querySelectorAll('#seg button').forEach(b => b.onclick = () => setView(b.dataset.mode));
+  bindViewTags();
   document.querySelectorAll('#modetabs button').forEach(b => b.onclick = () => setMode(b.dataset.mode, 'tab'));
 
   /* 밀착 인화 — 캔버스나 컷 목록에서 한 컷을 누르면 그 컷만 필름·무드를 바꾼다 */
