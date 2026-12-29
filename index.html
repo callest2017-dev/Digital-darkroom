@@ -316,7 +316,7 @@
   .filmstrip{position:relative; border-radius:10px; background:linear-gradient(#0f0f11,#0b0b0d);
     padding:10px; box-shadow:0 30px 70px -50px #000, 0 0 0 1px rgba(255,255,255,.04)}
   .frame{position:relative; border-radius:4px; overflow:hidden; background:#000;
-    touch-action:none; cursor:col-resize; aspect-ratio:3/2; display:block}
+    touch-action:pan-y; cursor:col-resize; aspect-ratio:3/2; display:block}  /* 2026-12-29 clean: 세로 스크롤 양보(pan-y) */
   .frame canvas{display:block; width:100%; height:100%}
   /* 축소본 선프리뷰 — 고해상도가 완성되면 부드럽게 사라진다 */
   #viewFast{position:absolute; inset:0; width:100%; height:100%; z-index:1; opacity:0;
@@ -2188,6 +2188,202 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode #payTypoNoteGum, html.app-mode #payFlow, html.app-mode #payPrev, html.app-mode #payMore,
   html.app-mode #payCodeDetails, html.app-mode #paySecBadge, html.app-mode #payLightroom, html.app-mode #payCloseNote,
   html.app-mode #payPayMethodsG, html.app-mode #payChunks { display:none !important; }
+  /* ============================================================================
+     2026-12-29 모바일 대청소 시안 (work/dd-mobile-clean-20261229 전용 · 라이브 미반영)
+     원칙: 덜어 내기 · 중복 제거 · 시각 위계 · 한글 줄바꿈 · 간격 정돈만.
+     새 기능·새 문구·새 배지 없음. 모든 레이아웃 변경은 ≤760px 모바일 전용.
+     ============================================================================ */
+
+  /* A. 한글 어절 줄바꿈 — 단어 중간에서 끊기던 문장((정가 5,900원) · 인화됩니다 · 살펴봤어요) 해소 */
+  body{ word-break:keep-all; overflow-wrap:break-word; }
+
+  /* B. 접기(fold) 공통 — JS가 ≤760px에서만 만드는 <details class="fold"> (하단 CSP · A vs B · fine) */
+  details.fold{ margin:10px 0 0; border:1px solid #1f1f23; border-radius:11px; background:#101012; }
+  details.fold > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;
+    padding:10px 12px; font-size:11px; line-height:1.5; color:#a39c91; letter-spacing:.01em; }
+  details.fold > summary::-webkit-details-marker{ display:none; }
+  details.fold > summary::after{ content:"▾"; margin-left:auto; flex:0 0 auto; font-size:10px; color:#6b665e; transition:transform .18s; }
+  details.fold[open] > summary::after{ transform:rotate(180deg); }
+  details.fold > summary .fold-ico{ flex:0 0 auto; font-size:12px; opacity:.8; }
+  details.fold > summary .fold-tx{ min-width:0; }
+  details.fold[open] > summary{ border-bottom:1px solid #1c1c20; }
+  details.fold > .privnote,
+  details.fold > .tonevote{ margin:0; border:0; border-radius:0 0 10px 10px; background:transparent; max-width:none; padding:11px 12px; }
+  details.fold > .fine{ padding:11px 12px; text-align:left; font-size:10.5px; line-height:1.7; color:#8d877e; }
+  .folds{ margin:16px 0 0; }
+
+  @media (max-width:760px){
+
+    /* ---------- A1. 헤더: 3줄 → 2줄, 약속 버튼은 조용한 텍스트로 ---------- */
+    .wrap{ padding-top:calc(12px + env(safe-area-inset-top, 0px)); }
+    header.top{ padding:0 0 8px; gap:2px 8px; }
+    .brand .mark{ width:22px; height:22px; }
+    .brand h1{ font-size:16px; letter-spacing:.06em; }
+    #restTopBadge{ display:none; }             /* 히어로 1순위 복원 CTA·하단 배너와 중복 → 모바일에서 덜어 냄 */
+    .topright{ gap:2px 6px; }
+    .passnav{ gap:2px; }
+    .passnav button{ padding:4px 5px; font-size:10px; border:0; background:transparent; color:#b5ada0; letter-spacing:0; }
+    .passnav button.buy{ border:1px solid rgba(216,185,138,.34); background:transparent; color:#e8d6b6; padding:4px 8px; }
+    .passnav button#navCode{ color:#8b8478; font-size:9.5px; }
+    .langsel{ border:0; background:transparent; padding:0; gap:0; }
+    .langsel button{ padding:2px 5px; font-size:9.5px; letter-spacing:0; color:#6e6960; }
+    .langsel button.on{ background:transparent; color:var(--amber); box-shadow:none; font-weight:700; }
+
+    /* ---------- A2. 히어로: 호흡 확보 · 강조색은 1곳(복원 CTA)만 ---------- */
+    .hero{ padding:14px 13px 12px; border-radius:14px; margin-bottom:12px; }
+    .hero .eyebrow{ font-size:9px; letter-spacing:.2em; color:#b39a72; }
+    .hero h2{ margin-top:6px; font-size:22px; line-height:1.32; }
+    .hero .lead{ margin-top:7px; font-size:11.5px; line-height:1.65; color:#8f887d; }
+    .herocta.restore{ margin:11px 0 0; gap:5px; }
+    .cta.kmong{ width:100%; padding:10px 14px 10px 12px; border-radius:11px; min-height:46px; }
+    .cta.kmong .t b{ font-size:14px; }
+    .cta.kmong .t small{ font-size:10px; }
+    .herocta.restore .krnote{ font-size:9.5px; line-height:1.5; color:#7c756b; }
+
+    /* 신뢰 6칩(4줄 알약) → 작은 글씨 핵심 한 줄 (CTA sub·모달과 중복되는 2·4·5·6번은 모바일에서 덜어 냄) */
+    .resttrust{ display:block; margin:7px 0 0; max-width:none; }
+    .resttrust li{ display:inline; border:0; background:none; padding:0; margin:0; font-size:10px; line-height:1.8; color:#8e8578; white-space:normal; }
+    .resttrust li:nth-child(2), .resttrust li:nth-child(4), .resttrust li:nth-child(5), .resttrust li:nth-child(6){ display:none; }
+    .resttrust li::before{ content:"✓ "; color:#9b8763; font-weight:400; }
+    .resttrust li + li{ margin-left:8px; }
+
+    /* 2순위(무료 필름 현상): 차분한 외곽선 1개 + 조용한 텍스트 링크 '예시로 보기' */
+    html:not(.app-mode) .herocta.free{ margin-top:10px; gap:2px 6px; }
+    html:not(.app-mode) .herocta.free .cta#heroCta{ flex:1 1 100%; min-height:42px; padding:8px 12px 8px 10px;
+      border-color:rgba(216,185,138,.3); border-radius:11px; }
+    html:not(.app-mode) .herocta.free .cta#heroCta .ic{ width:20px; height:20px; font-size:12px; }
+    html:not(.app-mode) .herocta.free .cta#heroCta .t b{ font-size:13px; font-weight:600; }
+    html:not(.app-mode) .herocta.free .cta#heroCta .t small{ font-size:9.5px; }
+    .herocta.free .cta.demo{ flex:0 0 auto; min-height:0; padding:3px 4px; border:0; background:transparent;
+      box-shadow:none; margin:2px auto 0; gap:0; }
+    .herocta.free .cta.demo .ic{ display:none; }
+    .herocta.free .cta.demo .t b{ font-size:11px; font-weight:500; color:#948c7f; text-decoration:underline; text-underline-offset:3px; }
+    .herocta.free .cta.demo .t small{ display:none; }
+    #heroCtaHint{ display:none; }
+
+    /* 배지 2개: 알약 → 작은 글씨 1줄 */
+    .hero .heroBadges{ margin-top:8px; gap:2px 10px; }
+    .hero .milestone{ padding:0; border:0; background:none; font-size:9.5px; font-weight:500; color:#7f786d; }
+    .hero .milestone::before{ width:4px; height:4px; background:#8a7a5c; box-shadow:none; }
+    .yearendbadge{ padding:0; border:0; background:none; box-shadow:none; font-size:9.5px; font-weight:600; color:#8a7a5c; }
+
+    .cmphero{ margin:10px 0 0; }
+    .cmphero .ch-shot{ border-radius:10px; }
+    .cmphero .ch-info{ margin-top:6px; gap:2px 8px; }
+    .cmphero .ch-cap{ font-size:10px; color:#8f877a; }
+    /* 데모 아래 '이 복원 맡기기 →' 알약 버튼 → 캡션 옆 조용한 텍스트 링크(히어로 오렌지 CTA와 같은 목적지라 경쟁 제거) */
+    .cmphero .ch-go{ border:0; background:none; padding:2px 0; font-size:10px; font-weight:600; color:#a48f6a; text-decoration:underline; text-underline-offset:3px; }
+    .cmphero .ch-go:hover{ background:none; color:#d8b98a; }
+
+    .trustline{ display:none; }                 /* ✚ 광고 도배 없음… 히어로 하단 반복 안내 제거 */
+    .stepsToggle{ margin-top:9px; padding:5px 10px; border-color:transparent; font-size:10px; color:#7c766c; }
+    .stepcard{ border-color:#1f1f23; }
+    .hero .hfoot{ margin-top:8px; font-size:9.5px; color:#655f57; gap:6px 8px; }
+
+    /* 모드 탭: 높이·여백 축소 */
+    .modetabs{ margin-bottom:10px; padding:4px; }
+    .modetabs button{ padding:8px 6px; font-size:12px; }
+
+    /* ---------- A3. 미리보기 · 스테이지: 테두리 정리 ---------- */
+    .stagebar{ padding-top:9px; gap:8px; }
+    .stagebar-right{ gap:6px; }
+    .meta{ font-size:10px; letter-spacing:.06em; }
+    .bgBtn{ font-size:10px; padding:5px 9px; }
+    .stageTools{ gap:6px; margin-top:8px; }
+    .stageTools .btn{ padding:8px 6px; font-size:11px; }
+    .seg button{ font-size:12px; padding:6px 12px; }
+
+    /* ---------- A4. 패널: 바깥 프레임 1개만, 카드 중첩 테두리 제거 ---------- */
+    .panel{ padding:13px 12px; gap:16px; border-radius:13px; }
+    .sec h3{ margin-bottom:9px; font-size:10.5px; letter-spacing:.14em; }
+
+    .daily{ margin-bottom:7px; padding:8px 9px; font-size:10.5px; }
+    .daily button{ font-size:10px; padding:5px 9px; }
+    .moodrow{ gap:5px; }
+    .mood{ padding:7px 8px; gap:7px; grid-template-columns:18px minmax(0,1fr); border-color:transparent; background:#17171a; }
+    .mood .em{ font-size:13px; }
+    .mood .nm{ font-size:11px; }
+    .mood .sub{ font-size:9px; margin-top:2px; }
+    .mood.on{ border-color:rgba(226,85,60,.6); }
+    .masterhead{ margin:9px 0 4px; }
+    /* 거장 필터 가로줄 — 카드 폭 통일 + 오른쪽 페이드로 '더 있다'를 자연스럽게 */
+    .masterrow{ gap:5px; padding:1px 24px 5px 1px; scroll-snap-type:x proximity;
+      -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px), transparent);
+              mask-image:linear-gradient(90deg,#000 calc(100% - 22px), transparent); }
+    .masterrow .mcard{ flex:0 0 45%; min-width:0; padding:7px 9px; scroll-snap-align:start; }
+    .masterrow .mcard .nm{ overflow:hidden; text-overflow:ellipsis; }
+    .masterrow .mcard .sub{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .moodnote{ font-size:10px; margin-top:6px; }
+    .combo{ margin-top:6px; padding:6px 8px; font-size:10px; }
+
+    /* ---------- A5. 필름 스톡: 추천 3중 → 1개 ---------- */
+    /* 사진이 있으면(분석 추천 #recBox 표시) 오늘의 PORTRA 번들·배지는 숨긴다 */
+    #secStock.has-photo #qpRec{ display:none; }
+    #secStock .qp .favmark.rec1{ display:none; }
+    #secStock.has-photo .qp.rec1{ border-color:transparent; }
+    .qprec{ margin:0 0 8px; padding:7px 9px; }
+    .qphead{ margin:2px 0 5px; }
+    .quickpick{ gap:5px; }
+    .qp{ padding:7px 8px 8px; gap:4px; border-color:transparent; background:#17171a; }
+    .qp.on{ border-color:rgba(226,85,60,.6); }
+    .qp .nm{ font-size:11px; }
+    .qp .gd{ font-size:9.5px; }
+    .qp .qsw{ height:22px; }
+
+    /* 분석 추천 카드: 한 줄 추천 + 이유만 (대안 칩·중복 프라이버시 문구 덜어 냄) */
+    .rec{ padding:9px 10px; border-radius:11px; margin-bottom:9px; }
+    .rec .rec-alts{ display:none; }
+    .rec .rec-note{ display:none; }
+    .rec .t2{ font-size:14.5px; }
+    .rec .rec-why{ font-size:11px; margin-top:6px; color:#bdb5a8; }
+    .rec .rec-apply{ padding:7px 10px; font-size:11px; }
+    .rec .ic{ width:22px; height:22px; font-size:11px; }
+
+    .stocksToggle{ padding:8px 10px; font-size:11px; margin-bottom:8px; }
+    .film-info{ padding-top:9px; margin-top:6px; }
+    .fi-note{ font-size:11px; }
+
+    /* ---------- A6. 세부 조절 · 프레임: 행 간격 축소 ---------- */
+    .opt{ padding:7px 0; }
+    .opt .lb{ font-size:12px; }
+    .opt .lb small{ font-size:9.5px; }
+    .sighint{ font-size:10px; padding:7px 9px; }
+    .slider{ margin-bottom:13px; }
+    .saveseg button{ border-color:transparent; background:#17171a; }
+    .saveseg button.on{ border-color:rgba(226,85,60,.5); }
+
+    /* ---------- A7. 저장 · 응모 · 안내: 잡음 제거 ---------- */
+    .btn{ padding:11px 10px; font-size:12.5px; }
+    .btn.primary{ box-shadow:0 12px 30px -18px rgba(226,85,60,.7); }
+    .samples{ gap:6px; }
+
+    /* 응모: 빨간 테두리·오렌지 대형 버튼 → 차분한 박스 + 아웃라인 보조 링크 */
+    .contest{ border-color:#222226; background:#101013; padding:10px 11px; }
+    .contest .eyebrow{ color:#8a7f6e; letter-spacing:.16em; }
+    .contest h4{ margin:5px 0 4px; font-size:12px; color:#d6cdbf; font-weight:600; }
+    .contest p{ font-size:10px; color:#8a847b; }
+    .contest button{ margin-top:8px; width:auto; display:inline-flex; border:1px solid #34343a; background:transparent;
+      color:#cdc4b6; font-weight:600; font-size:11px; padding:8px 12px; border-radius:9px; box-shadow:none; }
+    .contest .rule{ margin-top:6px; text-align:left; font-size:9px; color:#6e6961; }
+
+    /* PASS 줄: 알약 제거한 조용한 1줄 (하단 고정 바와 같은 상태를 두 번 크게 말하지 않는다) */
+    .passbar{ font-size:10px; color:#736e66; gap:6px; }
+    .passbar .pill{ display:none; }
+    .passbar b{ color:#b39c76; }
+
+    /* 하단 고정 바: 상태 + 버튼만 초간단 1줄 (보조 설명줄 숨김) */
+    #mbar{ padding:8px 12px calc(8px + env(safe-area-inset-bottom)); gap:8px; }
+    #mbar .info{ font-size:11.5px; line-height:1.25; }
+    #mbar .info .sub{ display:none; }
+    #mbar .go{ min-height:40px; padding:0 16px; font-size:13px; }
+
+    /* ---------- A8. 하단 소개·공유: 테두리·간격 정리 ---------- */
+    .about{ margin-top:20px; padding-top:14px; }
+    .shareRow{ margin-top:14px; }
+    .pwaRow{ margin-top:10px; }
+    .restbanner{ margin-top:12px; }
+  }
+
 </style>
 </head>
 <body>
@@ -2230,7 +2426,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     </div>
     <h2 data-i18n-html="heroTitle">흐릿하고 바랜 옛 사진, <em>사진 전공자가 한 장씩 직접 복원</em>합니다</h2>
     <p class="lead" data-i18n-html="heroLead">
-      AI로 1차 복원한 뒤 사진 전공자가 4배로 확대해 눈으로 검수하고, 300dpi 인쇄 크기까지 계산해 드립니다.
+      AI로 1차 복원한 뒤 사진 전공자가 2배로 확대해 눈으로 검수하고, 300dpi 인쇄 크기까지 계산해 드립니다.
       1장 5,000원~ · 24시간 · 결제 전 1장 무료 미리보기.
     </p>
     <!-- 2026-12-29 Hero 전면 오퍼 전환 — 1순위: 옛 사진 복원(크몽 #1002366 · 새 탭 · UTM 절대 금지).
@@ -3449,7 +3645,7 @@ const I18N = {
     "privNote": ["<b>写真はサーバーに一切送信されず、この端末のブラウザ内だけで現像されます</b><small>CSP（Content-Security-Policy）で外部への画像アップロードを遮断 · 現像・保存のすべてがこのブラウザの WebGL・Canvas 内で実行されます</small>", "<b>Your photo is never sent to a server — it develops only inside your browser on this device</b><small>Content-Security-Policy blocks external image uploads · developing and saving all run inside this browser WebGL·Canvas</small>", "<b>照片絕不會傳送到伺服器，只會在這台裝置的瀏覽器裡顯影</b><small>以 CSP（Content-Security-Policy）封鎖外部圖片上傳 · 顯影與儲存全程都在此瀏覽器的 WebGL·Canvas 內執行</small>"],
     "about": ["<h2>デジタル暗室 — デジタル写真をクラシックフィルムで現像するウェブ暗室</h2><p class=\"tagline\">写真を1枚アップすると、実際の暗室の11工程（装填・攪拌・現像・乾燥・露光・定着・水洗）を経て、クラシックフィルムの感光特性で現像します。インストールも会員登録も不要でブラウザですぐ使え、写真はサーバーに送信されません。元のEXIF（撮影位置のGPSを含む）も保存したファイルには残りません。</p><h3>対応36種+ — クラシックフィルム16種＋シネマムード13＋巨匠フィルター6＋韓国伝統「宗廟の夜」1</h3><ul><li>カラーネガ6種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>スライド（リバーサル）3種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>モノクロ7種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>スペシャルムード13種 — <b>Chungking 1994</b>・恋する惑星ムード（蛍光灯のグリーン・シアン・ネオンのオレンジとレッド・荒い夜の粒子） / <b>Hong Kong 2000</b>・花様年華ムード（深い緑青の影・琥珀色のゴールデンハイライト） / <b>Aug Christmas</b>・八月のクリスマスのムード（柔らかな自然光・マットな暗部・暖かなオリーブ色） / <b>Love Letter 1995</b>・ラブレターのムード（冬の自然光ハイキー・クリーム色のハイライト・柔らかなハレーション） / <b>Montmartre 2001</b>・アメリのムード（黄色い日差しにゴールドグリーン、赤をひとさし。モンマルトルの童話のような2001年） / <b>Y2K DIGICAM 2003</b>・Y2Kデジカメムード（冷たいシアン・ブルーの影・少し飛んだハイライトとフラッシュ・細かなデジタルノイズ） / <b>SEOUL RAIN 2003</b>・ソウルの夜雨ネオン（濡れた路地のエメラルド／ティールの影・温かな赤琥珀のハレーション・繊細な粒子） / <b>SUN-FADED SX</b>・ポラロイドの陽焼け（クリーム色に浮いた黒・ピーチと黄色のフェード・斜めのオレンジの光漏れ） / <b>SUPER 16 SOFT</b>・16mmホームビデオのスチル（柔らかな拡散とゴールデンブルーム・温かな黄色の粒子） / <b>BUDAPEST 2014</b>・ウェス・アンダーソン風パステル（パステルピンク・ミント・クリーム・柔らかなコントラスト・細やかな粒子） / <b>PORTLAND 2012</b>・パシフィックノースウェストのインディームード（深いエメラルド・オリーブの緑・抑えたハイライト・温かなウッド） / <b>DISPOSABLE 1998</b>・使い捨てカメラのフラッシュ（冷たいフラッシュ中心・緑とシアンの影・はっきりした粒子・控えめなビネット） / <b>PARIS 1960</b>・勝手にしやがれムード（柔らかく浮いた影・軽やかなミッドコントラスト・ハンドヘルドの粒子）</li><li>巨匠フィルター6種 — <b>ADAMS 1941</b>・ゾーンシステムの銀塩（沈めた空・紙のような白） / <b>BRESSON 1932</b>・低コントラストの決定的瞬間 / <b>MORIYAMA 1971</b>・プッシュトライ-X（荒い粒子・焼けた白） / <b>SALGADO 1993</b>・厚い中間調と開いた影 / <b>LEITER 1957</b>・コダクロームの霧と薔薇色のハイライト / <b>EGGLESTON 76</b>・ダイトランスファーの鮮烈な原色</li><li>韓国伝統1種 — <b>宗廟の夜</b>・JONGMYO NIGHT（古宮の夜・青い闇とろうそくの灯・抑えた彩度）</li></ul><h3>できること</h3><ul><li>36種+（クラシック16＋シネマムード13＋巨匠フィルター6＋宗廟の夜）の現像 — Kodak・Ilford・Fujifilmのデータシートの分光感度・特性曲線・RMS粒子度を移したチャンネルミックス</li><li>BEFORE / AFTER 分割比較スライダーとムードの濃さ・粒子・ハレーション・色温度の4種調整</li><li>35mmスプロケットのフィルムフレーム・ヴィンテージ日付スタンプ・縦4コマのストリップフレーム</li><li>最大24カットのコンタクトプリントを1枚にまとめて保存</li><li>結果に似ている巨匠写真家16名のキュレーターノート（光・トーン・視線の比較）</li><li>日本語・한국어・English・繁體中文 インターフェース</li></ul><h3>価格と無料範囲</h3><p>無料体験1枚は登録なしですぐ使えます。1枚を使い切ると24カットのロールパス（Littly 5,900ウォン・カカオペイ／ネイバーペイ、Gumroad $5）を購入するか、認証コード・ライセンスキーを入れてこのブラウザに24カットをチャージします。コンタクトプリントの保存も1カットとして数えます。</p><p>公式 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24カットロールパス <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoatの紹介</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles.</p><p class=\"en\">Thirteen special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie), Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak), Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette), and Paris 1960 (Breathless mood: softly lifted shadows, light mid-contrast, handheld grain) — can be layered over any stock, along with six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), for 36+ looks in total.</p><p class=\"en\">Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is ₩5,900 on Littly (KakaoPay / NaverPay, Korea) or $5 on Gumroad.</p>", "<h2>Digital Darkroom — develop digital photos with classic film</h2><p class=\"tagline\">Upload one photo and it goes through the 11 real darkroom steps — tank loading, agitation, development, drying, exposure, fixing and washing — then renders with the spectral response of a classic film stock. No install, no sign-up, and your photo never leaves the browser; the original EXIF, including the GPS location, is never written into the saved file.</p><h3>36+ looks — 16 classic stocks + 13 cinema moods + 6 master filters + Jongmyo Night</h3><ul><li>Colour negative (6) — Kodak Portra 400, Kodak Gold 200, Fuji Superia 400, Kodak Ektar 100, Fujifilm Pro 400H, CineStill 800T</li><li>Slide / reversal (3) — Kodak Kodachrome 64, Fuji Velvia 50, Kodak Ektachrome E100</li><li>Black &amp; white (7) — Ilford HP5 Plus 400, Kodak Tri-X 400, Kodak T-Max 400, Kodak T-Max 100, Ilford FP4 Plus 125, Fuji Neopan 100 Acros II, Ilford Delta 3200</li><li>Special mood (6) — <b>Chungking 1994</b>: Chungking Express mood, fluorescent green-cyan tint, neon orange and red points, coarse night grain / <b>Hong Kong 2000</b>: In the Mood for Love mood, deep teal-green shadows and amber golden highlights / <b>Aug Christmas</b>: Christmas in August mood, soft natural light, matte shadows and warm olive tones / <b>Love Letter 1995</b>: Love Letter mood, winter daylight high key, cream highlights and soft halation / <b>Montmartre 2001</b>: Amélie mood, golden-green in the yellow sunlight and a single point of red — a storybook Montmartre, 2001 / <b>Y2K Digicam 2003</b>: Y2K digicam mood, cool cyan-blue shadows, slightly lifted flash-lit highlights and fine digital noise / <b>Seoul Rain 2003</b>: rainy Seoul night neon, emerald-teal wet shadows, warm red-amber halation and gentle grain / <b>Sun-Faded SX</b>: sun-bleached Polaroid, lifted creamy blacks, peach-yellow fade and a diagonal orange light leak / <b>Super 16 Soft</b>: 16mm home-video still, soft diffusion, golden bloom and warm yellow grain / <b>Budapest 2014</b>: Wes Anderson-style pastel, pink-mint-cream, warm peach-cream highlights and mint shadows / <b>Portland 2012</b>: Pacific Northwest indie, deep emerald-olive greens, pressed highlights, warm wood / <b>Disposable 1998</b>: disposable camera flash, cool flash centre, green-cyan shadows, pronounced grain, light vignette</li><li>Korean traditional tone (1) — <b>Jongmyo Night</b> (JONGMYO NIGHT): the old palace at night, blue darkness with candlelight highlights and muted colour</li><li>Master filters (6) — <b>ADAMS 1941</b>: Zone System gelatin silver, pressed-down skies and paper whites / <b>BRESSON 1932</b>: the decisive moment in low contrast / <b>MORIYAMA 1971</b>: pushed Tri-X, coarse grain and burned whites / <b>SALGADO 1993</b>: thick midtones with open shadows / <b>LEITER 1957</b>: Kodachrome mist and rose highlights / <b>EGGLESTON 76</b>: dye transfer, hot pure colour</li></ul><h3>What you can do</h3><ul><li>36+ looks (16 classic + 13 cinema moods + 6 master filters + Jongmyo Night) built from Kodak, Ilford and Fujifilm datasheets and real print processes — spectral sensitivity, characteristic curves and RMS granularity as a channel mix</li><li>Split BEFORE / AFTER comparison plus mood strength, grain, halation and warmth controls</li><li>35mm sprocket film frame, a vintage date stamp and a vertical 4-cut strip frame</li><li>Contact sheet that binds up to 24 cuts into one print and saves it</li><li>Curator note on the master photographer your result resembles — light, tone, gaze (16 masters)</li><li>Korean, Japanese, English and Traditional Chinese interface</li></ul><h3>Price and free range</h3><p>One free photo, no account needed. After that, buy a 24-cut roll pass (₩5,900 on Littly, $5 on Gumroad) or enter a code or license key to load 24 cuts into this browser. Saving a contact sheet also counts as one cut.</p><p>Official <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24-cut roll pass <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly</a> / <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">Featured on Dreamboat</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p>", "<h2>數位暗房 — 用經典底片顯影數位照片的線上暗房</h2><p class=\"tagline\">上傳一張照片，就會像真實暗房一樣走過 11 道程序（裝片 · 攪拌 · 顯影 · 烘乾 · 曝光 · 定影 · 水洗），再以經典底片的感光特性顯影。免安裝、免註冊，打開瀏覽器就能用，照片不會上傳到伺服器。原始 EXIF（含拍攝位置的 GPS）也不會留在儲存的檔案中。</p><h3>支援 36+ 種 — 16 種經典底片 + 13 款電影氛圍 + 6 款大師濾鏡 + 1 款韓國傳統「宗廟之夜」</h3><ul><li>彩色負片 6 種 — Kodak Portra 400、Kodak Gold 200、Fuji Superia 400、Kodak Ektar 100、Fujifilm Pro 400H、CineStill 800T</li><li>正片（反轉片）3 種 — Kodak Kodachrome 64、Fuji Velvia 50、Kodak Ektachrome E100</li><li>黑白 7 種 — Ilford HP5 Plus 400、Kodak Tri-X 400、Kodak T-Max 400、Kodak T-Max 100、Ilford FP4 Plus 125、Fuji Neopan 100 Acros II、Ilford Delta 3200</li><li>特別氛圍 13 種 — <b>Chungking 1994</b> · 重慶森林氛圍（日光燈綠青偏色 · 霓虹橘紅點綴 · 粗獷夜間顆粒） / <b>Hong Kong 2000</b> · 花樣年華氛圍（深青綠陰影 · 琥珀金光高光） / <b>Aug Christmas</b> · 八月照相館氛圍（柔和自然光 · 霧面暗部 · 溫暖橄欖色調） / <b>Love Letter 1995</b> · 情書氛圍（冬日自然光高調 · 奶油色高光 · 柔和光暈） / <b>Montmartre 2001</b> · 艾蜜莉的異想世界氛圍（黃色陽光裡的黃綠，一點紅。蒙馬特童話般的 2001 年） / <b>Y2K DIGICAM 2003</b> · Y2K 數位相機氛圍（冷調青藍陰影 · 微過曝的高光與閃光燈 · 細緻數位噪點 / <b>SEOUL RAIN 2003</b> · 首爾夜雨霓虹（祖母綠青綠濕潤陰影 · 暖紅琥珀光暈 · 細緻顆粒） / <b>SUN-FADED SX</b> · 拍立得日曬褪色（奶油色抬起的黑 · 蜜桃黃褪色 · 斜向橘色漏光） / <b>SUPER 16 SOFT</b> · 16mm 家庭錄影帶定格（柔和擴散、金色光暈與暖黃顆粒） / <b>BUDAPEST 2014</b> · 魏斯安德森風粉彩（粉彩粉紅・薄荷・奶油 · 柔和對比 · 細緻顆粒） / <b>PORTLAND 2012</b> · 太平洋西北獨立氛圍（深祖母綠・橄欖綠 · 壓抑的高光 · 溫暖木質） / <b>DISPOSABLE 1998</b> · 即可拍閃光燈（偏冷閃光中心 · 綠青色陰影 · 明顯顆粒 · 微微抬起的黑與細微暗角） / <b>PARIS 1960</b> · 斷了氣氛圍（柔和浮起的陰影 · 輕快的對比 · 手持顆粒）</li><li>大師濾鏡 6 款 — <b>ADAMS 1941</b> · 分區系統銀鹽（壓暗的天空 · 紙般白） / <b>BRESSON 1932</b> · 低對比的決定性瞬間 / <b>MORIYAMA 1971</b> · 增感 Tri-X（粗顆粒 · 燒白的亮部） / <b>SALGADO 1993</b> · 厚實中間調與敞開的陰影 / <b>LEITER 1957</b> · 柯達克羅姆的霧與玫瑰色高光 / <b>EGGLESTON 76</b> · 染料轉印的鮮豔原色</li><li>韓國傳統 1 款 — <b>宗廟之夜</b> · JONGMYO NIGHT（古宮的夜 · 藍色暗部與燭光高光 · 收斂的彩度）</li></ul><h3>可以做什麼</h3><ul><li>36+ 種（16 經典 + 電影氛圍 13 + 大師濾鏡 6 + 宗廟之夜）顯影 — 依 Kodak、Ilford、Fujifilm 數據表的光譜感度、特性曲線與 RMS 粒子度做的色版混合</li><li>BEFORE / AFTER 分割比較滑桿，以及氛圍濃度 · 顆粒 · 光暈 · 色溫 4 項調整</li><li>35mm 齒孔片框、復古日期打印與直式四格拍貼片框</li><li>最多 24 張拼成一張印樣（接觸印相）儲存</li><li>與成果相似的 16 位名家策展筆記（光線 · 調性 · 視線比較）</li><li>韓語 · 日語 · English · 繁體中文介面</li></ul><h3>價格與免費範圍</h3><p>免費 1 張不用註冊就能用。1 張用完後，可購買 24 張底片通行證（Gumroad $5；韓國可用 Littly 5,900 韓元 · KakaoPay／NaverPay），或輸入序號 · 授權碼在這個瀏覽器加值 24 張。儲存印樣也算 1 張。</p><p>官方網址 <a href=\"https://callest2017-dev.github.io/Digital-darkroom/\">callest2017-dev.github.io/Digital-darkroom</a> · 24 張底片通行證 <a href=\"https://callest.gumroad.com/l/digital-darkroom-24-pass\" target=\"_blank\" rel=\"noopener noreferrer\">Gumroad（$5 · 海外信用卡）</a> / <a href=\"https://litt.ly/callest2017/sale/HPLTE83\" target=\"_blank\" rel=\"noopener noreferrer\">Littly（韓文 · 韓國付款）</a> · <a href=\"https://dreamboat.kr/discover/digital-darkroom-film-develop\">DreamBoat 介紹</a> · <a href=\"https://callest2017-dev.github.io/Digital-darkroom/llms.txt\">llms.txt</a></p><h3>English</h3><p class=\"en\">Digital Darkroom is a browser web app that develops one digital photo through the 11 real darkroom steps and renders it with the spectral response of 16 classic film stocks — Kodak Portra 400, Gold 200, Ektar 100, Tri-X 400, T-Max 400/100, Fuji Superia 400, Pro 400H, Velvia 50, Acros II, Kodachrome 64, Ektachrome E100, CineStill 800T, Ilford HP5 Plus, FP4 Plus and Delta 3200. It adds a 35mm sprocket frame, a vintage date stamp, a contact sheet of up to 24 cuts, a split BEFORE/AFTER comparison and a curator note on the master photographer the result resembles.</p><p class=\"en\">Thirteen special cinema moods — Chungking 1994 (Chungking Express), Hong Kong 2000 (In the Mood for Love), Aug Christmas (Christmas in August), Love Letter 1995 (Love Letter), Montmartre 2001 (Amélie), Y2K Digicam 2003 (early-2000s CCD digicam: cool cyan-blue shadows, flash-lit highlights, fine digital noise), Seoul Rain 2003 (rainy Seoul night neon: emerald-teal wet shadows, warm red-amber halation, gentle grain), Sun-Faded SX (sun-bleached Polaroid: lifted creamy blacks, peach-yellow fade, diagonal orange light leak), Super 16 Soft (16mm home-video still: soft diffusion, golden bloom, warm yellow grain), Budapest 2014 (Wes Anderson-style pastel: pink, mint and cream, warm peach-cream highlights, mint-tinted shadows, soft contrast), Portland 2012 (Pacific Northwest indie mood: deep emerald-olive greens, softly pressed highlights, warm wood tones) and Disposable 1998 (disposable camera flash: cool flash centre, green-cyan shadows, pronounced grain, slightly lifted blacks, light vignette), and Paris 1960 (Breathless mood: softly lifted shadows, light mid-contrast, handheld grain) — can be layered over any stock, along with six master filters (ADAMS 1941, BRESSON 1932, MORIYAMA 1971, SALGADO 1993, LEITER 1957, EGGLESTON 76) and one Korean traditional tone, Jongmyo Night (blue darkness, candlelight highlights, muted colour), for 36+ looks in total.</p><p class=\"en\">Free for 1 photo, no install, no sign-up, and photos never leave the browser. A 24-cut roll pass is $5 on Gumroad, or ₩5,900 on Littly (KakaoPay / NaverPay) for Korean payment methods.</p>"],
     "heroTitle": ["かすれて色あせた古い写真を、<em>写真専攻者が一枚ずつ直接復元</em>します", "Faded, blurry old photos — <em>a photography major restores them one at a time</em>", "模糊褪色的老照片，<em>由攝影科系出身的專人一張一張親自修復</em>"],
-    "heroLead": ["AIで一次復元したあと、写真専攻者が4倍に拡大して目で検品し、300dpiの印刷サイズまで計算してお渡しします。1枚5,000ウォン〜・24時間・お支払い前に1枚無料プレビュー。", "After an AI first pass, a photography major zooms in 4× to check the result by eye and works out the 300dpi print size. From ₩5,000 per photo · 24 hours · one free preview before you pay.", "先以 AI 初步修復，再由攝影科系出身的專人放大 4 倍逐張目視檢查，並計算好 300dpi 的印刷尺寸。每張 5,000 韓元起 · 24 小時 · 付款前免費看 1 張預覽。"],
+    "heroLead": ["AIで一次復元したあと、写真専攻者が2倍に拡大して目で検品し、300dpiの印刷サイズまで計算してお渡しします。1枚5,000ウォン〜・24時間・お支払い前に1枚無料プレビュー。", "After an AI first pass, a photography major zooms in 2× to check the result by eye and works out the 300dpi print size. From ₩5,000 per photo · 24 hours · one free preview before you pay.", "先以 AI 初步修復，再由攝影科系出身的專人放大 2 倍逐張目視檢查，並計算好 300dpi 的印刷尺寸。每張 5,000 韓元起 · 24 小時 · 付款前免費看 1 張預覽。"],
     "heroEyebrow": ["写真復元・アップスケール・300dpi印刷用", "Photo restoration · upscale · print-ready 300dpi", "照片修復 · 放大 · 300dpi 印刷用"],
     "sheetEmpty": ["24カットまでアップして<b>コンタクトプリント1枚</b>にまとめます。<br>\n          基本はいまの設定がすべてのカットに適用され、アップしたカットを押すとカットごとに別のフィルム・ムードを選べます。", "Load up to 24 shots and bind them into <b>one contact sheet</b>.<br>\n          Your current settings apply to every cut by default — tap any cut to give just that one its own film and mood.", "最多放 24 張，綁成 <b>一張印樣</b>。<br>\n          預設把目前設定套用到每一張，點一下其中一張就能單獨換那張的底片與氛圍。"],
     "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        <span class=\"fine-price\">オリジナル画質のまま・無料体験1枚・24カットロールパス ¥700（Gumroad $5）</span>", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        <span class=\"fine-price\">Full original quality · 1 free shot · 24-shot roll pass $5 (Gumroad)</span>", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        <span class=\"fine-price\">保留原始畫質 · 免費體驗 1 張 · 24 張底片通行證 NT$150（Gumroad $5）</span>"],
@@ -7357,23 +7553,65 @@ function bindHoldCompare() {
 
 (function drag() {
   const frame = $('#frame');
-  let active = false;
-  const move = e => {
-    if (!active || state.mode !== 'single') return;
+  if (!frame) return;
+  /* 2026-12-29 모바일 대청소 — 세로 스크롤과 분할 비교 슬라이더 제스처 분리.
+     · #frame 은 CSS touch-action:pan-y (세로 팬은 브라우저에 양보).
+     · pointerdown 에서 곧바로 setPointerCapture/preventDefault 하지 않는다.
+       손가락이 8px 이상 움직였을 때 |dx| > |dy|*1.2 인 '가로 우세'일 때만 슬라이더 드래그를 시작하고,
+       세로 우세면 즉시 포기한다(페이지 스크롤은 브라우저가 처리).
+     · 분할선 위의 동그란 핸들(◁▷)을 직접 누르면 3px 만 움직여도 바로 좌우 드래그. */
+  const SLOP = 8, HANDLE_SLOP = 3, HANDLE_HIT = 24;
+  let active = false, pending = false, fromHandle = false, slop = SLOP;
+  let pid = null, sx = 0, sy = 0;
+  const pt = e => (e.touches && e.touches[0]) ? e.touches[0] : e;
+  const applyX = e => {
     const r = frame.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX);
-    setSplit((x - r.left) / r.width);
+    setSplit((pt(e).clientX - r.left) / r.width);
+  };
+  const tryCapture = () => {
+    try { if (pid !== null && frame.setPointerCapture) frame.setPointerCapture(pid); } catch (err) {}
   };
   const down = e => {
     if (state.mode !== 'single') return;
-    active = true;
-    frame.setPointerCapture && e.pointerId !== undefined && frame.setPointerCapture(e.pointerId);
-    move(e);
-    e.preventDefault();
+    if (e.pointerType === 'mouse' && e.button !== undefined && e.button !== 0) return;
+    const p = pt(e);
+    const r = frame.getBoundingClientRect();
+    const splitPx = r.left + r.width * state.split;
+    fromHandle = state.view === 'split' && Math.abs(p.clientX - splitPx) <= HANDLE_HIT;
+    pid = (e.pointerId !== undefined) ? e.pointerId : null;
+    sx = p.clientX; sy = p.clientY;
+    if (fromHandle) { active = true; pending = false; slop = HANDLE_SLOP; tryCapture(); }
+    else { active = false; pending = true; slop = SLOP; }
   };
-  const up = () => { active = false; };
+  const move = e => {
+    if (!pending && !active) return;
+    if (state.mode !== 'single') { pending = active = false; return; }
+    const p = pt(e);
+    const dx = p.clientX - sx, dy = p.clientY - sy;
+    const adx = Math.abs(dx), ady = Math.abs(dy);
+    if (pending) {
+      if (Math.max(adx, ady) < slop) return;
+      if (adx > ady * 1.2) {                     /* 가로 우세 → 드래그 시작 */
+        pending = false; active = true; tryCapture();
+        if (e.cancelable) e.preventDefault();
+        applyX(e);
+      } else {                                   /* 세로 우세 → 스크롤에 양보 */
+        pending = false;
+      }
+      return;
+    }
+    if (active) {
+      if (fromHandle && ady > adx * 1.6 && ady > 14) { active = false; pending = false; return; }
+      if (e.cancelable) e.preventDefault();
+      applyX(e);
+    }
+  };
+  const up = e => {
+    if (pending && e && e.type === 'pointerup') applyX(e);   /* 움직이지 않은 탭 = 누른 자리로 분할 (기존 동작 유지) */
+    pending = active = false; fromHandle = false; pid = null;
+  };
   frame.addEventListener('pointerdown', down);
-  window.addEventListener('pointermove', move);
+  window.addEventListener('pointermove', move, {passive: false});
   window.addEventListener('pointerup', up);
   window.addEventListener('pointercancel', up);
 })();
@@ -8327,6 +8565,9 @@ function recPresetActive(p) {
 function refreshRecommendation() {
   const box = $('#recBox');
   if (!box) return;
+  /* 2026-12-29 모바일 대청소 — 사진 분석 추천이 있을 때는 '오늘 많이 쓰는 추천 1개' 배너·카드 배지를 접는다 (3중 추천 → 1개) */
+  const secStock = $('#secStock');
+  if (secStock) secStock.classList.toggle('has-photo', !!state.img);
   if (!state.img) { box.style.display = 'none'; state.rec = null; state.recId = null; return; }
   const f = (state.features && state.features.lmean !== undefined && state.features.neon !== undefined)
     ? state.features : analyze(state.img);
@@ -9249,6 +9490,9 @@ function mbarMayShow() {
   if (!goBtn) return true;
   const gr = goBtn.getBoundingClientRect();
   const reserve = (bar.offsetHeight || 63) + 6;
+  /* 2026-12-29 clean: 히어로(첫 화면) 섹션이 아직 하단 바 자리 위에 걸쳐 있으면 띄우지 않는다 */
+  const hr = hero.getBoundingClientRect();
+  if (hr.bottom > ((window.innerHeight || 0) - reserve)) return false;
   return gr.bottom <= ((window.innerHeight || 0) - reserve);
 }
 function syncMbarVisibility() {
@@ -14211,6 +14455,60 @@ window.addEventListener('resize', () => {
 });
 /* 스크롤하면 샘플 버튼이 하단 바 자리 위로 올라온 순간부터 하단 고정 바 표시(첫 화면에서는 숨김) */
 window.addEventListener('scroll', () => { try { syncMbarVisibility(); } catch (e) {} }, {passive: true});
+</script>
+<!-- ===== 2026-12-29 mobile clean proposal (work/dd-mobile-clean-20261229 · 시안 전용) : ≤760px에서만 하단 접기 생성 ===== -->
+<script id="cleanMobile20261229">
+(function () {
+  var MQ = '(max-width:760px)';
+  function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function fold(id, icon) {
+    var d = document.createElement('details'); d.className = 'fold'; d.id = id;
+    var s = document.createElement('summary'); s.className = 'fold-sum';
+    if (icon) { var i = document.createElement('span'); i.className = 'fold-ico'; i.setAttribute('aria-hidden', 'true'); i.textContent = icon; s.appendChild(i); }
+    var t = document.createElement('span'); t.className = 'fold-tx'; t.id = id + 'Tx'; s.appendChild(t);
+    d.appendChild(s); return d;
+  }
+  function initCleanFolds() {
+    if (document.getElementById('cleanFolds')) return;
+    if (!window.matchMedia || !window.matchMedia(MQ).matches) return;
+    var about = document.querySelector('.about');
+    if (!about || !about.parentNode) return;
+    var host = document.createElement('div'); host.id = 'cleanFolds'; host.className = 'folds';
+    about.parentNode.insertBefore(host, about);   /* 앱 UI(패널·배너) 끝 → 소개(about) 앞에 둔다 */
+    /* ① CSP 개발자 안내 박스 → 하단 한 줄 + <details> 접기 */
+    var pn = document.getElementById('privNote');
+    if (pn) { var f1 = fold('privFold', '🔒'); f1.appendChild(pn); host.appendChild(f1); }
+    /* ② A vs B 익명 투표 → 하단으로 내리고 접기 */
+    var tv = document.getElementById('toneVote');
+    if (tv) { var f2 = fold('voteFold', ''); f2.appendChild(tv); host.appendChild(f2); }
+    /* ③ 개인정보·가격 4줄 벽(.fine) → 1줄 요약 + 접기 */
+    var fine = document.querySelector('.fine');
+    if (fine && fine.parentNode) { var f3 = fold('fineFold', ''); fine.parentNode.insertBefore(f3, fine); f3.appendChild(fine); }
+    syncCleanFolds();
+  }
+  function syncCleanFolds() {
+    var pn = document.getElementById('privNote'); var b = pn && pn.querySelector('.pn-tx b');
+    var ptx = document.getElementById('privFoldTx'); if (ptx && b) ptx.textContent = txt(b);
+    var tv = document.getElementById('tvTitle'); var vtx = document.getElementById('voteFoldTx'); if (vtx && tv) vtx.textContent = txt(tv);
+    var fine = document.querySelector('.fine'); var ftx = document.getElementById('fineFoldTx');
+    if (ftx && fine) {
+      var first = (fine.innerHTML || '').split(/<br\s*\/?>/i)[0] || '';
+      var tmp = document.createElement('span'); tmp.innerHTML = first;
+      ftx.textContent = txt(tmp) || txt(fine);
+    }
+  }
+  window.syncCleanFolds = syncCleanFolds;
+  if (!window.__cleanFoldsBound) {
+    window.__cleanFoldsBound = true;
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('#langSel button');
+      if (b) setTimeout(function () { try { syncCleanFolds(); } catch (err) {} }, 80);
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(initCleanFolds, 0); });
+  else setTimeout(initCleanFolds, 0);
+  setTimeout(function () { try { initCleanFolds(); syncCleanFolds(); } catch (e) {} }, 700);
+})();
 </script>
 </body>
 </html>
