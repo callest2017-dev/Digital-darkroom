@@ -2248,7 +2248,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     </div>
     <!-- 2026-12-29 배지 정리 — H1 위 과밀 해소: 누적 현상 마일스톤·연말 결산 배지는 2순위 필름 현상 버튼 아래로 내렸다 -->
     <div class="heroBadges" id="heroBadges">
-      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 132건+ 현상 (2026-12-26 기준)</span>
+      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 160건+ 현상 (2026-12-29 기준)</span>
       <button type="button" class="yearendbadge" id="yearendBadge" data-i18n-skip>✨ 2026 연말 결산</button>
     </div>
     <!-- #49 최상단 전후 비교 슬라이더 — 웹: 옛 사진 복원 시연 견본(손상 → 복원 · H1·1순위 CTA와 일치) / ?app=1: 기존 필름 톤 Y2K 2003 견본(JS 분기 · Play 앱 기능 일치) -->
@@ -2961,7 +2961,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <div class="bigsub" id="paySub">무료 체험 <b>1장</b>이 완료되었습니다!<br>24컷 롤 패스로 계속 이용해 보세요.</div>
     <!-- #13 지금 선택한 필름 스톡 맞춤 태그 -->
     <div class="pwstocktag" id="payStockTag" data-i18n-skip hidden></div>
-    <!-- #18 실측 소셜 프루프 (132건+ · 94명 · 2026-12-26) -->
+    <!-- #18 실측 소셜 프루프 (160건+ · 123명 · 2026-12-29) -->
     <div class="pwsocial" id="paySocial" data-i18n-skip hidden></div>
     <!-- #8 무료 1장 소진 시점 — 방금 현상한 사진 미니 썸네일 (결과 캔버스가 없으면 숨김 · JS: syncPayThumb) -->
     <div class="paythumb" id="payThumb" data-i18n-skip hidden>
@@ -3433,7 +3433,7 @@ const I18N = {
     "fine": ["すべての処理は<b>このブラウザ内</b>で完結します・サーバー送信なし<br>\n        元の<b>EXIF・撮影位置（GPS）</b>は保存したファイルに残りません<br>\n        シグネチャーフレームは下のフィルム余白に<b>フィルム名と筆記体の日付</b>だけを焼き込みます<br>\n        <span class=\"fine-price\">オリジナル画質のまま・無料体験1枚・24カットロールパス ¥700（Gumroad $5）</span>", "Everything runs <b>inside this browser</b> · nothing is uploaded<br>\n        Your original <b>EXIF and GPS location</b> are never written into the saved file<br>\n        The signature frame prints only the film name and a handwritten date in the bottom margin<br>\n        <span class=\"fine-price\">Full original quality · 1 free shot · 24-shot roll pass $5 (Gumroad)</span>", "全部處理都在 <b>這個瀏覽器裡</b> 完成 · 不上傳伺服器<br>\n        原始 <b>EXIF 與拍攝位置（GPS）</b>不會留在儲存的檔案中<br>\n        簽名框只在下方片邊印上 <b>底片名稱與手寫日期</b><br>\n        <span class=\"fine-price\">保留原始畫質 · 免費體驗 1 張 · 24 張底片通行證 NT$150（Gumroad $5）</span>"],
     "footer": ["デジタル暗室 · DIGITAL DARKROOM v0.3 — 36種+（クラシック16＋ムード13＋巨匠6＋宗廟の夜）・チャンネルミックス・35mmフレーム・コンタクトプリント", "Digital Darkroom v0.3 — 36+ looks (16 classic + 13 cinema moods + 6 master filters + Jongmyo Night) · channel mix · 35mm frame · contact sheet", "數位暗房 · DIGITAL DARKROOM v0.3 — 36+ 種（16 經典 + 氛圍 13 + 大師 6 + 宗廟之夜）· 色版混合 · 35mm 片框 · 印樣"],
     "heroMini": ["11工程の暗室・巨匠マッチング・フィルムトーン36種+・35mmコンタクトプリント", "11-step darkroom · master match · 36+ film looks · 35mm contact sheet", "11 道暗房程序 · 名家配對 · 36+ 種底片調性 · 35mm 印樣"],
-    "milestone": ["累計132件以上 現像（2026-12-26時点）", "132+ photos developed (as of Dec 26, 2026)", "累計沖洗 132 張以上（2026-12-26 基準）"],
+    "milestone": ["累計160件以上 現像（2026-12-29時点）", "160+ photos developed (as of Dec 29, 2026)", "累計沖洗 160 張以上（2026-12-29 基準）"],
     "payNote": ["購入済みでコードを受け取った方は<b>コードを入力</b>してすぐチャージできます。<br>Littlyは決済後のメールでワンクリックコード、Gumroadはレシートメールのライセンスキーでコードが届きます。", "Already bought one? <b>Enter your code</b> to load it right away.<br>Littly emails the one-click code after payment; Gumroad puts the license key in your receipt email.", "已經購買、拿到序號的話，用 <b>輸入序號</b> 就能立刻加值。<br>Littly 會把一鍵序號寄到付款用的 Email，Gumroad 則把授權碼寄到收據信裡。"]
   },
   "groups": {
@@ -10678,10 +10678,10 @@ function renderPayUiExtras() {
   const soc = $('#paySocial');
   if (soc) {
     soc.hidden = hideAll || APP_MODE;
-    soc.innerHTML = L3('✨ 누적 현상 <b>132건+</b> · <b>94명</b> 이용 · 2026-12-26 기준',
-      '✨ 累計現像 <b>132件+</b>・<b>94名</b>利用・2026-12-26時点',
-      '✨ <b>132+</b> photos developed · <b>94</b> people · as of Dec 26, 2026',
-      '✨ 累計沖洗 <b>132 張+</b> · <b>94 人</b>使用 · 2026-12-26 基準');
+    soc.innerHTML = L3('✨ 누적 현상 <b>160건+</b> · <b>123명</b> 이용 · 2026-12-29 기준',
+      '✨ 累計現像 <b>160件+</b>・<b>123名</b>利用・2026-12-29時点',
+      '✨ <b>160+</b> photos developed · <b>123</b> people · as of Dec 29, 2026',
+      '✨ 累計沖洗 <b>160 張+</b> · <b>123 人</b>使用 · 2026-12-29 基準');
   }
   /* #6 CTA 바로 위 구독 아님 배지 */
   const nosubTx = L3('구독 아님 · 1회 결제 · 자동갱신 없음', 'サブスクなし・1回払い・自動更新なし', 'Not a subscription · one-time payment · no auto-renewal', '非訂閱 · 一次付款 · 無自動續訂');
