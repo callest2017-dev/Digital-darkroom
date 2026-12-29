@@ -1531,7 +1531,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .exitmodal .ex-lead b{color:var(--amber)}
   .exitmodal .ex-opt{display:flex; flex-direction:column; gap:7px; margin-top:10px}
   .exitmodal .ex-opt button,.exitmodal .ex-opt a{appearance:none; cursor:pointer; width:100%; padding:12px 10px; border-radius:10px; font:inherit; font-size:13px; font-weight:700; border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#fff; box-sizing:border-box; display:block; text-align:center; text-decoration:none}
-  .exitmodal .ex-opt button.ghost{border-color:var(--line); background:transparent; color:var(--muted); font-weight:500; font-size:11.5px; padding:9px}
+  .exitmodal .ex-opt button.ghost{border-color:rgba(216,185,138,.42); background:transparent; color:#ded6c8; font-weight:600; font-size:13px; padding:11px}
   .mood .lockmark.dailyfree{color:#1b1510; background:#e6c693; border-color:#f2d9b0}
   /* ---------- steering round 2 (2026-12-19) ---------- */
   .lifeshot{position:fixed; left:50%; top:13%; transform:translate(-50%,-10px) scale(.96); z-index:66; pointer-events:none;
@@ -1691,6 +1691,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .paytrust .ptr-det[open] summary::after{content:"▴"}
   .paytrust .ptr-det summary span{color:#efe6d8}
   .paytrust .ptr-det .ptr-a{margin:4px 0 1px 14px; font-size:10.5px; line-height:1.55; color:#e9e1d3; word-break:keep-all}
+  .paytrust .ptr-withdraw{margin:5px 0 1px 0; font-size:10.5px; line-height:1.55; color:#e9e1d3; word-break:keep-all}
   .wmcmp .sheet{width:min(400px,100%)}
   .wmc-box{position:relative; margin-top:10px; border-radius:11px; overflow:hidden; border:1px solid rgba(216,185,138,.36); background:#0b0b0d; aspect-ratio:3/2}
   .wmc-box canvas{display:block; width:100%; height:100%; object-fit:contain}
@@ -2239,14 +2240,14 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <span class="ic" aria-hidden="true">↗</span>
         <span class="t"><b id="heroKmongLabel">옛 사진 복원 맡기기 (1장 5,000원~)</b><small id="heroKmongSub">크몽 안전결제 · 결제 전 1장 무료 미리보기 · 24시간</small></span>
       </a>
-      <span class="krnote" id="heroKmongNote">표시 금액은 서비스 금액이며, 크몽 결제 단계에서 4.5% 수수료(VAT 포함)가 추가됩니다 · 5,000원 → 약 5,225원</span>
+      <span class="krnote" id="heroKmongNote">표시 금액은 서비스 금액이며, 크몽 결제 단계에서 4.5% 수수료(VAT 포함, 최소 900원)가 추가됩니다 · 5,000원 → 5,900원</span>
     </div>
     <ul class="resttrust" id="restTrust" data-i18n-skip aria-label="복원 서비스 안내">
       <li>사진 전공자 직접 검수</li>
       <li>결과 미리보기 1컷 무료</li>
       <li>원본 파일은 덮어쓰지 않습니다</li>
       <li>마음에 안 들면 그 컷은 결제하지 않습니다</li>
-      <li>원본 납품 후 7일 내 삭제</li>
+      <li>원본 납품 후 5일 내 삭제</li>
       <li>AI 활용 고지</li>
     </ul>
     <!-- 2순위: 무료 필름 현상 (기존 파일 선택·체험 동선 · #heroCta ID · Clarity 데드클릭 핸들러 유지) -->
@@ -3082,6 +3083,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <summary><b>Q.</b> <span id="ptrQ3">기기 변경 시?</span></summary>
           <p class="ptr-a" id="ptrA3">남은 컷은 이 브라우저에 저장돼요. 잔여 컷 백업 코드를 복사해 다른 기기에서 이어 쓰세요.</p>
         </details>
+        <p class="ptr-withdraw" id="ptrWithdraw">청약철회 안내: 디지털 콘텐츠 특성상 무료 체험(미리보기) 제공 후 이용권 코드를 입력·개시하면 청약철회가 제한됩니다. 미사용 코드는 결제일로부터 7일 이내 이메일(callest2017@gmail.com)로 청약철회 요청 시 영업일 3일 이내 전액 환급.</p>
       </div>
       <div class="pwlightroom" id="payLightroom"></div>
       <div class="ptr-maker" id="payMaker">📷 사진 전공 · 직접 찍고 쓰려고 만든 디지털 암실</div>
@@ -3304,6 +3306,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <a id="exitTaste" href="https://litt.ly/callest2017/sale/xC8lqKa" target="_blank" rel="noopener noreferrer">5컷 맛보기 1,900원 보기 →</a>
       <button type="button" id="exitSale">24컷 3,900원 특가 보기 →</button>
       <button type="button" class="ghost" id="exitNo">오늘은 괜찮아요</button>
+      <button type="button" class="ghost" id="exitHide7">7일간 보지 않기</button>
     </div>
   </div>
 </div>
@@ -9217,16 +9220,16 @@ function renderHeroOffer() {
     'Kmong secure checkout · one free preview before you pay · 24 hours',
     'Kmong 安全交易 · 付款前免費看 1 張預覽 · 24 小時'));
   set('#heroKmongNote', L3(
-    '표시 금액은 서비스 금액이며, 크몽 결제 단계에서 4.5% 수수료(VAT 포함)가 추가됩니다 · 5,000원 → 약 5,225원',
-    '表示金額はサービス料金で、Kmongの決済段階で4.5%の手数料（VAT込み）が加算されます · 5,000ウォン → 約5,225ウォン',
-    'Listed price is the service fee; Kmong adds a 4.5% fee (incl. VAT) at checkout · ₩5,000 → about ₩5,225',
-    '標示金額為服務費用，Kmong 結帳時會加收 4.5% 手續費（含 VAT）· 5,000 韓元 → 約 5,225 韓元'));
+    '표시 금액은 서비스 금액이며, 크몽 결제 단계에서 4.5% 수수료(VAT 포함, 최소 900원)가 추가됩니다 · 5,000원 → 5,900원',
+    '表示金額はサービス料金で、Kmongの決済段階で4.5%の手数料（VAT込み・最低900ウォン）が加算されます · 5,000ウォン → 5,900ウォン',
+    'Listed price is the service fee; Kmong adds a 4.5% fee (incl. VAT, min. ₩900) at checkout · ₩5,000 → ₩5,900',
+    '標示金額為服務費用，Kmong 結帳時會加收 4.5% 手續費（含 VAT，最低 900 韓元）· 5,000 韓元 → 5,900 韓元'));
   const trust = [
     L3('사진 전공자 직접 검수', '写真専攻者が直接検品', 'Checked by a photography major', '攝影科系出身者親自檢查'),
     L3('결과 미리보기 1컷 무료', '結果プレビュー1枚無料', '1 free preview cut', '免費預覽 1 張'),
     L3('원본 파일은 덮어쓰지 않습니다', '元のファイルは上書きしません', 'Your original file is never overwritten', '不會覆寫原始檔案'),
     L3('마음에 안 들면 그 컷은 결제하지 않습니다', '気に入らなければそのカットは支払いません', 'Don’t like it? You don’t pay for that cut', '不滿意那一張就不需付款'),
-    L3('원본 납품 후 7일 내 삭제', '原本は納品後7日以内に削除', 'Original deleted within 7 days of delivery', '原檔於交付後 7 天內刪除'),
+    L3('원본 납품 후 5일 내 삭제', '原本は納品後5日以内に削除', 'Original deleted within 5 days of delivery', '原檔於交付後 5 天內刪除'),
     L3('AI 활용 고지', 'AI活用を明記', 'AI use disclosed', '公開說明使用 AI')
   ];
   const lis = document.querySelectorAll('#restTrust li');
@@ -10616,7 +10619,11 @@ function syncPayPreview() {
     ['#ptrA3', L3('남은 컷은 이 브라우저에 저장돼요. 잔여 컷 백업 코드를 복사해 다른 기기에서 이어 쓰세요.',
       '残りカットはこのブラウザに保存されます。残りカットのバックアップコードをコピーして、別の端末で引き継いでください。',
       'Remaining shots stay in this browser. Copy your backup code to continue on another device.',
-      '剩餘張數存在這個瀏覽器。複製剩餘張數備份碼，就能在另一台裝置接著使用。')]
+      '剩餘張數存在這個瀏覽器。複製剩餘張數備份碼，就能在另一台裝置接著使用。')],
+    ['#ptrWithdraw', L3('청약철회 안내: 디지털 콘텐츠 특성상 무료 체험(미리보기) 제공 후 이용권 코드를 입력·개시하면 청약철회가 제한됩니다. 미사용 코드는 결제일로부터 7일 이내 이메일(callest2017@gmail.com)로 청약철회 요청 시 영업일 3일 이내 전액 환급.',
+      '申込撤回（クーリングオフ）案内：デジタルコンテンツの性質上、無料体験（プレビュー）の提供後に利用コードを入力・利用を開始すると申込撤回が制限されます。未使用のコードは決済日から7日以内にメール(callest2017@gmail.com)で申込撤回を請求された場合、営業日3日以内に全額返金します。',
+      'Withdrawal notice: Because this is digital content, the right of withdrawal is limited once the pass code is entered and use begins after the free preview/trial. For an unused code, email callest2017@gmail.com within 7 days of payment to request withdrawal; a full refund follows within 3 business days.',
+      '撤回權（청약철회）說明：數位內容性質，免費體驗（預覽）後輸入並開始使用序號時，撤回權會受到限制。未使用的序號於付款日起 7 天內寄信至 callest2017@gmail.com 申請撤回時，將於 3 個營業日內全額退款。')]
   ];
   for (const [sel, tx] of qa) { const el = $(sel); if (el) el.textContent = tx; }
   try { syncPayCloseNote(); } catch (e) {}
@@ -10870,7 +10877,7 @@ function syncPassOptions() {
     if (showL) {
       low.innerHTML = saleLive()
         ? L3('🎟️ <b>선착순 10명 특가 3,900원</b> · 현재 잔여 자리는 리틀리에서 확인하실 수 있어요 (정가 5,900원 · ~12.31)', '', '', '')
-        : L3('<b>국내 최저가 5,900원</b>', '', '', '');
+        : L3('<b>5,900원</b>', '', '', '');
     }
   }
   /* #1 결제 버튼 바로 위 1줄 요약 — 회원가입 X · 자동결제 X · 5분 내 메일 발송 (한국어 리틀리 카드) */
@@ -13412,8 +13419,8 @@ function setStampStyle(kind, from) {
 
 /* #20·#33 무료 컷 소진 후 재방문/페이월 닫기 시 1회 한정 '1,900원 맛보기부터 시작' 팝업 */
 const EXIT_KEY = 'dd-taste-popup-v1';
-function exitPopupSeen() { try { return localStorage.getItem(EXIT_KEY) === '1'; } catch (e) { return false; } }
-function markExitPopupSeen() { try { localStorage.setItem(EXIT_KEY, '1'); } catch (e) {} }
+function exitPopupSeen() { try { const v = localStorage.getItem(EXIT_KEY); if (!v) return false; if (v === '1') return true; const t = Number(v); return !isNaN(t) && Date.now() < t; } catch (e) { return false; } }
+function markExitPopupSeen(days) { try { localStorage.setItem(EXIT_KEY, days ? String(Date.now() + days * 864e5) : '1'); } catch (e) {} }
 function renderExitPopup() {
   const t = $('#exitTitle'), l = document.querySelector('#exitModal .ex-lead'), e1 = $('#exitTaste'), e2 = $('#exitSale'), e3 = $('#exitNo'), x = $('#exitX');
   const live = saleLive();
@@ -13451,6 +13458,7 @@ function renderExitPopup() {
     '24-shot roll pass $5 →',
     '24 張底片通行證 NT$150 →');
   if (e3) e3.textContent = L3('오늘은 괜찮아요', '今日はやめておきます', 'Not today', '今天先不用');
+  const e4 = $('#exitHide7'); if (e4) e4.textContent = L3('7일간 보지 않기', '7日間表示しない', 'Don’t show for 7 days', '7 天內不再顯示');
   if (x) x.setAttribute('aria-label', L3('닫기', '閉じる', 'Close', '關閉'));
 }
 function maybeShowExitPopup(from) {
@@ -13458,7 +13466,7 @@ function maybeShowExitPopup(from) {
   if (from === 'revisit' && !trialWatermarkMode()) return;
   const m = $('#exitModal'); if (!m) return;
   if (document.querySelector('.modal.on')) return;
-  markExitPopupSeen();
+  markExitPopupSeen(7);
   renderExitPopup();
   m.classList.add('on');
   track('exit_popup_view', {from: from || 'auto', free_left: freeLeft()});
@@ -13487,6 +13495,7 @@ function bindExitPopup() {
   renderExitPopup();
   $('#exitX').onclick = () => closeExitPopup(false);
   $('#exitNo').onclick = () => closeExitPopup(false);
+  const h7 = $('#exitHide7'); if (h7) h7.onclick = () => { markExitPopupSeen(7); closeExitPopup(false); };
   $('#exitTaste').onclick = () => { track('exit_popup_click', {pick: 'taste'}); closeExitPopup(false); };
   $('#exitSale').onclick = () => { track('exit_popup_click', {pick: 'sale'}); closeExitPopup(true, trialWatermarkMode() ? 'offer' : 'header'); };
   m.addEventListener('click', e => { if (e.target === m) closeExitPopup(false); });
