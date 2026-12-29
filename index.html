@@ -9002,10 +9002,10 @@ function updatePassText() {
       `無料体験 <b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> free ${freeLeft() === 1 ? 'shot' : 'shots'} left`, `免費體驗剩 <b>${freeLeft()} 張</b>`);
     else if (APP_MODE) el.innerHTML = L3(`무료 체험 <b>완료</b>`, `無料体験 <b>終了</b>`, `Free trial <b>finished</b>`, `免費體驗<b>已用完</b>`);
     else el.innerHTML = L3(
-      promoSaleLive() ? `무료 체험 <b>완료</b> · 선착순 10명 24컷 3,900원 (정가 5,900원)` : `무료 체험 <b>완료</b> · 24컷 롤 패스 5,900원`,
-      `無料体験 <b>終了</b>・24カットロールパス ¥700`,
-      `Free trial <b>finished</b> · 24-shot roll pass $5`,
-      `免費體驗<b>已用完</b> · 24 張底片通行證 NT$150`);
+      promoSaleLive() ? `체험 1컷 완료 — 23컷 남음 · 선착순 10명 24컷 3,900원 (정가 5,900원)` : `체험 1컷 완료 — 23컷 남음 · 24컷 롤 패스 5,900원`,
+      `体験1カット完了 — 残り23カット・24カットロールパス ¥700`,
+      `1 trial cut done — 23 left · 24-cut roll pass $5`,
+      `體驗 1 張完成 — 剩 23 張 · 24 張底片通行證 NT$150`);
   }
   const rt = $('#rollPassText');
   if (rt) {
@@ -9048,11 +9048,11 @@ function updateLastOneNote() {
   const tx = $('#lastOneTx'), go = $('#lastOneGo');
   if (tx) tx.innerHTML = L3(
     (saleLive()
-      ? '<b>마지막 1장</b> 남았어요 · 첫 10명 3,900원 · 1컷 약 163원'
-      : '<b>마지막 1장</b> 남았어요 · 24컷 5,900원(1컷 약 246원)') + tail,
-    '<b>残り1枚</b>です・24カットロールパス $3.99（先着10名・通常$5）' + tail,
-    '<b>One free shot</b> left · 24 shots $3.99 (first 10 · list $5)' + tail,
-    '<b>只剩 1 張</b> · 24 張底片通行證 $3.99（前 10 名・原價 $5）' + tail);
+      ? '<b>첫 1컷 완료</b> · 이번이 마지막 무료 1장 · 첫 10명 3,900원 · 1컷 약 163원'
+      : '<b>첫 1컷 완료</b> · 이번이 마지막 무료 1장 · 24컷 5,900원(1컷 약 246원)') + tail,
+    '<b>1カット完了</b>・無料は最後の1枚・24カットロールパス $3.99（先着10名・通常$5）' + tail,
+    '<b>1 shot done</b> · last free shot · 24 shots $3.99 (first 10 · list $5)' + tail,
+    '<b>已完成 1 張</b> · 最後 1 張免費 · 24 張底片通行證 $3.99（前 10 名・原價 $5）' + tail);
   if (go) {
     go.textContent = L3('이용권 보기 →', 'パスを見る →', 'See the pass →', '看通行證 →');
     go.setAttribute('aria-label', L3('24컷 롤 패스 이용권 보기', '24カットロールパスを見る',
@@ -9146,10 +9146,10 @@ function updateHeroCta() {
           `無料${freeLeft()}枚・サーバー送信なし`, `${enShots(freeLeft())} · no upload`, `免費 ${freeLeft()} 張 · 不上傳伺服器`);
     else if (APP_MODE) s.textContent = L3('무료 체험 완료', '無料体験終了', 'Free trial finished', '免費體驗已用完');
     else s.textContent = L3(
-      promoSaleLive() ? '무료 체험 완료 · 선착순 10명 24컷 3,900원 (정가 5,900원)' : '무료 체험 완료 · 24컷 패스 5,900원',
-      '無料体験終了・24カットロールパス ¥700',
-      'Free trial finished · 24-shot pass $5',
-      '免費體驗已用完 · 24 張底片通行證 NT$150');
+      promoSaleLive() ? '체험 1컷 완료 — 23컷 남음 · 선착순 10명 24컷 3,900원 (정가 5,900원)' : '체험 1컷 완료 — 23컷 남음 · 24컷 패스 5,900원',
+      '体験1カット完了 — 残り23カット・24カットロールパス ¥700',
+      '1 trial cut done — 23 left · 24-shot pass $5',
+      '體驗 1 張完成 — 剩 23 張 · 24 張底片通行證 NT$150');
   }
   if (h) h.textContent = L3('고르면 바로 스테이지로 넘어가 11단계 현상이 시작됩니다',
     '選ぶとすぐステージへ移動し、11工程の現像が始まります',
@@ -9226,20 +9226,20 @@ function updateMobileBar() {
     ? L3('<b>마지막 1장</b> 남았어요', '<b>残り1枚</b>です', '<b>One free shot</b> left', '<b>只剩 1 張</b>')
     : L3(
         saleLive()
-          ? '<b>마지막 1장</b> 남았어요<span class="sub remind">첫 10명 3,900원 · 1컷 약 163원</span>'
-          : '<b>마지막 1장</b> 남았어요<span class="sub remind">24컷 패스 5,900원 · 1컷 약 246원</span>',
-        '<b>残り1枚</b>です<span class="sub remind">24カットロールパス $3.99（先着10名・通常$5）</span>',
-        '<b>One free shot</b> left<span class="sub remind">24-shot pass $3.99 (first 10 · list $5)</span>',
-        '<b>只剩 1 張</b><span class="sub remind">24 張底片通行證 $3.99（前 10 名・原價 $5）</span>');
+          ? '<b>첫 1컷 완료</b> · 이번이 마지막 무료 1장<span class="sub remind">첫 10명 3,900원 · 1컷 약 163원</span>'
+          : '<b>첫 1컷 완료</b> · 이번이 마지막 무료 1장<span class="sub remind">24컷 패스 5,900원 · 1컷 약 246원</span>',
+        '<b>1カット完了</b> · 無料は最後の1枚<span class="sub remind">24カットロールパス $3.99（先着10名・通常$5）</span>',
+        '<b>1 shot done</b> · last free shot<span class="sub remind">24-shot pass $3.99 (first 10 · list $5)</span>',
+        '<b>已完成 1 張</b> · 最後 1 張免費<span class="sub remind">24 張底片通行證 $3.99（前 10 名・原價 $5）</span>');
   else if (freeLeft() > 0) info.innerHTML = L3(`무료 <b>${freeLeft()}장</b> 남음`,
     `無料<b>残り${freeLeft()}枚</b>`, `<b>${freeLeft()}</b> free ${freeLeft() === 1 ? 'shot' : 'shots'} left`, `免費剩 <b>${freeLeft()} 張</b>`);
   else info.innerHTML = APP_MODE
     ? L3('무료 체험 <b>완료</b>', '無料体験<b>終了</b>', 'Free trial <b>finished</b>', '免費體驗<b>已用完</b>')
     : L3(
-        promoSaleLive() ? '무료 체험 <b>완료</b> · 선착순 10명 24컷 3,900원 (정가 5,900)' : '무료 체험 <b>완료</b> · 24컷 패스 5,900원',
-        '無料体験<b>終了</b>・24カットロールパス ¥700',
-        'Free trial <b>finished</b> · 24-shot pass $5',
-        '免費體驗<b>已用完</b> · 24 張底片通行證 NT$150');
+        promoSaleLive() ? '체험 1컷 완료 — 23컷 남음 · 선착순 10명 24컷 3,900원 (정가 5,900)' : '체험 1컷 완료 — 23컷 남음 · 24컷 패스 5,900원',
+        '体験1カット完了 — 残り23カット・24カットロールパス ¥700',
+        '1 trial cut done — 23 left · 24-shot pass $5',
+        '體驗 1 張完成 — 剩 23 張 · 24 張底片通行證 NT$150');
   /* 샘플을 보고 무료 1장이 남아 있으면 하단 바 보조줄에 '샘플 저장 시 무료 1장 사용'을 먼저 보여 준다.
      info.innerHTML 를 다시 쓰면 기존 #mbarSub 가 DOM 에서 빠지므로, 실제 DOM 의 .sub 를 찾아 덮어쓰거나 새로 넣는다 */
   const ssf = sampleSaveUsesFree();
