@@ -59,7 +59,7 @@
         {"@type": "Question", "name": "얼굴이 다른 사람처럼 바뀌지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "이목구비를 새로 만드는 작업은 하지 않습니다. 흐린 부분을 다듬는 과정에서 원본과 조금 달라 보일 수 있어, 미리보기로 먼저 확인받고 진행합니다. 얼굴을 거의 건드리지 않은 판을 함께 원하시면 말씀해 주세요."}},
         {"@type": "Question", "name": "흑백 사진을 컬러로 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 범위는 아닙니다. 사진 상태에 따라 가능 여부와 금액을 먼저 안내드리고, 진행 시 원본에 색이 없어 추정한 색이 된다는 점을 알려 드립니다."}},
         {"@type": "Question", "name": "인쇄용 300dpi로 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 원하시는 cm 크기를 알려 주시면 300dpi 기준 픽셀(cm ÷ 2.54 × 300)로 계산해 저장하고, 인쇄 가능 크기도 함께 안내합니다. 예: 15×10cm → 1772×1181px."}},
-        {"@type": "Question", "name": "수정은 몇 번까지 되고, 환불은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "패키지별 수정 1~2회까지 같은 범위에서 조정합니다. 작업 시작 전에는 전액 환불, 진행 후에는 크몽 정책에 따라 처리합니다. 미리보기에서 마음에 들지 않으시면 주문하지 않으셔도 됩니다."}},
+        {"@type": "Question", "name": "수정은 몇 번까지 되고, 환불은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "패키지별 수정 1~2회까지 같은 범위에서 조정합니다. 작업 시작 전에는 크몽 정책에 따라 환불받을 수 있고, 진행 후에는 크몽 정책에 따라 처리합니다. 미리보기에서 마음에 들지 않으시면 주문하지 않으셔도 됩니다."}},
         {"@type": "Question", "name": "얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "STANDARD·DELUXE는 1일, PREMIUM은 2일입니다. 사진과 요청 사항이 확정된 시점부터 계산합니다."}},
         {"@type": "Question", "name": "AI로만 하는 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "AI 도구로 복원·업스케일한 뒤 사진 전공자가 한 장씩 확대해 눈으로 검수하고, 이상한 곳은 다시 작업합니다. 모든 결과물은 사람이 최종 확인한 뒤 보냅니다."}},
         {"@type": "Question", "name": "어떤 사진은 받지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "신분증·여권·증명서 등 공공문서, 다른 사람 얼굴로 바꾸거나 없는 장면을 만드는 작업, 권리가 없는 사진(타인 작품·유명인 사진)은 하지 않습니다. 보내 주신 사진은 납품 후 7일 내 삭제하고 허락 없이 포트폴리오에 쓰지 않습니다."}}
@@ -95,6 +95,16 @@
 .ba .baRange:focus-visible + .baHandle{outline:2px solid var(--amber);outline-offset:2px}
 .bacap{padding:8px 11px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);margin:0}
 .bacap b{color:#e9e1d5;font-weight:600}
+/* 3차 학습 F1 — 과정형 3단 비교(원본 → 1차 보정 → 최종 인화). 빠른 결과 강조 카피 없이 이 섹션에만 둔다 */
+.proc3{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0e0e10}
+.proc3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.proc3-item{position:relative;display:block;background:#0e0e10;min-width:0}
+.proc3-item img{display:block;width:100%;height:auto}
+.proc3-tag{position:absolute;left:5px;bottom:5px;font-size:10px;line-height:1.25;font-weight:700;color:#1a1512;background:linear-gradient(180deg,#ecd8ab,#c8a678);border-radius:999px;padding:2px 7px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.proc3-item:last-child .proc3-tag{background:linear-gradient(180deg,#ff8a66,#e2553c);color:#fff}
+.proc3-arrow{position:absolute;top:50%;right:0;transform:translate(50%,-50%);z-index:2;width:18px;height:18px;border-radius:50%;background:#0b0b0c;border:1px solid var(--line);color:var(--amber);display:grid;place-items:center;font-size:10px;font-weight:700;pointer-events:none}
+.proc3-item:last-child .proc3-arrow{display:none}
+.proc3 .bacap{padding:8px 11px;border-top:1px solid var(--line)}
 .pricegrid{display:grid;gap:10px;margin:12px 0}
 @media(min-width:620px){.pricegrid{grid-template-columns:repeat(3,1fr)}}
 .plan{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
@@ -154,12 +164,12 @@
 
 <ul class="badges">
   <li>24시간 납품</li>
-  <li>결제 전 1장 무료 미리보기</li>
+  <li>결과 미리보기 1컷 무료</li>
   <li>300dpi 인쇄 크기 계산</li>
 </ul>
 
 <a class="cta kmong" href="https://kmong.com/gig/1002366" target="_blank" rel="noopener" data-cta="hero">내 사진, 크몽에 맡기기 (1장 5,000원~) →<small>크몽 안전결제 · 결제 단계에서 수수료 4.5% 추가</small></a>
-<p class="trustline">사진 전공자 직접 검수 · 작업 시작 전 전액 환불(크몽 정책) · 원본 납품 후 7일 내 삭제 · AI 활용 고지</p>
+<p class="trustline">사진 전공자 직접 검수 · 원본 파일은 덮어쓰지 않습니다 · 결과 미리보기 1컷 무료 · 마음에 안 들면 그 컷은 결제하지 않습니다 · 원본 납품 후 7일 내 삭제 · AI 활용 고지</p>
 
 <div class="ba" id="baHero" style="--p:50%">
   <img class="baAfter" src="../assets/restoration-after.jpg" width="571" height="381" alt="복원 후 — 바랜 옛 가족사진이 색과 디테일을 되찾은 모습 (가상 시연 견본)">
@@ -227,6 +237,14 @@
 </div>
 
 <h2><span class="no">03</span>복원 전 → 후 (가상 시연 견본)</h2>
+<figure class="proc3" aria-label="복원 과정 3단 비교 — 원본, 1차 보정, 최종 인화">
+  <div class="proc3-grid">
+    <div class="proc3-item"><img src="../assets/restoration-before.jpg" width="571" height="381" alt="1단계 원본 — 접힌 자국과 긁힘, 바램이 있는 옛 가족사진 (가상 시연 견본)"><span class="proc3-tag">① 원본</span><span class="proc3-arrow" aria-hidden="true">→</span></div>
+    <div class="proc3-item"><img src="../assets/restoration-mid.jpg" width="571" height="381" alt="2단계 1차 보정 — 긁힘과 바램을 절반쯤 정리한 중간 단계 (가상 시연 견본)"><span class="proc3-tag">② 1차 보정</span><span class="proc3-arrow" aria-hidden="true">→</span></div>
+    <div class="proc3-item"><img src="../assets/restoration-after.jpg" width="571" height="381" alt="3단계 최종 인화 — 색과 디테일을 되찾은 완성본 (가상 시연 견본)"><span class="proc3-tag">③ 최종 인화</span></div>
+  </div>
+  <figcaption class="bacap"><b>원본 → 1차 보정 → 최종 인화</b> — 중간 단계를 건너뛰지 않고 한 장씩 확인합니다. ※ 가상 이미지를 손상시켜 복원한 시연 견본이며, 2단계는 원본과 완성의 50% 중간 보정본입니다</figcaption>
+</figure>
 <div class="cuts">
   <div class="cut">
     <div class="cutbody">
@@ -300,7 +318,7 @@
 <details><summary>얼굴이 다른 사람처럼 바뀌지 않나요?</summary><p>이목구비를 새로 만드는 작업은 하지 않습니다. 흐린 부분을 다듬는 과정에서 원본과 조금 달라 보일 수 있어, 미리보기로 먼저 확인받고 진행합니다. 얼굴을 거의 건드리지 않은 판을 함께 원하시면 말씀해 주세요.</p></details>
 <details><summary>흑백 사진을 컬러로 바꿀 수 있나요?</summary><p>기본 범위는 아닙니다. 사진 상태에 따라 가능 여부와 금액을 먼저 안내드리고, 진행 시 원본에 색이 없어 추정한 색이 된다는 점을 알려 드립니다.</p></details>
 <details><summary>인쇄용 300dpi로 받을 수 있나요?</summary><p>네. 원하시는 cm 크기를 알려 주시면 300dpi 기준 픽셀(cm ÷ 2.54 × 300)로 계산해 저장하고, 인쇄 가능 크기도 함께 안내합니다. 예: 15×10cm → 1772×1181px.</p></details>
-<details><summary>수정은 몇 번까지 되고, 환불은 어떻게 되나요?</summary><p>패키지별 수정 1~2회까지 같은 범위에서 조정합니다. 작업 시작 전에는 전액 환불, 진행 후에는 크몽 정책에 따라 처리합니다. 미리보기에서 마음에 들지 않으시면 주문하지 않으셔도 됩니다.</p></details>
+<details><summary>수정은 몇 번까지 되고, 환불은 어떻게 되나요?</summary><p>패키지별 수정 1~2회까지 같은 범위에서 조정합니다. 작업 시작 전에는 크몽 정책에 따라 환불받을 수 있고, 진행 후에는 크몽 정책에 따라 처리합니다. 미리보기에서 마음에 들지 않으시면 주문하지 않으셔도 됩니다.</p></details>
 <details><summary>얼마나 걸리나요?</summary><p>STANDARD·DELUXE는 1일, PREMIUM은 2일입니다. 사진과 요청 사항이 확정된 시점부터 계산합니다.</p></details>
 <details><summary>AI로만 하는 건가요?</summary><p>AI 도구로 복원·업스케일한 뒤 사진 전공자가 한 장씩 확대해 눈으로 검수하고, 이상한 곳은 다시 작업합니다. 모든 결과물은 사람이 최종 확인한 뒤 보냅니다.</p></details>
 <details><summary>어떤 사진은 받지 않나요?</summary><p>신분증·여권·증명서 등 공공문서, 다른 사람 얼굴로 바꾸거나 없는 장면을 만드는 작업, 권리가 없는 사진(타인 작품·유명인 사진)은 하지 않습니다. 보내 주신 사진은 납품 후 7일 내 삭제하고 허락 없이 포트폴리오에 쓰지 않습니다.</p></details>
