@@ -4968,11 +4968,41 @@ function translateTree() {
   while (w.nextNode()) nodes.push(w.currentNode);
   for (const n of nodes) translateNode(n);
 }
+/* 2026-12-29 ?app=1(Play WebView) 전용 Hero 문구 — 웹의 옛 사진 복원 오퍼(H1·lead·eyebrow)와 100% 분리.
+   앱 모드에서만 이 표가 eyebrow·H1·lead 를 필름 현상소 본연의 메시지로 덮어쓰고(ko/ja/en/zh-TW),
+   웹(?app=1 없음)은 기존 I18N.html(복원 H1·lead·eyebrow)을 한 글자도 바꾸지 않는다. */
+const APP_HERO_HTML = {
+  heroEyebrow: [
+    '필름 현상 · 11단계 암실 · 36종+ 필름 룩',
+    'フィルム現像・11工程の暗室・36種+ フィルムルック',
+    'Film lab · 11-step darkroom · 36+ looks',
+    '底片顯影 · 11 道暗房程序 · 36+ 種底片調性'
+  ],
+  heroTitle: [
+    '내 사진을 진짜 필름처럼, <em>브라우저에서 11단계 현상</em>합니다',
+    '自分の写真を本物のフィルムのように、<em>ブラウザで11工程現像</em>します',
+    'Your photo, like real film — <em>developed in 11 steps in your browser</em>',
+    '把你的照片變成真正的底片，<em>在瀏覽器裡走完 11 道顯影程序</em>'
+  ],
+  heroLead: [
+    '클래식 필름 16종·시네마 무드 13종·거장 필터 6종·종묘의 밤까지 36종+ 아날로그·영화 필름 룩. 무료 1장 체험 · 사진은 서버로 전송되지 않고 브라우저 안에서만 현상됩니다.',
+    'クラシックフィルム16種・シネマムード13種・巨匠フィルター6種・宗廟の夜まで36種+のアナログ・映画フィルムルック。無料1枚体験・写真はサーバーに送信されず、ブラウザ内だけで現像されます。',
+    '36+ analog and cinema film looks — 16 classic films, 13 cinema moods, 6 master filters and Jongmyo Night. Try one photo free · your photo is never uploaded and develops only in your browser.',
+    '16 種經典底片・13 款電影氛圍・6 款大師濾鏡・宗廟之夜，36+ 種類比與電影底片調性。免費體驗 1 張 · 照片不會上傳伺服器，只在自己的瀏覽器裡顯影。'
+  ]
+};
 function applyHtmlBlocks() {
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     if (el.__koHtml === undefined) el.__koHtml = el.innerHTML;
-    const e = I18N.html[el.dataset.i18nHtml];
-    const target = LANG === 'ko' || !e ? el.__koHtml : pairAt(e);
+    const key = el.dataset.i18nHtml;
+    let target;
+    if (APP_MODE && APP_HERO_HTML[key]) {
+      /* ?app=1 — 복원 오퍼 대신 필름 현상소 본연의 eyebrow · H1 · lead (ko/ja/en/zh-TW) */
+      target = L3(APP_HERO_HTML[key][0], APP_HERO_HTML[key][1], APP_HERO_HTML[key][2], APP_HERO_HTML[key][3]);
+    } else {
+      const e = I18N.html[key];
+      target = LANG === 'ko' || !e ? el.__koHtml : pairAt(e);
+    }
     if (el.innerHTML !== target) el.innerHTML = target;
   });
 }
