@@ -245,6 +245,8 @@
   .hero .eyebrow{font-size:9.5px; letter-spacing:.28em; color:var(--amber); text-transform:uppercase}
   /* 누적 현상 100건 돌파 — GA4 실측 마일스톤 칩 (허수 카운터 아님) */
   .hero .herotop{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  /* 2026-12-29 배지 정리 — H1 위 과밀 해소: 누적 현상 마일스톤·연말 결산 배지는 2순위 필름 버튼 아래로 이동 */
+  .hero .heroBadges{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:10px; position:relative; z-index:1}
   .hero .milestone{display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:600;
     letter-spacing:.015em; line-height:1.25; padding:4px 10px 4px 8px; border-radius:999px;
     color:#ecd9b4; border:1px solid rgba(216,185,138,.34); background:rgba(216,185,138,.08);
@@ -1244,6 +1246,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     .hero{padding:18px 16px 16px; border-radius:14px}
     .hero h2{margin-top:7px}
     .hero .lead{font-size:12px; line-height:1.68}
+    /* 2026-12-29 상단 네비 과밀 정돈 — 장식용 READY 상태줄은 모바일에서 숨기고 간격을 줄여 언어 선택줄만 남긴다(약속 버튼 3개는 그대로) */
+    header.top{gap:8px}
+    .topright{gap:6px}
+    .passnav{gap:5px}
+    .top .state{display:none}
   }
 
   /* ---------- 연말 1+1 복원 이벤트 팝업 (~2026.12.31) ---------- */
@@ -1766,9 +1773,12 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .cmphero .ch-after-wrap{position:absolute; inset:0; clip-path:inset(0 0 0 var(--ch-sp))}
   .cmphero .ch-tag{position:absolute; top:8px; z-index:3; font-size:9px; font-weight:700; letter-spacing:.05em;
     padding:3px 7px; border-radius:999px; background:rgba(10,10,12,.68); border:1px solid rgba(255,255,255,.2);
-    color:#f2ece3; white-space:nowrap; max-width:46%; overflow:hidden; text-overflow:ellipsis}
+    color:#f2ece3; white-space:normal; line-height:1.35; text-align:center; max-width:calc(50% - 10px); overflow:hidden; text-overflow:ellipsis}
   .cmphero .ch-tag.before{left:8px}
   .cmphero .ch-tag.after{right:8px; color:#ffe9c9; border-color:rgba(216,185,138,.55)}
+  html[lang="ko"] .cmphero .ch-tag{word-break:keep-all}
+  @media (max-width:600px){ .cmphero .ch-tag{font-size:8.5px; letter-spacing:.01em} }
+  @media (min-width:361px) and (max-width:600px){ .cmphero .ch-tag.after{max-width:calc(50% - 4px)} }
   .cmphero .ch-line{position:absolute; top:0; bottom:0; left:var(--ch-sp); width:2px; margin-left:-1px;
     background:rgba(255,255,255,.85); z-index:2; pointer-events:none}
   .cmphero .ch-knob{position:absolute; top:50%; left:var(--ch-sp); transform:translate(-50%,-50%); z-index:3; pointer-events:none;
@@ -1784,6 +1794,9 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .cmphero .ch-go{appearance:none; cursor:pointer; flex:0 0 auto; border:1px solid rgba(216,185,138,.55);
     background:rgba(216,185,138,.12); color:#f3e4c6; font:inherit; font-size:10.5px; font-weight:700; padding:7px 11px; border-radius:999px}
   .cmphero .ch-go:hover{background:rgba(216,185,138,.22)}
+  /* 2026-12-29 웹에서는 복원 시연 견본(571×381 · 3:2)을 원본 비율 그대로 · PC에서 920px 상한(원본 1.6배) · ?app=1 필름 톤 견본은 기존 16/10 그대로 */
+  html:not(.app-mode) .cmphero{max-width:920px}
+  html:not(.app-mode) .cmphero .ch-shot{aspect-ratio:3/2}
 
   /* #48 경쟁 앱 불만 해결형 카피 1줄 */
   .trustline{margin:10px 0 0; font-size:11px; line-height:1.55; color:#c8bda9; letter-spacing:.005em;
@@ -2199,8 +2212,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   <section class="hero" id="hero">
     <div class="herotop">
       <div class="eyebrow" data-i18n-html="heroEyebrow">사진복원 · 업스케일 · 300dpi 인쇄용</div>
-      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 132건+ 현상 (2026-12-26 기준)</span>
-      <button type="button" class="yearendbadge" id="yearendBadge" data-i18n-skip>✨ 2026 연말 결산</button>
     </div>
     <h2 data-i18n-html="heroTitle">흐릿하고 바랜 옛 사진, <em>사진 전공자가 한 장씩 직접 복원</em>합니다</h2>
     <p class="lead" data-i18n-html="heroLead">
@@ -2235,20 +2246,25 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       </button>
       <span class="hint" id="heroCtaHint">고르면 바로 스테이지로 넘어가 11단계 현상이 시작됩니다</span>
     </div>
-    <!-- #49 최상단 원본/필름 전후 비교 슬라이더 (샘플 사진 · 고정 3:2 비율로 CLS 0) -->
+    <!-- 2026-12-29 배지 정리 — H1 위 과밀 해소: 누적 현상 마일스톤·연말 결산 배지는 2순위 필름 현상 버튼 아래로 내렸다 -->
+    <div class="heroBadges" id="heroBadges">
+      <span class="milestone" id="devMilestone" data-i18n-html="milestone" role="note">누적 132건+ 현상 (2026-12-26 기준)</span>
+      <button type="button" class="yearendbadge" id="yearendBadge" data-i18n-skip>✨ 2026 연말 결산</button>
+    </div>
+    <!-- #49 최상단 전후 비교 슬라이더 — 웹: 옛 사진 복원 시연 견본(손상 → 복원 · H1·1순위 CTA와 일치) / ?app=1: 기존 필름 톤 Y2K 2003 견본(JS 분기 · Play 앱 기능 일치) -->
     <div class="cmphero" id="cmpHero" data-i18n-skip>
       <div class="ch-shot" id="chShot">
-        <img class="ch-before" id="chBefore" src="assets/film-simulation-before-original-example.jpg" width="900" height="600" alt="샘플 사진 원본" decoding="async">
-        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/film-simulation-after-y2k-2003-example.jpg" width="900" height="600" alt="Y2K 필름 현상 후" decoding="async"></div>
+        <img class="ch-before" id="chBefore" src="assets/restoration-before.jpg" width="571" height="381" alt="손상된 옛 사진 (가상 시연 견본)" decoding="async">
+        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/restoration-after.jpg" width="571" height="381" alt="복원 결과 (가상 시연 견본)" decoding="async"></div>
         <i class="ch-line" aria-hidden="true"></i>
-        <span class="ch-tag before" id="chTagB">BEFORE · 원본</span>
-        <span class="ch-tag after" id="chTagA">AFTER · Y2K DIGICAM 2003</span>
+        <span class="ch-tag before" id="chTagB">BEFORE · 손상된 옛 사진</span>
+        <span class="ch-tag after" id="chTagA">AFTER · 복원 결과 (가상 시연 견본)</span>
         <span class="ch-knob" aria-hidden="true">◀▶</span>
-        <input class="ch-range" id="chRange" type="range" min="0" max="100" value="50" step="1" aria-label="원본과 필름 톤 비교 슬라이더">
+        <input class="ch-range" id="chRange" type="range" min="0" max="100" value="50" step="1" aria-label="손상된 옛 사진과 복원 결과 비교 슬라이더">
       </div>
       <div class="ch-info">
-        <span class="ch-cap" id="chCap">샘플 사진을 좌우로 밀어 원본과 필름 톤을 비교해 보세요</span>
-        <button type="button" class="ch-go" id="chGo">이 톤 그대로 내 사진 올리기 →</button>
+        <span class="ch-cap" id="chCap">※ 가상 이미지를 손상시켜 복원한 시연 견본입니다</span>
+        <button type="button" class="ch-go" id="chGo">이 복원 맡기기 →</button>
       </div>
     </div>
     <div class="privnote" id="privNote" data-i18n-html="privNote" role="note">
@@ -3252,7 +3268,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <button class="closem" id="cmpClose" type="button" aria-label="닫기">×</button>
     <span class="stamp">🎞️</span>
     <h2 id="cmpTitle">내 사진 36종+ 한눈 비교</h2>
-    <div class="bigsub" id="cmpSub">같은 사진을 35가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.</div>
+    <div class="bigsub" id="cmpSub">같은 사진을 36가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.</div>
     <div class="cmpgrid" id="cmpGrid"></div>
     <div class="cmpmsg" id="cmpMsg"></div>
   </div>
@@ -13106,7 +13122,7 @@ let cmpBusy = false;
 function renderCompareHead() {
   const t = $('#cmpTitle'), s2 = $('#cmpSub'), c = $('#cmpClose');
   if (t) t.textContent = L3('내 사진 36종+ 한눈 비교', '36種+を一目で比較', 'Compare all 36+ looks', '36+ 種濾鏡一眼比較');
-  if (s2) s2.textContent = L3('같은 사진을 35가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.',
+  if (s2) s2.textContent = L3('같은 사진을 36가지 필름·무드·거장 필터로 한 번에 비교해 보세요. 썸네일을 누르면 바로 적용됩니다.',
     '同じ写真を36種+のフィルム・ムード・巨匠フィルターで一目比較。サムネイルを押すとすぐ適用されます。',
     'See your photo in all 36+ looks at once — tap a thumbnail to apply it.',
     '用 36+ 種底片・氛圍・大師濾鏡同時比較同一張照片，點縮圖即可套用。');
@@ -13482,20 +13498,39 @@ function bindPwaUI() {
    #41 연말 결산 배지 · #44 PWA 배너 · #48 카피 · #49 최상단 비교 슬라이더)
    ================================================================ */
 
-/* ---------- #49 최상단 원본/필름 전후 비교 슬라이더 (샘플 사진) ---------- */
+/* ---------- #49 최상단 전후 비교 슬라이더 (샘플 사진) ----------
+   2026-12-29 — 웹: 옛 사진 복원 시연 견본(손상 → 복원 · H1·1순위 CTA와 일치)
+   ?app=1(Play WebView): 기존 필름 톤 Y2K 2003 견본 그대로(Play 스토어 기능 일치) */
 function renderHeroCompare() {
   const tb = $('#chTagB'), ta = $('#chTagA'), cap = $('#chCap'), go = $('#chGo');
   const bi = $('#chBefore'), ai = $('#chAfter'), rng = $('#chRange');
-  if (tb) tb.textContent = L3('BEFORE · 원본', 'BEFORE・元写真', 'BEFORE · original', 'BEFORE · 原圖');
-  if (ta) ta.textContent = L3('AFTER · Y2K DIGICAM 2003', 'AFTER・Y2K DIGICAM 2003', 'AFTER · Y2K DIGICAM 2003', 'AFTER · Y2K DIGICAM 2003');
-  if (cap) cap.textContent = L3('샘플 사진을 좌우로 밀어 원본과 필름 톤을 비교해 보세요',
-    'サンプル写真を左右にスライドして元写真とフィルムのトーンを比較',
-    'Drag the sample photo to compare the original with the film look',
-    '左右拖曳範例照片，比較原圖與底片色調');
-  if (go) go.textContent = L3('이 톤 그대로 내 사진 올리기 →', 'このトーンのまま自分の写真を選ぶ →', 'Try this look with my photo →', '用這個色調上傳我的照片 →');
-  if (bi) bi.alt = L3('샘플 사진 원본', 'サンプル写真の元画像', 'Sample photo — original', '範例照片原圖');
-  if (ai) ai.alt = L3('Y2K 필름 현상 후', 'Y2Kフィルム現像後', 'After Y2K film look', 'Y2K 底片顯影後');
-  if (rng) rng.setAttribute('aria-label', L3('원본과 필름 톤 비교 슬라이더', '元写真とフィルムの比較スライダー', 'Compare original and film look slider', '原圖與底片色調比較滑桿'));
+  if (APP_MODE) {
+    if (bi) bi.src = 'assets/film-simulation-before-original-example.jpg';
+    if (ai) ai.src = 'assets/film-simulation-after-y2k-2003-example.jpg';
+    if (tb) tb.textContent = L3('BEFORE · 원본', 'BEFORE・元写真', 'BEFORE · original', 'BEFORE · 原圖');
+    if (ta) ta.textContent = L3('AFTER · Y2K DIGICAM 2003', 'AFTER・Y2K DIGICAM 2003', 'AFTER · Y2K DIGICAM 2003', 'AFTER · Y2K DIGICAM 2003');
+    if (cap) cap.textContent = L3('샘플 사진을 좌우로 밀어 원본과 필름 톤을 비교해 보세요',
+      'サンプル写真を左右にスライドして元写真とフィルムのトーンを比較',
+      'Drag the sample photo to compare the original with the film look',
+      '左右拖曳範例照片，比較原圖與底片色調');
+    if (go) go.textContent = L3('이 톤 그대로 내 사진 올리기 →', 'このトーンのまま自分の写真を選ぶ →', 'Try this look with my photo →', '用這個色調上傳我的照片 →');
+    if (bi) bi.alt = L3('샘플 사진 원본', 'サンプル写真の元画像', 'Sample photo — original', '範例照片原圖');
+    if (ai) ai.alt = L3('Y2K 필름 현상 후', 'Y2Kフィルム現像後', 'After Y2K film look', 'Y2K 底片顯影後');
+    if (rng) rng.setAttribute('aria-label', L3('원본과 필름 톤 비교 슬라이더', '元写真とフィルムの比較スライダー', 'Compare original and film look slider', '原圖與底片色調比較滑桿'));
+    return;
+  }
+  if (bi) bi.src = 'assets/restoration-before.jpg';
+  if (ai) ai.src = 'assets/restoration-after.jpg';
+  if (tb) tb.textContent = L3('BEFORE · 손상된 옛 사진', 'BEFORE・傷んだ古い写真', 'BEFORE · damaged old photo', 'BEFORE · 破損的老照片');
+  if (ta) ta.textContent = L3('AFTER · 복원 결과 (가상 시연 견본)', 'AFTER・復元結果（仮想デモ見本）', 'AFTER · restored result (simulated demo)', 'AFTER · 修復結果（模擬示範樣本）');
+  if (cap) cap.textContent = L3('※ 가상 이미지를 손상시켜 복원한 시연 견본입니다',
+    '※ 仮想画像を傷つけて復元したデモ見本です',
+    '※ A simulated demo sample — a virtual image damaged and restored',
+    '※ 將虛擬影像刻意損壞後再修復的示範樣本');
+  if (go) go.textContent = L3('이 복원 맡기기 →', 'この復元を依頼する →', 'Order this restoration →', '委託這項修復 →');
+  if (bi) bi.alt = L3('손상된 옛 사진 (가상 시연 견본)', '傷んだ古い写真（仮想デモ見本）', 'Damaged old photo (simulated demo)', '破損的老照片（模擬示範樣本）');
+  if (ai) ai.alt = L3('복원 결과 (가상 시연 견본)', '復元結果（仮想デモ見本）', 'Restored result (simulated demo)', '修復結果（模擬示範樣本）');
+  if (rng) rng.setAttribute('aria-label', L3('손상된 옛 사진과 복원 결과 비교 슬라이더', '傷んだ古い写真と復元結果の比較スライダー', 'Compare damaged old photo and restored result slider', '破損老照片與修復結果比較滑桿'));
 }
 function bindHeroCompare() {
   const range = $('#chRange'), shot = $('#chShot'), go = $('#chGo');
@@ -13503,15 +13538,24 @@ function bindHeroCompare() {
     const apply = () => {
       const v = Math.max(0, Math.min(100, +range.value || 0));
       shot.style.setProperty('--ch-sp', v + '%');
-      range.setAttribute('aria-valuetext', L3(`원본 ${v}% · 필름 ${100 - v}%`, `元写真 ${v}%・フィルム ${100 - v}%`, `original ${v}% · film ${100 - v}%`, `原圖 ${v}% · 底片 ${100 - v}%`));
+      range.setAttribute('aria-valuetext', APP_MODE
+        ? L3(`원본 ${v}% · 필름 ${100 - v}%`, `元写真 ${v}%・フィルム ${100 - v}%`, `original ${v}% · film ${100 - v}%`, `原圖 ${v}% · 底片 ${100 - v}%`)
+        : L3(`손상된 사진 ${v}% · 복원 결과 ${100 - v}%`, `傷んだ写真 ${v}%・復元結果 ${100 - v}%`, `damaged photo ${v}% · restored ${100 - v}%`, `破損照片 ${v}% · 修復結果 ${100 - v}%`));
     };
     range.addEventListener('input', apply);
     apply();
   }
   if (go) go.onclick = () => {
-    track('hero_compare_cta', {stock: state.stockId});
-    const cta = $('#heroCta');
-    if (cta) cta.click();
+    if (APP_MODE) {
+      track('hero_compare_cta', {stock: state.stockId});
+      const cta = $('#heroCta');
+      if (cta) cta.click();
+      return;
+    }
+    /* 웹: 복원 견본 아래 버튼 → 1순위 크몽 #1002366 (UTM 없음 · 새 탭) */
+    track('restore_cta_click', {from: 'hero_compare', lang: LANG});
+    track('restore_kmong_out', {from: 'hero_compare', lang: LANG});
+    window.open('https://kmong.com/gig/1002366', '_blank', 'noopener,noreferrer');
   };
 }
 
