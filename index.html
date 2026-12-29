@@ -548,6 +548,20 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     background:linear-gradient(180deg,#ecd8ab,#c8a678); box-shadow:0 3px 8px -3px rgba(0,0,0,.75)}
   .favmark.pick{background:linear-gradient(180deg,#ff8a66,#e2553c); color:#fff}
   .qp .favmark{left:auto; right:6px}
+  /* 3차 학습 H3 — 오늘 많이 쓰는 추천 1개(기본값) 라벨·하이라이트. 종수는 줄이지 않는다 */
+  .qprec{display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px; margin:2px 0 8px; padding:7px 10px;
+    border-radius:10px; border:1px solid rgba(216,185,138,.42);
+    background:linear-gradient(180deg, rgba(216,185,138,.14), rgba(216,185,138,.04)); font-size:11px; line-height:1.45}
+  .qprec .qrec-tag{font-size:9px; letter-spacing:.05em; font-weight:700; color:#1a1512; padding:2px 6px; border-radius:999px;
+    background:linear-gradient(180deg,#ecd8ab,#c8a678); white-space:nowrap}
+  .qprec b{font-size:12.5px; color:var(--ink); letter-spacing:.02em}
+  .qprec .sub{color:var(--muted); font-size:10px}
+  .qp.rec1{border-color:rgba(216,185,138,.62)}
+  .qp .favmark.rec1{background:linear-gradient(180deg,#ecd8ab,#c8a678); color:#1a1512}
+  /* 3차 학습 A1 — 선불 패스 활성 상태 안심 1줄 */
+  .prepaidnote{display:flex; align-items:center; gap:6px; margin:0 0 6px; padding:6px 10px; border-radius:9px;
+    border:1px solid rgba(130,190,140,.32); background:rgba(130,190,140,.08); color:#cfe6c8; font-size:10.5px; line-height:1.45}
+  .prepaidnote[hidden]{display:none}
   /* 시네마 무드 카드 — 인기·추천 배지와 무료·패스 잠금 배지를 한 줄 컨테이너에 나란히 둔다(겹침 방지) */
   .mood .badges{position:absolute; top:-6px; right:6px; z-index:3; pointer-events:none;
     display:flex; align-items:center; gap:3px; white-space:nowrap}
@@ -1890,7 +1904,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left}
   body.tease-on .toast.on{transform:translate(-50%,0)}
   /* ========== 30선 (2026-12-22): 결제 직전 안심·야간 특가·미니 워터마크·2번째 저장·공유 +1 ========== */
-  /* #1 실패 시 100% 환불·재발급 + #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 */
+  /* #1 사실 보장 배지(원본 덮어쓰지 않음·미리보기 1컷 무료·미결제 컷 없음) + #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 */
   .payabove{display:flex; flex-direction:column; gap:4px; margin:6px 0 4px}
   .payfail,.payfast{display:block; padding:5px 8px; border-radius:8px; font-size:10px; line-height:1.45; font-weight:700; text-align:center; word-break:keep-all}
   .payfail{border:1px solid rgba(120,190,130,.45); background:rgba(120,190,130,.10); color:#d9efd4}
@@ -2229,8 +2243,9 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     </div>
     <ul class="resttrust" id="restTrust" data-i18n-skip aria-label="복원 서비스 안내">
       <li>사진 전공자 직접 검수</li>
-      <li>결제 전 무료 1장 미리보기</li>
-      <li>작업 시작 전 전액 환불(크몽 정책)</li>
+      <li>결과 미리보기 1컷 무료</li>
+      <li>원본 파일은 덮어쓰지 않습니다</li>
+      <li>마음에 안 들면 그 컷은 결제하지 않습니다</li>
       <li>원본 납품 후 7일 내 삭제</li>
       <li>AI 활용 고지</li>
     </ul>
@@ -2611,6 +2626,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="rec" id="recBox" data-i18n-skip style="display:none"></div>
         <!-- 1단: 대표 추천 4종 — 클래식 베이스 4종 (첫 화면) -->
         <div class="qphead" id="qpHead" data-i18n-skip></div>
+        <!-- 3차 학습 H3 — 오늘 많이 쓰는 추천 1개(실제 기본값) 표시 -->
+        <div class="qprec" id="qpRec" data-i18n-skip></div>
         <div class="quickpick" id="quickPick" data-i18n-skip></div>
         <!-- 2단: 전체 스톡 — 토글로 펼친다 -->
         <button class="stocksToggle" id="stocksToggle" type="button" aria-expanded="false" aria-controls="stocksFull">
@@ -2739,6 +2756,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <span class="pill">PASS</span><span id="passText">무료 체험 <b>1장</b> 남음</span>
           <button type="button" class="baklink" id="passBackupBtn" hidden>백업 코드</button>
         </div>
+        <!-- 3차 학습 A1 — 패스 활성(결제 완료) 상태에만 보이는 선불 안심 1줄 -->
+        <div class="prepaidnote" id="prepaidNote" data-i18n-skip hidden></div>
         <div class="cutnote" id="passKeepNote" style="display:none">롤 패스는 유효기간이 없어요 · 남은 컷은 이 브라우저에 저장되고, 백업 코드로 다른 기기에서 이어 쓸 수 있어요</div>
         <button type="button" class="lowbal" id="lowBalanceNote" data-i18n-skip hidden></button>
         <!-- 누적 현상·저장 횟수 기반 활동 표시 (#17) -->
@@ -3012,7 +3031,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <div class="payunit" id="littlyUnit" data-i18n-skip><b>3,900 ÷ 24 = 1컷 약 163원</b> · 24컷 · 유효기간 없음</div>
         <div class="lowsale" id="littlyLow" data-i18n-skip hidden></div>
         <div class="payreassure" id="payReassure" data-i18n-skip hidden></div>
-        <!-- #1 실패 시 100% 환불·재발급 · #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 -->
+        <!-- #1 사실 보장 배지(원본 덮어쓰지 않음·미리보기 1컷 무료·미결제 컷 없음) · #7 비회원 카카오·네이버페이 3초 — 리틀리 버튼 바로 위 -->
         <div class="payabove" id="payAbove" data-i18n-skip>
           <div class="payfail" id="payFailBadge" hidden></div>
           <div class="payfast" id="payFastBadge" hidden></div>
@@ -3057,7 +3076,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         </details>
         <details class="ptr-det">
           <summary><b>Q.</b> <span id="ptrQ2">환불은?</span></summary>
-          <p class="ptr-a" id="ptrA2">코드를 사용하지 않았으면 7일 이내 전액 환불 · 코드 오류 시 100% 재발급.</p>
+          <p class="ptr-a" id="ptrA2">코드를 사용하지 않았으면 7일 이내 환불 · 코드 오류 시 재발급.</p>
         </details>
         <details class="ptr-det">
           <summary><b>Q.</b> <span id="ptrQ3">기기 변경 시?</span></summary>
@@ -7407,6 +7426,7 @@ function stockGuide(st) {
    클래식 대표 베이스 4종(컬러 3 + 흑백 1). 시네마 무드·거장 필터는 바로 위 스페셜 바에서
    이미 펼쳐져 있어 여기서 또 보여 주지 않는다. 누르면 베이스 필름이 그 스톡으로 바뀐다. */
 const QUICK_PICKS = ['portra', 'gold200', 'cinestill800t', 'trix'];
+const DEFAULT_STOCK = 'portra';   /* 3차 학습 H3 — 실제 기본 선택값(PORTRA 400) */
 /* 대표 3종 '인기·추천' 배지 — 처음 온 사용자가 고민 없이 바로 고르도록.
    hk2000: 오랫동안 기본 무드였고 실제 현상 사용이 가장 많았다(2026-12-17 GA4 조사 29명 중 25명이 기본값 그대로).
    portra: 기본 베이스이자 가장 대표적인 컬러 네거티브.
@@ -7428,14 +7448,26 @@ function renderQuickPick() {
   if (!box) return;
   const head = document.getElementById('qpHead');
   if (head) head.textContent = L3('지금 많이 고르는 4종', 'よく選ばれる4種', 'Four to start with', '最常選的 4 種');
+  /* 3차 학습 H3 — 선택 난이도만 낮춘다: 실제 기본값 1개를 '오늘 많이 쓰는 추천 1개'로 표시(목록·종수는 그대로) */
+  const recId = (QUICK_PICKS.indexOf(DEFAULT_STOCK) !== -1 && S[DEFAULT_STOCK]) ? DEFAULT_STOCK : null;
+  const rec = document.getElementById('qpRec');
+  if (rec) {
+    if (recId) {
+      rec.hidden = false;
+      rec.innerHTML = `<span class="qrec-tag">${L3('오늘 많이 쓰는 추천 1개', '今日いちばん使われる1本', 'Today’s #1 pick', '今天最常用推薦 1 款')}</span>` +
+        `<b>${QP_NAME[recId] || S[recId].short}</b>` +
+        `<span class="sub">${L3('기본 선택 · 이걸로 바로 현상해 보세요', '既定の選択・これですぐ現像してみましょう', 'Default pick · develop with it right away', '預設選擇 · 直接用它現影看看')}</span>`;
+    } else { rec.hidden = true; rec.innerHTML = ''; }
+  }
   box.innerHTML = QUICK_PICKS.filter(id => S[id]).map(id => {
     const st = S[id];
     const on = id === state.stockId || id === state.moodId;
+    const isRec = id === recId;
     const tag = st.group === 'special'
       ? L3('시네마 무드', 'シネマムード', 'CINEMA MOOD', '電影氛圍')
       : (st.bw ? L3('흑백', 'モノクロ', 'B&W', '黑白') : L3('컬러', 'カラー', 'COLOUR', '彩色'));
-    return `<button type="button" class="qp${on ? ' on' : ''}" data-qp="${st.id}" aria-pressed="${on}">` +
-      featuredBadge(st.id) +
+    return `<button type="button" class="qp${on ? ' on' : ''}${isRec ? ' rec1' : ''}" data-qp="${st.id}" aria-pressed="${on}">` +
+      (isRec ? `<span class="favmark rec1">${L3('오늘 추천 1개', '本日の1本', 'Today’s pick', '今日推薦 1 款')}</span>` : featuredBadge(st.id)) +
       `<span class="qsw" style="background:${swatchStyle(st)}"></span>` +
       `<span class="kind">${tag}</span>` +
       `<span class="nm">${QP_NAME[st.id] || st.short}</span>` +
@@ -9018,6 +9050,14 @@ function updatePassText() {
     else rt.innerHTML = L3(`24컷 묶음 현상 · <b>롤 패스</b> 필요`,
       `24カット一括現像・<b>ロールパス</b>が必要`, `24-shot sheet · <b>roll pass</b> required`, '24 張批次顯影 · 需要<b>底片通行證</b>');
   }
+  /* 3차 학습 A1 — 선불 패스(유료 컷)가 살아 있을 때만 '이미 결제 완료 · 추가 요금 없음' 1줄 */
+  const ppn = $('#prepaidNote');
+  if (ppn) {
+    const showPP = passStore.cuts > 0;
+    ppn.hidden = !showPP;
+    if (showPP) ppn.textContent = L3('✓ 이미 결제 완료 · 추가 요금 없음',
+      '✓ お支払い済み・追加料金なし', '✓ Already paid · no extra charges', '✓ 已付款完成 · 無額外費用');
+  }
   /* 롤 패스는 유효기간이 없다는 안내와 백업 코드 입구는 남은 컷이 있을 때만 보인다 */
   const kb = $('#passBackupBtn'); if (kb) kb.hidden = !(passStore.cuts > 0);
   const kn = $('#passKeepNote'); if (kn) kn.style.display = passStore.cuts > 0 ? 'flex' : 'none';
@@ -9183,8 +9223,9 @@ function renderHeroOffer() {
     '標示金額為服務費用，Kmong 結帳時會加收 4.5% 手續費（含 VAT）· 5,000 韓元 → 約 5,225 韓元'));
   const trust = [
     L3('사진 전공자 직접 검수', '写真専攻者が直接検品', 'Checked by a photography major', '攝影科系出身者親自檢查'),
-    L3('결제 전 무료 1장 미리보기', 'お支払い前に1枚無料プレビュー', 'One free preview before you pay', '付款前免費看 1 張預覽'),
-    L3('작업 시작 전 전액 환불(크몽 정책)', '作業開始前は全額返金（Kmongポリシー）', 'Full refund before work starts (Kmong policy)', '開始作業前全額退款（Kmong 政策）'),
+    L3('결과 미리보기 1컷 무료', '結果プレビュー1枚無料', '1 free preview cut', '免費預覽 1 張'),
+    L3('원본 파일은 덮어쓰지 않습니다', '元のファイルは上書きしません', 'Your original file is never overwritten', '不會覆寫原始檔案'),
+    L3('마음에 안 들면 그 컷은 결제하지 않습니다', '気に入らなければそのカットは支払いません', 'Don’t like it? You don’t pay for that cut', '不滿意那一張就不需付款'),
     L3('원본 납품 후 7일 내 삭제', '原本は納品後7日以内に削除', 'Original deleted within 7 days of delivery', '原檔於交付後 7 天內刪除'),
     L3('AI 활용 고지', 'AI活用を明記', 'AI use disclosed', '公開說明使用 AI')
   ];
@@ -10427,7 +10468,7 @@ function channelPoints(channel) {
   if (channel === 'littly') return [
     L3('비회원 카카오페이·네이버페이 3초 결제', '会員登録なし・KakaoPay／NaverPay 3秒決済', 'No sign-up · KakaoPay / NaverPay in 3 seconds', '免註冊 · KakaoPay／NaverPay 3 秒付款'),
     L3('결제 후 5~10분 내 이메일로 원클릭 코드 발송', '決済後5〜10分以内にメールでワンクリックコード送信', 'One-click code by email within 5–10 min of payment', '付款後 5~10 分鐘內以 Email 寄送一鍵序號'),
-    L3('1회 결제 · 미사용 100% 환불', '1回払い・未使用は100%返金', 'One-time payment · 100% refund if unused', '一次付款 · 未使用 100% 退款')
+    L3('1회 결제 · 미사용 코드는 7일 이내 환불', '1回払い・未使用コードは7日以内に返金', 'One-time payment · unused code refundable within 7 days', '一次付款 · 未使用的序號 7 天內可退款')
   ];
   return [
     L3('회원가입 없이 이메일·카드로', '会員登録なしでメールとカードだけ', 'No sign-up — email and card', '免註冊，用 Email 與信用卡付款'),
@@ -10567,10 +10608,10 @@ function syncPayPreview() {
       'It arrives by email within 5–10 min. Still nothing after 5 minutes? Email callest2017@gmail.com.',
       '付款後 5~10 分鐘內寄到 Email。過了 5 分鐘仍未收到，請寄信到 callest2017@gmail.com。')],
     ['#ptrQ2', L3('환불은?', '返金は？', 'Refunds?', '退款？')],
-    ['#ptrA2', L3('코드를 사용하지 않았으면 7일 이내 전액 환불 · 코드 오류 시 100% 재발급.',
-      'コード未使用なら7日以内に全額返金・コード不具合時は100%再発行。',
-      'Unused code: full refund within 7 days · code error: 100% reissued.',
-      '序號未使用：7 天內全額退款 · 序號有誤：100% 重新發放。')],
+    ['#ptrA2', L3('코드를 사용하지 않았으면 7일 이내 환불 · 코드 오류 시 재발급.',
+      'コード未使用なら7日以内に返金・コード不具合時は再発行。',
+      'Unused code: refund within 7 days · code error: reissued.',
+      '序號未使用：7 天內退款 · 序號有誤：重新發放。')],
     ['#ptrQ3', L3('기기 변경 시?', '機種変更は？', 'Switching devices?', '換裝置？')],
     ['#ptrA3', L3('남은 컷은 이 브라우저에 저장돼요. 잔여 컷 백업 코드를 복사해 다른 기기에서 이어 쓰세요.',
       '残りカットはこのブラウザに保存されます。残りカットのバックアップコードをコピーして、別の端末で引き継いでください。',
@@ -10902,7 +10943,7 @@ function syncPassOptions() {
       };
     }
   }
-  /* #31 절약 환산 · #40 야간 안심 배너 · #35 환불 보장 · #37 모바일 스티키 CTA · #48 검로드 $1 쿠폰 */
+  /* #31 절약 환산 · #40 야간 안심 배너 · #35 선불 안심 1줄 · #37 모바일 스티키 CTA · #48 검로드 $1 쿠폰 */
   const psv = $('#paySave');
   if (psv) {
     psv.hidden = !showL;
@@ -10920,11 +10961,14 @@ function syncPassOptions() {
     pcf.hidden = !showC;
     if (showC) pcf.innerHTML = L3('☕ <b>아메리카노 1잔(4,500원)보다 저렴한 3,900원</b><br>커피 한 잔 값으로 24컷 현상 + 복원 1장(리틀리 결제 시)', '', '', '');
   }
-  /* #1 실패 시 100% 환불·재발급 — 리틀리 버튼 바로 위 (과장 없이 코드 미작동·오류 기준) */
+  /* #1 사실 보장(3차 학습 H2) — 리틀리 버튼 바로 위. 보장·100% 문구 없이 사실만 */
   const pfb = $('#payFailBadge');
   if (pfb) {
     pfb.hidden = !showL;
-    if (showL) pfb.innerHTML = L3('🛡️ <b>실패 시 100% 환불·재발급</b> — 코드가 작동하지 않거나 오류가 나면 전액 환불 또는 재발급', '', '', '');
+    if (showL) pfb.innerHTML = L3('🛡️ <b>원본 파일은 덮어쓰지 않습니다</b> · 결과 미리보기 1컷 무료 · 마음에 안 들면 그 컷은 결제하지 않습니다',
+      '🛡️ <b>元のファイルは上書きしません</b>・結果プレビュー1枚無料・気に入らなければそのカットは支払いません',
+      '🛡️ <b>Your original file is never overwritten</b> · 1 free preview cut · don’t like it, don’t pay for that cut',
+      '🛡️ <b>不會覆寫原始檔案</b> · 免費預覽 1 張 · 不滿意那一張就不需付款');
   }
   /* #7 비회원 · 카카오·네이버페이 3초 결제 강조 배지 — 버튼 바로 위 */
   const pfast = $('#payFastBadge');
@@ -10950,9 +10994,9 @@ function syncPassOptions() {
   const prf = $('#payRefund');
   if (prf) {
     prf.hidden = !showL;
-    if (showL) prf.innerHTML = L3('🛡️ 코드 미사용 시 7일 이내 전액 환불<br>오류 시 100% 재발급',
-      '🛡️ 未使用のコードは7日以内に全額返金<br>不具合時は100%再発行', '🛡️ Unused code: full refund within 7 days<br>Any error: 100% reissued',
-      '🛡️ 序號未使用：7 天內全額退款<br>有誤：100% 重新發放');
+    if (showL) prf.innerHTML = L3('🛡️ 코드 미사용 시 7일 이내 환불<br>오류 시 재발급',
+      '🛡️ 未使用のコードは7日以内に返金<br>不具合時は再発行', '🛡️ Unused code: refund within 7 days<br>Code error: reissued',
+      '🛡️ 序號未使用：7 天內退款<br>有誤：重新發放');
   }
   const pmk = $('#payMaker');
   if (pmk) {
@@ -11041,7 +11085,7 @@ function renderPayExtras() {
   const prsg = $('#payReassureGum');
   if (prsg) {
     prsg.hidden = !hasG;
-    if (hasG) prsg.textContent = L3('결제 즉시 라이선스 키 · 7일 환불', '決済後すぐにライセンスキー・7日以内の返金', 'Instant license key · 7-day refund', '付款後立即取得授權碼 · 7 天退款');
+    if (hasG) prsg.textContent = L3('원본 파일은 덮어쓰지 않습니다 · 결과 미리보기 1컷 무료 · 마음에 안 들면 그 컷은 결제하지 않습니다', '元のファイルは上書きしません・結果プレビュー1枚無料・気に入らなければそのカットは支払いません', 'We never overwrite your original file · 1 free preview cut · don’t like it, don’t pay for that cut', '不會覆寫原始檔案 · 免費預覽 1 張 · 不滿意那一張就不需付款');
   }
   const gu = $('#gumroadUnit');
   if (gu) gu.innerHTML = L3('<b>가입 없이 10초 결제 · 즉시 라이선스 키</b>', '<b>登録不要・10秒決済・即時ライセンスキー</b>', '<b>No sign-up · 10-second checkout · instant license key</b>', '<b>免註冊 · 10 秒付款 · 立即取得授權碼</b>');
