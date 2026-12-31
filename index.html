@@ -1361,8 +1361,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .trialnote .tn-go:hover{background:rgba(216,185,138,.3)}
   .saveseg button{position:relative}
   .saveseg button[data-frame="xmas"]{grid-column:1 / -1}
-  .saveseg button .lockpill{font-style:normal; font-size:8px; font-weight:600; letter-spacing:.01em;
-    color:#ffb9a4; border:1px solid rgba(226,85,60,.45); border-radius:999px; padding:0 4px; margin-left:3px; vertical-align:1px; white-space:nowrap}
   .mood .lockmark{position:absolute; top:-6px; right:6px; font-size:8px; line-height:1.3; letter-spacing:.02em;
     padding:1px 5px; border-radius:999px; color:#ffd9a6; background:#1d1410; border:1px solid rgba(226,85,60,.55); white-space:nowrap}
   /* 페이월: 리틀리 3단계 미니 도식 · 최저가 각인 · 무료 소진 유저 특가 */
@@ -1456,7 +1454,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .recipename button.ghost{border-color:var(--line); background:transparent; color:var(--muted)}
   /* 저장 프레임 그룹 라벨 · 스탬프 스타일 */
   .saveseg .grp{grid-column:1 / -1; font-size:8.5px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase; margin:3px 0 -1px; text-align:left}
-  .saveseg .lockpill{font-style:normal; font-size:8px; font-weight:600; color:#ffb9a4; border:1px solid rgba(226,85,60,.45); border-radius:999px; padding:0 4px; margin-left:3px; vertical-align:1px; white-space:nowrap}
   #stampStyleSeg{grid-template-columns:1fr 1fr 1fr}
   #stampStyleSeg button small{display:block; font-size:8px; opacity:.7; margin-top:1px; letter-spacing:0}
   /* 현상 완료 0.5초 셔터/인화 감성 애니메이션 */
@@ -1636,7 +1633,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .payfilmtease[hidden]{display:none}
   .payfilmtease .pft-img{position:relative; flex:0 0 auto; width:74px; height:52px; border-radius:8px; overflow:hidden; border:1px solid rgba(216,185,138,.35)}
   .payfilmtease .pft-img img{width:100%; height:100%; object-fit:cover; filter:blur(3px) saturate(.8) brightness(.78); transform:scale(1.12)}
-  .payfilmtease .pft-img::after{content:"🔒"; position:absolute; inset:0; display:grid; place-items:center; font-size:16px; background:rgba(0,0,0,.18)}
   .payfilmtease .pft-tx{min-width:0; font-size:10px; line-height:1.5; color:#ded6c8; word-break:keep-all}
   .payfilmtease .pft-tx b{display:block; color:#f6efe3; font-size:10.5px}
   .payplaybadge{display:inline-flex; align-items:center; gap:5px; margin-top:7px; padding:3px 8px; border-radius:999px;
@@ -1708,9 +1704,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     color:#f2ece3; white-space:nowrap; max-width:46%; overflow:hidden; text-overflow:ellipsis}
   .moodtease .mt-tag.before{left:6px}
   .moodtease .mt-tag.after{right:6px; color:#ffe9c9; border-color:rgba(216,185,138,.55)}
-  .moodtease .mt-lock{position:absolute; left:75%; top:50%; transform:translate(-50%,-50%); z-index:2;
-    display:grid; place-items:center; width:32px; height:32px; border-radius:50%; font-size:14px;
-    background:rgba(12,12,14,.72); border:1px solid rgba(216,185,138,.62); box-shadow:0 4px 14px rgba(0,0,0,.55)}
   .moodtease .mt-cap{margin-top:7px; font-size:10px; line-height:1.5; color:#ded6c8; word-break:keep-all}
   .moodtease .mt-cap b{color:#f6efe3}
   .moodtease .mt-cta{appearance:none; cursor:pointer; width:100%; margin-top:7px; padding:10px 10px; border-radius:10px;
@@ -2933,7 +2926,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           </div>
           <div class="saveseg uriseg" id="uriStyle" role="group" hidden data-i18n-skip></div>
           <!-- 무료 1장 소진 + 패스 없음: 600px 워터마크 체험 저장은 열어 두고, 고화질·무워터마크는 이 버튼으로 페이월 -->
-          <button class="btn full" id="hdSave" type="button" data-i18n-skip hidden>🔓 워터마크 제거 + 원본 고화질 저장</button>
+          <button class="btn full" id="hdSave" type="button" data-i18n-skip hidden>워터마크 제거 + 원본 고화질 저장</button>
           <div class="trialnote" id="trialNote" data-i18n-skip hidden>
             <span class="tn-tx" id="trialNoteTx"></span>
             <button class="tn-go" id="trialNoteGo" type="button"></button>
@@ -6121,8 +6114,6 @@ function renderSaveFrameUI() {
   const box = document.getElementById('saveFrame');
   if (!box) return;
   const cur = saveFrameStyle();
-  const lockPill = L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證');
-  const paid = !passActive();
   const list = [
     ['plain', L3('🖼️ 기본 프레임', '🖼️ 基本フレーム', '🖼️ Plain', '🖼️ 基本框'),
       L3('사진만 꽉 차게', '写真だけをいっぱいに', 'Photo only, edge to edge', '照片滿版')],
@@ -6156,10 +6147,9 @@ function renderSaveFrameUI() {
       L3('눈·트리 · 12월 한정', '雪・ツリー・12月限定', 'Snow & tree · December only', '雪・樹・12 月限定')]);
   }
   const cellOf = ([id, b, small]) => {
-    const lk = paid && isPaidFrame(id) ? `<em class="lockpill">${lockPill}</em>` : '';
     const on = cur === id;
     return `<button type="button" data-frame="${id}" class="${on ? 'on' : ''}" aria-pressed="${on}">` +
-      `<b>${b}${lk}</b><small>${small}</small></button>`;
+      `<b>${b}</b><small>${small}</small></button>`;
   };
   const freeN = xmasFrameLive() ? 5 : 4;
   box.innerHTML =
@@ -6226,10 +6216,10 @@ function setSaveFrame(kind, from) {
   }
   if (!passActive() && isPaidFrame(state.saveFrame)) {
     track('locked_frame_select', {frame: state.saveFrame, from: from || 'seg'});
-    toast(L3('🔒 이 프레임은 패스 전용 · 미리보기는 무료, 저장할 때 패스가 필요해요',
-      '🔒 このフレームはパス専用・プレビュー無料、保存にパスが必要です',
-      '🔒 This frame is pass-only — preview free, saving needs the pass',
-      '🔒 此框為通行證專用 · 可免費預覽，儲存需通行證'));
+    toast(L3('이 프레임은 패스 전용 · 미리보기는 무료, 저장할 때 패스가 필요해요',
+      'このフレームはパス専用・プレビュー無料、保存にパスが必要です',
+      'This frame is pass-only — preview free, saving needs the pass',
+      '此框為通行證專用 · 可免費預覽，儲存需通行證'));
   }
   if (from) track('save_frame', {frame: state.saveFrame, from});
 }
@@ -7871,15 +7861,13 @@ function renderMood() {
     const sub = moodSub(m);
     const long = name.length > 12 ? ' data-long="1"' : '';
     /* 2026-12-31 — 무료 시네마 무드 2종(매일 KST 자정 랜덤 순환) 중 첫 번째 1개에만 '추천' 배지, 나머지 무료 1개는 '무료' 배지.
-       그 밖의 스페셜 무드는 패스 잠금 배지(미결제 저장/적용 시 24컷 롤 패스 페이월로 연결 · 패스 보유자는 전체 해제) */
-    const lock = (m.id && isCinemaMood(m.id) && !passActive())
-      ? (isDailyFreeMood(m.id)
-          ? `<span class="lockmark dailyfree">${L3('무료', '無料', 'Free', '免費')}</span>`
-          : `<span class="lockmark">${L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')}</span>`)
+       잠긴 13종은 배지 없이 표시(클릭·저장 시 24컷 롤 패스 페이월로 연결 · 패스 보유자는 전체 해제) */
+    const freeMark = (m.id && isCinemaMood(m.id) && !passActive() && isDailyFreeMood(m.id))
+      ? `<span class="lockmark dailyfree">${L3('무료', '無料', 'Free', '免費')}</span>`
       : '';
     const pick = (m.id && isCinemaMood(m.id) && !passActive() && isDailyPickMood(m.id))
       ? `<span class="favmark pick">${L3('추천', 'おすすめ', 'Pick', '推薦')}</span>` : '';
-    const badges = (pick || lock) ? `<span class="badges">${pick}${lock}</span>` : '';
+    const badges = (pick || freeMark) ? `<span class="badges">${pick}${freeMark}</span>` : '';
     return `<button type="button" class="mood${on ? ' on' : ''}"${long} data-mood="${m.id || 'none'}" aria-pressed="${on}">` +
       badges +
       `<span class="em" aria-hidden="true">${m.emoji}</span>` +
@@ -7921,7 +7909,7 @@ function renderMood() {
 }
 
 /* #39 유료(잠긴) 시네마 무드 — 내 사진 절반 미리보기(Before/After) + '이 느낌 그대로 저장하기'
-   · 왼쪽 = 원본, 오른쪽 = 그 필름을 입힌 내 사진(살짝 블러 + 🔒 잠금 표시) 을 한 장에 나눠 그린다.
+   · 왼쪽 = 원본, 오른쪽 = 그 필름을 입힌 내 사진(살짝 블러 + 잠금 오버레이) 을 한 장에 나눠 그린다.
    · 패널 안에 끼워 넣지 않고 하단 고정 카드(position:fixed)로 띄워 레이아웃을 밀지 않는다(CLS 0).
    · ?app=1 앱 모드에서는 CSS(html.app-mode #moodTease)가 숨긴다 — 가격·결제 유도 노출 금지 유지. */
 let moodTeaseKey = '';
@@ -7939,14 +7927,13 @@ function moodTeaseShow() {
     const nm = moodName(st) || st.short || mid;
     box.innerHTML =
       '<div class="mt-head">' +
-        '<span class="mt-eyebrow">' + L3('🔒 패스 전용 필름 · 절반 미리보기', '🔒 パス専用フィルム・半分プレビュー', '🔒 Pass-only film · Half preview', '🔒 通行證專用底片 · 一半預覽') + '</span>' +
+        '<span class="mt-eyebrow">' + L3('패스 전용 필름 · 절반 미리보기', 'パス専用フィルム・半分プレビュー', 'Pass-only film · Half preview', '通行證專用底片 · 一半預覽') + '</span>' +
         '<button type="button" class="mt-x" id="mtClose" aria-label="' + L3('닫기', '閉じる', 'Close', '關閉') + '">×</button>' +
       '</div>' +
       '<div class="mt-shot">' +
         '<canvas id="mtCanvas" width="600" height="300" aria-hidden="true"></canvas>' +
         '<span class="mt-tag before">' + L3('BEFORE · 원본', 'BEFORE · 元の写真', 'BEFORE · Original', 'BEFORE · 原圖') + '</span>' +
         '<span class="mt-tag after">AFTER · ' + escapeHtml(nm) + '</span>' +
-        '<span class="mt-lock" aria-hidden="true">🔒</span>' +
       '</div>' +
       '<div class="mt-cap"><b>' + escapeHtml(nm) + '</b> ' + L3('절반만 보여 드려요 — 저장하면 이 느낌 그대로, 워터마크 없이 선명하게.', '半分だけお見せします — 保存すればこの雰囲気のまま、透かしなして鮮明に。', 'You are seeing half — save it and this exact look comes out sharp, with no watermark.', '只給你看一半 — 儲存後就是這個感覺，無浮水印更清晰。') + '</div>' +
       '<button type="button" class="mt-cta" id="mtGo">' + L3('이 느낌 그대로 저장하기 →', 'この感じのまま保存する →', 'Save it with this look →', '用這個感覺儲存 →') + '</button>';
@@ -8090,7 +8077,7 @@ function selectMood(id) {
   }
   if (next && isMoodLocked(next)) {
     track('locked_mood_select', {mood: next});
-    toast(L3(`🔒 ${S[next].short} 저장은 패스 전용 · 미리보기는 무료예요`, `🔒 ${S[next].short} の保存はパス専用・プレビューは無料`, `🔒 Saving ${S[next].short} needs the pass — preview is free`, `🔒 儲存 ${S[next].short} 需通行證 · 預覽免費`));
+    toast(L3(`${S[next].short} 저장은 패스 전용 · 미리보기는 무료예요`, `${S[next].short} の保存はパス専用・プレビューは無料`, `Saving ${S[next].short} needs the pass — preview is free`, `儲存 ${S[next].short} 需通行證 · 預覽免費`));
     return;
   }
   toast(next
@@ -8679,7 +8666,7 @@ function renderRecCard() {
       <span class="al-lb">${L3('다른 추천', 'ほかの提案', 'Also try', '其他推薦')}</span>
       ${alts.map(chip).join('')}
     </div>` : ''}
-    <p class="rec-note">${L3('🔒 사진은 서버로 전송하지 않고 이 브라우저 안에서 밝기·색감·대비만 살펴봤어요.', '🔒 写真はサーバーに送らず、このブラウザ内で明るさ・色味・コントラストだけを見ました。', '🔒 Your photo never leaves this browser — only brightness, colour and contrast are read here.', '🔒 照片不會上傳伺服器，只在這個瀏覽器裡讀取亮度、色調與對比。')}</p>`;
+    <p class="rec-note">${L3('사진은 서버로 전송하지 않고 이 브라우저 안에서 밝기·색감·대비만 살펴봤어요.', '写真はサーバーに送らず、このブラウザ内で明るさ・色味・コントラストだけを見ました。', 'Your photo never leaves this browser — only brightness, colour and contrast are read here.', '照片不會上傳伺服器，只在這個瀏覽器裡讀取亮度、色調與對比。')}</p>`;
   syncRecState();
 }
 
@@ -9494,8 +9481,8 @@ function updateTrialUI() {
   const hd = $('#hdSave'), note = $('#trialNote');
   if (hd) {
     hd.hidden = !trial;
-    hd.textContent = L3('🔓 워터마크 제거 + 원본 고화질 저장', '🔓 ウォーターマーク除去＋原本の高画質保存',
-      '🔓 Remove watermark + save full-quality original', '🔓 去除浮水印＋儲存原尺寸高畫質');
+    hd.textContent = L3('워터마크 제거 + 원본 고화질 저장', 'ウォーターマーク除去＋原本の高画質保存',
+      'Remove watermark + save full-quality original', '去除浮水印＋儲存原尺寸高畫質');
   }
   if (note) {
     note.hidden = !trial;
@@ -9514,7 +9501,7 @@ function updateTrialUI() {
   /* 저장 버튼 구분 — 무료 소진 후에는 600px 압축 JPG만 열리고, 무손실 PNG 원본은 패스 전용 */
   const pb = $('#png'), jb = $('#jpg');
   if (pb) pb.textContent = trial
-    ? L3('🔒 PNG 원본 · 패스', '🔒 PNG原本・パス', '🔒 PNG original · pass', '🔒 PNG 原檔 · 通行證')
+    ? L3('PNG 원본 · 패스', 'PNG原本・パス', 'PNG original · pass', 'PNG 原檔 · 通行證')
     : L3('PNG 저장', 'PNG保存', 'Save PNG', '儲存 PNG');
   if (jb) jb.textContent = trial
     ? L3('600px JPG 체험 저장', '600px JPG体験保存', '600px JPG trial', '600px JPG 體驗儲存')
@@ -9728,7 +9715,7 @@ function updateResultCta() {
       tx.textContent = L3('이용 코드 입력 →', 'コードを入力 →', 'Enter code →', '輸入序號 →');
       btn.onclick = () => { track('result_cta_save_click', {state: 'code'}); openPaywall('result_cta'); };
     } else {
-      if (ic) ic.textContent = '🔓';
+      if (ic) ic.textContent = '⬇';
       tx.textContent = L3('워터마크 제거 + 원본 고화질 저장', 'ウォーターマーク除去＋原本の高画質保存',
         'Remove watermark + save full-quality original', '去除浮水印＋儲存原尺寸高畫質');
       btn.onclick = () => { track('result_cta_save_click', {state: 'trial'}); openPaywall('result_cta'); };
@@ -11092,7 +11079,7 @@ function renderPayUiExtras() {
   }
   /* #6 CTA 바로 위 구독 아님 배지 */
   const nosubTx = L3('구독 아님 · 1회 결제 · 자동갱신 없음', 'サブスクなし・1回払い・自動更新なし', 'Not a subscription · one-time payment · no auto-renewal', '非訂閱 · 一次付款 · 無自動續訂');
-  ['#payNoSub', '#payNoSubGum'].forEach(sel => { const el = $(sel); if (el) el.textContent = '🔒 ' + nosubTx; });
+  ['#payNoSub', '#payNoSubGum'].forEach(sel => { const el = $(sel); if (el) el.textContent = nosubTx; });
   /* #10 이메일 오타 주의 */
   const typoTx = L3('✉️ 결제 이메일 오타 주의 · 코드는 5~10분 내 발송', '✉️ 決済メールの入力ミスにご注意・コードは5〜10分以内に送信', '✉️ Check your email spelling · code arrives within 5–10 min', '✉️ 請確認付款 Email 無誤 · 序號於 5~10 分鐘內寄出');
   const typoEl = $('#payTypoNote'); if (typoEl) typoEl.textContent = typoTx;
@@ -11514,7 +11501,7 @@ function renderPayExtras() {
     const show = !APP_MODE && !passActive();
     ft.hidden = !show;
     if (show) ft.innerHTML = '<div class="pft-img"><img id="pftImg" src="assets/digital-darkroom-film-look-example.jpg" alt="' + L3('잠긴 필름을 적용했을 때의 분위기 미리보기 예시', 'ロックされたフィルムを当てた雰囲気のプレビュー例', 'Mood preview sample with a locked film applied', '套用鎖定底片時的氛圍預覽範例') + '"></div>' +
-      '<div class="pft-tx"><b>' + L3('🔒 이 필름 적용 시 분위기 미리보기', '🔒 このフィルムを当てた雰囲気のプレビュー', '🔒 Mood preview with this film applied', '🔒 套用這款底片的氛圍預覽') + '</b>' +
+      '<div class="pft-tx"><b>' + L3('이 필름 적용 시 분위기 미리보기', 'このフィルムを当てた雰囲気のプレビュー', 'Mood preview with this film applied', '套用這款底片的氛圍預覽') + '</b>' +
       L3('패스로 워터마크 없이 원본 저장', 'パスでウォーターマークなしの原本保存', 'Save without watermark with a pass', '用通行證免浮水印儲存原檔') + '</div>';
   }
   /* #18 실제 결과물 미리보기 버튼 */
@@ -12130,16 +12117,15 @@ function renderBwUI() {
   if (lb) lb.innerHTML = L3('흑백 필름 콘트라스트', 'モノクロフィルムのコントラスト', 'B&W film contrast', '黑白底片對比') +
     `<small>${L3('부드러움 · 표준 · 강렬 · 패스 전용', 'ソフト・標準・強烈・パス専用', 'Soft · Standard · Strong · pass-only', '柔和 · 標準 · 強烈 · 通行證專用')}</small>`;
   if (!bw) return;
-  const cur = bwContrastNow(), paid = !passActive();
+  const cur = bwContrastNow();
   const seg = $('#bwSeg'); if (!seg) return;
-  const lock = paid ? ` <span class="lockpill">${L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')}</span>` : '';
   const items = [
     ['soft', L3('부드러움', 'ソフト', 'Soft', '柔和'), L3('넓은 중간톤', 'Soft tones', 'Soft midtones', '柔和階調')],
     ['std', L3('표준', '標準', 'Standard', '標準'), L3('필름 기본값', 'フィルム標準', 'Film default', '底片預設')],
     ['strong', L3('강렬', '強烈', 'Strong', '強烈'), L3('짙은 블랙 · 높은 대비', 'Deep blacks', 'Deep blacks', '深沉黑 · 高對比')]
   ];
   seg.innerHTML = items.map(([id, b, s2]) =>
-    `<button type="button" data-bw="${id}" class="${cur === id ? 'on' : ''}" aria-pressed="${cur === id}">${b}${id !== 'std' ? lock : ''}<small>${s2}</small></button>`).join('');
+    `<button type="button" data-bw="${id}" class="${cur === id ? 'on' : ''}" aria-pressed="${cur === id}">${b}<small>${s2}</small></button>`).join('');
   seg.querySelectorAll('button[data-bw]').forEach(btn => btn.onclick = () => setBwContrast(btn.dataset.bw, 'seg'));
 }
 function setBwContrast(kind, from) {
@@ -12149,10 +12135,10 @@ function setBwContrast(kind, from) {
   scheduleSaveWork();
   track('bw_contrast', {level: state.bwContrast, stock: state.stockId, from: from || 'seg'});
   if (!passActive() && state.bwContrast !== 'std') {
-    toast(L3('🔒 흑백 콘트라스트 3단계는 패스 전용 · 미리보기는 무료예요',
-      '🔒 モノクロコントラスト3段階はパス専用・プレビューは無料',
-      '🔒 B&W contrast levels are pass-only — preview is free',
-      '🔒 黑白對比 3 段為通行證專用 · 預覽免費'));
+    toast(L3('흑백 콘트라스트 3단계는 패스 전용 · 미리보기는 무료예요',
+      'モノクロコントラスト3段階はパス専用・プレビューは無料',
+      'B&W contrast levels are pass-only — preview is free',
+      '黑白對比 3 段為通行證專用 · 預覽免費'));
   }
 }
 
@@ -13596,7 +13582,7 @@ async function openCompareModal() {
     const daily = isSpecial && isCinemaMood(st.id) && !passActive() && isDailyFreeMood(st.id);
     const tag = isSpecial ? L3('스페셜', 'スペシャル', 'Special', '特別') : L3('클래식', 'クラシック', 'Classic', '經典');
     cell.innerHTML = `<span class="ccg">${tag}</span>` +
-      (locked ? `<span class="ccl">🔒</span>` : daily ? `<span class="ccl" style="background:rgba(216,185,138,.9);color:#1b1510">${L3('무료', '無料', 'Free', '免費')}</span>` : '') +
+      (daily ? `<span class="ccl" style="background:rgba(216,185,138,.9);color:#1b1510">${L3('무료', '無料', 'Free', '免費')}</span>` : '') +
       `<img alt="${escapeHtml(st.short)} ${L3('필름 현상 미리보기', 'フィルム現像プレビュー', 'film look preview', '底片顯影預覽')}" src="${url}"><span class="ccn">${st.short}</span>`;
     cell.onclick = () => {
       if (isSpecial) {
@@ -13619,10 +13605,10 @@ async function openCompareModal() {
   restoreRecipe(keep);
   if (keep.group) state.group = keep.group;
   cmpBusy = false;
-  msg.textContent = L3('썸네일을 누르면 그 필름으로 바로 적용 · 🔒 스페셜은 패스 전용(무료 시네마 무드 2종 제외)',
-    'サムネイルを押すとすぐ適用・🔒 スペシャルはパス専用（無料シネマムード2種を除く）',
-    'Tap a thumbnail to apply it · 🔒 specials need the pass (2 free cinema moods excepted)',
-    '點縮圖立即套用 · 🔒 特別款需通行證（免費電影氛圍 2 款除外）');
+  msg.textContent = L3('썸네일을 누르면 그 필름으로 바로 적용 · 스페셜은 패스 전용(무료 시네마 무드 2종 제외)',
+    'サムネイルを押すとすぐ適用・スペシャルはパス専用（無料シネマムード2種を除く）',
+    'Tap a thumbnail to apply it · specials need the pass (2 free cinema moods excepted)',
+    '點縮圖立即套用 · 特別款需通行證（免費電影氛圍 2 款除外）');
   try { renderStocks(); renderMood(); render(); if (state.developed) renderCurator(); } catch (e) {}
 }
 function bindCompareModal() {
@@ -13712,14 +13698,14 @@ function bindRecipeUI() {
 /* #15 날짜 스탬프 스타일 UI */
 function renderStampStyleUI() {
   const box = $('#stampStyleSeg'); if (!box) return;
-  const cur = stampStyleNow(), paid = !passActive();
+  const cur = stampStyleNow();
   const items = [
     ['orange', L3('오렌지', 'オレンジ', 'Orange', '橘色'), L3('기본 데이트백', '定番デートバック', 'Classic databack', '經典日期打印')],
     ['script', L3('필기체 화이트', '筆記体ホワイト', 'Cursive white', '手寫白'), L3('필름 감성', 'フィルム情緒', 'Film mood', '底片感')],
     ['ink', L3('필기체 앰버', '筆記体アンバー', 'Cursive amber', '手寫琥珀'), L3('아날로그 잉크', 'アナログインク', 'Analog ink', '類比墨印')]
   ];
   box.innerHTML = items.map(([id, b, small]) =>
-    `<button type="button" data-ss="${id}" class="${cur === id ? 'on' : ''}" aria-pressed="${cur === id}">${b}${paid && isPaidStamp(id) ? ` <span class="lockpill">${L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')}</span>` : ''}<small>${small}</small></button>`).join('');
+    `<button type="button" data-ss="${id}" class="${cur === id ? 'on' : ''}" aria-pressed="${cur === id}">${b}<small>${small}</small></button>`).join('');
   box.querySelectorAll('button[data-ss]').forEach(btn => btn.onclick = () => setStampStyle(btn.dataset.ss, 'seg'));
 }
 function setStampStyle(kind, from) {
@@ -13730,10 +13716,10 @@ function setStampStyle(kind, from) {
   track('stamp_style', {style: state.stampStyle, from: from || 'seg'});
   if (!passActive() && isPaidStamp(state.stampStyle)) {
     track('locked_stamp_select', {style: state.stampStyle});
-    toast(L3('🔒 필름 감성 필기체 스탬프 2종은 패스 전용 · 미리보기는 무료예요',
-      '🔒 フィルム情緒の筆記体スタンプ2種はパス専用・プレビューは無料',
-      '🔒 The two cursive film stamps are pass-only — preview is free',
-      '🔒 2 款底片感手寫打印為通行證專用 · 預覽免費'));
+    toast(L3('필름 감성 필기체 스탬프 2종은 패스 전용 · 미리보기는 무료예요',
+      'フィルム情緒の筆記体スタンプ2種はパス専用・プレビューは無料',
+      'The two cursive film stamps are pass-only — preview is free',
+      '2 款底片感手寫打印為通行證專用 · 預覽免費'));
   }
 }
 
@@ -14569,7 +14555,7 @@ window.addEventListener('scroll', () => { try { syncMbarVisibility(); } catch (e
     about.parentNode.insertBefore(host, about);   /* 앱 UI(패널·배너) 끝 → 소개(about) 앞에 둔다 */
     /* ① CSP 개발자 안내 박스 → 하단 한 줄 + <details> 접기 */
     var pn = document.getElementById('privNote');
-    if (pn) { var f1 = fold('privFold', '🔒'); f1.appendChild(pn); host.appendChild(f1); }
+    if (pn) { var f1 = fold('privFold', ''); f1.appendChild(pn); host.appendChild(f1); }
     /* ② A vs B 익명 투표 → 하단으로 내리고 접기 */
     var tv = document.getElementById('toneVote');
     if (tv) { var f2 = fold('voteFold', ''); f2.appendChild(tv); host.appendChild(f2); }
