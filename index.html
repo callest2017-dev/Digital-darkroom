@@ -2449,7 +2449,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <div class="ms-kicker" id="msKicker">▶ YOUTUBE SHORTS · 매일 새 편</div>
       <div class="ms-card" id="msCard">
         <div class="ms-frame">
-          <iframe id="msIframe" data-vid="Kr84aHO8N3Q" src="https://www.youtube.com/embed/Kr84aHO8N3Q?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Kr84aHO8N3Q&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;controls=1" title="거장 사진가의 일대기 · 모리야마 다이도 — YouTube Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <!-- src 는 renderMasterShort() 가 FEATURED_SHORT.id 로 채운다(웹에서만 — ?app=1 앱 모드에서는 로드하지 않음) -->
+          <iframe id="msIframe" title="거장 사진가의 일대기 · 모리야마 다이도 — YouTube Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
         </div>
         <div class="ms-body">
           <h2 class="ms-title" id="msTitle">거장 사진가의 일대기 · 모리야마 다이도</h2>
@@ -13909,11 +13910,17 @@ function renderMasterShort() {
   const s = FEATURED_SHORT;
   const fr = document.getElementById('msIframe');
   if (fr) {
-    /* 라이브 임베드 — 페이지에 들어오는 즉시 음소거 자동재생·루프(브라우저 자동재생 정책상 mute=1 필요) · controls=1 로 소리는 사용자가 켠다 */
-    const q = 'autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(s.id) + '&playsinline=1&rel=0&modestbranding=1&controls=1';
-    if (fr.getAttribute('data-vid') !== s.id) {
-      fr.setAttribute('data-vid', s.id);
-      fr.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(s.id) + '?' + q);
+    /* 라이브 임베드 — 페이지에 들어오는 즉시 음소거 자동재생·루프(브라우저 자동재생 정책상 mute=1 필요) · controls=1 로 소리는 사용자가 켠다.
+       ?app=1(Play WebView)은 쇼츠 카드 자체를 CSS로 숨기므로 iframe 도 로드하지 않는다(src 없음). */
+    if (APP_MODE) {
+      if (fr.getAttribute('src')) fr.removeAttribute('src');
+      fr.setAttribute('data-vid', '');
+    } else {
+      const q = 'autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(s.id) + '&playsinline=1&rel=0&modestbranding=1&controls=1';
+      if (fr.getAttribute('data-vid') !== s.id) {
+        fr.setAttribute('data-vid', s.id);
+        fr.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(s.id) + '?' + q);
+      }
     }
     fr.setAttribute('title', L3(s.title[0] + ' — YouTube Shorts', s.title[1] + ' — YouTube Shorts', s.title[2] + ' — YouTube Shorts', s.title[3] + ' — YouTube Shorts'));
   }
