@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; media-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; media-src 'self' data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0b0c">
@@ -2333,7 +2333,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
 
   /* ================= 2026-12-31 레이아웃 개편 =================
      ① 최상단 메인 = 거장 사진가 일대기 유튜브 쇼츠(#masterShort · FEATURED_SHORT)
-     ② 직접 복원 메인(#restoreMain) = 기존 '연말 한정 1+1' 배너 자리(본문 하단 · .about 위)로 이동 · 모바일 전/후 슬라이더 확대
+     ② 직접 복원 메인(#restoreMain) = 기존 '연말 한정 1+1' 배너 자리로 이동 — PC 2컬럼은 왼쪽 필름 그리드(#pcPicksCard) 바로 아래 · 1컬럼(≤940)은 본문 맨 끝(order:4) · 모바일 전/후 슬라이더 확대
      ③ 페이월 분할 비교샷: 새해 첫 일출(원본 → 실제 LA 1994 현상) 4:3 · 모바일 좌우 폭 확대 */
   .heroappcopy{display:none}
   html.app-mode .heroappcopy{display:block}
@@ -2341,25 +2341,23 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .mastershort{position:relative; z-index:1}
   .mastershort .ms-kicker{display:inline-flex; align-items:center; gap:6px; font-size:9px; font-weight:700; letter-spacing:.2em;
     color:var(--amber); text-transform:uppercase}
-  .mastershort .ms-card{display:flex; align-items:stretch; gap:14px; margin-top:10px; padding:10px 14px 10px 10px;
-    border:1px solid rgba(216,185,138,.36); border-radius:14px; text-decoration:none; color:inherit;
+  .mastershort .ms-card{display:flex; align-items:center; gap:16px; margin-top:10px; padding:10px 16px 10px 10px;
+    border:1px solid rgba(216,185,138,.36); border-radius:14px; color:inherit;
     background:linear-gradient(120deg, rgba(216,185,138,.11), rgba(216,185,138,.02) 55%, transparent), linear-gradient(180deg,#191513,#121012);
-    box-shadow:0 20px 44px -30px #000; transition:border-color .18s, transform .18s}
-  .mastershort .ms-card:hover{border-color:rgba(216,185,138,.66); transform:translateY(-1px)}
-  .mastershort .ms-thumb{position:relative; flex:0 0 auto; width:104px; aspect-ratio:9/16; border-radius:9px; overflow:hidden;
-    background:#000; border:1px solid rgba(255,255,255,.12)}
-  .mastershort .ms-thumb img{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); height:100%; width:auto; max-width:none; display:block}
+    box-shadow:0 20px 44px -30px #000}
+  /* YouTube 라이브 임베드 — 페이지에 들어오는 즉시 음소거 자동재생·루프(iframe id=msIframe · renderMasterShort 가 FEATURED_SHORT.id 로 주소를 만든다) */
+  .mastershort .ms-frame{position:relative; flex:0 0 auto; width:176px; height:313px; max-height:46vh; border-radius:10px; overflow:hidden;
+    background:#000; border:1px solid rgba(255,255,255,.14); box-shadow:0 14px 30px -18px #000}
+  .mastershort .ms-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
   .mastershort .ms-body{display:flex; flex-direction:column; min-width:0; padding:2px 0}
   .mastershort .ms-title{margin:0; font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif; font-size:clamp(20px,2.6vw,26px);
     line-height:1.3; font-weight:500; color:#f7f1e7; letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere}
   .mastershort .ms-sub{margin-top:7px; font-size:12px; line-height:1.6; color:#a39a8b; word-break:keep-all; overflow-wrap:anywhere}
-  .mastershort .ms-cta{margin-top:auto; padding-top:10px; font-size:12px; font-weight:700; color:#f3e4c6}
   @media (max-width:600px){
-    .mastershort .ms-card{gap:11px; padding:9px 10px 9px 9px; border-radius:12px}
-    .mastershort .ms-thumb{width:84px}
-    .mastershort .ms-title{font-size:19px; line-height:1.28}
+    .mastershort .ms-card{gap:11px; padding:8px 10px 8px 8px; border-radius:12px}
+    .mastershort .ms-frame{width:128px; height:228px; border-radius:8px}
+    .mastershort .ms-title{font-size:18px; line-height:1.28}
     .mastershort .ms-sub{font-size:11px; line-height:1.55; margin-top:5px}
-    .mastershort .ms-cta{font-size:11.5px; padding-top:7px}
   }
   /* 직접 복원 메인 — 본문 하단(.about 위) 카드. 상단 히어로(.hero)와 같은 톤 */
   .restoremain{margin:20px 0 4px; position:relative; overflow:hidden; border:1px solid #24231f;
@@ -2377,6 +2375,8 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .restoremain .lead{margin:9px 0 0; font-size:12.5px; color:#9c958a; line-height:1.75; max-width:660px;
     word-break:keep-all; overflow-wrap:anywhere}
   html.app-mode #restoreMain{display:none !important}
+  /* ≤940px 1컬럼: .stagecol{display:contents} → #restoreMain 은 main 그리드의 한 칸이 된다. #secDetail(order:3) 다음(맨 끝)에 놓는다 */
+  @media (max-width:940px){ #restoreMain{order:4} }
   @media (max-width:760px){
     /* 390px — 카드를 화면 끝까지 풀 블리드, 전/후 슬라이더는 390px 전체 폭 · 4:3 으로 확대 (기존 336×223 → 390×292) */
     .restoremain{margin:16px -12px 0; padding:16px 0 14px; border-radius:0; border-left:0; border-right:0}
@@ -2442,19 +2442,20 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <h2 id="heroAppTitle">내 사진을 진짜 필름처럼, <em>브라우저에서 11단계 현상</em>합니다</h2>
       <p class="lead" id="heroAppLead">클래식 필름 16종·시네마 무드 13종·거장 필터 6종·종묘의 밤까지 36종+ 아날로그·영화 필름 룩. 무료 1장 체험 · 사진은 서버로 전송되지 않고 브라우저 안에서만 현상됩니다.</p>
     </div>
-    <!-- LATEST_MASTER_SHORT_START — 2026-12-31 최상단 메인 = 거장 사진가 일대기 유튜브 쇼츠.
-         새 편이 올라오면 스크립트의 FEATURED_SHORT(id·photographer·url·title[4]·sub[4]) 한 곳만 바꾸면 이 카드가 그대로 갱신된다.
-         무거운 iframe 자동재생 없이 썸네일(약 12KB · loading=lazy) + 제목 + 1줄 소개 + "쇼츠 보기 →" 링크만 둔다. -->
+    <!-- LATEST_MASTER_SHORT_START — 2026-12-31 최상단 메인 = 거장 사진가 일대기 유튜브 쇼츠 (라이브 임베드).
+         새 편이 올라오면 스크립트의 FEATURED_SHORT(id·photographer·url·title[4]·sub[4]) 한 곳만 바꾸면 이 iframe 주소·제목이 그대로 갱신된다.
+         클릭 게이트 없음 — 페이지에 들어오는 즉시 YouTube iframe 이 음소거 자동재생·루프(autoplay=1&mute=1&loop=1&playlist=<id> · controls=1 로 소리는 사용자가 켠다). -->
     <div class="mastershort" id="masterShort" data-i18n-skip>
       <div class="ms-kicker" id="msKicker">▶ YOUTUBE SHORTS · 매일 새 편</div>
-      <a class="ms-card" id="msCard" href="https://youtube.com/shorts/Kr84aHO8N3Q" target="_blank" rel="noopener noreferrer">
-        <span class="ms-thumb"><img id="msThumb" src="https://i.ytimg.com/vi/Kr84aHO8N3Q/hqdefault.jpg" alt="거장 사진가의 일대기 · 모리야마 다이도 쇼츠 썸네일" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-        <span class="ms-body">
+      <div class="ms-card" id="msCard">
+        <div class="ms-frame">
+          <iframe id="msIframe" data-vid="Kr84aHO8N3Q" src="https://www.youtube.com/embed/Kr84aHO8N3Q?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Kr84aHO8N3Q&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;controls=1" title="거장 사진가의 일대기 · 모리야마 다이도 — YouTube Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="ms-body">
           <h2 class="ms-title" id="msTitle">거장 사진가의 일대기 · 모리야마 다이도</h2>
           <span class="ms-sub" id="msSub">흔들리고 거친 거리 사진의 전설, 60초 쇼츠 보기</span>
-          <span class="ms-cta" id="msCta">쇼츠 보기 →</span>
-        </span>
-      </a>
+        </div>
+      </div>
     </div>
     <!-- LATEST_MASTER_SHORT_END -->
     <!-- 1순위: 무료 필름 현상 (기존 파일 선택·체험 동선 · #heroCta ID · Clarity 데드클릭 핸들러 유지) — 2026-12-31 복원 메인이 하단으로 내려가며 다시 주 버튼 -->
@@ -2768,6 +2769,55 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <p class="pcp-note" id="pcpNote"></p>
       </section>
 
+  <!-- 2026-12-31 직접 복원 메인 — 기존 최상단 히어로에서 '연말 한정 1+1'(~2026.12.31) 배너가 있던 자리로 이동.
+       PC 2컬럼(≥941px)에서는 왼쪽 컬럼(.stagecol)의 인기 필름 4종(#pcPicksCard) 바로 아래 — 오른쪽 사이드바 길이까지 빈 검정 공간을 채운다.
+       1컬럼(≤940px, .stagecol{display:contents})에서는 #restoreMain{order:4} 로 본문 맨 끝(세부 조절 다음·.about 위)에 놓인다.
+       페이지 전체에서 옛 사진 복원 진입 오퍼는 이 1곳뿐이다(최상단은 거장 사진가 일대기 쇼츠 슬롯 · ?app=1 앱 모드에서는 CSS로 숨김).
+       크몽 #1002366 새 탭 · UTM 절대 금지 · 전/후 슬라이더는 가상 이미지를 손상시킨 시연 견본. -->
+  <section class="restoremain" id="restoreMain" aria-labelledby="restMainTitle">
+    <div class="herotop">
+      <div class="eyebrow" data-i18n-html="heroEyebrow">사진복원 · 업스케일 · 300dpi 인쇄용</div>
+    </div>
+    <h2 id="restMainTitle" data-i18n-html="heroTitle">흐릿하고 바랜 옛 사진, <em>사진 전공자가 한 장씩 직접 복원</em>합니다</h2>
+    <p class="lead" data-i18n-html="heroLead">
+      AI로 1차 복원한 뒤 사진 전공자가 2배로 확대해 눈으로 검수하고, 300dpi 인쇄 크기까지 계산해 드립니다.
+      1장 5,000원~ · 24시간 · 결제 전 1장 무료 미리보기.
+    </p>
+    <!-- 2026-12-29 Hero 전면 오퍼 전환 — 1순위: 옛 사진 복원(크몽 #1002366 · 새 탭 · UTM 절대 금지).
+         ?app=1(앱 모드)에서는 외부 결제 링크를 CSS로 감추고(html.app-mode #heroRestoreCta·#restTrust) 기존 무료 필름 현상(#heroCta)이 1순위로 보인다. -->
+    <div class="herocta restore" id="heroRestoreCta" data-i18n-skip>
+      <a class="cta kmong" id="heroKmong" href="https://kmong.com/gig/1002366" target="_blank" rel="noopener noreferrer">
+        <span class="ic" aria-hidden="true">↗</span>
+        <span class="t"><b id="heroKmongLabel">옛 사진 복원 맡기기 (1장 5,000원~)</b><small id="heroKmongSub">크몽 안전결제 · 결제 전 1장 무료 미리보기 · 24시간</small></span>
+      </a>
+      <span class="krnote" id="heroKmongNote">표시 금액은 서비스 금액이며, 크몽 결제 단계에서 4.5% 수수료(VAT 포함, 최소 900원)가 추가됩니다 · 5,000원 → 5,900원</span>
+    </div>
+    <ul class="resttrust" id="restTrust" data-i18n-skip aria-label="복원 서비스 안내">
+      <li>사진 전공자 직접 검수</li>
+      <li>결과 미리보기 1컷 무료</li>
+      <li>원본 파일은 덮어쓰지 않습니다</li>
+      <li>마음에 안 들면 그 컷은 결제하지 않습니다</li>
+      <li>원본 납품 후 5일 내 삭제</li>
+      <li>AI 활용 고지</li>
+    </ul>
+    <!-- #49 최상단 전후 비교 슬라이더 — 웹: 옛 사진 복원 시연 견본(손상 → 복원 · H1·1순위 CTA와 일치) / ?app=1: 기존 필름 톤 Y2K 2003 견본(JS 분기 · Play 앱 기능 일치) -->
+    <div class="cmphero" id="cmpHero" data-i18n-skip>
+      <div class="ch-shot" id="chShot">
+        <img class="ch-before" id="chBefore" src="assets/restoration-before.jpg" width="571" height="381" alt="손상된 옛 사진 (가상 시연 견본)" decoding="async">
+        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/restoration-after.jpg" width="571" height="381" alt="복원 결과 (가상 시연 견본)" decoding="async"></div>
+        <i class="ch-line" aria-hidden="true"></i>
+        <span class="ch-tag before" id="chTagB">BEFORE · 손상된 옛 사진</span>
+        <span class="ch-tag after" id="chTagA">AFTER · 복원 결과 (가상 시연 견본)</span>
+        <span class="ch-knob" aria-hidden="true">◀▶</span>
+        <input class="ch-range" id="chRange" type="range" min="0" max="100" value="50" step="1" aria-label="손상된 옛 사진과 복원 결과 비교 슬라이더">
+      </div>
+      <div class="ch-info">
+        <span class="ch-cap" id="chCap">※ 가상 이미지를 손상시켜 복원한 시연 견본입니다</span>
+        <button type="button" class="ch-go" id="chGo">이 복원 맡기기 →</button>
+      </div>
+    </div>
+  </section>
+
     </div>
 
     <aside class="panel">
@@ -2954,53 +3004,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       </div>
     </aside>
   </main>
-
-  <!-- 2026-12-31 직접 복원 메인 — 기존 최상단 히어로에서 '연말 한정 1+1'(~2026.12.31) 배너가 있던 이 자리로 이동.
-       페이지 전체에서 옛 사진 복원 진입 오퍼는 이 1곳뿐이다(최상단은 거장 사진가 일대기 쇼츠 슬롯 · ?app=1 앱 모드에서는 CSS로 숨김).
-       크몽 #1002366 새 탭 · UTM 절대 금지 · 전/후 슬라이더는 가상 이미지를 손상시킨 시연 견본. -->
-  <section class="restoremain" id="restoreMain" aria-labelledby="restMainTitle">
-    <div class="herotop">
-      <div class="eyebrow" data-i18n-html="heroEyebrow">사진복원 · 업스케일 · 300dpi 인쇄용</div>
-    </div>
-    <h2 id="restMainTitle" data-i18n-html="heroTitle">흐릿하고 바랜 옛 사진, <em>사진 전공자가 한 장씩 직접 복원</em>합니다</h2>
-    <p class="lead" data-i18n-html="heroLead">
-      AI로 1차 복원한 뒤 사진 전공자가 2배로 확대해 눈으로 검수하고, 300dpi 인쇄 크기까지 계산해 드립니다.
-      1장 5,000원~ · 24시간 · 결제 전 1장 무료 미리보기.
-    </p>
-    <!-- 2026-12-29 Hero 전면 오퍼 전환 — 1순위: 옛 사진 복원(크몽 #1002366 · 새 탭 · UTM 절대 금지).
-         ?app=1(앱 모드)에서는 외부 결제 링크를 CSS로 감추고(html.app-mode #heroRestoreCta·#restTrust) 기존 무료 필름 현상(#heroCta)이 1순위로 보인다. -->
-    <div class="herocta restore" id="heroRestoreCta" data-i18n-skip>
-      <a class="cta kmong" id="heroKmong" href="https://kmong.com/gig/1002366" target="_blank" rel="noopener noreferrer">
-        <span class="ic" aria-hidden="true">↗</span>
-        <span class="t"><b id="heroKmongLabel">옛 사진 복원 맡기기 (1장 5,000원~)</b><small id="heroKmongSub">크몽 안전결제 · 결제 전 1장 무료 미리보기 · 24시간</small></span>
-      </a>
-      <span class="krnote" id="heroKmongNote">표시 금액은 서비스 금액이며, 크몽 결제 단계에서 4.5% 수수료(VAT 포함, 최소 900원)가 추가됩니다 · 5,000원 → 5,900원</span>
-    </div>
-    <ul class="resttrust" id="restTrust" data-i18n-skip aria-label="복원 서비스 안내">
-      <li>사진 전공자 직접 검수</li>
-      <li>결과 미리보기 1컷 무료</li>
-      <li>원본 파일은 덮어쓰지 않습니다</li>
-      <li>마음에 안 들면 그 컷은 결제하지 않습니다</li>
-      <li>원본 납품 후 5일 내 삭제</li>
-      <li>AI 활용 고지</li>
-    </ul>
-    <!-- #49 최상단 전후 비교 슬라이더 — 웹: 옛 사진 복원 시연 견본(손상 → 복원 · H1·1순위 CTA와 일치) / ?app=1: 기존 필름 톤 Y2K 2003 견본(JS 분기 · Play 앱 기능 일치) -->
-    <div class="cmphero" id="cmpHero" data-i18n-skip>
-      <div class="ch-shot" id="chShot">
-        <img class="ch-before" id="chBefore" src="assets/restoration-before.jpg" width="571" height="381" alt="손상된 옛 사진 (가상 시연 견본)" decoding="async">
-        <div class="ch-after-wrap" id="chAfterWrap"><img class="ch-after" id="chAfter" src="assets/restoration-after.jpg" width="571" height="381" alt="복원 결과 (가상 시연 견본)" decoding="async"></div>
-        <i class="ch-line" aria-hidden="true"></i>
-        <span class="ch-tag before" id="chTagB">BEFORE · 손상된 옛 사진</span>
-        <span class="ch-tag after" id="chTagA">AFTER · 복원 결과 (가상 시연 견본)</span>
-        <span class="ch-knob" aria-hidden="true">◀▶</span>
-        <input class="ch-range" id="chRange" type="range" min="0" max="100" value="50" step="1" aria-label="손상된 옛 사진과 복원 결과 비교 슬라이더">
-      </div>
-      <div class="ch-info">
-        <span class="ch-cap" id="chCap">※ 가상 이미지를 손상시켜 복원한 시연 견본입니다</span>
-        <button type="button" class="ch-go" id="chGo">이 복원 맡기기 →</button>
-      </div>
-    </div>
-  </section>
 
   <section class="about" data-i18n-html="about">
     <h2>디지털 암실 — 디지털 사진을 클래식 필름으로 현상하는 웹 암실</h2>
@@ -13876,13 +13879,13 @@ function bindPwaUI() {
 /* ================================================================
    2026-12-31 — 최상단 메인: 거장 사진가 일대기 유튜브 쇼츠 슬롯
    매일 새 편이 올라오면 아래 FEATURED_SHORT 값만 바꾸면 히어로 카드가 그대로 갱신된다.
-     id           유튜브 영상 ID (쇼츠 URL·썸네일 주소에 그대로 쓰임)
+     id           유튜브 영상 ID (아래 임베드 주소·쇼츠 URL 에 그대로 쓰임)
      photographer 사진가 이름
      url          쇼츠 주소 (https://youtube.com/shorts/<id>)
-     title        [ko, ja, en, zh-TW] 카드 제목
+     title        [ko, ja, en, zh-TW] 카드 제목 (iframe title 포함)
      sub          [ko, ja, en, zh-TW] 한 줄 소개
-   썸네일은 i.ytimg.com/vi/<id>/hqdefault.jpg (세로 9:16 포스터가 가운데 있는 4:3 원본 · 약 12KB · loading=lazy).
-   iframe 자동재생 없음 · 클릭하면 새 탭에서 쇼츠가 열린다. ================================================================ */
+   임베드: https://www.youtube.com/embed/<id>?autoplay=1&mute=1&loop=1&playlist=<id>&playsinline=1&rel=0&modestbranding=1&controls=1
+   (renderMasterShort 가 위 id 로 주소를 만들고, 페이지에 들어오면 바로 재생된다 — 클릭 게이트·썸네일·새창 버튼 없음) ================================================================ */
 const FEATURED_SHORT = {
   id: 'Kr84aHO8N3Q',
   photographer: '모리야마 다이도',
@@ -13904,19 +13907,20 @@ const FEATURED_SHORT = {
 function renderMasterShort() {
   const box = document.getElementById('masterShort'); if (!box) return;
   const s = FEATURED_SHORT;
-  const link = document.getElementById('msCard'); if (link) link.href = s.url || ('https://youtube.com/shorts/' + s.id);
-  const img = document.getElementById('msThumb');
-  if (img) {
-    const th = 'https://i.ytimg.com/vi/' + s.id + '/hqdefault.jpg';
-    if (img.getAttribute('src') !== th) img.setAttribute('src', th);
-    img.alt = L3(s.title[0] + ' 쇼츠 썸네일', s.title[1] + ' ショート動画サムネイル', s.title[2] + ' Short thumbnail', s.title[3] + ' 短影音縮圖');
+  const fr = document.getElementById('msIframe');
+  if (fr) {
+    /* 라이브 임베드 — 페이지에 들어오는 즉시 음소거 자동재생·루프(브라우저 자동재생 정책상 mute=1 필요) · controls=1 로 소리는 사용자가 켠다 */
+    const q = 'autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(s.id) + '&playsinline=1&rel=0&modestbranding=1&controls=1';
+    if (fr.getAttribute('data-vid') !== s.id) {
+      fr.setAttribute('data-vid', s.id);
+      fr.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(s.id) + '?' + q);
+    }
+    fr.setAttribute('title', L3(s.title[0] + ' — YouTube Shorts', s.title[1] + ' — YouTube Shorts', s.title[2] + ' — YouTube Shorts', s.title[3] + ' — YouTube Shorts'));
   }
   const ti = document.getElementById('msTitle'); if (ti) ti.textContent = L3(s.title[0], s.title[1], s.title[2], s.title[3]);
   const su = document.getElementById('msSub'); if (su) su.textContent = L3(s.sub[0], s.sub[1], s.sub[2], s.sub[3]);
   const kk = document.getElementById('msKicker');
   if (kk) kk.textContent = L3('▶ YOUTUBE SHORTS · 매일 새 편', '▶ YOUTUBE SHORTS · 毎日更新', '▶ YOUTUBE SHORTS · New every day', '▶ YOUTUBE SHORTS · 每日更新');
-  const ct = document.getElementById('msCta');
-  if (ct) ct.textContent = L3('쇼츠 보기 →', 'ショートを見る →', 'Watch the Short →', '觀看短影音 →');
 }
 /* ?app=1(Play WebView) 전용 히어로 문구 — 웹에서는 CSS로 숨김(heroappcopy). 4개 언어는 APP_HERO_HTML 표를 그대로 쓴다 */
 function renderAppHeroCopy() {
