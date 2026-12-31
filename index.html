@@ -541,7 +541,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     white-space:nowrap}
   .chip.use{color:var(--amber); border-color:rgba(216,185,138,.28); background:rgba(216,185,138,.07)}
 
-  /* 대표 3종 인기·추천 배지 — 카드 위쪽 모서리에 얹어 이름·태그를 가리지 않는다 */
+  /* 추천·잠금 배지 — 카드 위쪽 모서리에 얹어 이름·태그를 가리지 않는다 */
   .favmark{position:absolute; top:-6px; left:8px; z-index:3; pointer-events:none;
     font-size:9px; line-height:1.25; letter-spacing:.04em; font-weight:700; white-space:nowrap;
     padding:1px 6px; border-radius:999px; color:#1a1512;
@@ -562,7 +562,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .prepaidnote{display:flex; align-items:center; gap:6px; margin:0 0 6px; padding:6px 10px; border-radius:9px;
     border:1px solid rgba(130,190,140,.32); background:rgba(130,190,140,.08); color:#cfe6c8; font-size:10.5px; line-height:1.45}
   .prepaidnote[hidden]{display:none}
-  /* 시네마 무드 카드 — 인기·추천 배지와 무료·패스 잠금 배지를 한 줄 컨테이너에 나란히 둔다(겹침 방지) */
+  /* 시네마 무드 카드 — 추천 배지와 무료·패스 잠금 배지를 한 줄 컨테이너에 나란히 둔다(겹침 방지) */
   .mood .badges{position:absolute; top:-6px; right:6px; z-index:3; pointer-events:none;
     display:flex; align-items:center; gap:3px; white-space:nowrap}
   .mood .badges .favmark, .mood .badges .lockmark{position:static; top:auto; right:auto; left:auto; z-index:auto}
@@ -1471,13 +1471,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   @keyframes sfBot{0%{transform:translateY(100%)} 28%{transform:none} 52%{transform:none} 100%{transform:translateY(100%)}}
   @keyframes sfFlash{0%{opacity:0} 26%{opacity:.88} 100%{opacity:0}}
   @keyframes sfTx{0%,18%{opacity:0} 34%,52%{opacity:1} 100%{opacity:0}}
-  /* 오늘의 추천 필름 · 활동 표시 · PWA */
-  .daily{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; padding:9px 10px; border-radius:11px;
-    border:1px solid rgba(216,185,138,.32); background:linear-gradient(90deg, rgba(216,185,138,.11), rgba(216,185,138,.02)); font-size:11px; color:#e6dbc6}
-  .daily[hidden]{display:none}
-  .daily .d-tx{flex:1 1 180px; min-width:0; line-height:1.5; word-break:keep-all}
-  .daily .d-tx b{color:var(--amber); font-weight:600}
-  .daily button{appearance:none; flex:0 0 auto; cursor:pointer; border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#ffdcd2; font-size:10.5px; font-weight:700; padding:6px 10px; border-radius:999px; white-space:nowrap}
+  /* 활동 표시 · PWA */
   .cta.dailycta .ic{background:rgba(216,185,138,.16); color:#f1e2c4; font-size:13px}
   .activity{margin-top:8px; font-size:10px; letter-spacing:.02em; color:var(--dim); text-align:center}
   .activity[hidden]{display:none}
@@ -1518,6 +1512,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   .exitmodal .ex-opt button,.exitmodal .ex-opt a{appearance:none; cursor:pointer; width:100%; padding:12px 10px; border-radius:10px; font:inherit; font-size:13px; font-weight:700; border:1px solid rgba(226,85,60,.55); background:rgba(226,85,60,.18); color:#fff; box-sizing:border-box; display:block; text-align:center; text-decoration:none}
   .exitmodal .ex-opt button.ghost{border-color:rgba(216,185,138,.42); background:transparent; color:#ded6c8; font-weight:600; font-size:13px; padding:11px}
   .mood .lockmark.dailyfree{color:#1b1510; background:#e6c693; border-color:#f2d9b0}
+  .mooddaily{margin:-2px 0 9px; font-size:10.5px; line-height:1.5; color:#c9b48e; letter-spacing:.01em; word-break:keep-all}
   /* ---------- steering round 2 (2026-12-19) ---------- */
   .lifeshot{position:fixed; left:50%; top:13%; transform:translate(-50%,-10px) scale(.96); z-index:66; pointer-events:none;
     padding:8px 16px; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:.01em;
@@ -1997,7 +1992,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       background:rgba(216,185,138,.07); font-size:11.5px; line-height:1.55; color:#e8dcc6}
     .pcv-owned b{color:#ffd9a3}
 
-    /* ③ 인기 필름 4종 2×2 비교 격자 — 대표 샘플을 실제 WebGL로 현상한 정적 썸네일(assets/pc-pick-*.jpg) · 누르면 바로 적용 */
+    /* ③ 필름 4종 2×2 비교 격자 — 대표 샘플을 실제 WebGL로 현상한 정적 썸네일(assets/pc-pick-*.jpg) · 누르면 바로 적용 */
     .pcp-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
     .pcp-cell{appearance:none; cursor:pointer; display:flex; flex-direction:column; padding:0; overflow:hidden; text-align:left;
       border:1px solid var(--line); border-radius:12px; background:#101013; font:inherit; color:inherit;
@@ -2245,8 +2240,6 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     .panel{ padding:13px 12px; gap:16px; border-radius:13px; }
     .sec h3{ margin-bottom:9px; font-size:10.5px; letter-spacing:.14em; }
 
-    .daily{ margin-bottom:7px; padding:8px 9px; font-size:10.5px; }
-    .daily button{ font-size:10px; padding:5px 9px; }
     .moodrow{ gap:5px; }
     .mood{ padding:7px 8px; gap:7px; grid-template-columns:18px minmax(0,1fr); border-color:transparent; background:#17171a; }
     .mood .em{ font-size:13px; }
@@ -2339,25 +2332,40 @@ input[type=range]:disabled{opacity:.32; cursor:default}
   html.app-mode .heroappcopy{display:block}
   html.app-mode #masterShort{display:none !important}
   .mastershort{position:relative; z-index:1}
-  .mastershort .ms-kicker{display:inline-flex; align-items:center; gap:6px; font-size:9px; font-weight:700; letter-spacing:.2em;
-    color:var(--amber); text-transform:uppercase}
-  .mastershort .ms-card{display:flex; align-items:center; gap:16px; margin-top:10px; padding:10px 16px 10px 10px;
-    border:1px solid rgba(216,185,138,.36); border-radius:14px; color:inherit;
+  .mastershort .ms-kicker{display:block; font-size:10px; font-weight:700; letter-spacing:.2em; line-height:1.5;
+    color:var(--amber); text-transform:uppercase; overflow-wrap:anywhere}
+  /* 2026-12-31 사용자 지시 — 진짜 50:50 2분할: 왼쪽 = 타이틀·부제 / 오른쪽 = 9:16 유튜브 쇼츠 라이브 재생칸 */
+  .mastershort .ms-card{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; gap:16px;
+    max-width:840px; margin:12px auto 0; padding:18px;
+    border:1px solid rgba(216,185,138,.36); border-radius:18px; color:inherit;
     background:linear-gradient(120deg, rgba(216,185,138,.11), rgba(216,185,138,.02) 55%, transparent), linear-gradient(180deg,#191513,#121012);
     box-shadow:0 20px 44px -30px #000}
+  .mastershort .ms-info{display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:12px;
+    min-width:0; padding:26px 24px 26px 30px}
+  .mastershort .ms-media{display:flex; align-items:center; justify-content:center; min-width:0;
+    padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,.07);
+    background:radial-gradient(120% 90% at 60% 40%, rgba(216,185,138,.10), transparent 62%), #08080a}
   /* YouTube 라이브 임베드 — 페이지에 들어오는 즉시 음소거 자동재생·루프(iframe id=msIframe · renderMasterShort 가 FEATURED_SHORT.id 로 주소를 만든다) */
-  .mastershort .ms-frame{position:relative; flex:0 0 auto; width:176px; height:313px; max-height:46vh; border-radius:10px; overflow:hidden;
+  .mastershort .ms-frame{position:relative; width:100%; max-width:340px; aspect-ratio:9/16; border-radius:10px; overflow:hidden;
     background:#000; border:1px solid rgba(255,255,255,.14); box-shadow:0 14px 30px -18px #000}
   .mastershort .ms-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
-  .mastershort .ms-body{display:flex; flex-direction:column; min-width:0; padding:2px 0}
-  .mastershort .ms-title{margin:0; font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif; font-size:clamp(20px,2.6vw,26px);
-    line-height:1.3; font-weight:500; color:#f7f1e7; letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere}
-  .mastershort .ms-sub{margin-top:7px; font-size:12px; line-height:1.6; color:#a39a8b; word-break:keep-all; overflow-wrap:anywhere}
-  @media (max-width:600px){
-    .mastershort .ms-card{gap:11px; padding:8px 10px 8px 8px; border-radius:12px}
-    .mastershort .ms-frame{width:128px; height:228px; border-radius:8px}
-    .mastershort .ms-title{font-size:18px; line-height:1.28}
-    .mastershort .ms-sub{font-size:11px; line-height:1.55; margin-top:5px}
+  .mastershort .ms-title{margin:0; font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif; font-size:clamp(24px,2.6vw,34px);
+    line-height:1.28; font-weight:500; color:#f7f1e7; letter-spacing:-.005em; word-break:keep-all; overflow-wrap:anywhere}
+  .mastershort .ms-sub{margin:0; font-size:13px; line-height:1.65; color:#a39a8b; word-break:keep-all; overflow-wrap:anywhere}
+  @media (max-width:940px){
+    /* 1컬럼 구간에서도 50:50 유지 — 카드 폭만 묶어 영상이 화면을 넘지 않게 한다 */
+    .mastershort .ms-card{max-width:560px; gap:0; padding:0; border-radius:14px; overflow:hidden}
+    .mastershort .ms-info{gap:7px; padding:14px 10px 14px 14px}
+    .mastershort .ms-kicker{font-size:8.5px; letter-spacing:.1em}
+    .mastershort .ms-title{font-size:clamp(17px,4.3vw,24px); line-height:1.26}
+    .mastershort .ms-sub{font-size:12px; line-height:1.55}
+    .mastershort .ms-media{padding:0; border-radius:0; border:0; background:#000; align-items:stretch}
+    .mastershort .ms-frame{max-width:none; width:100%; border-radius:0; border:0; box-shadow:none}
+  }
+  @media (max-width:380px){
+    .mastershort .ms-info{gap:6px; padding:12px 8px 12px 12px}
+    .mastershort .ms-title{font-size:16px}
+    .mastershort .ms-sub{font-size:11.5px; line-height:1.5}
   }
   /* 직접 복원 메인 — 본문 하단(.about 위) 카드. 상단 히어로(.hero)와 같은 톤 */
   .restoremain{margin:20px 0 4px; position:relative; overflow:hidden; border:1px solid #24231f;
@@ -2446,15 +2454,17 @@ input[type=range]:disabled{opacity:.32; cursor:default}
          새 편이 올라오면 스크립트의 FEATURED_SHORT(id·photographer·url·title[4]·sub[4]) 한 곳만 바꾸면 이 iframe 주소·제목이 그대로 갱신된다.
          클릭 게이트 없음 — 페이지에 들어오는 즉시 YouTube iframe 이 음소거 자동재생·루프(autoplay=1&mute=1&loop=1&playlist=<id> · controls=1 로 소리는 사용자가 켠다). -->
     <div class="mastershort" id="masterShort" data-i18n-skip>
-      <div class="ms-kicker" id="msKicker">▶ YOUTUBE SHORTS · 매일 새 편</div>
       <div class="ms-card" id="msCard">
-        <div class="ms-frame">
-          <!-- src 는 renderMasterShort() 가 FEATURED_SHORT.id 로 채운다(웹에서만 — ?app=1 앱 모드에서는 로드하지 않음) -->
-          <iframe id="msIframe" title="거장 사진가의 일대기 · 모리야마 다이도 — YouTube Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-        </div>
-        <div class="ms-body">
+        <div class="ms-info">
+          <div class="ms-kicker" id="msKicker">▶ YOUTUBE SHORTS · 매일 새 편</div>
           <h2 class="ms-title" id="msTitle">거장 사진가의 일대기 · 모리야마 다이도</h2>
           <span class="ms-sub" id="msSub">흔들리고 거친 거리 사진의 전설, 60초 쇼츠 보기</span>
+        </div>
+        <div class="ms-media">
+          <div class="ms-frame">
+            <!-- src 는 renderMasterShort() 가 FEATURED_SHORT.id 로 채운다(웹에서만 — ?app=1 앱 모드에서는 로드하지 않음) -->
+            <iframe id="msIframe" title="거장 사진가의 일대기 · 모리야마 다이도 — YouTube Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
     </div>
@@ -2758,20 +2768,20 @@ input[type=range]:disabled{opacity:.32; cursor:default}
         <p class="pcv-owned" id="pcPassOwned" hidden></p>
       </section>
 
-      <!-- ===== PC(≥941px) 전용 보강 카드 ③: 인기 필름 4종 2×2 비교 격자 =====
+      <!-- ===== PC(≥941px) 전용 보강 카드 ③: 필름 4종 2×2 비교 격자 =====
            대표 샘플 '노을 골목'을 실제 WebGL(같은 셰이더·파라미터)로 현상해 저장한 정적 썸네일 assets/pc-pick-*.jpg 4장.
            조합: GOLD 200 · TRI-X 400 · BUDAPEST 2014 · DISPOSABLE 1998 — 샘플에서 픽셀 색차가 가장 뚜렷한 4종(실측).
            카드를 누르면 그 필름이 바로 적용된다(클래식=무드 끄고 단독 · 신상 무드=100% 단독). 모바일·앱 모드에서는 CSS로 숨김. -->
       <section class="pcCard pcPicks" id="pcPicksCard" data-i18n-skip hidden aria-labelledby="pcPicksTitle">
         <span class="pcc-eyebrow" id="pcPicksEyebrow">TOP 4 LOOKS</span>
-        <h3 id="pcPicksTitle">인기 필름 4종 한눈 비교</h3>
+        <h3 id="pcPicksTitle">필름 4종 한눈 비교</h3>
         <p class="pcc-sub" id="pcPicksSub"></p>
-        <div class="pcp-grid" id="pcpGrid" role="group" aria-label="인기 필름 4종 한눈 비교"></div>
+        <div class="pcp-grid" id="pcpGrid" role="group" aria-label="필름 4종 한눈 비교"></div>
         <p class="pcp-note" id="pcpNote"></p>
       </section>
 
   <!-- 2026-12-31 직접 복원 메인 — 기존 최상단 히어로에서 '연말 한정 1+1'(~2026.12.31) 배너가 있던 자리로 이동.
-       PC 2컬럼(≥941px)에서는 왼쪽 컬럼(.stagecol)의 인기 필름 4종(#pcPicksCard) 바로 아래 — 오른쪽 사이드바 길이까지 빈 검정 공간을 채운다.
+       PC 2컬럼(≥941px)에서는 왼쪽 컬럼(.stagecol)의 필름 4종(#pcPicksCard) 바로 아래 — 오른쪽 사이드바 길이까지 빈 검정 공간을 채운다.
        1컬럼(≤940px, .stagecol{display:contents})에서는 #restoreMain{order:4} 로 본문 맨 끝(세부 조절 다음·.about 위)에 놓인다.
        페이지 전체에서 옛 사진 복원 진입 오퍼는 이 1곳뿐이다(최상단은 거장 사진가 일대기 쇼츠 슬롯 · ?app=1 앱 모드에서는 CSS로 숨김).
        크몽 #1002366 새 탭 · UTM 절대 금지 · 전/후 슬라이더는 가상 이미지를 손상시킨 시연 견본. -->
@@ -2824,10 +2834,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
     <aside class="panel">
       <div class="sec" id="secMood">
         <h3>✨ 스페셜 시네마 무드 <em>MOOD</em></h3>
-        <div class="daily" id="dailyPick" data-i18n-skip hidden>
-          <span class="d-tx" id="dailyPickTx"></span>
-          <button type="button" id="dailyPickGo"></button>
-        </div>
+        <div class="mooddaily" id="moodDailyNote" data-i18n-skip></div>
         <div class="moodrow" id="moodRow" data-i18n-skip></div>
         <div class="masterhead" id="masterHead" data-i18n-skip></div>
         <div class="masterrow" id="masterRow" data-i18n-skip></div>
@@ -2945,11 +2952,11 @@ input[type=range]:disabled{opacity:.32; cursor:default}
           <span class="sn-ic" aria-hidden="true">🖼️</span><span class="sn-tx" id="sampleSaveNoteTx"></span>
         </div>
         <div class="contest" id="contest" data-i18n-skip>
-          <div class="eyebrow">RECIPE CONTEST · ~2026.12.31</div>
+          <div class="eyebrow" id="contestEyebrow">RECIPE CONTEST · ~2027.01.31</div>
           <h4 id="contestTitle">🏆 1등 네이버페이 1만 원! 나만의 필름 레시피 응모하기</h4>
           <p id="contestLead">지금 화면의 스페셜 무드·필름·슬라이더 값을 한 줄 레시피로 복사해 드려요. 열린 응모 창에 그대로 붙여넣기만 하면 끝!</p>
           <button type="button" id="contestBtn">🏆 나만의 레시피 응모하기</button>
-          <div class="rule" id="contestRule">~12.31까지 응모 · 투표 1등 네이버페이 10,000원권 증정 · 수상 레시피는 디지털 암실 공식 스페셜 프리셋으로 영구 등록</div>
+          <div class="rule" id="contestRule">~1.31까지 응모 · 투표 1등 네이버페이 10,000원권 증정 · 수상 레시피는 디지털 암실 공식 스페셜 프리셋으로 영구 등록</div>
         </div>
         <input type="file" id="file" accept="image/*" hidden>
         <div class="samples" id="samples" style="margin-top:12px"></div>
@@ -3338,7 +3345,7 @@ input[type=range]:disabled{opacity:.32; cursor:default}
       <div class="paybackup" id="payBackupGuide" data-i18n-skip></div>
       <!-- #19 무료 1장 소진 후 — 이 기기에 저장한 최근 3장 미니 스트립 (localStorage 전용) -->
       <div class="paysaved" id="paySaved" data-i18n-skip hidden></div>
-      <!-- #13 잠긴 인기 필름 — 흐린 1장 미리보기 힌트 -->
+      <!-- #13 잠긴 필름 — 흐린 1장 미리보기 힌트 -->
       <div class="payfilmtease" id="payFilmTease" data-i18n-skip hidden></div>
       <!-- 결제 수단 한눈 비교 — 한국어 화면 전용 · JS: syncPassOptions -->
       <div class="paycmp" id="payCmp" data-i18n-skip hidden>
@@ -5325,7 +5332,6 @@ function applyLang() {
   try { renderCodeEntryUI(); } catch (e) {}
   try { renderFollowBar(); } catch (e) {}
   try { renderLoupeLabels(); } catch (e) {}
-  try { renderDailyPick(); } catch (e) {}
   try { updateActivityLine(); } catch (e) {}
   try { renderStampStyleUI(); } catch (e) {}
   try { renderRecipeUI(); } catch (e) {}
@@ -7724,19 +7730,8 @@ function stockGuide(st) {
    이미 펼쳐져 있어 여기서 또 보여 주지 않는다. 누르면 베이스 필름이 그 스톡으로 바뀐다. */
 const QUICK_PICKS = ['portra', 'gold200', 'cinestill800t', 'trix'];
 const DEFAULT_STOCK = 'portra';   /* 3차 학습 H3 — 실제 기본 선택값(PORTRA 400) */
-/* 대표 3종 '인기·추천' 배지 — 처음 온 사용자가 고민 없이 바로 고르도록.
-   hk2000: 오랫동안 기본 무드였고 실제 현상 사용이 가장 많았다(2026-12-17 GA4 조사 29명 중 25명이 기본값 그대로).
-   portra: 기본 베이스이자 가장 대표적인 컬러 네거티브.
-   loveletter1995: 겨울·연말에 어울리는 신작 무드, 1호 《러브레터》 쇼츠에서 소개. */
-const FEATURED = {hk2000: 'hot', portra: 'hot', loveletter1995: 'pick'};
-function featuredBadge(id) {
-  const kind = FEATURED[id];
-  if (!kind) return '';
-  const label = kind === 'hot'
-    ? L3('인기', '人気', 'Popular', '熱門')
-    : L3('추천', 'おすすめ', 'Pick', '推薦');
-  return `<span class="favmark ${kind}">${label}</span>`;
-}
+/* 2026-12-31 사용자 지시 — 필름 카드 '인기' 배지 전면 삭제. 시네마 무드 '추천' 배지는
+   오늘의 무료 2종 중 첫 번째 1개에만 renderMood 에서 직접 붙인다. */
 /* 카드에 적는 이름 — 스톡 short 는 35mm 프레임 각인·레시피에도 쓰여서 그대로 두고,
    퀵 픽 카드에서만 알아보기 쉬운 이름으로 바꾼다(800TUNGSTEN → CINESTILL 800T). */
 const QP_NAME = {cinestill800t: 'CINESTILL 800T'};
@@ -7764,7 +7759,7 @@ function renderQuickPick() {
       ? L3('시네마 무드', 'シネマムード', 'CINEMA MOOD', '電影氛圍')
       : (st.bw ? L3('흑백', 'モノクロ', 'B&W', '黑白') : L3('컬러', 'カラー', 'COLOUR', '彩色'));
     return `<button type="button" class="qp${on ? ' on' : ''}${isRec ? ' rec1' : ''}" data-qp="${st.id}" aria-pressed="${on}">` +
-      (isRec ? `<span class="favmark rec1">${L3('오늘 추천 1개', '本日の1本', 'Today’s pick', '今日推薦 1 款')}</span>` : featuredBadge(st.id)) +
+      (isRec ? `<span class="favmark rec1">${L3('오늘 추천 1개', '本日の1本', 'Today’s pick', '今日推薦 1 款')}</span>` : '') +
       `<span class="qsw" style="background:${swatchStyle(st)}"></span>` +
       `<span class="kind">${tag}</span>` +
       `<span class="nm">${QP_NAME[st.id] || st.short}</span>` +
@@ -7775,7 +7770,7 @@ function renderQuickPick() {
 function pickQuick(id) {
   const st = S[id];
   if (!st) return;
-  if (st.group === 'special') selectMood(id);
+  if (st.group === 'special') chooseMood(id);
   else selectStock(id, false, 'quick');
   renderQuickPick();
   if (state.group && document.getElementById('stocksFull')) renderStocks();
@@ -7833,7 +7828,6 @@ function renderStocks() {
     const on = (s.id === state.stockId || s.id === state.moodId) ? ' on' : '';
     return `
     <button class="stock${on}" data-stock="${s.id}">
-      ${featuredBadge(s.id)}
       ${state.recId === s.id ? `<span class="recmark">${T('추천')}</span>` : ''}
       <span class="swatch" style="background:${swatchStyle(s)}"></span>
       <span class="nm">${s.label}</span>
@@ -7845,7 +7839,7 @@ function renderStocks() {
   document.querySelectorAll('[data-stock]').forEach(b => b.onclick = () => {
     const id = b.dataset.stock;
     /* 스페셜(시네마 무드·거장 필터)은 베이스가 아니라 위 레이어다 — 목록에서 골라도 무드로 켠다 */
-    if (S[id] && S[id].group === 'special') { selectMood(id); renderStocks(); renderQuickPick(); return; }
+    if (S[id] && S[id].group === 'special') { chooseMood(id); renderStocks(); renderQuickPick(); return; }
     selectStock(id, false, 'card');
   });
   updateFilmInfo();
@@ -7868,20 +7862,24 @@ function updateFilmInfo() { if (S[state.stockId]) renderFilmInfo(); }
 function renderMood() {
   const box = document.getElementById('moodRow');
   if (!box) return;
+  /* 4개 언어 1줄 안내 — 무료 시네마 무드 2종 · 매일 자정 변경 */
+  const dn = document.getElementById('moodDailyNote');
+  if (dn) dn.textContent = L3('무료 시네마 무드 2종 · 매일 자정 변경', '無料シネマムード2種 · 毎日0時に変更', '2 cinema moods free · rotates daily at midnight KST', '免費電影氛圍 2 款 · 每日午夜更換');
   box.innerHTML = MOODS.map(m => {
     const on = (state.moodId || null) === m.id;
     const name = m.id ? m.label : L3('없음', 'なし', 'None', '無');
     const sub = moodSub(m);
     const long = name.length > 12 ? ' data-long="1"' : '';
+    /* 2026-12-31 — 무료 시네마 무드 2종(매일 KST 자정 랜덤 순환) 중 첫 번째 1개에만 '추천' 배지, 나머지 무료 1개는 '무료' 배지.
+       그 밖의 스페셜 무드는 패스 잠금 배지(미결제 저장/적용 시 24컷 롤 패스 페이월로 연결 · 패스 보유자는 전체 해제) */
     const lock = (m.id && isCinemaMood(m.id) && !passActive())
-      ? (m.id === dailyFreeMood()
-          ? `<span class="lockmark dailyfree">${L3('🎁 오늘의 무료 필름', '🎁 本日の無料フィルム', '🎁 Today’s free film', '🎁 今日免費底片')}</span>`
-          : `<span class="lockmark">${specialTasteUsed()
-              ? L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')
-              : L3('🎁 1장 무료', '🎁 1枚無料', '🎁 1 free', '🎁 免費 1 張')}</span>`)
+      ? (isDailyFreeMood(m.id)
+          ? `<span class="lockmark dailyfree">${L3('무료', '無料', 'Free', '免費')}</span>`
+          : `<span class="lockmark">${L3('🔒 패스', '🔒 パス', '🔒 Pass', '🔒 通行證')}</span>`)
       : '';
-    const fav = featuredBadge(m.id);
-    const badges = (fav || lock) ? `<span class="badges">${lock}${fav}</span>` : '';
+    const pick = (m.id && isCinemaMood(m.id) && !passActive() && isDailyPickMood(m.id))
+      ? `<span class="favmark pick">${L3('추천', 'おすすめ', 'Pick', '推薦')}</span>` : '';
+    const badges = (pick || lock) ? `<span class="badges">${pick}${lock}</span>` : '';
     return `<button type="button" class="mood${on ? ' on' : ''}"${long} data-mood="${m.id || 'none'}" aria-pressed="${on}">` +
       badges +
       `<span class="em" aria-hidden="true">${m.emoji}</span>` +
@@ -7904,7 +7902,7 @@ function renderMood() {
     }).join('');
   }
   document.querySelectorAll('#secMood [data-mood]').forEach(b => {
-    b.onclick = () => selectMood(b.dataset.mood === 'none' ? null : b.dataset.mood);
+    b.onclick = () => chooseMood(b.dataset.mood === 'none' ? null : b.dataset.mood);
   });
   bindMasterNav(mbox);
   const note = document.getElementById('moodNote');
@@ -7956,9 +7954,9 @@ function moodTeaseShow() {
     if (x) x.onclick = () => { moodTeaseDismissed = mid; box.hidden = true; document.body.classList.remove('tease-on'); track('locked_film_preview_close', {mood: mid}); };
     const go = document.getElementById('mtGo');
     if (go) go.onclick = () => {
-      track('locked_film_preview_cta', {mood: mid, taste_used: specialTasteUsed() ? 1 : 0});
+      track('locked_film_preview_cta', {mood: mid});
       moodTeaseDismissed = mid; box.hidden = true; document.body.classList.remove('tease-on');
-      try { exportSingle('png'); } catch (e) {}   /* 저장 길로 연결 — 첫 맛보기면 무료 저장, 아니면 페이월(special) */
+      try { exportSingle('png'); } catch (e) {}   /* 저장 길로 연결 — 잠긴 무드는 exportSingle 이 페이월(special)로 보낸다 */
     };
     track('locked_film_preview_view', {mood: mid});
   }
@@ -8078,23 +8076,35 @@ function selectMood(id) {
   else render();
   if (state.developed) renderCurator();
   track('mood_select', {mood: next || 'none', base: state.stockId, amount: moodPct()});
-  if (next && isCinemaMood(next) && !passActive() && next === dailyFreeMood()) {
-    toast(L3(`🎁 오늘의 무료 스페셜 필름 ${S[next].short} · 오늘은 패스 없이 저장됩니다`,
-      `🎁 本日の無料スペシャルフィルム ${S[next].short}・今日はパスなしで保存できます`,
-      `🎁 Today's free special ${S[next].short} — saves without a pass today`,
-      `🎁 今日免費特別款 ${S[next].short} · 今天免通行證可儲存`));
+  if (next && isCinemaMood(next) && !passActive() && isDailyFreeMood(next)) {
+    toast(isDailyPickMood(next)
+      ? L3(`🎁 무료 시네마 무드 · 추천 ${S[next].short} — 오늘은 패스 없이 저장됩니다`,
+          `🎁 無料シネマムード・おすすめ ${S[next].short}・今日はパスなしで保存できます`,
+          `🎁 Free cinema mood · pick ${S[next].short} — saves without a pass today`,
+          `🎁 免費電影氛圍 · 推薦 ${S[next].short} · 今天免通行證可儲存`)
+      : L3(`🎁 무료 시네마 무드 ${S[next].short} · 오늘은 패스 없이 저장됩니다`,
+          `🎁 無料シネマムード ${S[next].short}・今日はパスなしで保存できます`,
+          `🎁 Free cinema mood ${S[next].short} — saves without a pass today`,
+          `🎁 免費電影氛圍 ${S[next].short} · 今天免通行證可儲存`));
     return;
   }
   if (next && isMoodLocked(next)) {
-    track('locked_mood_select', {mood: next, taste_used: specialTasteUsed() ? 1 : 0});
-    toast(specialTasteUsed()
-      ? L3(`🔒 ${S[next].short} 저장은 패스 전용 · 미리보기는 무료예요`, `🔒 ${S[next].short} の保存はパス専用・プレビューは無料`, `🔒 Saving ${S[next].short} needs the pass — preview is free`, `🔒 儲存 ${S[next].short} 需通行證 · 預覽免費`)
-      : L3(`🎁 ${S[next].short} · 첫 1장은 맛보기로 저장돼요`, `🎁 ${S[next].short}・最初の1枚はお試しで保存できます`, `🎁 ${S[next].short} — your first save with it is a free taste`, `🎁 ${S[next].short} · 第一張可免費試存`));
+    track('locked_mood_select', {mood: next});
+    toast(L3(`🔒 ${S[next].short} 저장은 패스 전용 · 미리보기는 무료예요`, `🔒 ${S[next].short} の保存はパス専用・プレビューは無料`, `🔒 Saving ${S[next].short} needs the pass — preview is free`, `🔒 儲存 ${S[next].short} 需通行證 · 預覽免費`));
     return;
   }
   toast(next
     ? `${S[next].short} ${moodPct()}% · ${L3('클래식 필름 위에 겹쳐 적용', 'クラシックフィルムに重ねて適用', 'layered over the classic film', '疊加套用於經典底片之上')}`
     : L3('스페셜 무드 없음 · 클래식 단독', 'スペシャルムードなし・クラシックのみ', 'No special mood — classic only', '無特別氛圍 · 僅經典底片'));
+}
+
+/* 무드 선택 + 잠긴 무드(패스 전용)면 기존 24컷 롤 패스 페이월로 연결.
+   페이월을 닫아도 고른 무드의 미리보기(내 사진)와 하단 '이 느낌 그대로 저장하기' 카드는 그대로 남는다. */
+function chooseMood(id) {
+  selectMood(id);
+  if (id && typeof isMoodLocked === 'function' && isMoodLocked(id) && !APP_MODE) {
+    try { openPaywall('special'); } catch (e) {}
+  }
 }
 
 /* ---------------------------------------------- 레시피 요약 · 응모 */
@@ -8121,9 +8131,17 @@ function contestRecipeString() {
   );
 }
 const CONTEST_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScfsSperMD6oVFZ4Nd06uNOG-5aMo7tJ9QM9eI9K4lNhRmKTg/viewform';
+/* 2026-12-31 사용자 지시 — 나만의 레시피 응모 기간을 2027년 1월 한 달(~2027.01.31)로 연장.
+   (연말 1+1 복원·연말 프레임·3,900원 특가의 ~12.31 마감과는 별개 — 그쪽 날짜는 건드리지 않는다) */
+const CONTEST_ENDS_AT = '2027-01-31T23:59:59+09:00';
+function contestLive() { return Date.now() <= Date.parse(CONTEST_ENDS_AT); }
 function renderContest() {
   const t = document.getElementById('contestTitle');
   if (!t) return;
+  const cbox = document.getElementById('contest');
+  if (cbox) cbox.hidden = !contestLive();        /* 2027-02-01 00:00 KST 부터는 자동으로 숨김 */
+  const eyebrow = document.getElementById('contestEyebrow');
+  if (eyebrow) eyebrow.textContent = L3('RECIPE CONTEST · ~2027.01.31', 'RECIPE CONTEST · 2027.01.31まで', 'RECIPE CONTEST · until 2027.01.31', 'RECIPE CONTEST · 至 2027.01.31');
   t.textContent = L3('🏆 1등 네이버페이 1만 원! 나만의 필름 레시피 응모하기',
     '🏆 1位はNaverペイ1万ウォン！自分だけのフィルムレシピに応募',
     '🏆 First prize ₩10,000 Naver Pay — enter your film recipe', '🏆 首獎 Naver Pay 1 萬韓元！投稿你的底片配方');
@@ -8133,9 +8151,9 @@ function renderContest() {
     'We copy your current mood, film and slider values as a one-line recipe — just paste it into the entry form that opens.', '我們會把你現在畫面的特別氛圍、底片與滑桿數值整理成一行配方複製給你。開啟的投稿表單直接貼上就完成！');
   document.getElementById('contestBtn').textContent = L3('🏆 나만의 레시피 응모하기', '🏆 レシピに応募する', '🏆 Enter my recipe', '🏆 投稿我的配方');
   document.getElementById('contestRule').textContent = L3(
-    '~12.31까지 응모 · 투표 1등 네이버페이 10,000원권 증정 · 수상 레시피는 디지털 암실 공식 스페셜 프리셋으로 영구 등록',
-    '12.31まで応募・投票1位にNaverペイ1万ウォン券・受賞レシピはデジタル暗室の公式スペシャルプリセットとして永久登録',
-    'Entries until 12.31 · top vote wins a ₩10,000 Naver Pay voucher · winning recipes become official special presets', '投稿至 12.31 · 票選第 1 名送 Naver Pay 10,000 韓元禮券 · 得獎配方永久收錄為數位暗房官方特別預設');
+    '~1.31까지 응모 · 투표 1등 네이버페이 10,000원권 증정 · 수상 레시피는 디지털 암실 공식 스페셜 프리셋으로 영구 등록',
+    '1.31まで応募・投票1位にNaverペイ1万ウォン券・受賞レシピはデジタル暗室の公式スペシャルプリセットとして永久登録',
+    'Entries until Jan 31, 2027 · top vote wins a ₩10,000 Naver Pay voucher · winning recipes become official special presets', '投稿至 1.31 · 票選第 1 名送 Naver Pay 10,000 韓元禮券 · 得獎配方永久收錄為數位暗房官方特別預設');
 }
 async function copyRecipeText(txt) {
   try {
@@ -9244,10 +9262,8 @@ const canExport = () => freeLeft() > 0 || passActive();
 /* 무료 1장을 다 쓰고 패스도 없으면 600px 저해상도 + 우하단 DIGITAL DARKROOM 로고로는 계속 저장할 수 있고,
    워터마크 제거 + 원본 고화질 저장은 페이월로 연다. */
 const trialWatermarkMode = () => !passActive() && freeLeft() <= 0;
-const SPECIAL_TASTE_KEY = 'dd-special-taste-v1';
-function specialTasteUsed() { try { return localStorage.getItem(SPECIAL_TASTE_KEY) === '1'; } catch (e) { return false; } }
-function markSpecialTasteUsed() { try { localStorage.setItem(SPECIAL_TASTE_KEY, '1'); } catch (e) {} }
-/* 스페셜 시네마 무드 13종 — 무료 1장에서는 첫 1장만 맛보기로 저장되고, 그 뒤 저장은 패스가 필요하다. 미리보기는 무료 */
+/* 스페셜 시네마 무드 15종 — 2026-12-31 사용자 지시로 '첫 1장 무료 맛보기'는 폐지.
+   매일 KST 자정에 랜덤 2종(todayFreeMoods)만 무료 개방하고 나머지는 패스 전용(미리보기는 무료 · 저장은 페이월). */
 const CINEMA_MOODS = ['hk2000', 'chungking1994', 'augchristmas', 'loveletter1995', 'montmartre2001', 'y2k2003', 'seoulrain2003', 'sunfadedsx', 'super16soft', 'budapest2014', 'portland2012', 'disposable1998', 'paris1960', 'tokyo1997', 'la1994'];
 const isCinemaMood = id => !!id && CINEMA_MOODS.indexOf(id) !== -1;
 /* 유료 전용 저장 프레임 — 인스타 4:5 · 3연작 필름 시트 · 12월 한정 연말 프레임 */
@@ -9263,14 +9279,59 @@ const saleLive = () => { try { return restoreEventLive(); } catch (e) { return f
 const promoSaleLive = () => { try { return restoreEventLive() && !passActive() && freeLeft() <= 0; } catch (e) { return false; } };
 
 /* ---------------------------------------------------- steering ideas (2026-12-19) */
-/* #97 오늘의 무료 스페셜 필름 1종 로테이션 — 시네마 무드 13종 중 하루 하나가 패스 없이도 무료로 열린다 (KST 날짜 기준) */
-const DAILY_MOODS = ['hk2000', 'chungking1994', 'augchristmas', 'loveletter1995', 'montmartre2001', 'y2k2003', 'seoulrain2003', 'sunfadedsx', 'super16soft', 'budapest2014', 'portland2012', 'disposable1998', 'paris1960', 'tokyo1997', 'la1994'];
+/* #97 (2026-12-31 사용자 지시) 스페셜 시네마 무드 '무료 2종' 매일 KST 자정 랜덤 순환 —
+   KST 오늘 날짜 문자열(YYYY-MM-DD)을 결정론적 시드로 셔플해 무료 2종(todayFreeMoods)만 패스 없이 열고,
+   그중 첫 번째 1개(todayFreeMoods()[0])에만 '추천' 배지를 붙인다. 나머지는 패스 전용(미리보기 무료 · 저장은 페이월).
+   풀은 스페셜 시네마 무드 전체(MOODS ∩ CINEMA_MOODS) — 새 무드를 추가하면 자동 포함된다. */
+const DAILY_FREE_COUNT = 2;
+function kstDateStr(d) {
+  d = d || new Date();
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(d); }
+  catch (e) {
+    const k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + '-' + String(k.getUTCMonth() + 1).padStart(2, '0') + '-' + String(k.getUTCDate()).padStart(2, '0');
+  }
+}
+function dailySeed32(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function cinemaMoodPool() {
+  const pool = [];
+  const add = id => { if (id && isCinemaMood(id) && S[id] && S[id].group === 'special' && pool.indexOf(id) === -1) pool.push(id); };
+  (typeof MOODS !== 'undefined' ? MOODS : []).forEach(m => add(m && m.id));
+  CINEMA_MOODS.forEach(add);
+  return pool;
+}
+let _todayFreeCache = { day: '', ids: [] };
+function todayFreeMoods(day) {
+  const d = day || kstDateStr();
+  if (_todayFreeCache.day === d) return _todayFreeCache.ids;
+  const pool = cinemaMoodPool();
+  const rnd = mulberry32(dailySeed32('digital-darkroom-daily-free|' + d));
+  const arr = pool.slice();
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+  _todayFreeCache = { day: d, ids: arr.slice(0, Math.min(DAILY_FREE_COUNT, arr.length)) };
+  return _todayFreeCache.ids;
+}
+function isDailyFreeMood(id) { return !!id && todayFreeMoods().indexOf(id) !== -1; }
+function isDailyPickMood(id) { const l = todayFreeMoods(); return !!id && l.length > 0 && l[0] === id; }
+function dailyFreeMood() { return todayFreeMoods()[0] || null; }
+function isMoodLocked(id) { return isCinemaMood(id) && !passActive() && !isDailyFreeMood(id); }
 function kstDayIndex() {
   const k = new Date(Date.now() + 9 * 3600 * 1000);
   return Math.floor(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / 86400000);
 }
-function dailyFreeMood() { return DAILY_MOODS[kstDayIndex() % DAILY_MOODS.length]; }
-function isMoodLocked(id) { return isCinemaMood(id) && !passActive() && id !== dailyFreeMood(); }
 /* #18 오늘의 추천 필름 — 날짜에 따라 클래식 필름 16종 중 하나를 추천 */
 const DAILY_BASE = ['portra', 'gold200', 'superia', 'ektar100', 'pro400h', 'cinestill800t', 'kodachrome64', 'velvia50', 'e100', 'hp5', 'trix', 'tmax400', 'tmax100', 'fp4', 'acros', 'delta3200'];
 function dailyRecStock() { const id = DAILY_BASE[kstDayIndex() % DAILY_BASE.length]; return S[id] ? id : 'portra'; }
@@ -11447,7 +11508,7 @@ function renderPayExtras() {
     pb.hidden = !!APP_MODE;
     pb.textContent = L3('✅ Google Play 비공개 테스트(1.0.0) 출시됨', '✅ Google Play クローズドテスト(1.0.0) 公開中', '✅ Google Play closed test (1.0.0) released', '✅ Google Play 封閉測試（1.0.0）已推出');
   }
-  /* #13 잠긴 인기 필름 — 흐린 1장 미리보기 힌트 */
+  /* #13 잠긴 필름 — 흐린 1장 미리보기 힌트 */
   const ft = $('#payFilmTease');
   if (ft) {
     const show = !APP_MODE && !passActive();
@@ -11821,7 +11882,6 @@ async function exportSingle(type) {
 
   const style = saveFrameStyle();
   let trial = trialWatermarkMode();          /* 무료 1장 소진 + 패스 없음 → 600px 워터마크 체험 저장 */
-  let tasteMark = false;
 
   /* 무손실 PNG 원본은 패스 전용 — 무료 소진 후 PNG 버튼은 페이월로 (600px 체험은 압축 JPG만) */
   if (trial && type === 'png') {
@@ -11850,13 +11910,10 @@ async function exportSingle(type) {
       if (!ok || !passActive()) return;
     }
     if (isMoodLocked(state.moodId)) {
-      if (specialTasteUsed() || trial) {
-        track('locked_mood_save_click', {mood: state.moodId, from: 'save'});
-        const ok = await openPaywall('special');
-        if (!ok || !passActive()) return;
-      } else {
-        tasteMark = true;                      /* 스페셜 시네마 무드 첫 1장 맛보기 */
-      }
+      /* 무료 시네마 무드 2종이 아닌 스페셜 무드는 패스 전용 — 저장 클릭 시 24컷 롤 패스 페이월로 (맛보기 저장 없음) */
+      track('locked_mood_save_click', {mood: state.moodId, from: 'save'});
+      const ok = await openPaywall('special');
+      if (!ok || !passActive()) return;
     }
   }
 
@@ -11906,8 +11963,6 @@ async function exportSingle(type) {
 
   await playDarkroom(T('인화'), T('노광 · 현상 · 정지 · 정착 · 수세 · 건조'),
     {steps: stepsList().slice(5), offset: 5, per: 340});
-
-  if (tasteMark) { markSpecialTasteUsed(); try { renderMood(); } catch (e) {} }
 
   downloadCanvas(out, `digital-darkroom-${S[state.stockId].id}-${Date.now().toString().slice(-6)}.${type}`, type, trial ? 0.82 : 0.95);
   rememberSavedOut(out, comboLabel());
@@ -12907,8 +12962,6 @@ function buildUI() {
   };
   const demoBtn = $('#heroDemo');
   if (demoBtn) demoBtn.onclick = () => trySample('newyear', 'hero');
-  const heroDaily = $('#heroDaily');
-  if (heroDaily) heroDaily.onclick = () => tryDailyPick('hero');
   $('#file').onchange = e => {
     const auto = fileAuto; fileAuto = false;
     const f = e.target.files && e.target.files[0];
@@ -13540,10 +13593,10 @@ async function openCompareModal() {
     const cell = document.createElement('button');
     cell.type = 'button'; cell.className = 'cmpcell' + ((st.id === keep.stockId && !isSpecial) || (isSpecial && st.id === keep.moodId) ? ' cur' : '');
     const locked = isSpecial && isMoodLocked(st.id);
-    const daily = isSpecial && isCinemaMood(st.id) && !passActive() && st.id === dailyFreeMood();
+    const daily = isSpecial && isCinemaMood(st.id) && !passActive() && isDailyFreeMood(st.id);
     const tag = isSpecial ? L3('스페셜', 'スペシャル', 'Special', '特別') : L3('클래식', 'クラシック', 'Classic', '經典');
     cell.innerHTML = `<span class="ccg">${tag}</span>` +
-      (locked ? `<span class="ccl">🔒</span>` : daily ? `<span class="ccl" style="background:rgba(216,185,138,.9);color:#1b1510">${L3('오늘 무료', '本日無料', 'Free today', '今日免費')}</span>` : '') +
+      (locked ? `<span class="ccl">🔒</span>` : daily ? `<span class="ccl" style="background:rgba(216,185,138,.9);color:#1b1510">${L3('무료', '無料', 'Free', '免費')}</span>` : '') +
       `<img alt="${escapeHtml(st.short)} ${L3('필름 현상 미리보기', 'フィルム現像プレビュー', 'film look preview', '底片顯影預覽')}" src="${url}"><span class="ccn">${st.short}</span>`;
     cell.onclick = () => {
       if (isSpecial) {
@@ -13566,10 +13619,10 @@ async function openCompareModal() {
   restoreRecipe(keep);
   if (keep.group) state.group = keep.group;
   cmpBusy = false;
-  msg.textContent = L3('썸네일을 누르면 그 필름으로 바로 적용 · 🔒 스페셜은 패스 전용(오늘의 무료 1종 제외)',
-    'サムネイルを押すとすぐ適用・🔒 スペシャルはパス専用（本日の無料1種を除く）',
-    'Tap a thumbnail to apply it · 🔒 specials need the pass (today\'s free one excepted)',
-    '點縮圖立即套用 · 🔒 特別款需通行證（今日免費 1 款除外）');
+  msg.textContent = L3('썸네일을 누르면 그 필름으로 바로 적용 · 🔒 스페셜은 패스 전용(무료 시네마 무드 2종 제외)',
+    'サムネイルを押すとすぐ適用・🔒 スペシャルはパス専用（無料シネマムード2種を除く）',
+    'Tap a thumbnail to apply it · 🔒 specials need the pass (2 free cinema moods excepted)',
+    '點縮圖立即套用 · 🔒 特別款需通行證（免費電影氛圍 2 款除外）');
   try { renderStocks(); renderMood(); render(); if (state.developed) renderCurator(); } catch (e) {}
 }
 function bindCompareModal() {
@@ -13579,35 +13632,6 @@ function bindCompareModal() {
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('on'); });
   const cb = $('#compareBtn'); if (cb) cb.onclick = () => openCompareModal();
   const lb = $('#loupeBtn'); if (lb) lb.onclick = () => setLoupe(!loupeOn);
-}
-
-/* #18 오늘의 추천 필름 1클릭 체험 + #97 오늘의 무료 스페셜 필름 1종 로테이션 */
-function renderDailyPick() {
-  const box = $('#dailyPick');
-  const m = dailyFreeMood(), st = dailyRecStock();
-  const ms = S[m], bs = S[st];
-  const hb = $('#heroDailyLabel'), hs = $('#heroDailySub');
-  if (hb) hb.textContent = L3('오늘의 추천 1클릭 체험', '本日のおすすめをワンクリック体験', 'Try today’s pick in one click', '一鍵體驗今日推薦');
-  if (hs && bs && ms) hs.textContent = L3(`${bs.short} + 오늘의 무료 ${ms.short}`, `${bs.short}＋本日の無料 ${ms.short}`, `${bs.short} + free today ${ms.short}`, `${bs.short} ＋ 今日免費 ${ms.short}`);
-  if (!box || !ms || !bs) return;
-  box.hidden = false;
-  const tx = $('#dailyPickTx'), go = $('#dailyPickGo');
-  if (tx) tx.innerHTML = L3(`🎬 오늘의 추천 필름 <b>${bs.short}</b> + 오늘의 무료 스페셜 <b>${ms.short}</b>`,
-    `🎬 今日のおすすめフィルム <b>${bs.short}</b>＋本日の無料スペシャル <b>${ms.short}</b>`,
-    `🎬 Today's pick <b>${bs.short}</b> + today's free special <b>${ms.short}</b>`,
-    `🎬 今日推薦底片 <b>${bs.short}</b> ＋ 今日免費特別款 <b>${ms.short}</b>`);
-  if (go) {
-    go.textContent = L3('1클릭 체험 →', 'ワンクリックで試す →', 'Try in one click →', '一鍵體驗 →');
-    go.onclick = () => tryDailyPick('daily_card');
-  }
-}
-function tryDailyPick(from) {
-  const st = dailyRecStock(), m = dailyFreeMood();
-  track('daily_pick_click', {stock: st, mood: m, from: from || 'daily_card'});
-  selectStock(st, true, 'daily');
-  selectMood(m);
-  if (!state.img) { trySample('newyear', 'daily'); return; }
-  if (!state.developed) { try { ensureDeveloped(); } catch (e) {} }
 }
 
 /* #13 슬라이더 레시피 이름 붙여 저장 (패스 전용) */
@@ -14281,7 +14305,7 @@ function maybeShowPwaBanner() {
    ② 무료 1장 vs 24컷 롤 패스 한눈 비교 (ko=리틀리 / 그 외=검로드 $5)
    모바일(≤940px)·앱 모드에서는 CSS로 항상 숨김(.pcCard{display:none}).
    ①·② 모두 이벤트 기간(restoreEventLive = saleLive) 기준 3,900원, ②는 passActive()에 맞춰 렌더한다. */
-/* PC 인기 필름 4종 2×2 격자 — 대표 샘플 '노을 골목'을 실제 WebGL로 현상한 정적 썸네일(assets/pc-pick-*.jpg).
+/* PC 필름 4종 2×2 격자 — 대표 샘플 '노을 골목'을 실제 WebGL로 현상한 정적 썸네일(assets/pc-pick-*.jpg).
    조합은 샘플에서 픽셀 색차가 가장 뚜렷한 4종(실측 평균색 거리 최대): GOLD 200 · TRI-X 400(흑백) · BUDAPEST 2014 · DISPOSABLE 1998.
    누르면 그 필름이 바로 적용된다 — 클래식은 무드를 끄고 단독, 신상 무드는 100% 단독. */
 const PC_PICKS = [
@@ -14385,21 +14409,21 @@ function renderPcExtras() {
     }
   }
 
-  /* ③ 인기 필름 4종 2×2 비교 격자 — 실제 WebGL 렌더 썸네일 · 클릭 즉시 적용 */
+  /* ③ 필름 4종 2×2 비교 격자 — 실제 WebGL 렌더 썸네일 · 클릭 즉시 적용 */
   const picksCard = q('pcPicksCard');
   if (picksCard) {
     const live = !APP_MODE;
     picksCard.hidden = !live;
     if (live) {
       setTxt('pcPicksEyebrow', 'TOP 4 LOOKS');
-      setTxt('pcPicksTitle', L3('인기 필름 4종 한눈 비교', '人気フィルム4種を一目比較', 'Four favourite looks at a glance', '人氣底片 4 種一眼比較'));
+      setTxt('pcPicksTitle', L3('필름 4종 한눈 비교', 'フィルム4種を一目比較', 'Four looks at a glance', '底片 4 種一眼比較'));
       setTxt('pcPicksSub', L3('같은 샘플 사진을 색감 차이가 가장 뚜렷한 4종으로 — 누르면 내 사진에 바로 적용됩니다',
         '同じサンプル写真を、色の違いがいちばん分かりやすい4種で — 押すとすぐ適用されます',
         'One sample photo in the four looks with the clearest colour difference — click to apply at once',
         '同一張範例照片，用色彩差異最明顯的 4 款 — 一點即套用'));
       const grid = q('pcpGrid');
       if (grid) {
-        grid.setAttribute('aria-label', L3('인기 필름 4종 한눈 비교', '人気フィルム4種を一目比較', 'Four favourite looks', '人氣底片 4 種一眼比較'));
+        grid.setAttribute('aria-label', L3('필름 4종 한눈 비교', 'フィルム4種を一目比較', 'Four looks at a glance', '底片 4 種一眼比較'));
         grid.innerHTML = PC_PICKS.map(p => {
           const st = S[p.id]; if (!st) return '';
           const isSp = st.group === 'special';
@@ -14417,7 +14441,7 @@ function renderPcExtras() {
             if (!st) return;
             if (st.group === 'special') {
               if (state.stockId && S[state.stockId] && S[state.stockId].group === 'special') state.stockId = 'portra';
-              selectMood(id);
+              chooseMood(id);
             } else {
               if (state.moodId) selectMood(null);
               selectStock(id, false, 'pc_pick');
@@ -14492,7 +14516,6 @@ bindPayWmToggle();
 bindSecondOffer();
 bindHoldCompare();
 bindMkOption();
-renderDailyPick();
 renderStampStyleUI();
 renderRecipeUI();
 updateActivityLine();
