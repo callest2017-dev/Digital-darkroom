@@ -75,7 +75,7 @@ Digital Darkroom is an online film lab in the browser. You pick a photo, it runs
 - **Film rendering** — 16 classic stocks, 16 cinema moods, 6 master filters and 1 Korean traditional tone (Jongmyo Night) with true sensitometry; stack a mood or a master filter over a classic stock and tune mood strength, grain, halation and warmth to build your own recipe
 - **Master filters (6)** — Ansel Adams, Cartier-Bresson, Daido Moriyama, Sebastião Salgado, Saul Leiter and William Eggleston, built from their films and print processes; picked from a single horizontal row under the cinema moods and blended over the base stock
 - **Split comparison** — BEFORE / AFTER with a draggable divider drawn into the canvas (view modes: original, split, result)
-- **35mm film frame** — the signature frame prints sprocket borders and a bottom black margin with the film name · EXP 24 and a 15° handwritten date. No orange date stamp or watermark inside the photo
+- **35mm film frame** — the signature frame prints perforation borders and a bottom black margin with the film name · EXP 24 and a 15° handwritten date. No orange date stamp or watermark inside the photo
 - **Save frame choice** — (1) Plain: photo edge to edge, with an optional vintage orange dateback; (2) Signature: film borders plus the handwritten date in the bottom margin; (3) Native Korean: Hangul handwriting date; (4) 4-cut strip: a vertical Life4Cuts-style strip with the same developed photo in four panels and a date & logo margin — layout only, no beauty filter
 - **Contact sheet** — up to 24 shots bound into one 35mm contact print and saved as one image
 - **Master match** — curator notes for 16 master photographers, comparing light and tone
