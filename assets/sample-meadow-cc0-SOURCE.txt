@@ -1,0 +1,10 @@
+sample-meadow-cc0.webp — CC0 1.0 (public domain dedication)
+
+Source file : File:A dip in the road in Färlev.jpg
+Page        : https://commons.wikimedia.org/wiki/File:A_dip_in_the_road_in_F%C3%A4rlev.jpg
+Author      : W.carter (own work)
+License     : CC0 1.0 Universal (public domain dedication)
+Original    : 4925 × 2770
+Used here   : resized 1200 × 675, WebP quality 78 (about 190 KB)
+Content     : green meadow, road, autumn trees, small house, blue sky and cumulus clouds
+              — used as the 'Meadow & Sky (IR sample)' built-in test sample for the special-effect filters.
