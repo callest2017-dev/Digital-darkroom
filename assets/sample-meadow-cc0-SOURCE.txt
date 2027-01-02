@@ -8,3 +8,15 @@ Original    : 4925 × 2770
 Used here   : resized 1200 × 675, WebP quality 78 (about 190 KB)
 Content     : green meadow, road, autumn trees, small house, blue sky and cumulus clouds
               — used as the 'Meadow & Sky (IR sample)' built-in test sample for the special-effect filters.
+
+--- fx-showcase/ (2027-01-02 추가) ---
+Same CC0 source photo (File:A dip in the road in Färlev.jpg, W.carter, CC0 1.0) rendered with the
+special-effect filters on the meadow sample and saved as 6 instant-preview thumbnails:
+  01-orig.webp          original (no filter)
+  02-whiteforest.webp   WHITE FOREST — infrared black & white (Wood effect)
+  03-cherrycanopy.webp  CHERRY CANOPY — colour infrared false colour
+  04-orangesky.webp     ORANGE SKY — turquoise-style false colour
+  05-silent1922.webp    SILENT 1922 — orthochromatic black & white
+  06-gunmetal1864.webp  GUNMETAL 1864 — tintype / wet plate
+Used here: resized 640 × 360, WebP quality 80 (6 files, about 161 KB total)
+Source renders: work/fx10-frames-preview-20270102/out/sample1_{orig,whiteforest,cherrycanopy,orangesky,silent1922,gunmetal1864}.png (1600 × 900)
